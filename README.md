@@ -1,5 +1,8 @@
 # CalTrails
 
+[![CI](https://github.com/jsabutis/caltrails/actions/workflows/ci.yml/badge.svg)](https://github.com/jsabutis/caltrails/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 An offline hiking app for Android. Topo maps, trail search, live position on the trail and a hike recorder all run on the phone, so nothing breaks when the signal does.
 
 <p align="center">
