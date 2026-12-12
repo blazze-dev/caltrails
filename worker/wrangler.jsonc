@@ -1,0 +1,28 @@
+// caltrails-recap: the recap page (static assets from ../recap/dist) and the recaps in R2
+// (recap/FORMAT.md). The Worker runs first for /, /r/* and /api/*; every other path is a static
+// asset. The share secret is set with `wrangler secret put SHARE_SECRET`; locally it comes from
+// worker/.dev.vars, which git ignores. Renamed from switchback-recap (bucket switchback-recaps)
+// on 2026-12-01; that Worker stays live until the endpoint moves, and caltrails-recaps must be
+// created before the first deploy under this name.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "caltrails-recap",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-13",
+  "assets": {
+    "directory": "../recap/dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/r/*", "/api/*"],
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "r2_buckets": [
+    {
+      "binding": "RECAPS",
+      "bucket_name": "caltrails-recaps"
+    }
+  ],
+  "secrets": {
+    "required": ["SHARE_SECRET"]
+  }
+}

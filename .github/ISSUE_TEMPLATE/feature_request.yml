@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest something CalTrails should do.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do on a hike, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you like to see? A sketch or a link to an app that does it well is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: offline
+    attributes:
+      label: Offline behavior
+      description: Would this work without signal? If it needs data, where would the data come from?
+  - type: checkboxes
+    id: fit
+    attributes:
+      label: Fit
+      options:
+        - label: It needs no account, ads or tracking.
+          required: true
+        - label: I would be willing to help build it.

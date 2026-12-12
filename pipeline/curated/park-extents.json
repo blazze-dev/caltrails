@@ -1,0 +1,1237 @@
+{
+ "yose": {
+  "names": [
+   "Yosemite National Park",
+   "Yosemite Wilderness Area"
+  ],
+  "box": [
+   -119.88626,
+   37.49224,
+   -119.20024,
+   38.18607
+  ],
+  "units": [
+   "Yosemite National Park",
+   "Yosemite Wilderness Area"
+  ]
+ },
+ "seki": {
+  "names": [
+   "Sequoia National Park",
+   "Kings Canyon National Park",
+   "Sequoia-Kings Canyon Wilderness Area",
+   "John Krebs Wilderness Area"
+  ],
+  "box": [
+   -118.98322,
+   36.29138,
+   -118.23479,
+   37.23723
+  ],
+  "units": [
+   "John Krebs Wilderness Area",
+   "Kings Canyon National Park",
+   "Sequoia National Park",
+   "Sequoia-Kings Canyon Wilderness Area"
+  ]
+ },
+ "lavo": {
+  "names": [
+   "Lassen Volcanic National Park",
+   "Lassen Volcanic Wilderness Area"
+  ],
+  "box": [
+   -121.61529,
+   40.34451,
+   -121.24672,
+   40.58503
+  ],
+  "units": [
+   "Lassen Volcanic National Park",
+   "Lassen Volcanic Wilderness Area"
+  ]
+ },
+ "pinn": {
+  "names": [
+   "Pinnacles National Park",
+   "Hain Wilderness Area"
+  ],
+  "box": [
+   -121.24553,
+   36.40841,
+   -121.10122,
+   36.56416
+  ],
+  "units": [
+   "Hain Wilderness Area",
+   "Pinnacles National Park"
+  ]
+ },
+ "depo": {
+  "names": [
+   "Devils Postpile National Monument"
+  ],
+  "box": [
+   -119.08645,
+   37.60872,
+   -119.08314,
+   37.63338
+  ],
+  "units": [
+   "Devils Postpile National Monument"
+  ]
+ },
+ "whis": {
+  "names": [
+   "Whiskeytown-Shasta-Trinity National Recreation Area"
+  ],
+  "box": [
+   -122.78962,
+   40.54468,
+   -122.50457,
+   40.72348
+  ],
+  "units": [
+   "Whiskeytown-Shasta-Trinity National Recreation Area"
+  ]
+ },
+ "labe": {
+  "names": [
+   "Lava Beds National Monument",
+   "Lava Beds Wilderness Area"
+  ],
+  "box": [
+   -121.60635,
+   41.68943,
+   -121.37969,
+   41.85682
+  ],
+  "units": [
+   "Lava Beds National Monument",
+   "Lava Beds Wilderness Area"
+  ]
+ },
+ "goga": {
+  "names": [
+   "Golden Gate National Recreation Area"
+  ],
+  "box": [
+   -122.92624,
+   37.43381,
+   -122.28584,
+   38.21029
+  ],
+  "units": [
+   "Golden Gate National Recreation Area"
+  ]
+ },
+ "pore": {
+  "names": [
+   "Point Reyes National Seashore",
+   "Phillip Burton Wilderness Area"
+  ],
+  "box": [
+   -123.02865,
+   37.90036,
+   -122.70399,
+   38.24436
+  ],
+  "units": [
+   "Phillip Burton Wilderness Area",
+   "Point Reyes National Seashore"
+  ]
+ },
+ "muwo": {
+  "names": [
+   "Muir Woods National Monument"
+  ],
+  "box": [
+   -122.60114,
+   37.88716,
+   -122.56179,
+   37.90397
+  ],
+  "units": [
+   "Muir Woods National Monument"
+  ]
+ },
+ "redw": {
+  "names": [
+   "Redwood National Park",
+   "Prairie Creek Redwoods State Park",
+   "Jedediah Smith Redwoods State Park",
+   "Del Norte Coast Redwoods State Park"
+  ],
+  "box": [
+   -124.1551,
+   41.08086,
+   -123.84882,
+   41.83989
+  ],
+  "units": [
+   "Del Norte Coast Redwoods State Park",
+   "Jedediah Smith Redwoods State Park",
+   "Prairie Creek Redwoods State Park",
+   "Redwood National Park"
+  ]
+ },
+ "orca": {
+  "names": [
+   "Oregon Caves National Monument and Preserve"
+  ],
+  "box": [
+   -123.4371,
+   42.09002,
+   -123.37393,
+   42.12733
+  ],
+  "units": [
+   "Oregon Caves National Monument and Preserve"
+  ]
+ },
+ "king-range": {
+  "names": [
+   "King Range National Conservation Area"
+  ],
+  "box": [
+   -124.36416,
+   39.95924,
+   -123.96409,
+   40.29577
+  ],
+  "units": [
+   "King Range National Conservation Area"
+  ]
+ },
+ "fort-ord": {
+  "names": [
+   "Fort Ord National Monument"
+  ],
+  "box": [
+   -121.8215,
+   36.57114,
+   -121.68693,
+   36.69279
+  ],
+  "units": [
+   "Fort Ord National Monument"
+  ]
+ },
+ "lake-tahoe-nevada": {
+  "names": [
+   "Lake Tahoe Nevada State Park"
+  ],
+  "box": [
+   -119.94923,
+   38.94533,
+   -119.82673,
+   39.22981
+  ],
+  "units": [
+   "Lake Tahoe Nevada State Park"
+  ]
+ },
+ "washoe": {
+  "names": [
+   "Galena Creek Regional Park"
+  ],
+  "box": [
+   -119.86384,
+   39.34601,
+   -119.84926,
+   39.36062
+  ],
+  "units": [
+   "Galena Creek Regional Park"
+  ]
+ },
+ "inyo": {
+  "names": [
+   "Inyo National Forest",
+   "John Muir Wilderness",
+   "Ansel Adams Wilderness",
+   "Hoover Wilderness"
+  ],
+  "box": [
+   -119.63153,
+   36.03886,
+   -117.98301,
+   38.31948
+  ],
+  "units": [
+   "Ansel Adams Wilderness",
+   "Hoover Wilderness",
+   "Inyo National Forest",
+   "John Muir Wilderness"
+  ]
+ },
+ "stanislaus": {
+  "names": [
+   "Stanislaus National Forest",
+   "Emigrant Wilderness",
+   "Carson-Iceberg Wilderness"
+  ],
+  "box": [
+   -120.48509,
+   37.64698,
+   -119.54232,
+   38.60234
+  ],
+  "units": [
+   "Carson-Iceberg Wilderness",
+   "Emigrant Wilderness",
+   "Stanislaus National Forest"
+  ]
+ },
+ "sierra-nf": {
+  "names": [
+   "Sierra National Forest",
+   "Ansel Adams Wilderness",
+   "John Muir Wilderness"
+  ],
+  "box": [
+   -119.92619,
+   36.46332,
+   -118.09648,
+   37.94283
+  ],
+  "units": [
+   "Ansel Adams Wilderness",
+   "John Muir Wilderness",
+   "Sierra National Forest"
+  ]
+ },
+ "sequoia-nf": {
+  "names": [
+   "Sequoia National Forest",
+   "Giant Sequoia National Monument",
+   "Golden Trout Wilderness"
+  ],
+  "box": [
+   -119.31345,
+   35.59413,
+   -118.03741,
+   36.89797
+  ],
+  "units": [
+   "Giant Sequoia National Monument",
+   "Golden Trout Wilderness",
+   "Sequoia National Forest"
+  ]
+ },
+ "mount-tamalpais": {
+  "names": [
+   "Mount Tamalpais State Park"
+  ],
+  "box": [
+   -122.65936,
+   37.86724,
+   -122.55377,
+   37.93578
+  ],
+  "units": [
+   "Mount Tamalpais State Park"
+  ]
+ },
+ "angel-island": {
+  "names": [
+   "Angel Island State Park"
+  ],
+  "box": [
+   -122.44609,
+   37.85358,
+   -122.41894,
+   37.87215
+  ],
+  "units": [
+   "Angel Island State Park"
+  ]
+ },
+ "china-camp": {
+  "names": [
+   "China Camp State Park"
+  ],
+  "box": [
+   -122.50504,
+   37.9821,
+   -122.45358,
+   38.01369
+  ],
+  "units": [
+   "China Camp State Park"
+  ]
+ },
+ "samuel-p-taylor": {
+  "names": [
+   "Samuel P. Taylor State Park"
+  ],
+  "box": [
+   -122.74678,
+   38.00436,
+   -122.69828,
+   38.04709
+  ],
+  "units": [
+   "Samuel P. Taylor State Park"
+  ]
+ },
+ "tomales-bay": {
+  "names": [
+   "Tomales Bay State Park"
+  ],
+  "box": [
+   -122.90798,
+   38.07508,
+   -122.83526,
+   38.17821
+  ],
+  "units": [
+   "Tomales Bay State Park"
+  ]
+ },
+ "mount-diablo": {
+  "names": [
+   "Mount Diablo State Park"
+  ],
+  "box": [
+   -121.99024,
+   37.8168,
+   -121.84107,
+   37.92668
+  ],
+  "units": [
+   "Mount Diablo State Park"
+  ]
+ },
+ "big-basin": {
+  "names": [
+   "Big Basin Redwoods State Park"
+  ],
+  "box": [
+   -122.31419,
+   37.09455,
+   -122.15529,
+   37.21633
+  ],
+  "units": [
+   "Big Basin Redwoods State Park"
+  ]
+ },
+ "castle-rock": {
+  "names": [
+   "Castle Rock State Park"
+  ],
+  "box": [
+   -122.15711,
+   37.20055,
+   -122.08427,
+   37.25806
+  ],
+  "units": [
+   "Castle Rock State Park"
+  ]
+ },
+ "henry-cowell": {
+  "names": [
+   "Henry Cowell Redwoods State Park"
+  ],
+  "box": [
+   -122.14222,
+   37.00931,
+   -122.03449,
+   37.10586
+  ],
+  "units": [
+   "Henry Cowell Redwoods State Park"
+  ]
+ },
+ "butano": {
+  "names": [
+   "Butano State Park"
+  ],
+  "box": [
+   -122.34978,
+   37.18509,
+   -122.25667,
+   37.22969
+  ],
+  "units": [
+   "Butano State Park"
+  ]
+ },
+ "portola-redwoods": {
+  "names": [
+   "Portola Redwoods State Park"
+  ],
+  "box": [
+   -122.22429,
+   37.2439,
+   -122.16185,
+   37.28344
+  ],
+  "units": [
+   "Portola Redwoods State Park"
+  ]
+ },
+ "nisene-marks": {
+  "names": [
+   "The Forest of Nisene Marks State Park"
+  ],
+  "box": [
+   -121.93181,
+   36.9774,
+   -121.82779,
+   37.08054
+  ],
+  "units": [
+   "The Forest of Nisene Marks State Park"
+  ]
+ },
+ "wilder-ranch": {
+  "names": [
+   "Wilder Ranch State Park"
+  ],
+  "box": [
+   -122.22684,
+   36.95177,
+   -122.06915,
+   37.04953
+  ],
+  "units": [
+   "Wilder Ranch State Park"
+  ]
+ },
+ "ano-nuevo": {
+  "names": [
+   "Año Nuevo State Park"
+  ],
+  "box": [
+   -122.3481,
+   37.1124,
+   -122.3052,
+   37.19396
+  ],
+  "units": [
+   "Año Nuevo State Park"
+  ]
+ },
+ "point-lobos": {
+  "names": [
+   "Point Lobos State Natural Reserve"
+  ],
+  "box": [
+   -121.96651,
+   36.50549,
+   -121.92004,
+   36.52661
+  ],
+  "units": [
+   "Point Lobos State Natural Reserve"
+  ]
+ },
+ "garrapata": {
+  "names": [
+   "Garrapata State Park"
+  ],
+  "box": [
+   -121.93712,
+   36.41849,
+   -121.88957,
+   36.49936
+  ],
+  "units": [
+   "Garrapata State Park"
+  ]
+ },
+ "andrew-molera": {
+  "names": [
+   "Andrew Molera State Park"
+  ],
+  "box": [
+   -121.86101,
+   36.24946,
+   -121.79659,
+   36.30947
+  ],
+  "units": [
+   "Andrew Molera State Park"
+  ]
+ },
+ "pfeiffer-big-sur": {
+  "names": [
+   "Pfeiffer Big Sur State Park"
+  ],
+  "box": [
+   -121.79659,
+   36.23347,
+   -121.7523,
+   36.26983
+  ],
+  "units": [
+   "Pfeiffer Big Sur State Park"
+  ]
+ },
+ "julia-pfeiffer-burns": {
+  "names": [
+   "Julia Pfeiffer Burns State Park"
+  ],
+  "box": [
+   -121.70921,
+   36.13753,
+   -121.64205,
+   36.1924
+  ],
+  "units": [
+   "Julia Pfeiffer Burns State Park"
+  ]
+ },
+ "limekiln": {
+  "names": [
+   "Limekiln State Park"
+  ],
+  "box": [
+   -121.53009,
+   36.00731,
+   -121.51391,
+   36.03953
+  ],
+  "units": [
+   "Limekiln State Park"
+  ]
+ },
+ "henry-coe": {
+  "names": [
+   "Henry W. Coe State Park"
+  ],
+  "box": [
+   -121.563,
+   37.03245,
+   -121.3059,
+   37.31114
+  ],
+  "units": [
+   "Henry W. Coe State Park"
+  ]
+ },
+ "annadel": {
+  "names": [
+   "Trione-Annadel State Park"
+  ],
+  "box": [
+   -122.65158,
+   38.39518,
+   -122.57491,
+   38.45705
+  ],
+  "units": [
+   "Trione-Annadel State Park"
+  ]
+ },
+ "sugarloaf-ridge": {
+  "names": [
+   "Sugarloaf Ridge State Park"
+  ],
+  "box": [
+   -122.57221,
+   38.4295,
+   -122.47815,
+   38.49086
+  ],
+  "units": [
+   "Sugarloaf Ridge State Park"
+  ]
+ },
+ "jack-london": {
+  "names": [
+   "Jack London State Historic Park"
+  ],
+  "box": [
+   -122.57381,
+   38.33639,
+   -122.53177,
+   38.35878
+  ],
+  "units": [
+   "Jack London State Historic Park"
+  ]
+ },
+ "rl-stevenson": {
+  "names": [
+   "Robert Louis Stevenson State Park"
+  ],
+  "box": [
+   -122.64953,
+   38.59158,
+   -122.54432,
+   38.68494
+  ],
+  "units": [
+   "Robert Louis Stevenson State Park"
+  ]
+ },
+ "bothe-napa": {
+  "names": [
+   "Bothe-Napa Valley State Park"
+  ],
+  "box": [
+   -122.58687,
+   38.52798,
+   -122.50727,
+   38.5529
+  ],
+  "units": [
+   "Bothe-Napa Valley State Park"
+  ]
+ },
+ "armstrong-redwoods": {
+  "names": [
+   "Armstrong Redwoods State Natural Reserve"
+  ],
+  "box": [
+   -123.02696,
+   38.52846,
+   -122.99805,
+   38.55226
+  ],
+  "units": [
+   "Armstrong Redwoods State Natural Reserve"
+  ]
+ },
+ "salt-point": {
+  "names": [
+   "Salt Point State Park"
+  ],
+  "box": [
+   -123.372,
+   38.55099,
+   -123.28262,
+   38.62866
+  ],
+  "units": [
+   "Salt Point State Park"
+  ]
+ },
+ "sonoma-coast": {
+  "names": [
+   "Sonoma Coast State Park"
+  ],
+  "box": [
+   -123.18293,
+   38.29826,
+   -122.99856,
+   38.48491
+  ],
+  "units": [
+   "Sonoma Coast State Park"
+  ]
+ },
+ "van-damme": {
+  "names": [
+   "Van Damme State Park"
+  ],
+  "box": [
+   -123.80345,
+   39.23836,
+   -123.71461,
+   39.28902
+  ],
+  "units": [
+   "Van Damme State Park"
+  ]
+ },
+ "russian-gulch": {
+  "names": [
+   "Russian Gulch State Park"
+  ],
+  "box": [
+   -123.81501,
+   39.32106,
+   -123.74349,
+   39.33749
+  ],
+  "units": [
+   "Russian Gulch State Park"
+  ]
+ },
+ "mendocino-headlands": {
+  "names": [
+   "Mendocino Headlands State Park"
+  ],
+  "box": [
+   -123.81264,
+   39.26144,
+   -123.66552,
+   39.33269
+  ],
+  "units": [
+   "Mendocino Headlands State Park"
+  ]
+ },
+ "humboldt-redwoods": {
+  "names": [
+   "Humboldt Redwoods State Park"
+  ],
+  "box": [
+   -124.08284,
+   40.17269,
+   -123.76888,
+   40.45376
+  ],
+  "units": [
+   "Humboldt Redwoods State Park"
+  ]
+ },
+ "sue-meg": {
+  "names": [
+   "Sue-meg State Park"
+  ],
+  "box": [
+   -124.16531,
+   41.12742,
+   -124.13539,
+   41.15887
+  ],
+  "units": [
+   "Sue-meg State Park"
+  ]
+ },
+ "sinkyone": {
+  "names": [
+   "Sinkyone Wilderness State Park"
+  ],
+  "box": [
+   -124.00726,
+   39.82879,
+   -123.84209,
+   40.1433
+  ],
+  "units": [
+   "Sinkyone Wilderness State Park"
+  ]
+ },
+ "castle-crags": {
+  "names": [
+   "Castle Crags State Park"
+  ],
+  "box": [
+   -122.36093,
+   41.14533,
+   -122.26632,
+   41.18499
+  ],
+  "units": [
+   "Castle Crags State Park"
+  ]
+ },
+ "burney-falls": {
+  "names": [
+   "McArthur-Burney Falls Memorial State Park"
+  ],
+  "box": [
+   -121.65934,
+   41.0045,
+   -121.62254,
+   41.02919
+  ],
+  "units": [
+   "McArthur-Burney Falls Memorial State Park"
+  ]
+ },
+ "ebrpd": {
+  "names": [
+   "Tilden Regional Park",
+   "Redwood Regional Park",
+   "Sunol Regional Wilderness",
+   "Mission Peak Regional Preserve",
+   "Briones Regional Park",
+   "Las Trampas Wilderness Regional Preserve",
+   "Black Diamond Mines Regional Preserve",
+   "Lake Del Valle State Recreation Area",
+   "Anthony Chabot Regional Park",
+   "Huckleberry Botanic Regional Preserve",
+   "Wildcat Canyon Regional Park",
+   "Ohlone Regional Wilderness"
+  ],
+  "box": [
+   -122.32588,
+   37.47262,
+   -121.67069,
+   37.98367
+  ],
+  "units": [
+   "Anthony Chabot Regional Park",
+   "Black Diamond Mines Regional Preserve",
+   "Briones Regional Park",
+   "Huckleberry Botanic Regional Preserve",
+   "Lake Del Valle State Recreation Area",
+   "Las Trampas Wilderness Regional Preserve",
+   "Mission Peak Regional Preserve",
+   "Ohlone Regional Wilderness",
+   "Redwood Regional Park",
+   "Sunol Regional Wilderness",
+   "Tilden Regional Park",
+   "Wildcat Canyon Regional Park"
+  ]
+ },
+ "mrosd": {
+  "names": [
+   "Rancho San Antonio Open Space Preserve",
+   "Windy Hill Open Space Preserve",
+   "Russian Ridge Open Space Preserve",
+   "Purisima Creek Redwoods Open Space Preserve",
+   "El Corte de Madera Creek Open Space Preserve",
+   "Sierra Azul Open Space Preserve",
+   "Monte Bello Open Space Preserve",
+   "Skyline Ridge Open Space Preserve",
+   "Fremont Older Open Space Preserve",
+   "Long Ridge Open Space Preserve"
+  ],
+  "box": [
+   -122.41159,
+   37.07726,
+   -121.83937,
+   37.45131
+  ],
+  "units": [
+   "El Corte de Madera Creek Open Space Preserve",
+   "Fremont Older Open Space Preserve",
+   "Long Ridge Open Space Preserve",
+   "Monte Bello Open Space Preserve",
+   "Purisima Creek Redwoods Open Space Preserve",
+   "Rancho San Antonio Open Space Preserve",
+   "Russian Ridge Open Space Preserve",
+   "Sierra Azul Open Space Preserve",
+   "Skyline Ridge Open Space Preserve",
+   "Windy Hill Open Space Preserve"
+  ]
+ },
+ "marin-county-parks": {
+  "names": [
+   "Ring Mountain Open Space Preserve",
+   "Mount Burdell Open Space Preserve",
+   "Roy's Redwoods Open Space Preserve",
+   "Lucas Valley Open Space Preserve"
+  ],
+  "box": [
+   -122.66429,
+   37.90506,
+   -122.4823,
+   38.14799
+  ],
+  "units": [
+   "Lucas Valley Open Space Preserve",
+   "Mount Burdell Open Space Preserve",
+   "Ring Mountain Open Space Preserve",
+   "Roy's Redwoods Open Space Preserve"
+  ]
+ },
+ "marin-water": {
+  "names": [
+   "Marin Municipal Water District Watershed"
+  ],
+  "box": [
+   -122.76227,
+   37.90805,
+   -122.55958,
+   38.07188
+  ],
+  "units": [
+   "Marin Municipal Water District Watershed"
+  ]
+ },
+ "scc-parks": {
+  "names": [
+   "Joseph D. Grant Park",
+   "Almaden Quicksilver Park",
+   "Sanborn County Park",
+   "Mount Madonna County Park",
+   "Uvas Canyon County Park",
+   "Edward R. Levin Park"
+  ],
+  "box": [
+   -122.10664,
+   36.9843,
+   -121.62252,
+   37.48474
+  ],
+  "units": [
+   "Almaden Quicksilver Park",
+   "Edward R. Levin Park",
+   "Joseph D. Grant Park",
+   "Mount Madonna County Park",
+   "Sanborn County Park",
+   "Uvas Canyon County Park"
+  ]
+ },
+ "smc-parks": {
+  "names": [
+   "Huddart Park",
+   "Wunderlich Park",
+   "Sam McDonald Park",
+   "San Pedro Valley Park",
+   "Pescadero Creek Park"
+  ],
+  "box": [
+   -122.49306,
+   37.23133,
+   -122.19766,
+   37.58449
+  ],
+  "units": [
+   "Huddart Park",
+   "Pescadero Creek Park",
+   "Sam McDonald Park",
+   "San Pedro Valley Park",
+   "Wunderlich Park"
+  ]
+ },
+ "sonoma-parks": {
+  "names": [
+   "Shiloh Ranch Regional Park",
+   "Helen Putnam Regional Park",
+   "Hood Mountain Regional Park and Open Space Preserve",
+   "Foothill Regional Park"
+  ],
+  "box": [
+   -122.79809,
+   38.21616,
+   -122.54013,
+   38.56593
+  ],
+  "units": [
+   "Foothill Regional Park",
+   "Helen Putnam Regional Park",
+   "Hood Mountain Regional Park and Open Space Preserve",
+   "Shiloh Ranch Regional Park"
+  ]
+ },
+ "mprpd": {
+  "names": [
+   "Garland Ranch Regional Park",
+   "Palo Corona Regional Park"
+  ],
+  "box": [
+   -121.92572,
+   36.43856,
+   -121.72297,
+   36.54218
+  ],
+  "units": [
+   "Garland Ranch Regional Park",
+   "Palo Corona Regional Park"
+  ]
+ },
+ "napa-osd": {
+  "names": [
+   "Moore Creek Park",
+   "Westwood Hills Park"
+  ],
+  "box": [
+   -122.32402,
+   38.29384,
+   -122.3159,
+   38.30337
+  ],
+  "units": [
+   "Westwood Hills Park"
+  ]
+ },
+ "ltbmu": {
+  "names": [
+   "Lake Tahoe Basin Management Unit",
+   "Desolation Wilderness",
+   "Mount Rose Wilderness"
+  ],
+  "box": [
+   -120.28692,
+   38.81631,
+   -120.06958,
+   39.02129
+  ],
+  "units": [
+   "Desolation Wilderness"
+  ]
+ },
+ "eldorado": {
+  "names": [
+   "Eldorado National Forest",
+   "Desolation Wilderness",
+   "Mokelumne Wilderness"
+  ],
+  "box": [
+   -120.87687,
+   38.44572,
+   -119.78537,
+   39.10006
+  ],
+  "units": [
+   "Desolation Wilderness",
+   "Eldorado National Forest",
+   "Mokelumne Wilderness"
+  ]
+ },
+ "tahoe-nf": {
+  "names": [
+   "Tahoe National Forest",
+   "Granite Chief Wilderness"
+  ],
+  "box": [
+   -121.16674,
+   38.99615,
+   -120.00543,
+   39.7958
+  ],
+  "units": [
+   "Granite Chief Wilderness",
+   "Tahoe National Forest"
+  ]
+ },
+ "shasta-trinity": {
+  "names": [
+   "Shasta National Forest",
+   "Trinity National Forest",
+   "Mount Shasta Wilderness",
+   "Trinity Alps Wilderness",
+   "Castle Crags Wilderness"
+  ],
+  "box": [
+   -123.58543,
+   40.11141,
+   -121.33173,
+   41.58321
+  ],
+  "units": [
+   "Castle Crags Wilderness",
+   "Shasta National Forest",
+   "Trinity Alps Wilderness",
+   "Trinity National Forest"
+  ]
+ },
+ "htnf-carson": {
+  "names": [
+   "Toiyabe National Forest",
+   "Mount Rose Wilderness"
+  ],
+  "box": [
+   -120.14787,
+   37.98153,
+   -117.38142,
+   39.73638
+  ],
+  "units": [
+   "Toiyabe National Forest"
+  ]
+ },
+ "emerald-bay": {
+  "names": [
+   "Emerald Bay State Park"
+  ],
+  "box": [
+   -120.11124,
+   38.94772,
+   -120.07412,
+   38.97336
+  ],
+  "units": [
+   "Emerald Bay State Park"
+  ]
+ },
+ "dl-bliss": {
+  "names": [
+   "D.L. Bliss State Park"
+  ],
+  "box": [
+   -120.11175,
+   38.96569,
+   -120.08403,
+   39.00321
+  ],
+  "units": [
+   "D.L. Bliss State Park"
+  ]
+ },
+ "sugar-pine-point": {
+  "names": [
+   "Ed Z'Berg Sugar Pine Point State Park"
+  ],
+  "box": [
+   -120.1659,
+   39.02409,
+   -120.11106,
+   39.06509
+  ],
+  "units": [
+   "Ed Z'Berg Sugar Pine Point State Park"
+  ]
+ },
+ "donner-memorial": {
+  "names": [
+   "Donner Memorial State Park"
+  ],
+  "box": [
+   -120.30992,
+   39.28547,
+   -120.22554,
+   39.32708
+  ],
+  "units": [
+   "Donner Memorial State Park"
+  ]
+ },
+ "calaveras-big-trees": {
+  "names": [
+   "Calaveras Big Trees State Park"
+  ],
+  "box": [
+   -120.32145,
+   38.23409,
+   -120.21168,
+   38.29267
+  ],
+  "units": [
+   "Calaveras Big Trees State Park"
+  ]
+ },
+ "plumas-eureka": {
+  "names": [
+   "Plumas-Eureka State Park"
+  ],
+  "box": [
+   -120.72595,
+   39.7278,
+   -120.66499,
+   39.79953
+  ],
+  "units": [
+   "Plumas-Eureka State Park"
+  ]
+ },
+ "grover-hot-springs": {
+  "names": [
+   "Grover Hot Springs State Park"
+  ],
+  "box": [
+   -119.86885,
+   38.69481,
+   -119.82296,
+   38.7093
+  ],
+  "units": [
+   "Grover Hot Springs State Park"
+  ]
+ },
+ "south-yuba": {
+  "names": [
+   "South Yuba River State Park"
+  ],
+  "box": [
+   -121.20719,
+   39.27643,
+   -120.87044,
+   39.3454
+  ],
+  "units": [
+   "South Yuba River State Park"
+  ]
+ }
+}

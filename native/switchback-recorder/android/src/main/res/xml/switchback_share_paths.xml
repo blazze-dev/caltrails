@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The photos folder, so the camera app can write the one photo it is handed a URI for.
+     Tracks, routes and user data never leave through here. -->
+<paths>
+    <external-files-path name="photos" path="tracks/photos/" />
+</paths>

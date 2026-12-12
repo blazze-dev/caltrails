@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="caltrails" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Dipsea &amp; Steep Ravine &lt;loop&gt;</name></metadata>
+  <rte>
+    <name>Dipsea &amp; Steep Ravine &lt;loop&gt;</name>
+    <rtept lat="37.9061000" lon="-122.5503000"><ele>72.4</ele></rtept>
+    <rtept lat="37.8985456" lon="-122.5642123"><ele>240.0</ele></rtept>
+    <rtept lat="37.8946000" lon="-122.5967000"/>
+    <rtept lat="37.8996000" lon="-122.6355000"><ele>1.3</ele></rtept>
+    <rtept lat="37.0000001" lon="-122.0000001"><ele>-3.5</ele></rtept>
+  </rte>
+</gpx>

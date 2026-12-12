@@ -1,0 +1,166 @@
+/* Named theme treatments (job T, docs/themes/HANDOFF.md 3.4). Colours and type values come from
+   themes.gen.css; every rule here keys on the flags shared/theme.ts sets on :root for a named
+   theme (data-named, data-shapes, data-ground, data-stripes, data-edge, data-motion-kind), so
+   Light, Dark and Same as the phone never match. The picker (docs/themes/template.html) shows how
+   each was drawn. Body text stays system-ui. */
+
+/* ---- Type: the display face on screen titles and big numbers ---------------------------- */
+:root[data-named] :is(.screen-title, .you-title-screen) {
+  font-family: var(--display-font);
+  font-weight: var(--display-weight);
+  font-size: var(--title-size);
+  text-transform: var(--title-case);
+  letter-spacing: var(--title-track);
+}
+
+:root[data-named] :is(.rec-value, .live-next-dist, .live-fig-v, .live-time, .live-stats dd, .you-totals dd, .you-stats dd, .you-trim-stats dd) {
+  font-family: var(--num-font);
+  font-weight: var(--num-weight);
+  letter-spacing: 0;
+  /* The digits share one advance (app/style/tabular-digits.py); kerning would move them again. */
+  font-kerning: none;
+}
+
+/* The unit beside a big number stays in the body face, as the picker draws it. */
+:root[data-named] :is(.rec-unit, .live-fig-l, .you-unit) {
+  font-family: system-ui, Roboto, sans-serif;
+}
+
+/* ---- Shapes: no colour, so a difficulty reads by its mark (Pencil, Moonless) -------------- */
+:root[data-shapes] .diff-mark {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+:root[data-shapes] .diff-mark.diff-moderate {
+  border-radius: 1px;
+}
+
+:root[data-shapes] .diff-mark.diff-hard {
+  border-radius: 1px;
+  transform: rotate(45deg) scale(0.9);
+}
+
+:root[data-shapes] .diff-mark.diff-unknown {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--diff-unknown);
+}
+
+/* ---- Edges: hike cards, the junction card and the map buttons only ----------------------- */
+/* Trip Report: a 3 px border and a 4 px hard shadow. */
+:root[data-edge="solid"] :is(.card, .live-next, .map-button) {
+  border: 3px solid var(--edge);
+  box-shadow: 4px 4px 0 var(--edge);
+}
+
+/* Liberty Cap: the rainbow ring is its own layer, never a background layer, so the ground under
+   text stays one solid colour. */
+:root[data-edge="ring"] :is(.card, .live-next, .map-button) {
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+:root[data-edge="ring"] :is(.live-next, .lists-back) {
+  position: relative;
+}
+
+:root[data-edge="ring"] :is(.card, .live-next, .map-button)::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  padding: 3px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--edge-img);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* The edge takes 3 px a side, so the card's own padding gives them back: names and parks get
+   the same width as in every other look, so a theme change never needs a refit. */
+:root[data-edge] .card-open {
+  padding-inline: 13px;
+}
+
+/* ---- Gradient grounds: the map's hike card is a card, not a slice of the ground ---------- */
+/* --paper is the first stop of a gradient ground (Trip Report's pink stripe); difficulty marks
+   are held at 7:1 on --card, so the card over the map takes it. */
+:root[data-ground="gradient"] .map-card .card {
+  background: var(--card);
+}
+
+/* ---- Stripes: under the status band on Explore and above the tab bar (Wayside) ----------- */
+:root[data-stripes] .explore-head {
+  padding-top: calc(var(--safe-top) + 32px);
+  background: var(--stripes) 0 var(--safe-top) / 100% 20px no-repeat;
+}
+
+:root[data-stripes] .tabbar {
+  padding-top: 24px;
+  background: var(--stripes) 0 0 / 100% 20px no-repeat, var(--tabbar);
+}
+
+/* ---- Motion: Aurora drifts, Liberty Cap swirls ------------------------------------------- */
+/* One fixed layer under everything, moved by transform alone so the compositor does the work.
+   It stops under reduced motion, while the page is hidden (data-motion="off", theme.ts), while
+   a hike records, and on the Map tab, where the map covers it. The map never animates. */
+/* html paints the still ground; body goes clear so its own background never covers the layer. */
+:root[data-motion-kind] body {
+  background: transparent;
+}
+
+:root[data-motion-kind] body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--motion-bg);
+  will-change: transform;
+}
+
+:root[data-motion-kind="drift"] body::before {
+  inset: -20%;
+  animation: sb-drift 26s ease-in-out infinite alternate;
+}
+
+/* The swirl layer is a square centred on the ground's conic centre, just big enough to cover the
+   screen at any angle (--motion-size, build-themes.mjs), and turns about that centre: the same
+   picture as turning the gradient's start angle. */
+:root[data-motion-kind="swirl"] body::before {
+  left: calc(var(--motion-x) - var(--motion-size) / 2);
+  top: calc(var(--motion-y) - var(--motion-size) / 2);
+  width: var(--motion-size);
+  height: var(--motion-size);
+  animation: sb-spin 48s linear infinite;
+}
+
+@keyframes sb-drift {
+  from {
+    transform: translate3d(-8%, 0, 0);
+  }
+  to {
+    transform: translate3d(8%, 6%, 0);
+  }
+}
+
+@keyframes sb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Stopped, the layer goes altogether, so no large layer is held while the map pans or a hike
+   records; html's still ground (the gradient at its start) shows in its place. */
+:root[data-motion="off"] body::before,
+:root:has(.panel-record.is-live) body::before,
+:root:has(.panel-map:not([hidden])) body::before {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-motion-kind] body::before {
+    display: none;
+  }
+}

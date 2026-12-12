@@ -1,0 +1,70 @@
+ext {
+    androidxAppCompatVersion = project.hasProperty('androidxAppCompatVersion') ? rootProject.ext.androidxAppCompatVersion : '1.7.1'
+    androidxCoreVersion = project.hasProperty('androidxCoreVersion') ? rootProject.ext.androidxCoreVersion : '1.17.0'
+}
+
+buildscript {
+    // Kotlin 2.4.21 (2026-10-08) supports AGP 8.5.2 to 9.3.1 and Gradle 7.6.3 to 9.7.0.
+    ext.switchbackKotlinVersion = '2.4.21'
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.13.0'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$switchbackKotlinVersion"
+    }
+}
+
+apply plugin: 'com.android.library'
+apply plugin: 'org.jetbrains.kotlin.android'
+
+android {
+    namespace = "com.reductivist.switchback.recorder"
+    compileSdk = project.hasProperty('compileSdkVersion') ? rootProject.ext.compileSdkVersion : 36
+    defaultConfig {
+        minSdkVersion project.hasProperty('minSdkVersion') ? rootProject.ext.minSdkVersion : 24
+        targetSdkVersion project.hasProperty('targetSdkVersion') ? rootProject.ext.targetSdkVersion : 36
+    }
+    buildFeatures {
+        // BuildConfig.DEBUG gates the debug replay, terrainAt and the camera stand-in.
+        buildConfig = true
+    }
+    lintOptions {
+        abortOnError = false
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+    testOptions {
+        unitTests.all {
+            // -PswitchbackTrack=<file.jsonl> runs a real recorded track through the GPX tests.
+            systemProperty "switchback.track", (project.findProperty("switchbackTrack") ?: "")
+            // The built terrain pack, when there is one, for PmtilesTest (apps/caltrails/pipeline/out).
+            systemProperty "switchback.terrain", new File(projectDir, "../../../pipeline/out/norcal/norcal-terrain.pmtiles").canonicalPath
+            testLogging { events "passed", "skipped", "failed"; showStandardStreams = true }
+        }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+}
+
+dependencies {
+    implementation project(':capacitor-android')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.core:core:$androidxCoreVersion"
+    // Fused location. 21.4.0 is the current stable release (2026-06-25).
+    implementation 'com.google.android.gms:play-services-location:21.4.0'
+    testImplementation "junit:junit:${project.hasProperty('junitVersion') ? rootProject.ext.junitVersion : '4.13.2'}"
+    testImplementation "org.json:json:20240303" // real org.json; the Android stub throws in unit tests
+}

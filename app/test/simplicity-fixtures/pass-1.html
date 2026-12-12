@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Simplicity scan fixture: a calm view. One filled accent button, three card groups, one number,
+     short lines, two font sizes, one accent hue (the green status line is a status token). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simplicity pass 1</title>
+<style>
+  :root { --ink: #1a1a1a; --line: #8a8a8a; --accent: #1e40af; --status-ok: #14532d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 400 16px/1.4 system-ui, sans-serif; color: var(--ink); background: #ffffff; }
+  .bar { padding: 12px 16px; background: #f0f0f0; font-weight: 600; }
+  main { padding: 16px; display: grid; gap: 16px; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+  h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
+  p { margin: 0; }
+  .ok { color: var(--status-ok); }
+  .figure { font-size: 24px; font-weight: 600; }
+  .go { margin-top: 12px; padding: 12px 20px; border: 0; border-radius: 8px; background: var(--accent); color: #ffffff; font: 600 16px/1.4 system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<header class="bar">CalTrails</header>
+<main>
+  <section class="card">
+    <h2>Today on the trail</h2>
+    <p class="ok">The trail is open all day.</p>
+  </section>
+  <section class="card">
+    <h2>Your distance</h2>
+    <div class="figure" data-key-figure>12.4 mi</div>
+  </section>
+  <section class="card">
+    <h2>Ready to go</h2>
+    <p>Start when you reach the gate.</p>
+    <button class="go" type="button">Start the hike</button>
+  </section>
+</main>
+</body>
+</html>

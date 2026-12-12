@@ -1,0 +1,31 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Foreground location only. ACCESS_BACKGROUND_LOCATION is left out on purpose: the
+         service starts while the app is open, which HANDOFF section 7 item 2 says is enough. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- The off-route alert vibrates from the service (Phase 3). No CAMERA permission: photos go
+         through the camera app's ACTION_IMAGE_CAPTURE, which needs none unless CAMERA is declared. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <application>
+        <service
+            android:name="com.reductivist.switchback.recorder.RecorderService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+
+        <!-- The one photo file the camera app is asked to write (takePhoto). -->
+        <provider
+            android:name="com.reductivist.switchback.recorder.SwitchbackShareProvider"
+            android:authorities="${applicationId}.switchback.share"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/switchback_share_paths" />
+        </provider>
+    </application>
+</manifest>

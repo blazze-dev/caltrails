@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>CalTrails</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/style.css" />
+    <script>
+      // Job T: the saved theme on the very first frame. The app module runs after that frame, so
+      // without this a saved theme would show Trailhead first. shared/theme.ts takes over on load.
+      try {
+        var saved = JSON.parse(localStorage.getItem("sb.settings.v1") || "null");
+        if (saved && typeof saved.theme === "string" && saved.theme !== "system") document.documentElement.dataset.theme = saved.theme;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

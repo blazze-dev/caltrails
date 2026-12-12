@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="caltrails" xmlns="http://www.topografix.com/GPX/1/1" xmlns:sb="urn:switchback:gpx:1">
+  <metadata><name>Morning hike</name><time>2026-11-28T20:02:03.720Z</time></metadata>
+  <trk>
+    <name>Morning hike</name>
+    <trkseg>
+      <trkpt lat="37.1000076" lon="-122.1000078"><ele>-16.9</ele><time>2026-11-28T20:02:03.720Z</time><extensions><sb:acc>3.9</sb:acc></extensions></trkpt>
+      <trkpt lat="37.1000077" lon="-122.1000081"><ele>-15.9</ele><time>2026-11-28T20:02:05.737Z</time></trkpt>
+      <trkpt lat="37.1000078" lon="-122.1000084"><time>2026-11-28T20:02:07.754Z</time><extensions><sb:acc>12.3</sb:acc></extensions></trkpt>
+      <trkpt lat="37.1000079" lon="-122.1000087"><ele>-13.9</ele><time>2026-11-28T20:02:09.771Z</time><extensions><sb:acc>48.0</sb:acc></extensions></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

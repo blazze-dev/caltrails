@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Simplicity scan fixture for --drive: a calm view with one filled button that opens a sheet
+     holding two more buttons of the same fill. The driver's init script names the page ready, and
+     the accent turns from blue to green in the dark scheme, so the check sees both took effect. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simplicity drive 1</title>
+<style>
+  :root { --ink: #1a1a1a; --paper: #ffffff; --line: #8a8a8a; --accent: #1e40af; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #f2f2f2; --paper: #141414; --line: #8a8a8a; --accent: #14532d; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 400 16px/1.4 system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+  main { padding: 16px; display: grid; gap: 16px; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+  h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
+  p { margin: 0; }
+  .go { margin-top: 12px; padding: 12px 20px; border: 0; border-radius: 8px; background: var(--accent); color: #ffffff; font: 600 16px/1.4 system-ui, sans-serif; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; padding: 16px; background: var(--paper); border-top: 1px solid var(--line); }
+  .sheet[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <h2>Gerbode Valley loop</h2>
+    <p>Open the sheet to change the plan.</p>
+    <button class="go open" type="button">Open the sheet</button>
+  </section>
+</main>
+<div class="sheet" role="dialog" aria-modal="true" aria-label="Plan" hidden>
+  <button class="go" type="button">Keep the plan</button>
+  <button class="go" type="button">Change the plan</button>
+</div>
+<script>
+  if (window.__driveSetup) document.title = "Simplicity drive 1 ready";
+  document.querySelector(".open").addEventListener("click", () => (document.querySelector(".sheet").hidden = false));
+</script>
+</body>
+</html>

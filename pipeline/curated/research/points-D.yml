@@ -1,0 +1,304 @@
+group: D
+points:
+  # ebrpd: Trails Challenge 2026 guidebook directions; ids from curate-lookup.
+  - park: ebrpd
+    name: "Del Valle Regional Park"
+    trailhead: { osm: n368173879, source: "guide: start at the Visitors Center; OSM Rocky Ridge Visitors Center beside Lichen Bark (the printed GPS sits about 0.8 km off on the park road)" }
+    via:
+      - { osm: n6538096573, name: "Lichen Bark", source: "guide: walk the West Shore Trail toward Lichen Bark" }
+      - { osm: "j:-121.697839,37.578557", name: "Sailor Camp Trail at Oak Hills Trail", source: "guide: near the parking lot turn onto Sailor Camp Trail, then follow signs to Oak Hills Trail; junction by the West Beach lot" }
+      - { osm: "j:-121.699753,37.578365", name: "Oak Hills Trail at Deer Jaw Trail", source: "guide: Oak Hills Trail loop; a point on its far side" }
+  - park: ebrpd
+    name: "Briones Regional Park"
+    trailhead: { osm: w284714520, source: "guide: Bear Creek Staging Area; OSM Bear Creek Staging Area Parking Lot (the printed GPS lies 0.8 km north, off the lot)" }
+    via:
+      - { osm: n2639251205, name: "Ivan Dickson Memorial", source: "guide: rest at the Ivan Dickson Memorial Point bench" }
+      - { osm: "j:-122.164906,37.939689", name: "Briones Crest Trail at Deer Creek Trail", source: "guide: at the top turn left onto Briones Crest Trail at marker 13" }
+      - { osm: "j:-122.163419,37.947074", name: "Briones Crest Trail at Santos Trail", source: "guide: through the second cattle gate to descend Santos Trail" }
+      - { osm: "j:-122.158531,37.944604", name: "Santos Trail at Abrigo Valley Trail", source: "guide: at marker 9 follow Abrigo Valley Trail back to the lot" }
+  - park: ebrpd
+    name: "Brushy Peak Regional Preserve"
+    trailhead: { osm: w37253758, source: "guide: Laughlin Ranch Staging Area; OSM lot of that name, at the printed GPS" }
+    via:
+      - { osm: "j:-121.700290,37.754036", name: "Tamcan Trail junction", source: "guide: pass the Tamcan Trail junction going straight" }
+      - { osm: "j:-121.710934,37.758523", name: "West Side Loop Trail junction", source: "guide: descend the creek drainage to West Side Loop Trail and turn right" }
+  - park: ebrpd
+    name: "Carquinez Strait Regional Shoreline"
+    via:
+      - { source: "unresolved, OSM has no Franklin Ridge Loop Trail, Rankin Park Trail, Old Martinez Summit or windmill near the Nejedly Staging Area; only the Hulet Hornbeck Trail is mapped" }
+  - park: ebrpd
+    name: "Las Trampas Wilderness Regional Preserve"
+    via:
+      - { osm: "j:-122.058931,37.827716", name: "Bollinger Creek Loop Trail at Las Trampas Ridge Trail", source: "guide: clockwise, up the fire road and right onto Las Trampas Ridge Trail" }
+      - { osm: "j:-122.047083,37.820783", name: "Las Trampas Ridge Trail at Chamise Trail", source: "guide: along the ridge to Chamise Trail" }
+      - { osm: "j:-122.046367,37.815175", name: "Chamise Trail at Bollinger Creek Loop Trail", source: "guide: switchbacks down, right onto Bollinger Creek Loop" }
+  - park: ebrpd
+    name: "Roberts Regional Recreation Area"
+    via:
+      - { osm: "j:-122.173291,37.806745", name: "Graham Trail at Dunn Trail", source: "guide: Graham Trail south, then left onto Dunn Trail" }
+      - { osm: "j:-122.168553,37.813423", name: "Baccharis Trail at West Ridge Trail", source: "guide: Baccharis Trail, then uphill on West Ridge Trail" }
+      - { osm: "j:-122.175546,37.821663", name: "Redwood Peak Trail at French Trail", source: "guide: Redwood Peak Trail, then left onto French Trail" }
+      - { osm: "j:-122.185946,37.822942", name: "Tres Sendas Trail at West Ridge Trail", source: "guide: Tres Sendas Trail, then left onto West Ridge Trail back toward Roberts Ridge Trail" }
+  - park: ebrpd
+    name: "Black Diamond Mines Regional Preserve"
+    via:
+      - { osm: n7022804802, name: "Jim's Place", source: "guide: stay right at the split to head to Jim's Place" }
+      - { osm: "j:-121.871180,37.949389", name: "Black Diamond Trail at Manhattan Canyon Trail", source: "guide: through the gate, right onto Manhattan Canyon Trail" }
+      - { osm: "j:-121.868715,37.953521", name: "Manhattan Canyon Trail at Chaparral Loop Trail", source: "guide: straight on Chaparral Loop Trail toward Eureka Slope" }
+  - park: ebrpd
+    name: "Tilden Regional Park"
+    via:
+      - { osm: "j:-122.246917,37.903778", name: "Meadows Canyon Trail at Curran Trail", source: "guide: after Meadows Canyon Trail meets Curran Trail, take Seaview Trail uphill" }
+      - { osm: "j:-122.237339,37.890587", name: "Quarry Trail at Lower Big Springs Trail by South Park Drive", source: "guide: Quarry Trail down to South Park Drive, sharp left onto Lower Big Springs Trail" }
+      - { osm: "j:-122.244838,37.902214", name: "Lower Big Springs Trail at Seaview Trail", source: "guide: keep right to Seaview Trail, then back over Wildcat Canyon Road" }
+  - park: ebrpd
+    name: "Wildcat Canyon Regional Park"
+    trailhead: { osm: n8243483562, source: "guide: Alvarado Staging Area; OSM trailhead node at the printed GPS" }
+    via:
+      - { osm: "j:-122.288226,37.933824", name: "Wildcat Creek Trail at Havey Canyon Trail", source: "guide: Wildcat Creek Trail, then climb Havey Canyon Trail" }
+      - { osm: "j:-122.274842,37.939497", name: "Havey Canyon Trail at Nimitz Way", source: "guide: Havey Canyon Trail to Nimitz Way" }
+      - { osm: "j:-122.281045,37.943473", name: "San Pablo Ridge Trail at Mezue Trail", source: "guide: San Pablo Ridge Trail, left onto Mezue Trail" }
+      - { osm: "j:-122.288743,37.944158", name: "Mezue Trail at Leonard's Trail", source: "guide: left onto Leonard's Trail, back to Wildcat Creek Trail" }
+  - park: ebrpd
+    name: "Ardenwood Historic Farm"
+    via:
+      - { osm: n2443796904, name: "Deer Park", source: "guide: take the left fork toward Deer Park and Patterson House" }
+      - { osm: w236348374, name: "Patterson House", source: "guide: walk past Patterson House toward the Tractor Shed" }
+      - { source: "unresolved, Tractor Shed, Chicken Coop and Haybarn are not in OSM" }
+  - park: ebrpd
+    name: "Contra Costa Canal Regional Trail"
+    end: { source: "unresolved, the lookup prints no Treat Boulevard crossing of the canal trail east of Heather Farm" }
+    via:
+      - { source: "unresolved, Citrus Avenue not found near the canal trail" }
+  - park: ebrpd
+    name: "Don Castro Regional Recreation Area"
+    via:
+      - { osm: n11094574870, name: "Whispering Creek Picnic Area", source: "guide: left onto Whispering Creek Trail along the lake" }
+      - { osm: w775646005, name: "Ridgetop Trail", source: "guide: from the Ridgetop Picnic Area continue on Ridgetop Trail, then Lagoon Trail to the lot" }
+  - park: ebrpd
+    name: "Marsh Creek Regional Trail"
+    trailhead: { source: "unresolved, OSM has no Marsh Creek Trail, Creek Road path or Creekside Disc Golf Course by the printed GPS at Concord Avenue and Creek Rd" }
+  - park: ebrpd
+    name: "McLaughlin Eastshore State Park"
+    end: { osm: w1415002004, source: "guide: continue to the Gilman Street area, then turn around; OSM Gilman Street Pedestrian Overcrossing at the Bay Trail" }
+  - park: ebrpd
+    name: "Tilden Regional Parks Botanic Garden"
+    via:
+      - { source: "unresolved, the garden's sections, sequoia grove and Glass House are not in OSM" }
+  - park: ebrpd
+    name: "Lafayette-Moraga Regional Trail"
+    end: { osm: w1280934033, source: "guide: turn where the trail meets St. Mary's Road; OSM St Mary's Road Staging Area" }
+  - park: ebrpd
+    name: "Vargas Plateau Regional Park"
+    trailhead: { osm: w416179301, source: "guide: staging area; OSM Vargas Plateau Staging Area at the printed GPS" }
+    via:
+      - { osm: "j:-121.937727,37.580725", name: "Golden Eagle Trail at Upper Ranch Trail", source: "guide: Golden Eagle Trail, then right onto Upper Ranch Trail" }
+      - { osm: w911690730, name: "Upper Ranch Trail, east arm", source: "guide: keep right on Upper Ranch Trail as it loops to the viewpoint" }
+      - { osm: w550319463, name: "Upper Ranch Trail, west arm", source: "guide: back down Upper Ranch Trail to Golden Eagle Trail" }
+  - park: ebrpd
+    name: "Lake Chabot Regional Park"
+    trailhead: { osm: w37880558, source: "guide: start at the Marina & Café; OSM Lake Chabot Marina lot" }
+    via:
+      - { osm: w289142710, name: "Indian Cove Trail", source: "guide: East Shore Trail, then right onto Indian Cove Trail" }
+      - { osm: "j:-122.092598,37.739216", name: "Brandon Trail at Towhee Trail", source: "guide: Brandon Trail past the golf course, left onto Towhee Trail" }
+      - { osm: "j:-122.092596,37.723620", name: "Cameron Loop Trail at Ten Hills Trail", source: "guide: Cameron Loop Trail, bear right onto Ten Hills Trail to Public Safety headquarters" }
+  - park: ebrpd
+    name: "Pleasanton Ridge Regional Park"
+    via:
+      - { osm: "j:-121.923431,37.654777", name: "Ridgeline Trail at Schuhart Trail", source: "guide: Ridgeline Trail, then right onto Schuhart Trail" }
+      - { osm: "j:-121.929566,37.650370", name: "Schuhart Trail at Bay Leaf Trail", source: "guide: at marker 27 straight onto Bay Leaf Trail" }
+      - { osm: "j:-121.936903,37.653489", name: "Bay Leaf Trail at Shady Creek Trail", source: "guide: at marker 28 onto Shady Creek Trail" }
+      - { osm: "j:-121.929482,37.657025", name: "Shady Creek Trail at Ridgeline Trail", source: "guide: right onto Ridgeline Trail, back to Courdet Trail" }
+  # mrosd: preserve pages and preserve PDF maps.
+  - park: mrosd
+    name: "Wildcat Loop Trail"
+    trailhead: { osm: "j:-122.103571,37.332601", source: "page: loops back to Deer Hollow Farm; preserve map puts the farm at this High Meadow Trail / Wildcat Loop Trail junction (Deer Hollow Farm itself is not in OSM)" }
+    via:
+      - { osm: "j:-122.113711,37.331022", name: "Wildcat Loop Trail at Upper Wildcat Canyon Trail", source: "page: up the fern-walled canyon; preserve map" }
+      - { osm: "j:-122.110910,37.334633", name: "Wildcat Loop Trail at High Meadow Trail", source: "page: meadows on the middle ridge, back to the farm; preserve map" }
+  - park: mrosd
+    name: "Sausal Pond Loop"
+    via:
+      - { osm: "j:-122.223136,37.368248", name: "Spring Ridge Trail at Betsy Crowder Trail, south", source: "preserve map: the two trails beside the pond meet here; direction not stated, Spring Ridge out assumed" }
+      - { osm: w141456929, name: "Betsy Crowder Trail", source: "preserve map: Betsy Crowder Trail back along the pond" }
+  - park: mrosd
+    name: "Windy Hill Loop"
+    via:
+      - { osm: n4407402851, name: "Windy Hill", source: "page: the loop takes you to the summit of Windy Hill" }
+      - { osm: "j:-122.242440,37.358979", name: "Lost Trail at Hamms Gulch Trail", source: "page: Spring Ridge, Lost and Hamm's Gulch trails in that order" }
+      - { osm: "j:-122.218418,37.366113", name: "Hamms Gulch Trail at Spring Ridge Trail", source: "page: down Hamm's Gulch Trail; preserve map" }
+  - park: mrosd
+    name: "Grabtown Gulch Trail/Borden Hatch Mill Trail Loop"
+    trailhead: { source: "unresolved, the Tunitas Creek Road pull-outs are not in OSM and the page gives no point" }
+    via:
+      - { osm: "j:-122.350635,37.434588", name: "Grabtown Gulch Trail at Purisima Creek Trail", source: "page: the loop is Grabtown Gulch Trail and Borden Hatch Mill Trail" }
+      - { osm: "j:-122.352520,37.435437", name: "Borden Hatch Mill Trail at Purisima Creek Trail", source: "page: the loop's other trail; direction not stated" }
+  - park: mrosd
+    name: "Mount Umunhum Trail"
+    end: { osm: n358777682, source: "page: the trail extends to the summit; OSM Mount Umunhum peak" }
+  - park: mrosd
+    name: "Stevens Creek Nature Trail"
+    via:
+      - { osm: "j:-122.172198,37.316976", name: "Stevens Creek Nature Trail at Skid Road Trail", source: "page: past the vista point the trail descends to the creek" }
+      - { osm: "j:-122.167392,37.317287", name: "Stevens Creek Nature Trail at Canyon Trail", source: "page: along the creek, then back along the fault" }
+  - park: mrosd
+    name: "Seven Springs Loop"
+    trailhead: { source: "unresolved, the Prospect Road lot is not named in OSM and the page links no pin for it" }
+    via:
+      - { osm: "j:-122.057508,37.293505", name: "Seven Springs Loop Trail at Woodhills Trail", source: "page: climb to the Seven Springs and Woodhills trails" }
+      - { osm: n462147139, name: "Hunters Point", source: "page: views from the hilltop of Hunters Point" }
+      - { osm: "j:-122.059283,37.291978", name: "Hayfield Trail junction", source: "page: return along the Hayfield Trail" }
+  - park: mrosd
+    name: "Long Ridge Loop"
+    trailhead: { osm: n1423689504, source: "page: Peters Creek Roadside Parking; OSM lot of that name" }
+    via:
+      - { osm: "j:-122.157171,37.286894", name: "Peters Creek Trail at Long Ridge Trail", source: "page: Peters Creek Trail until it meets Long Ridge Trail" }
+      - { osm: n559855676, name: "Wallace Stegner Bench", source: "page: granite bench for Wallace Stegner on Long Ridge Trail" }
+  - park: mrosd
+    name: "Nonette Hanko San Andreas Fault Trail"
+    via:
+      - { osm: "j:-122.176618,37.326593", name: "San Andreas Fault Trail at Franciscan Loop Trail", source: "guide: loop from the west side of the lot; the numbered stations are not in OSM" }
+  - park: mrosd
+    name: "Triple Loop Trail"
+    via:
+      - { source: "unresolved, no Triple Loop Trail or named point on it in OSM" }
+  - park: mrosd
+    name: "Cordilleras Trail"
+    end: { source: "unresolved, the lookup finds no Cordilleras, Polly Geraci or Hassler trail near the Pulgas Ridge lot, so the bench at gate PR01 cannot be pinned" }
+  - park: mrosd
+    name: "Polly Geraci Trail loop"
+    via:
+      - { source: "unresolved, Pulgas Ridge trails and gates PR01 and PR02 are not found by the lookup" }
+  - park: mrosd
+    name: "Wilbur's Watch Trail"
+    end: { source: "unresolved, Wilbur's Watch and its trail are not in OSM" }
+  - park: mrosd
+    name: "Crazy Pete's Road/Coal Road Loop"
+    trailhead: { source: "unresolved, Upper Alpine Roadside Parking is not named in OSM" }
+    via:
+      - { osm: "j:-122.199167,37.331992", name: "Crazy Pete's Trail at Alpine Road Trail", source: "page: the loop is Crazy Pete's Road and Coal Road; Coal Road and the waterfall are not in OSM" }
+  - park: mrosd
+    name: "Grasshopper Loop Trail"
+    trailhead: { source: "unresolved, the Sears Ranch Road lot is not named in OSM and the page does not say where the loop starts" }
+    via:
+      - { osm: "j:-122.280170,37.329731", name: "Grasshopper Loop Trail at Harrington Creek Trail, north", source: "lookup: the loop's two junctions with Harrington Creek Trail; direction not stated" }
+      - { osm: "j:-122.280100,37.326787", name: "Grasshopper Loop Trail at Harrington Creek Trail, south", source: "lookup: second junction" }
+  # smc-parks
+  - park: smc-parks
+    name: "Heritage Grove Trail"
+    trailhead: { source: "unresolved, the lookup finds no Sam McDonald lot, Heritage Grove Trail or Hiker's Hut by name" }
+  - park: smc-parks
+    name: "Brooks Creek Trail"
+    via:
+      - { osm: "j:-122.478223,37.574625", name: "Brooks Creek Trail at Old Trout Farm Loop Trail", source: "brochure map: junction 13" }
+      - { osm: "j:-122.484313,37.573773", name: "Brooks Creek Trail at Montara Mountain Trail", source: "brochure map: junction 14, past Brooks Falls (falls not in OSM)" }
+      - { osm: "j:-122.476147,37.577892", name: "Montara Mountain Trail at Old Trout Farm Loop Trail", source: "brochure map: Montara Mountain Trail back down toward the visitor center" }
+  - park: smc-parks
+    name: "Homestead Trail and Creek Trail loop"
+    trailhead: { source: "unresolved, Memorial Park headquarters is not named in OSM" }
+    via:
+      - { osm: "j:-122.294591,37.278208", name: "Homestead Trail at Homestead Flat Trail", source: "page: Homestead Trail to Homestead Flat" }
+      - { osm: n12338324014, name: "Homestead Flat Youth Camp", source: "page: Creek Trail runs from Homestead Flat back to Wurr Road Bridge (bridge not in OSM)" }
+  # sonoma-parks
+  - park: sonoma-parks
+    name: "Foothill Regional Park suggested loop"
+    via:
+      - { osm: "j:-122.793012,38.563955", name: "Westside Trail at Oakwood Trail", source: "guide: Oakwood Trail junction at 0.44 mile" }
+      - { osm: "j:-122.785861,38.562294", name: "Oakwood Trail at Alta Vista Trail", source: "guide: Alta Vista Trail junction at 1.49 miles" }
+      - { osm: w455228108, name: "Pond C", source: "guide: at Pond C continue on Three Lakes Trail to the lot" }
+  - park: sonoma-parks
+    name: "North Sonoma Mountain Ridge Trail"
+    trailhead: { source: "unresolved, the page's directions point is over 400 m from any trail and OSM names no lot there" }
+    end: { source: "unresolved, the lookup prints no Ridge Trail point at the Jack London State Historic Park boundary" }
+  - park: sonoma-parks
+    name: "Shiloh Ranch Regional Park option 1 loop"
+    via:
+      - { osm: "j:-122.761634,38.528311", name: "Ridge Trail at Creekside Trail", source: "guide: take Creekside Trail on the left" }
+      - { osm: "j:-122.745553,38.526773", name: "Creekside Trail at Pond Trail", source: "guide: at Pond Trail continue with the pond on the left" }
+      - { osm: "j:-122.752515,38.520297", name: "South Ridge Trail at Big Leaf Trail", source: "guide: stay right on Big Leaf Trail 1.2 miles to the lot" }
+  # mprpd, napa-osd
+  - park: mprpd
+    name: "Lupine Loop"
+    via:
+      - { source: "unresolved, the guide's benches (Yanes, John Norris & Murphy, Lewis) are not in OSM" }
+  - park: mprpd
+    name: "Rancho Loop"
+    via:
+      - { source: "unresolved, Cooper Trail junction, eucalyptus grove and packing shed are not found by the lookup" }
+  - park: napa-osd
+    name: "Valentine Vista Trail"
+    end: { source: "unresolved, the caretaker cottage is not in OSM" }
+  # state parks
+  - park: dl-bliss
+    name: "Rubicon Trail"
+    trailhead: { osm: n4972926887, source: "page: Rubicon Trailhead at Calawee Cove; OSM Lighthouse / Rubicon Trail trailhead at the page's map pin" }
+    end: { point: [-120.0857873, 38.9513307], source: "Emerald Bay page: southern trailhead at Eagle Point Campground; the page's map link pin for Rubicon Trailhead South" }
+    via:
+      - { osm: n4972926888, name: "Lighthouse Trail trailhead", source: "page: 1.3 miles south is the Lighthouse Trailhead" }
+      - { osm: w855154112, name: "Vikingsholm Visitor Center", source: "page: 5.7 miles south is the Vikingsholm access" }
+  - park: sugar-pine-point
+    name: "Dolder Nature Trail"
+    trailhead: { osm: "j:-120.114532,39.052432", source: "brochure: start on the paved Rod Beaudry Trail east of the Nature Center; its end at the park road" }
+    via:
+      - { osm: "j:-120.116142,39.056936", name: "Rod Beaudry Trail at Edward F. Dolder Nature Trail", source: "brochure: the Dolder Trail is the first dirt path on the right" }
+      - { osm: "j:-120.114390,39.057220", name: "Edward F. Dolder Nature Trail at North Beach Trail", source: "brochure: the loop circles the preserve; navigational light not in OSM" }
+  - park: donner-memorial
+    name: "Lakeside Interpretive Trail"
+    trailhead: { source: "unresolved, East Beach and the Lakeside Interpretive Trail are not named in OSM" }
+  - park: plumas-eureka
+    name: "Madora Lake Trail"
+    trailhead: { source: "unresolved, the infosheet map's Madora Lake lot is unnamed in OSM" }
+    via:
+      - { osm: w93196773, name: "Madora Lake", source: "infosheet map: loop around Madora Lake" }
+  - park: south-yuba
+    name: "Buttermilk Bend Trail"
+    trailhead: { osm: w53331189, source: "page: north parking lot at Bridgeport; OSM North Lot Bridgeport" }
+    end: { source: "unresolved, the page names no turnaround" }
+  # USFS
+  - park: ltbmu
+    name: "Lake of the Sky Trail"
+    end: { osm: n358827565, source: "page: the trail ends at Baldwin and Kiva Beach; OSM Kiva Beach" }
+  - park: ltbmu
+    name: "Moraine Trail"
+    via:
+      - { source: "unresolved, Moraine Trail is not named in OSM and the page names only Fallen Leaf Lake and Taylor Creek" }
+  - park: ltbmu
+    name: "Floating Island Lake"
+    trailhead: { osm: w236147880, source: "page: Mt. Tallac Trailhead; OSM Tallac Trailhead Parking" }
+    end: { osm: w32880970, source: "page: Floating Island Lake; OSM lake" }
+  - park: ltbmu
+    name: "Cathedral Lake"
+    trailhead: { osm: w236147880, source: "page: Mt. Tallac Trailhead; OSM Tallac Trailhead Parking" }
+    end: { osm: r9788307, source: "page: Cathedral Lake; OSM lake" }
+  - park: ltbmu
+    name: "Mount Tallac"
+    trailhead: { osm: w236147880, source: "page: Mt. Tallac Trailhead; OSM Tallac Trailhead Parking" }
+    end: { osm: n358800303, source: "page: Mount Tallac; OSM peak" }
+  - park: eldorado
+    name: "Caples Creek Trail"
+    trailhead: { source: "unresolved, no Caples Creek Trailhead on Silver Fork Road in OSM; the lookup finds Caples Creek Trail only far upstream" }
+    end: { source: "unresolved, the page names no turnaround" }
+  - park: eldorado
+    name: "Carson Pass to Lake Winnemucca Trail"
+    trailhead: { osm: n7256335686, source: "page: lot at the Carson Pass Information Center; OSM Carson Pass Trailhead beside the information station" }
+    end: { osm: r4046489, source: "page: to Lake Winnemucca; OSM Winnemucca Lake" }
+  - park: tahoe-nf
+    name: "Beacroft Trail"
+    trailhead: { source: "unresolved, no Beacroft Trail or Forest Road 88-036 trailhead found by the lookup" }
+    end: { source: "unresolved, no American River Trail found by the lookup" }
+  - park: shasta-trinity
+    name: "Adams Lake"
+    trailhead: { source: "unresolved, the page names no trailhead, only trail 09W73" }
+    end: { osm: w91376151, source: "page: Small Adams Lake; OSM Adams Lake in the Trinity Alps" }
+  - park: shasta-trinity
+    name: "Bailey Cove Trail"
+    trailhead: { osm: n2634690875, source: "page: upper day-use lot at Bailey Cove; OSM Bailey Cove Trailhead" }
+    via:
+      - { source: "unresolved, the page names no places on the loop, so its direction cannot be set" }
+  - park: shasta-trinity
+    name: "Bear Lake"
+    trailhead: { osm: n7639765499, source: "page names no trailhead, only trail 07W03 to Big Bear Lake; OSM Bear Lakes Trailhead" }
+    end: { osm: w91372275, source: "page: the trail to Big Bear Lake; OSM Big Bear Lake in the Trinity Alps" }
+  - park: htnf-carson
+    name: "Whites Creek Trail"
+    end: { osm: "j:-119.866027,39.382642", source: "page: from the trail users can join the Jones/Whites Creek Loop; junction of Upper Whites Creek Trail and the loop" }

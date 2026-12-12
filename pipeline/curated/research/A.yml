@@ -1,0 +1,2119 @@
+group: A
+read: 2026-11-28
+hikes:
+  # Yosemite: agency order is hiking.htm's area list (Yosemite Valley, then Glacier Point Road), hikes in each page's order.
+  # Where one entry lists several destinations, the hike is the full route the entry is named for.
+  - name: "Bridalveil Fall Trail"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/bridalveilfalltrail.htm"
+    distance: { value: 0.5, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Bridalveil Fall Parking Area", point: null }
+    end: "Bridalveil Fall"
+    trails: ["Bridalveil Fall Trail"]
+    via: []
+    gain: { value: 80, unit: ft }
+    time: "20 minutes"
+    difficulty: "Easy"
+    dogs: "leashed"
+    facts:
+      - "Paved path to the base of a 620 ft waterfall"
+      - "Fall runs all year, heaviest spray in spring"
+      - "Western route to the base is wheelchair accessible"
+      - "Icy and slick in winter"
+    quote: "A paved trail leads from the parking area to the base of this waterfall, which flows year-round."
+    notes: "Start at the main parking area; the alternate start from Southside Drive parking adds 0.25 mi"
+  - name: "Lower Yosemite Fall Trail"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/lowerfalltrail.htm"
+    distance: { value: 1, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Lower Yosemite Fall Trailhead", point: null }
+    trails: ["Lower Yosemite Fall Trail"]
+    via: ["Lower Yosemite Fall restrooms (western trail)", "Yosemite Creek footbridge", "eastern trail"]
+    gain: { value: 50, unit: ft }
+    time: "30 minutes"
+    difficulty: "Easy"
+    dogs: "leashed"
+    dogs_source: "https://www.nps.gov/yose/planyourvisit/lowerfalltrail.htm: Share the trail! Leashed pets and strollers are allowed."
+    facts:
+      - "Paved loop with views of upper and lower falls together"
+      - "Footbridge over Yosemite Creek near the base of the lower fall"
+      - "Fall is often dry from late July or August through October"
+      - "Eastern half is wheelchair accessible"
+    quote: "This short, easy walk rewards with spectacular views of both Upper and Lower Yosemite Falls."
+    notes: "Trailhead is at shuttle stop #6. Walk it clockwise as the page suggests: western trail first (restrooms and drinking fountain), footbridge over Yosemite Creek at the base of the fall, back on the eastern trail. Starting from the visitor center adds about 0.5 mi"
+  - name: "Cook's Meadow Loop"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/cooksmeadowtrail.htm"
+    distance: { value: 1, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Yosemite Valley Visitor Center", point: null }
+    trails: []
+    via: ["Lower Yosemite Fall shuttle stop #6", "Sentinel Bridge", "Cook's Meadow boardwalk"]
+    time: "30 minutes"
+    difficulty: "Easy"
+    dogs: "leashed"
+    facts:
+      - "Flat walk with a boardwalk across the meadow"
+      - "Views of Yosemite Falls, Half Dome, Glacier Point and Sentinel Rock"
+      - "Wheelchair accessible when free of snow"
+      - "Open all year"
+    quote: "This short, easy walk offers stunning views of Yosemite Falls, Half Dome, Glacier Point, and Sentinel Rock."
+    notes: "Page route: west on the bike path toward Lower Yosemite Fall (shuttle stop #6), across the road, bike path to Sentinel Bridge, then back over the meadow boardwalk to the visitor center"
+  - name: "Mirror Lake Loop"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/mirrorlaketrail.htm"
+    distance: { value: 5, unit: mi, basis: loop }
+    shape: lollipop
+    trailhead: { name: "Mirror Lake Trailhead", point: null }
+    trails: ["Mirror Lake Trail"]
+    via: ["Mirror Lake", "Snow Creek Trail junction", "Mirror Lake (south side)"]
+    gain: { value: 200, unit: ft }
+    time: "2-3 hours for full loop"
+    difficulty: "Easy to Moderate"
+    dogs: "no"
+    facts:
+      - "First mile is a paved service road to the lake"
+      - "Looks up at Half Dome from its base, with views of Tenaya Canyon and Mount Watkins"
+      - "Lake is fullest in spring and turns to meadow by late summer"
+      - "Icy and snowy in winter, mostly on the south side of Tenaya Creek"
+    quote: "The first mile of this trail is a paved service road that leads directly to Mirror Lake."
+    notes: "Full loop, not the 2 mi lake-and-back. Stem: the first mile is the paved service road from shuttle stop #17 to Mirror Lake; the loop starts at the end of the pavement, follows Tenaya Creek on the north side, crosses two bridges past the Snow Creek Trail junction and returns past Mirror Lake on the south side. Gain of 200 ft is from the Yosemite Valley day hikes table. Leashed dogs only on the first paved mile"
+  - name: "Valley Loop Trail"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/valleylooptrail.htm"
+    distance: { value: 11.5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Lower Yosemite Fall", point: null }
+    trails: ["Valley Loop Trail"]
+    via: ["Camp 4", "El Capitan", "Bridalveil Fall"]
+    time: "5-7 hours full loop"
+    difficulty: "Moderate"
+    dogs: "no"
+    facts:
+      - "Mostly level route through meadows, forest and along the Merced River"
+      - "Views of El Capitan, Three Brothers, Cathedral Rocks and Bridalveil Fall"
+      - "Mixed surface of dirt, rock, sand and old pavement; carry a map"
+      - "Local flooding in spring, snow and ice in winter"
+    quote: "It offers a rare opportunity in Yosemite Valley: to hike on a fairly level trail with some solitude."
+    notes: "Full loop, heading west from Lower Yosemite Fall (shuttle stop #6) along the base of Three Brothers, past Camp 4 and El Capitan toward Bridalveil Fall. Vague: the page does not describe the eastbound return on the south side of the Merced River. The trail page prints 11.5 mi full loop and 7.2 mi half loop; the Yosemite Valley day hikes table prints 13 mi and 6.5 mi. Trail page figure used. El Capitan Bridge (half loop crossing) closed weekdays through December 2026"
+  - name: "Top of Nevada Fall"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/vernalnevadatrail.htm"
+    distance: { value: 5.4, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Happy Isles (shuttle stop #16)", point: null }
+    end: "Nevada Fall footbridge"
+    trails: ["Mist Trail"]
+    via: ["Vernal Fall Footbridge", "Vernal Fall", "Emerald Pool", "Silver Apron"]
+    gain: { value: 2000, unit: ft }
+    time: "5-6 hours"
+    difficulty: "Strenuous"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/yose/planyourvisit/vernalnevadatrail.htm: Pets, bicycles, and strollers are prohibited."
+    facts:
+      - "First paved mile to the Vernal Fall footbridge is the busiest"
+      - "Over 600 granite steps beside Vernal Fall, soaked by spray in spring"
+      - "Passes Emerald Pool and Silver Apron, where swimming is illegal"
+      - "Lower Mist Trail closes in winter for ice and rockfall"
+    quote: "The John Muir and Mist Trails offer spectacular, up-close views of two large waterfalls, enjoyable scenery along the Merced River, and unique views across Yosemite Valley."
+    notes: "Up and back on the Mist Trail (figure is via Mist Trail). At the top, the page says head right to the footbridge over the Merced River above the fall. Page also offers a return on the John Muir Trail, about 4 mi one way against 2.5 mi on the Mist Trail. Shorter variants on the page: Vernal Fall Footbridge 1.6 mi, Top of Vernal Fall 2.4 mi"
+  - name: "Top of Yosemite Falls"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/yosemitefallstrail.htm"
+    distance: { value: 7.2, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Camp 4 area (near shuttle stop #7)", point: null }
+    end: "Top of Yosemite Falls"
+    trails: ["Yosemite Falls Trail"]
+    via: ["Columbia Rock"]
+    gain: { value: 2700, unit: ft }
+    time: "6-8 hours round trip"
+    difficulty: "Strenuous"
+    dogs: "no"
+    facts:
+      - "Historic trail built 1873 to 1877, switchbacks from the first step"
+      - "Columbia Rock viewpoint after the first mile"
+      - "Close view of Upper Yosemite Fall; often a trickle by August"
+      - "Upper half is steep, rocky and icy in winter"
+    quote: "One of Yosemite's oldest historic trails (built 1873 to 1877), the Yosemite Falls Trail leads to the top of one of North America’s tallest waterfalls, which rises 2,425 feet (739 m) above the Valley floor."
+    notes: "Starts near Camp 4 (shuttle stop #7) on the Valley Loop Trail. Columbia Rock (2 mi round trip) is the short variant; extensions to Yosemite Point or Eagle Peak are not included"
+  - name: "Snow Creek Trail"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/snowcreektrail.htm"
+    distance: { value: 9.4, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Mirror Lake Trailhead", point: null }
+    end: "Snow Creek footbridge"
+    trails: ["Mirror Lake Trail", "Snow Creek Trail"]
+    via: ["Mirror Lake", "Snow Creek Trail junction"]
+    gain: { value: 2700, unit: ft }
+    time: "6-7 hours"
+    difficulty: "Strenuous"
+    dogs: "no"
+    facts:
+      - "Dozens of narrow switchbacks out of Tenaya Canyon to the rim"
+      - "Views of Half Dome, Quarter Domes and Clouds Rest"
+      - "Quieter than other Valley trails"
+      - "Lower section icy in winter"
+    quote: "You will often find fewer people on this trail compared to other Yosemite Valley trails."
+    notes: "Turnaround is the footbridge reached by bearing right at the trail junction near Snow Creek, about 2.6 mi above the Snow Creek Trail junction past Mirror Lake"
+  - name: "Four Mile Trail"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/fourmiletrail.htm"
+    distance: { value: 9.6, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Four Mile Trailhead", point: null }
+    end: "Glacier Point"
+    trails: ["Four Mile Trail"]
+    via: []
+    gain: { value: 3200, unit: ft }
+    time: "6-8 hours round trip"
+    difficulty: "Strenuous"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/yose/planyourvisit/fourmiletrail.htm: Pets, bicycles, and strollers are prohibited."
+    facts:
+      - "Follows an 1872 toll trail at a steady steep grade"
+      - "Climbs from the base of Sentinel Rock to Glacier Point"
+      - "Views of El Capitan, Yosemite Falls and Half Dome; side trip to Union Point"
+      - "Usually open from May until snow, then closed below Union Point"
+    quote: "This trail begins near the base of Sentinel Rock and climbs to the top of Yosemite Valley at Glacier Point."
+    notes: "Trailhead on Southside Drive (shuttle stop #11). Page gives 4.8 mi one way and 9.6 mi round trip; Union Point side trip not included"
+  - name: "McGurk Meadow"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/glacierhikes.htm"
+    distance: { value: 1.6, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "McGurk Meadow Trailhead", point: null }
+    end: "McGurk Meadow"
+    trails: []
+    via: []
+    gain: { value: 150, unit: ft }
+    time: "1-1.5 hours"
+    facts:
+      - "Short downhill walk to a meadow and the historic McGurk cabin"
+      - "Wildflowers in early summer"
+      - "Snowy or wet in early spring"
+    quote: "This short trail leads downhill to the meadow and the historic McGurk cabin."
+    notes: "Gain is on the return. Glacier Point Road is usually open May to November"
+  - name: "Sentinel Dome"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/glacierhikes.htm"
+    distance: { value: 2, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Sentinel Dome/Taft Point Trailhead", point: null }
+    end: "Sentinel Dome"
+    trails: []
+    via: []
+    gain: { value: 400, unit: ft }
+    time: "1-2 hours"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/yose/planyourvisit/pets.htm: On trails, including the trail to Vernal Fall, even if carried (however, pets are allowed on the Wawona Meadow Loop) (listed under Where Pets Are Not Allowed; park-wide rule)"
+    facts:
+      - "Ends with a scramble up the side of a granite dome"
+      - "Full-circle views of the park from the top"
+      - "Stay off the dome in thunderstorms"
+    quote: "Scramble up the side of the granite dome for stunning 360-degree views of Yosemite."
+    notes: "Glacier Point Road is usually open May to November"
+  - name: "Taft Point"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/glacierhikes.htm"
+    distance: { value: 2.2, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Sentinel Dome/Taft Point Trailhead", point: null }
+    end: "Taft Point"
+    trails: []
+    via: []
+    gain: { value: 200, unit: ft }
+    time: "1-2 hours"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/yose/planyourvisit/pets.htm: On trails, including the trail to Vernal Fall, even if carried (however, pets are allowed on the Wawona Meadow Loop) (listed under Where Pets Are Not Allowed; park-wide rule)"
+    facts:
+      - "Forest and meadow walk to the rim of Yosemite Valley"
+      - "Views of El Capitan and Yosemite Falls from the rim"
+      - "Snowy or wet in early spring"
+    quote: "Follow the trail through forest and meadow to the rim of Yosemite Valley."
+    notes: "Gain is on the return. Glacier Point Road is usually open May to November"
+  - name: "Mono Meadow"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/glacierhikes.htm"
+    distance: { value: 3, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Mono Meadow Trailhead", point: null }
+    end: "Mono Meadow"
+    trails: []
+    via: []
+    gain: { value: 900, unit: ft }
+    time: "2-3 hours"
+    facts:
+      - "Steep descent to a meadow that stays wet all summer"
+      - "Views of the Clark Range, Mount Starr King and Half Dome about half a mile past the meadow"
+    quote: "The trail descends steeply to Mono Meadow, an area that is very wet throughout the summer."
+    notes: "Gain is on the return. Vague: the page suggests continuing half a mile past the meadow for views and does not say whether the 3 mi includes that, so the turnaround is either Mono Meadow or a viewpoint half a mile beyond"
+  - name: "Dewey Point"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/glacierhikes.htm"
+    distance: { value: 7.6, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "McGurk Meadow Trailhead", point: null }
+    end: "Dewey Point"
+    trails: ["Pohono Trail"]
+    via: ["McGurk Meadow"]
+    gain: { value: 750, unit: ft }
+    time: "4-5 hours"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/yose/planyourvisit/pets.htm: On trails, including the trail to Vernal Fall, even if carried (however, pets are allowed on the Wawona Meadow Loop) (listed under Where Pets Are Not Allowed; park-wide rule)"
+    facts:
+      - "Crosses a lush meadow to the rim of Yosemite Valley"
+      - "Drops 250 ft to the Pohono Trail junction, then climbs 500 ft over the last two miles"
+      - "Wide views from the valley rim"
+    quote: "Follow the trail through lush meadow to the valley rim for breathtaking views."
+    notes: "Page prints 7.6 mi (13.2 km), which disagree (7.6 mi is 12.2 km); the mile figure is used"
+  - name: "Ostrander Lake"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/glacierhikes.htm"
+    distance: { value: 12, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Ostrander Lake Trailhead", point: null }
+    end: "Ostrander Lake"
+    trails: []
+    via: []
+    gain: { value: 1500, unit: ft }
+    time: "8-10 hours"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/yose/planyourvisit/pets.htm: On trails, including the trail to Vernal Fall, even if carried (however, pets are allowed on the Wawona Meadow Loop) (listed under Where Pets Are Not Allowed; park-wide rule)"
+    facts:
+      - "Forest and meadow first, then a steep climb"
+      - "Views of Mount Starr King and the Clark Range before the lake"
+      - "Full-day hike off the Glacier Point Road"
+    quote: "Hike through forest and meadow before the trail begins its steep climb."
+    notes: "Glacier Point Road is usually open May to November"
+  - name: "Panorama Trail"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/glacierhikes.htm"
+    distance: { value: 8.2, unit: mi, basis: one way }
+    shape: point-to-point
+    trailhead: { name: "Glacier Point", point: null }
+    end: "Happy Isles"
+    trails: ["Panorama Trail"]
+    via: ["Illilouette Fall", "Nevada Fall", "Vernal Fall"]
+    time: "6-8 hours"
+    facts:
+      - "Descends to Illilouette Fall, climbs 800 ft, then descends to the Valley"
+      - "Views of Vernal and Nevada Falls over the final miles"
+      - "Drops about 3,200 ft from Glacier Point to the Valley floor"
+      - "No shuttle back up to Glacier Point"
+    quote: "Descend to Illilouette Fall, then climb 800 ft before descending again."
+    notes: "One way, needs a car drop at Glacier Point or a summer tour bus ticket. Vague: the last miles use either the John Muir Trail or the Mist Trail; the page does not say which the 8.2 mi uses. End named on the Four Mile Trail page, which gives 8.5 mi from Glacier Point to Happy Isles Trailhead"
+  # Yosemite, second pass: continues the agency order (rest of Glacier Point Road, then Wawona and Mariposa Grove, Hetch Hetchy, Crane Flat and White Wolf).
+  - name: "Pohono Trail"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/glacierhikes.htm"
+    distance: { value: 12.5, unit: mi, basis: one way }
+    shape: point-to-point
+    trailhead: { name: "Glacier Point", point: null }
+    end: "Tunnel View"
+    trails: ["Pohono Trail"]
+    via: []
+    time: "8-10 hours"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/yose/planyourvisit/pets.htm: On trails, including the trail to Vernal Fall, even if carried (however, pets are allowed on the Wawona Meadow Loop) (listed under Where Pets Are Not Allowed; park-wide rule)"
+    facts:
+      - "Follows the whole south rim of Yosemite Valley"
+      - "Drops from Glacier Point to Tunnel View on the Wawona Road"
+      - "No shuttle between the ends; Glacier Point Road usually open May to November"
+    quote: "Hike along the entire south rim of Yosemite Valley from Glacier Point to Tunnel View."
+    notes: "One way; needs a car at each end. Page names no places between the ends"
+  - name: "Wawona Meadow Loop"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/wawonahikes.htm"
+    distance: { value: 3.5, unit: mi, basis: loop }
+    shape: lollipop
+    trailhead: { name: "Wawona Hotel", point: null }
+    trails: []
+    via: ["Wawona golf course", "Wawona Meadow"]
+    time: "2-3 hours"
+    dogs: "leashed"
+    facts:
+      - "Mostly flat fire road around Wawona Meadow, uneven underfoot"
+      - "Spring and early summer wildflowers"
+      - "Only hiking trail in the park open to bikes and leashed dogs"
+    quote: "This is the only hiking trail in Yosemite where bicycles and leashed pets are allowed."
+    notes: "Walk the paved road across the golf course, then take the first left onto the unpaved fire road that loops the meadow. Page does not say which way round"
+  - name: "Swinging Bridge"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/wawonahikes.htm"
+    distance: { value: 0.6, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Swinging Bridge Trailhead (end of Forest Dr.)", point: null }
+    end: "Swinging Bridge"
+    trails: []
+    via: []
+    time: "30 min"
+    dogs: "no"
+    facts:
+      - "Short flat walk to a suspended footbridge"
+      - "Popular swimming hole on the South Fork Merced River"
+    quote: "Starting at the end of Forest Drive, hike 0.3-mi to a suspended footbridge and popular swimming hole on the South Fork Merced River."
+    notes: "Dogs 'no' because the page says the Wawona Meadow Loop is the only trail open to pets"
+  - name: "Chilnualna Falls"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/wawonahikes.htm"
+    distance: { value: 8.2, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Chilnualna Falls Trailhead (near the end of Chilnualna Falls Rd.)", point: null }
+    end: "Chilnualna Falls"
+    trails: []
+    via: ["Chilnualna Creek"]
+    gain: { value: 2400, unit: ft }
+    time: "5-7 hours"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/yose/planyourvisit/pets.htm: On trails, including the trail to Vernal Fall, even if carried (however, pets are allowed on the Wawona Meadow Loop) (listed under Where Pets Are Not Allowed; park-wide rule)"
+    facts:
+      - "Very hard climb beside cascading Chilnualna Creek, then switchbacks"
+      - "Waterfall views a quarter mile from the trailhead"
+      - "Views over Wawona; falls fullest in spring and early summer"
+    quote: "This very challenging trail follows cascading Chilnualna Creek, then climbs up a series of switchbacks with great views of the Wawona area."
+    notes: null
+  - name: "Alder Creek"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/wawonahikes.htm"
+    distance: { value: 12, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Alder Creek Trailhead (on Chilnualna Falls Rd.)", point: null }
+    end: "Alder Creek cascade"
+    trails: []
+    via: []
+    gain: { value: 2500, unit: ft }
+    time: "7-9 hours"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/yose/planyourvisit/pets.htm: On trails, including the trail to Vernal Fall, even if carried (however, pets are allowed on the Wawona Meadow Loop) (listed under Where Pets Are Not Allowed; park-wide rule)"
+    facts:
+      - "Very hard uphill hike through open pine forest"
+      - "Ends at a rarely visited 100 ft cascade"
+      - "Shorter 7.4 mi round trip from the Mosquito Creek Trailhead on Wawona Road"
+    quote: "Follow this very challenging trail uphill through an open pine forest to the infrequently-visited 100-foot cascade."
+    notes: "Vague: the page names the end only as a 100-foot cascade, presumably on Alder Creek"
+  - name: "Grizzly Giant Loop Trail"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/wawonahikes.htm"
+    distance: { value: 2, unit: mi, basis: round trip }
+    shape: loop
+    trailhead: { name: "Mariposa Grove Arrival Area & Trailhead", point: null }
+    trails: ["Grizzly Giant Loop Trail"]
+    via: ["Bachelor and Three Graces", "Grizzly Giant", "California Tunnel Tree"]
+    gain: { value: 300, unit: ft }
+    time: "1.5-2 hours"
+    dogs: "no"
+    facts:
+      - "Passes the Bachelor and Three Graces, the Grizzly Giant and the California Tunnel Tree"
+      - "Accessible section near the Grizzly Giant parking area for placard holders"
+      - "Free shuttle from the grove parking area late April to November"
+    quote: "Hike past notable trees such as the Bachelor and Three Graces, the Grizzly Giant, and California Tunnel Tree."
+    notes: "Via order is the order the page lists the trees, not a stated walking direction"
+  - name: "Guardians Loop Trail"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/wawonahikes.htm"
+    distance: { value: 6.5, unit: mi, basis: round trip }
+    shape: lollipop
+    trailhead: { name: "Mariposa Grove Arrival Area & Trailhead", point: null }
+    trails: []
+    via: ["Grizzly Giant", "Wawona Tunnel Tree", "Telescope Tree", "Mariposa Grove Cabin"]
+    gain: { value: 1000, unit: ft }
+    time: "4-6 hours"
+    dogs: "no"
+    facts:
+      - "Climbs past the Grizzly Giant to the quiet upper grove"
+      - "Upper 1.5 mi loop passes the fallen Wawona Tunnel Tree, the Telescope Tree and the Mariposa Grove Cabin"
+    quote: "After hiking beyond the Grizzly Giant to the tranquil upper portion of the grove, a 1.5-mile (2.4 km) loop takes hikers past famous features such as the fallen Wawona Tunnel Tree, the Telescope Tree, and the Mariposa Grove Cabin."
+    notes: "Lollipop: up past the Grizzly Giant to a 1.5 mi loop in the upper grove; loop direction not stated"
+  - name: "Mariposa Grove Trail to Wawona Point"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/wawonahikes.htm"
+    distance: { value: 7.75, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Mariposa Grove Arrival Area & Trailhead", point: null }
+    end: "Wawona Point"
+    trails: ["Mariposa Grove Trail"]
+    via: ["Bachelor and Three Graces", "Faithful Couple", "Clothespin Tree"]
+    gain: { value: 1200, unit: ft }
+    time: "4-6 hours"
+    dogs: "no"
+    facts:
+      - "Wide, fairly smooth historic route through the grove"
+      - "Passes the Bachelor and Three Graces, the Faithful Couple and the Clothespin Tree"
+      - "Ends at Wawona Point overlook with wide views"
+    quote: "This wide and relatively smooth trail follows a route that people have used to access the grove for generations."
+    notes: null
+  - name: "Lookout Point Trail"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/hetchhetchy.htm"
+    distance: { value: 2, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Hetch Hetchy entrance station", point: null }
+    end: "Lookout Point"
+    trails: ["Lookout Point Trail"]
+    via: []
+    gain: { value: 680, unit: ft }
+    dogs: "no"
+    facts:
+      - "Moderate climb to a rocky outcrop above Hetch Hetchy Valley"
+      - "Hetch Hetchy has one of the park's longest hiking seasons"
+      - "Watch for rattlesnakes and poison oak"
+    quote: "This hike involves moderate elevation gain and brings hikers to a rocky outcropping overlooking the Hetch Hetchy Valley."
+    notes: "Gain is the page's gain/loss figure"
+  - name: "Wapama Falls"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/hetchhetchy.htm"
+    distance: { value: 5, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Hetch Hetchy dam", point: null }
+    end: "Wapama Falls"
+    trails: []
+    via: ["Tueeulala Falls"]
+    gain: { value: 507, unit: ft }
+    dogs: "no"
+    facts:
+      - "Crosses the dam and a tunnel, then follows the reservoir shore"
+      - "Views of Tueeulala and Wapama Falls"
+      - "Rolling up and down; thundering falls in spring"
+    quote: "The trail includes spectacular views of both Tueeulala and Wapama Falls."
+    notes: "Start: cross the dam and pass through the tunnel. Gain is the page's gain/loss figure"
+  - name: "Rancheria Falls"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/hetchhetchy.htm"
+    distance: { value: 13, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Hetch Hetchy dam", point: null }
+    end: "Rancheria Falls"
+    trails: []
+    via: ["Tueeulala Falls", "Wapama Falls"]
+    gain: { value: 1909, unit: ft }
+    dogs: "no"
+    facts:
+      - "Continues past Wapama Falls along the reservoir"
+      - "Long day hike with valley and waterfall views"
+      - "Also used as an overnight trip"
+    quote: "The trail to Rancheria Falls continues past Wapama Falls and may be done as either a long day hike or an overnight trip."
+    notes: "Same start as Wapama Falls: cross the dam and pass through the tunnel. Page gives 6.5 mi one way and 13 mi round trip"
+  - name: "Poopenaut Valley"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/hetchhetchy.htm"
+    distance: { value: 2.5, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "signed trailhead 4 miles past the Hetch Hetchy entrance station", point: null }
+    end: "Tuolumne River"
+    trails: []
+    via: []
+    gain: { value: 1279, unit: ft }
+    dogs: "no"
+    facts:
+      - "Steep descent to the Tuolumne River"
+      - "Hard climb back out"
+    quote: "This trail is a steep descent to the Tuolumne River and a strenuous climb back up."
+    notes: "Vague: the trailhead is signed, 4 mi past the entrance station, but the page does not give its name"
+  - name: "Tuolumne Grove & Nature Trail"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/whitewolf.htm"
+    distance: { value: 2.5, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Tuolumne Grove Trailhead", point: null }
+    end: "Tuolumne Grove"
+    trails: []
+    via: []
+    gain: { value: 500, unit: ft }
+    time: "1-2 hours"
+    facts:
+      - "Steep descent on a historic wagon road to a small sequoia grove"
+      - "Half-mile self-guided nature trail in the grove"
+      - "Open all year; skis or snowshoes may be needed in winter"
+    quote: "Hike down a historic wagon road to this small grove of giant sequoias."
+    notes: "Gain is on the return. Trailhead parking is very limited. Vague: the page does not say whether the half-mile nature trail inside the grove is part of the 2.5 mi"
+  - name: "Merced Grove"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/whitewolf.htm"
+    distance: { value: 3, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Merced Grove Trailhead", point: null }
+    end: "Merced Grove"
+    trails: []
+    via: []
+    gain: { value: 520, unit: ft }
+    time: "1-3 hours"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/yose/planyourvisit/pets.htm: On trails, including the trail to Vernal Fall, even if carried (however, pets are allowed on the Wawona Meadow Loop) (listed under Where Pets Are Not Allowed; park-wide rule)"
+    facts:
+      - "Old road down to the park's smallest sequoia grove"
+      - "Keep left at the junction about half a mile in"
+      - "Open all year; skis or snowshoes may be needed in winter"
+    quote: "Follow an old road down to Yosemite’s smallest grove of giant sequoias."
+    notes: "Gain is on the return. Keep left at the junction 0.5 mi from the trailhead, then one more mile down"
+  - name: "May Lake"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/whitewolf.htm"
+    distance: { value: 2.4, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "May Lake parking area", point: null }
+    end: "May Lake"
+    trails: []
+    via: []
+    gain: { value: 485, unit: ft }
+    time: "1-2 hours"
+    facts:
+      - "Short climb through forest and over granite slabs"
+      - "Views of Half Dome on the way up"
+      - "Tioga Road usually open May or June to November"
+    quote: "A short trail climbs through forest and across granite slabs to reach May Lake."
+    notes: "Parking area is 1.75 mi up May Lake Road from Tioga Road"
+  - name: "Tioga Road to Lukens Lake"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/whitewolf.htm"
+    distance: { value: 1.6, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Lukens Trailhead", point: null }
+    end: "Lukens Lake"
+    trails: []
+    via: []
+    gain: { value: 200, unit: ft }
+    time: "1-2 hours"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/yose/planyourvisit/pets.htm: On trails, including the trail to Vernal Fall, even if carried (however, pets are allowed on the Wawona Meadow Loop) (listed under Where Pets Are Not Allowed; park-wide rule)"
+    facts:
+      - "Through forest and over a saddle to a small meadow-ringed lake"
+      - "Wildflowers in early summer"
+      - "Wet and muddy until early August"
+    quote: "The trail winds through forest, over a saddle, and down to a small lake surrounded by a meadow."
+    notes: "Lukens Trailhead is on Tioga Road, open usually May or June to November"
+  # Sequoia and Kings Canyon: agency order is dayhikes.htm's area list (Foothills, Giant Forest and Lodgepole, Grant Grove), hikes in each page's order.
+  # Pets are not allowed on any trail in either park (stated on every area page).
+  - name: "Marble Falls Trail"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/foothillhikessum.htm"
+    distance: { value: 3.9, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Potwisha Campground (near site #14)", point: null }
+    end: "Marble Falls"
+    trails: ["Marble Falls Trail"]
+    via: []
+    dogs: "no"
+    facts:
+      - "Climbs through chaparral to a cascade"
+      - "Foothills trail open all year; wildflowers late March to late May"
+      - "Runs through recently burned country; stay on the trail"
+    quote: "This trail climbs 3.9 miles (6km) through chaparral to a lovely cascade."
+    notes: "Basis read from 'climbs 3.9 miles to a lovely cascade'. Park near site #14, cross the concrete ditch on the dirt road; trail starts up the steep bank to the right. Page names the cascade only as the trail's goal"
+  - name: "Middle Fork Trail"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/foothillhikessum.htm"
+    distance: { value: 3, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "parking area on the dirt road before Buckeye Flat Campground", point: null }
+    end: "Panther Creek Falls"
+    trails: ["Middle Fork Trail"]
+    via: []
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/seki/planyourvisit/foothillhikessum.htm: Please note that pets are not permitted on any of the trails in Sequoia and Kings Canyon National Parks. (park-wide rule)"
+    facts:
+      - "Chaparral trail climbing toward the high country"
+      - "Views of Moro Rock and Castle Rocks in the first mile"
+      - "Foothills trail open all year; rivers run high and dangerous in early summer"
+    quote: "Leading through chaparral to highcountry, the first mile offers views of Moro Rock and Castle Rocks."
+    notes: "Turn at Panther Creek Falls, which the page puts 3 mi from the parking area. Vague: the page does not name the parking area. Take the Buckeye Flat Campground road, turn left on the dirt road before the campground, 1.3 mi to parking; park at Hospital Rock if Buckeye Flat is closed"
+  - name: "Lady Bug Trail"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/foothillhikessum.htm"
+    distance: { value: 3, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "South Fork Campground", point: null }
+    end: "end of the Lady Bug Trail"
+    trails: ["Lady Bug Trail"]
+    via: ["South Fork of the Kaweah"]
+    dogs: "no"
+    facts:
+      - "Moderately steep walk beside the South Fork of the Kaweah"
+      - "Ends near one of the lowest sequoia groves"
+      - "Starts across a footbridge from the campground"
+    quote: "Hike along the South Fork of the Kaweah in the upper foothills (moderately steep)."
+    notes: "Basis read from 'the trail ends 3 miles near' a sequoia grove. Vague: the page does not name the grove or any place at the trail end. Cross the river on the footbridge from South Fork Campground to the trailhead"
+  - name: "Garfield Grove Trail"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/foothillhikessum.htm"
+    distance: { value: 5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "South Fork Campground", point: null }
+    end: "Garfield Sequoia Grove"
+    trails: ["Garfield Grove Trail"]
+    via: []
+    dogs: "no"
+    facts:
+      - "Steady steep climb to a giant sequoia grove"
+      - "Starts on the south side of the river in the campground"
+      - "Foothills trail open all year"
+    quote: "This trail is a relatively steep 5-mile (8.3 km) one-way climb to the Garfield Sequoia Grove."
+    notes: "Page prints 5 mi (8.3 km); 5 mi is 8.0 km. Mile figure used"
+  - name: "General Sherman Tree"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/gfdayhikesum.htm"
+    distance: { value: 0.5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Main Parking and Trailhead, Wolverton Road", point: null }
+    end: "General Sherman Tree"
+    trails: []
+    via: []
+    dogs: "no"
+    facts:
+      - "Short descent with stairs to the Sherman Tree"
+      - "Benches along the way; trail sits near 7,000 ft"
+      - "Separate accessible parking and trail on the Generals Highway"
+    quote: "From this parking area, the 1/2-mile (.72 km) trail descends and includes some stairs."
+    notes: "Basis read from 'the 1/2-mile trail descends' from the parking area to the tree. Page prints 1/2 mile (.72 km), which disagree; mile figure used. In shuttle season you can walk on to the Generals Highway and ride back instead of climbing"
+  - name: "Congress Trail"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/gfdayhikesum.htm"
+    distance: { value: 2, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Sherman Tree", point: null }
+    trails: ["Congress Trail"]
+    via: []
+    dogs: "no"
+    facts:
+      - "Paved loop through the Giant Forest sequoia grove"
+      - "Passes many named monarch sequoias"
+      - "Section closed for rebuilding through September 2026"
+    quote: "The Congress Trail, a paved two-mile loop that begins near the Sherman Tree, offers excellent opportunities to see notable trees."
+    notes: "Vague: the page names no places along the loop besides its start near the Sherman Tree. Summer 2026 reconstruction (expected through end of September 2026) removed the 1-mile loop option but kept the full loop"
+  - name: "The Big Trees Trail"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/gfdayhikesum.htm"
+    distance: { value: 0.75, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Giant Forest Museum", point: null }
+    trails: ["Big Trees Trail"]
+    via: ["Giant Forest Museum", "Round Meadow"]
+    time: "1 hour round trip"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/seki/planyourvisit/gfdayhikesum.htm: Please be aware that pets are not allowed on any trails in Sequoia and Kings Canyon National Parks. (park-wide rule)"
+    facts:
+      - "Paved, accessible loop around Round Meadow"
+      - "Trailside panels on sequoia ecology"
+      - "Disabled parking at the trailhead"
+    quote: "Colorful trailside panels describe sequoia ecology."
+    notes: "Basis from 'circles Round Meadow'. Start at Giant Forest Museum and follow the paved trail from there"
+  - name: "Tokopah Falls"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/gfdayhikesum.htm"
+    distance: { value: 1.7, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Marble Fork Bridge, Lodgepole Campground", point: null }
+    end: "Tokopah Falls"
+    trails: []
+    via: ["Marble Fork of the Kaweah River"]
+    difficulty: "easy"
+    dogs: "no"
+    facts:
+      - "Follows the Marble Fork of the Kaweah River"
+      - "Ends below granite cliffs and a 1,200 ft cascading fall in Tokopah Canyon"
+      - "Falls are best in early summer; take care near the water"
+    quote: "It is an easy 1.7 mile (2.7 km) one-way walk along the Marble Fork of the Kaweah River to the impressive granite cliffs and cascading waterfall of Tokopah Canyon."
+    notes: "Trail starts just beyond the Marble Fork Bridge in Lodgepole Campground"
+  - name: "North Grove Loop"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/ggdayhikesum.htm"
+    distance: { value: 1.5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Grant Tree parking area", point: null }
+    trails: ["North Grove Loop"]
+    via: []
+    dogs: "no"
+    facts:
+      - "Lightly used loop with close views of giant sequoias"
+      - "Passes meadows and creeks through mixed conifer and sequoia forest"
+      - "Starts 1 mi northwest of the Kings Canyon Visitor Center"
+    quote: "Enjoy a quiet walk past meadows and creeks, through mixed conifer and sequoia forest."
+    notes: "Basis from the trail's name; page gives '1.5 mile trail'. Vague: the page names no places along the loop, only meadows and creeks"
+  - name: "Big Stump Loop Trail"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/ggdayhikesum.htm"
+    distance: { value: 2, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Big Stump Entrance", point: null }
+    trails: ["Big Stump Loop Trail"]
+    via: []
+    dogs: "no"
+    facts:
+      - "Old-growth sequoia grove logged in the late 1800s"
+      - "Huge sequoia stumps up close"
+      - "Meadow along the way is good for seeing wildlife"
+    quote: "This 2-mile loop trail passes along a meadow, a great place to see wildlife, and gives visitors an up-close look at large sequoia stumps."
+    notes: "Trail is just past the Big Stump Entrance to Kings Canyon National Park. Vague: the page names no places along the loop, only a meadow"
+  - name: "Buena Vista Peak"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/ggdayhikesum.htm"
+    distance: { value: 2, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Kings Canyon Overlook", point: null }
+    end: "Buena Vista Peak"
+    trails: []
+    via: []
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/seki/planyourvisit/ggdayhikesum.htm: Please be aware that pets are not allowed on any trails in Sequoia and Kings Canyon National Parks. (park-wide rule)"
+    facts:
+      - "Short climb up a granite peak"
+      - "Full-circle view over Redwood Canyon sequoias, Buck Rock Fire Tower and the high Sierra"
+    quote: "From the top of Buena Vista Peak, a 360-degree view looks out over the majestic sequoias in Redwood Canyon, Buck Rock Fire Tower, and beyond to a splendid panorama of the high Sierra."
+    notes: "Trailhead is just south of the Kings Canyon Overlook on the Generals Highway, 6 mi southeast of Grant Grove Village"
+  - name: "Big Baldy Ridge"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/ggdayhikesum.htm"
+    distance: { value: 4.4, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "trailhead 8 mi south of Grant Grove Village on the Generals Highway", point: null }
+    end: "Big Baldy summit"
+    trails: []
+    via: []
+    gain: { value: 600, unit: ft }
+    dogs: "no"
+    facts:
+      - "Ridge walk to an 8,209 ft summit"
+      - "Views out and down into Redwood Canyon"
+    quote: "This trail offers great views out and down into Redwood Canyon."
+    notes: "Page gives 2.2 mi to the summit at 8,209 ft and 4.4 mi round trip. Vague: the trailhead is unnamed, only 8 mi south of Grant Grove Village on the Generals Highway, at the indicated parking area"
+  # Sequoia and Kings Canyon, second pass: continues the agency order (Cedar Grove, then Mineral King). Pets are not allowed on any trail.
+  - name: "Sheep Creek Cascade"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/cgdayhikesum.htm"
+    distance: { value: 2, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Don Cecil Trail trailhead, across Highway 180 from the Cedar Grove visitor center", point: null }
+    end: "Sheep Creek"
+    trails: ["Don Cecil Trail"]
+    via: []
+    gain: { value: 600, unit: ft }
+    time: "about 1 1/2 hours"
+    difficulty: "moderately strenuous"
+    dogs: "no"
+    facts:
+      - "Climbs the forested Don Cecil Trail on the cooler north-facing slope"
+      - "Views of the Monarch Divide"
+      - "Ends in a shady glen on Sheep Creek"
+    quote: "A moderately strenuous hike up the forested Don Cecil Trail provides views of the Monarch Divide and leads to a shady glen on Sheep Creek."
+    notes: "Park near the Cedar Grove visitor center and take the access trail across Highway 180 to the trailhead. Cedar Grove is usually open May to mid-November"
+  - name: "Lookout Peak"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/cgdayhikesum.htm"
+    distance: { value: 13, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Don Cecil Trail trailhead, across Highway 180 from the Cedar Grove visitor center", point: null }
+    end: "Lookout Peak"
+    trails: ["Don Cecil Trail"]
+    via: ["Sheep Creek"]
+    gain: { value: 4000, unit: ft }
+    difficulty: "strenuous"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/seki/planyourvisit/cgdayhikesum.htm: Please be aware that pets are not allowed on any trails in Sequoia and Kings Canyon National Parks. (park-wide rule)"
+    facts:
+      - "All-day climb of about 4,000 ft past Sheep Creek"
+      - "Summit panorama over the park's backcountry"
+      - "Historic route into Cedar Grove before Highway 180 opened in 1939"
+    quote: "Beyond Sheep Creek, the climb to Lookout Peak provides an incredible panorama of the park's backcountry."
+    notes: "Same start as Sheep Creek Cascade"
+  - name: "Cedar Grove Overlook"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/cgdayhikesum.htm"
+    distance: { value: 5, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Hotel Creek Trail trailhead", point: null }
+    end: "Cedar Grove Overlook"
+    trails: ["Hotel Creek Trail"]
+    via: []
+    gain: { value: 1200, unit: ft }
+    time: "3-4 hours"
+    difficulty: "strenuous"
+    dogs: "no"
+    facts:
+      - "Switchbacks up through chaparral to a forested ridge and rock outcrop"
+      - "View up and down Kings Canyon"
+      - "Dry south-facing slope, best hiked in the morning; 2024 Happy Fire area"
+    quote: "This strenuous hike will reward you with a gorgeous view up and down Kings Canyon."
+    notes: "Trailhead: drive past the Cedar Grove Visitor Center and Village and turn right at the fork. Down trees possible in the 2024 burn"
+  - name: "Hotel Creek - Lewis Creek Loop"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/cgdayhikesum.htm"
+    distance: { value: 8, unit: mi, basis: round trip }
+    shape: loop
+    trailhead: { name: "Hotel Creek Trail trailhead", point: null }
+    trails: ["Hotel Creek Trail", "Lewis Creek Trail"]
+    via: ["Cedar Grove Overlook turn-off", "Lewis Creek Trail", "Lewis Creek Trailhead"]
+    gain: { value: 1200, unit: ft }
+    time: "about 5 hours"
+    dogs: "no"
+    facts:
+      - "Climbs the Hotel Creek Trail, then drops to the Lewis Creek Trail"
+      - "Crosses country burned in a large 1980 fire and the 2024 Happy Fire"
+      - "Last 2 mi return on a trail above the road"
+    quote: "If you continue 1-1/4 mile past the turn-off to Cedar Grove Overlook, the Hotel Creek Trail drops down to join the Lewis Creek Trail."
+    notes: "Up Hotel Creek Trail past the Cedar Grove Overlook turn-off, 1.25 mi on to the Lewis Creek Trail, down to the Lewis Creek Trailhead, then 2 mi back on a trail above the roadway"
+  - name: "Mist Falls"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/cgdayhikesum.htm"
+    distance: { value: 8, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Road's End (trailhead just past the Road's End Permit Station)", point: null }
+    end: "Mist Falls"
+    trails: []
+    via: []
+    gain: { value: 600, unit: ft }
+    time: "4 to 5 hours"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/seki/planyourvisit/cgdayhikesum.htm: Please be aware that pets are not allowed on any trails in Sequoia and Kings Canyon National Parks. (park-wide rule)"
+    facts:
+      - "Sandy trail up the glaciated South Fork Canyon"
+      - "Passes rapids and cascades to one of the parks' largest waterfalls"
+      - "Mostly flat until a 600 ft climb in the last mile"
+    quote: "This sandy trail follows the glaciated South Fork Canyon through forest and chaparral, past an impressive show of rapids and cascades, to one of the largest waterfalls in Sequoia and Kings Canyon National Parks."
+    notes: null
+  - name: "Monarch Lakes"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/mkdayhikesum.htm"
+    distance: { value: 4.2, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Sawtooth Trail parking area", point: null }
+    end: "Lower Monarch Lake"
+    trails: ["Monarch Lakes Trail"]
+    via: ["Chihuahua Bowl"]
+    dogs: "no"
+    facts:
+      - "One of the easier Mineral King hikes, on a west-facing slope; start early"
+      - "Meadows, red fir forest and the avalanche-cleared Chihuahua Bowl"
+      - "Lakes sit below Sawtooth Peak, with views to Timber Gap and the Great Western Divide"
+    quote: "Upper and Lower Monarch Lakes lie at the foot of Sawtooth Peak, at the end of a 4.2 mile (one-way) hike."
+    notes: "Sawtooth Trail parking area is 1 mi past the Mineral King Ranger Station. Valley floor is at 7,500 ft. End named as Lower Monarch Lake; the page gives 4.2 mi to both lakes"
+  - name: "Crystal Lake"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/mkdayhikesum.htm"
+    distance: { value: 4.9, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Sawtooth Trail parking area", point: null }
+    end: "Crystal Lake"
+    trails: ["Monarch Lakes Trail"]
+    via: ["Chihuahua Bowl", "Chihuahua Mine"]
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/seki/planyourvisit/mkdayhikesum.htm: Please be aware that pets are not allowed on any trails in Sequoia and Kings Canyon National Parks. (park-wide rule)"
+    facts:
+      - "Branches off the Monarch Lakes Trail at Chihuahua Bowl"
+      - "Passes old Chihuahua Mine remains, then climbs steeply"
+      - "Views of White Chief Peak and Farewell Gap; small 1900s dam at the lake"
+    quote: "The trail to Crystal Lake (4.9 miles one-way) branches off of the Monarch Lakes Trail at Chihuahua Bowl, passing the remnants of the old Chihuahua Mine near the south rim."
+    notes: "Same parking as Monarch Lakes. No maintained trail beyond the lake"
+  - name: "Timber Gap"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/mkdayhikesum.htm"
+    distance: { value: 2, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Sawtooth Trail parking area", point: null }
+    end: "Timber Gap"
+    trails: []
+    via: ["Monarch Creek"]
+    dogs: "no"
+    facts:
+      - "Old mining route along Monarch Creek"
+      - "Red fir forest at the gap, sheltered from avalanches"
+      - "Views north to the Middle Fork of the Kaweah and Alta Peak"
+    quote: "This trail follows an old mining route along Monarch Creek before branching off from the trail to Monarch and Crystal Lakes."
+    notes: "Branches off the Monarch Lakes trail; same parking area"
+  - name: "Franklin Lakes"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/mkdayhikesum.htm"
+    distance: { value: 5.4, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Mineral King Pack Station", point: null }
+    end: "Franklin Lakes"
+    trails: []
+    via: []
+    dogs: "no"
+    facts:
+      - "Views of colorful metamorphic rock that drew silver miners in the 1870s"
+      - "Long day hike; backpackers continue over Franklin Pass"
+    quote: "This trail provides many views of the rainbow-colored metamorphic rocks that attracted miners to this area in the 1870s, hoping to find silver."
+    notes: "Park at the White Chief or Sawtooth trailhead parking area and walk down Mineral King Corrals Road to the pack station. Vague: the page does not say whether that road walk is in the 5.4 mi"
+  - name: "White Chief Trail"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/mkdayhikesum.htm"
+    distance: { value: 2.9, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "White Chief Trailhead parking area", point: null }
+    end: "White Chief Bowl"
+    trails: ["White Chief Trail"]
+    via: ["Eagle/Mosquito Lakes Trail junction", "Crabtree's cabin"]
+    dogs: "no"
+    facts:
+      - "Steep, scenic climb up the west side of Mineral King Valley"
+      - "Passes Crabtree's ruined 1870s cabin, maybe the area's oldest building"
+      - "Ends in White Chief Bowl near the old White Chief mine"
+    quote: "The 2.9 mile one-way trail to the White Chief Bowl is a steep but scenic hike up the west side of the Mineral King Valley."
+    notes: "Trailhead parking is at the end of Mineral King Road. The cabin is near the meadow beyond the Eagle/Mosquito Lakes Trail junction"
+  - name: "Eagle Lake"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/mkdayhikesum.htm"
+    distance: { value: 3.4, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "White Chief Trailhead parking area", point: null }
+    end: "Eagle Lake"
+    trails: []
+    via: ["Eagle Basin"]
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/seki/planyourvisit/mkdayhikesum.htm: Please be aware that pets are not allowed on any trails in Sequoia and Kings Canyon National Parks. (park-wide rule)"
+    facts:
+      - "Steady climb up the west side of Mineral King Valley"
+      - "Left fork at the lower rim of Eagle Basin"
+      - "Ends at a glacier-carved tarn"
+    quote: "The left-hand trail goes to Eagle Lake, a glacially carved tarn 3.4 miles (one way) from the trailhead."
+    notes: "Shares the first 2 mi with the Mosquito Lakes trail; keep left where the trails split at the lower rim of Eagle Basin"
+  - name: "Mosquito Lake #1"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/mkdayhikesum.htm"
+    distance: { value: 3.6, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "White Chief Trailhead parking area", point: null }
+    end: "Mosquito Lake #1"
+    trails: []
+    via: ["Eagle Basin"]
+    dogs: "no"
+    facts:
+      - "Shares the Eagle Lake route for the first 2 mi"
+      - "Right fork at the lower rim of Eagle Basin"
+      - "Upper lakes lie farther up the drainage"
+    quote: "The right-hand trail ends at Mosquito Lake #1, 3.6 miles (one way) from the trailhead, but hikers and fishermen often continue up the drainage to the upper lakes."
+    notes: "Keep right where the trails split at the lower rim of Eagle Basin"
+  # Lassen Volcanic: agency order is the Featured Trails on hiking_lassen_park.htm, then the popular day hikes table on trail-conditions.htm (Miles (RT) column).
+  # Difficulty words come from that table's star key. Pets are not allowed on park trails.
+  # Second pass: trailheads for table rows come from the NPS place pages for Butte Lake Day Use Area, Warner Valley Day Use Area and Manzanita Lake Area, and the Hydrothermal Areas page.
+  - name: "Manzanita Lake Trail"
+    park: lavo
+    url: "https://www.nps.gov/thingstodo/walkmanzanitalake.htm"
+    distance: { value: 1.7, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Manzanita Lake Day Use Area (Picnic Area/Boat Launch)", point: null }
+    trails: ["Manzanita Lake Trail"]
+    via: ["Manzanita Lake western shore", "Loomis Plaza"]
+    time: "1 hour"
+    difficulty: "Easy"
+    dogs: "no"
+    facts:
+      - "Dirt trail around the lake with views of Lassen Peak and Chaos Crags"
+      - "Good for songbirds, raptors, waterbirds and deer"
+      - "Roots and rock underfoot; not for strollers or wheelchairs"
+      - "Open all year; snow possible through April"
+    quote: "Manzanita Lake Trail is one of a handful of walks in the park with scenic views of the iconic Lassen Peak."
+    notes: "Two trailheads: the Day Use Area (easiest parking, at the boat launch) and Loomis Plaza between the restrooms and museum; the western shore is nearest the boat launch. Direction not stated. Hub page says 1.7-mile loop, the trail page 1.7 miles round trip, the conditions table 1.8 and the Manzanita Lake Area page 1.8-mile loop"
+  - name: "Cinder Cone Trail"
+    park: lavo
+    url: "https://www.nps.gov/places/cinder_cone.htm"
+    distance: { value: 4, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Cinder Cone Trailhead (Butte Lake Day Use Area)", point: null }
+    end: "Cinder Cone summit"
+    trails: ["Cinder Cone Trail", "Nobles Emigrant Trail"]
+    via: ["fork at the base of Cinder Cone"]
+    gain: { value: 846, unit: ft }
+    time: "3 hours"
+    dogs: "no"
+    facts:
+      - "Loose cinders like coarse sand, with a steep 200 ft climb to the summit"
+      - "Views of the Fantastic Lava Beds, Painted Dunes, Lassen Peak and Snag Lake"
+      - "Follows part of the Nobles Emigrant Trail"
+      - "Season roughly June through November"
+    quote: "Hike to the base or summit of the dramatic Cinder Cone volcano via this popular trail in the Butte Lake Area."
+    notes: "To the summit; base only is 2.4 mi round trip, with the fork at the base 1.2 mi in. Trailhead is near the boat ramp at the western tip of Butte Lake, 6 mi of dirt road off Highway 44. Gain is the page's elevation change"
+  - name: "Lily Pond Interpretive Trail"
+    park: lavo
+    url: "https://www.nps.gov/thingstodo/walklilypond.htm"
+    distance: { value: 0.5, unit: mi, basis: round trip }
+    shape: loop
+    trailhead: { name: "Lily Pond Trailhead, across the park highway from the Loomis Museum", point: null }
+    trails: ["Lily Pond Interpretive Trail"]
+    via: ["Reflection Lake", "lily pond"]
+    time: "1 hour (with stops)"
+    difficulty: "Easy"
+    dogs: "no"
+    facts:
+      - "Short, mostly flat self-guided walk with numbered posts and a leaflet"
+      - "Skirts Reflection Lake and a lily pond; views of Lassen Peak and Chaos Crags"
+      - "Two short steep bits and one footbridge"
+      - "Best May through October"
+    quote: "This half-mile, self-led interpretive walk explores the rich diversity of plant and animal life in this unique volcanic landscape."
+    notes: "Shape from the Manzanita Lake Area place page (https://www.nps.gov/places/manzanita-lake-area.htm), which calls it an easy, half-mile loop. Park at Loomis Plaza across the highway"
+  - name: "Lassen Peak Trail"
+    park: lavo
+    url: "https://www.nps.gov/thingstodo/hikelassenpeak.htm"
+    distance: { value: 5, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Lassen Peak Trailhead", point: null }
+    end: "Lassen Peak first summit"
+    trails: ["Lassen Peak Trail"]
+    via: []
+    gain: { value: 1957, unit: ft }
+    time: "4-5 hours"
+    difficulty: "Strenuous"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/thingstodo/hikelassenpeak.htm: Service animal allowed. No pets. (under Pets Allowed)"
+    facts:
+      - "Climbs through mountain hemlock and whitebark pine on loose cinders"
+      - "Steep switchbacks up a rocky ridge to the summit"
+      - "Signs and a panoramic view where the maintained trail ends"
+      - "Starts at 8,500 ft; snow and ice linger"
+    quote: "Lassen Peak Trail climbs to the summit of one of the largest plug dome volcanoes in the world."
+    notes: "Starts at the Lassen Peak parking area. Turnaround is the first summit, where the maintained trail ends; the true summit and crater beyond are optional"
+  - name: "Bumpass Hell Trail"
+    park: lavo
+    url: "https://www.nps.gov/thingstodo/hikebumpasshell.htm"
+    distance: { value: 3, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Bumpass Hell parking area", point: null }
+    end: "Bumpass Hell"
+    trails: ["Bumpass Hell Trail"]
+    via: ["Bumpass Hell basin overlook"]
+    time: "2 hours"
+    difficulty: "easy to moderate"
+    dogs: "no"
+    facts:
+      - "Leads to the park's largest hydrothermal area"
+      - "Gentle climb for a mile, then a 200 ft drop into the basin"
+      - "Open late July through October only"
+      - "Parking fills by mid-morning, worst on weekends"
+    quote: "Bumpass Hell Trail provides access to the largest hydrothermal area in the park."
+    notes: "Trailhead is on the park highway 7 mi from the Southwest Entrance. Boardwalk in the 16-acre basin. The conditions table lists 2.8 mi round trip"
+  - name: "Kings Creek Falls"
+    park: lavo
+    url: "https://www.nps.gov/thingstodo/hikekingscreekfalls.htm"
+    distance: { value: 2.3, unit: mi, basis: loop }
+    shape: lollipop
+    trailhead: { name: "Kings Creek Falls Trailhead", point: null }
+    trails: []
+    via: ["Lower Kings Creek Meadow", "Upper Cascades", "Kings Creek Falls", "Cascades Foot"]
+    time: "2 hours"
+    difficulty: "Moderate"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/thingstodo/hikekingscreekfalls.htm: Pets are not permitted on park trails, including in a carrier."
+    facts:
+      - "First half mile along Lower Kings Creek Meadow"
+      - "Fenced overlook of a 30 ft waterfall"
+      - "Return climbs a steep, narrow stone staircase beside the cascades"
+      - "Partly open while repairs continue; season June to October"
+    quote: "Kings Creek Falls can be accessed via a loop or an out-and-back hike."
+    notes: "Clockwise loop: down the Upper Cascades section, back up the Cascades Foot section (uphill only). The conditions table gives 2.8 mi round trip for the out-and-back"
+  - name: "Manzanita Creek"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    distance: { value: 7.0, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Manzanita Lake Campground D-Loop", point: null }
+    end: "meadow at the end of the trail"
+    trails: []
+    via: []
+    difficulty: "Moderate"
+    dogs: "no"
+    facts:
+      - "Ends at a marshy meadow"
+      - "Shady sections"
+      - "Not touched by the 2021 Dixie Fire"
+    quote: null
+    notes: "Trailhead is one mile from Loomis Plaza in the campground D-Loop; the Manzanita Lake Area page calls it the Manzanita Lake Creek Trailhead, on the campground road. Vague: the table names the end only as a marshy meadow"
+  - name: "Hat Lake to Paradise Meadow"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    distance: { value: 2.8, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Hat Lake", point: null }
+    end: "Paradise Meadow"
+    trails: []
+    via: []
+    difficulty: "Moderate"
+    dogs: "no"
+    facts:
+      - "Steep sections; trekking poles recommended"
+      - "Mostly shaded"
+      - "Marked good for kids"
+      - "Not touched by the 2021 Dixie Fire"
+    quote: null
+    notes: "Start and end taken from the trail's name in the table; parking is limited"
+  - name: "Bathtub Lake Loop"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    distance: { value: 2.0, unit: mi, basis: round trip }
+    shape: loop
+    trailhead: { name: "Bathtub Lake trailhead (Butte Lake Day Use Area)", point: null }
+    trails: []
+    via: ["Bathtub Lake"]
+    difficulty: "Moderate"
+    dogs: "no"
+    facts:
+      - "Short loop from the Butte Lake Day Use Area"
+      - "Mostly sun exposed; some signs of the Dixie Fire"
+      - "Marked good for kids"
+    quote: null
+    notes: "Trailhead from the Butte Lake Day Use Area place page (https://www.nps.gov/places/bl-day-use-area.htm). Vague: no places along the loop besides Bathtub Lake, and no direction"
+  - name: "Butte Lake to Widow Lake"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    distance: { value: 4.5, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Butte Lake", point: null }
+    end: "Widow Lake"
+    trails: []
+    via: []
+    difficulty: "Moderately Strenuous"
+    dogs: "no"
+    facts:
+      - "Butte Lake area hike in the park's northeast corner"
+      - "Burned in the 2021 Dixie Fire; watch for falling trees"
+    quote: null
+    notes: "Vague: start and end come only from the trail's name; the Butte Lake Day Use Area page lists trailheads for Cinder Cone, Bathtub Lake and Snag Lake but not Widow Lake"
+  - name: "Snag Lake Loop"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    distance: { value: 13, unit: mi, basis: round trip }
+    shape: loop
+    trailhead: { name: "Snag Lake Trailhead (Butte Lake Day Use Area)", point: null }
+    trails: []
+    via: ["Snag Lake"]
+    difficulty: "Moderate"
+    dogs: "no"
+    facts:
+      - "Long loop from Butte Lake to Snag Lake, mostly sun exposed"
+      - "Fallen trees possible; one creek footbridge is half missing"
+      - "Burned in the 2021 Dixie Fire; watch for falling trees"
+    quote: null
+    notes: "Trailhead from the Butte Lake Day Use Area place page; popular backpacking start. Vague: no places along the loop besides Snag Lake, and no direction"
+  - name: "Boiling Springs Lake"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    distance: { value: 3, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Warner Valley Day Use Area trailhead", point: null }
+    end: "Boiling Springs Lake"
+    trails: []
+    via: []
+    difficulty: "Moderate"
+    dogs: "no"
+    facts:
+      - "Short hike to a bubbling lake near 125 degrees"
+      - "Mudpots and steam vents along the shore; stay on marked trail"
+      - "Part of a National Trail; marked good for kids"
+      - "Burned in the 2021 Dixie Fire"
+    quote: "Accessed from the Warner Valley trailhead, this short hike leads to a bubbling lake with a temperature of the lake around 125 degrees."
+    notes: "Trailhead from the Warner Valley Day Use Area place page (https://www.nps.gov/places/wv_day_use_area.htm) and the Hydrothermal Areas page; the day use area is at the east end of Warner Valley, last 3 mi of road are dirt"
+  - name: "Devils Kitchen"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    distance: { value: 4.2, unit: mi, basis: round trip }
+    shape: lollipop
+    trailhead: { name: "Warner Valley Day Use Area trailhead", point: null }
+    trails: []
+    via: ["Devils Kitchen"]
+    difficulty: "Moderate"
+    dogs: "no"
+    facts:
+      - "Moderate hike to steam vents, mudpots and boiling pools"
+      - "Short loop through the hydrothermal area at the end"
+      - "New footbridge has no steps yet; hikers climb onto it"
+    quote: "Explore steam vents, mudpots, and boiling pools on a short loop."
+    notes: "Shape from the Hydrothermal Areas page, which describes a short loop at Devils Kitchen; the approach is out and back. Vague: no places named on the approach"
+  - name: "Drake Lake"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    distance: { value: 5, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Warner Valley Day Use Area trailhead", point: null }
+    end: "Drake Lake"
+    trails: []
+    via: []
+    difficulty: "Moderate"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm: Leashed pets are permitted only in developed areas: roadways, parking lots, campgrounds and picnic areas. Pets are not permitted elsewhere, including in a carrier. (park-wide rule)"
+    facts:
+      - "Warner Valley hike to a lake"
+      - "Burned in the 2021 Dixie Fire; watch for falling trees"
+    quote: null
+    notes: "Trailhead from the Warner Valley Day Use Area place page"
+  - name: "Terminal Geyser"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    distance: { value: 5.8, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Warner Valley Day Use Area trailhead", point: null }
+    end: "Terminal Geyser"
+    trails: []
+    via: []
+    difficulty: "Moderate"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm: Leashed pets are permitted only in developed areas: roadways, parking lots, campgrounds and picnic areas. Pets are not permitted elsewhere, including in a carrier. (park-wide rule)"
+    facts:
+      - "Ends at a huge steam vent spurting in the middle of a creek"
+      - "Not a true geyser"
+      - "Part of a National Trail; burned in the 2021 Dixie Fire"
+    quote: "Although not a true geyser, this spurting steam located in the middle of a creek, provides a spectacular show!"
+    notes: "Trailhead from the Hydrothermal Areas page ('Access this gigantic steam vent from the Warner Valley trailhead')"
+  - name: "Little Willow Lake to Terminal Geyser"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    distance: { value: 2.6, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Little Willow Lake", point: null }
+    end: "Terminal Geyser"
+    trails: []
+    via: []
+    difficulty: "Moderate"
+    dogs: "no"
+    facts:
+      - "Warner Valley area hike to a hydrothermal feature"
+      - "Part of a National Trail; marked good for kids"
+      - "Burned in the 2021 Dixie Fire; watch for falling trees"
+    quote: null
+    notes: "Vague: start and end come from the trail's name in the table, which does not say how to reach Little Willow Lake by road. The PCT row says the PCT runs 3.5 mi from Little Willow Lake to Drakesbad"
+  - name: "Warner Valley Road to Juniper Lake (a.k.a. Heart Rate Hill)"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    distance: { value: 5.6, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Warner Valley Road", point: null }
+    end: "Juniper Lake"
+    trails: []
+    via: []
+    difficulty: "Strenuous"
+    dogs: "no"
+    facts:
+      - "Steep climb nicknamed Heart Rate Hill"
+      - "Links Warner Valley with Juniper Lake"
+      - "Burned in the 2021 Dixie Fire; watch for falling trees"
+    quote: null
+    notes: "Vague: the start is only 'Warner Valley Road', with no trailhead or parking named. Juniper Lake Road is closed to cars for fire repairs, so the Juniper Lake end is walk-in only"
+  # Pinnacles: agency order is trails.htm top to bottom (Pinnacles Campground, Bear Gulch Day Use Area, Old Pinnacles Trailhead, West Pinnacles Contact Station, Chaparral).
+  # The page labels loops "round trip"; basis kept as printed. Gain is the page's "Elevation" line.
+  # Second pass: trail names, junctions and parking names in via come from the NPS park map PDF (https://www.nps.gov/pinn/planyourvisit/upload/2019-map-update-DRAFT-2.pdf), read off its labels and segment mileages.
+  - name: "Campground to Bear Gulch Day Use Area"
+    park: pinn
+    url: "https://www.nps.gov/pinn/planyourvisit/trails.htm"
+    distance: { value: 2.3, unit: mi, basis: one way }
+    shape: point-to-point
+    trailhead: { name: "Pinnacles Campground", point: null }
+    end: "Bear Gulch Day Use Area"
+    trails: ["Bench Trail", "Sycamore Trail"]
+    via: ["Peaks View Parking Area", "Manzanita Parking Area", "Sycamore Trail"]
+    gain: { value: 300, unit: ft }
+    time: "1-1/2 hours"
+    difficulty: "Moderate"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/pinn/planyourvisit/pets.htm: For the safety of both pets and wildlife, pets are not allowed in the following areas: All park trails (park-wide rule)"
+    facts:
+      - "Follows Bear and Chalone Creeks through the park's lower country"
+      - "Creekside habitat good for birdwatching"
+      - "Links the campground with the Bear Gulch trails"
+    quote: "This peaceful hike follows Bear and Chalone Creeks, offering a scenic journey through some of Pinnacles' lower elevations."
+    notes: "One way; return the same way for 4.6 mi. Route from the park map: Bench Trail from the campground past Peaks View and Manzanita parking areas (0.6 + 0.7 mi), then Sycamore Trail 1.0 mi up Bear Gulch"
+  - name: "Campground to South Wilderness Trail"
+    park: pinn
+    url: "https://www.nps.gov/pinn/planyourvisit/trails.htm"
+    distance: { value: 6.5, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Pinnacles Campground", point: null }
+    end: "end of the South Wilderness Trail"
+    trails: ["Bench Trail", "South Wilderness Trail"]
+    via: ["Peaks View Parking Area", "Chalone Creek"]
+    time: "3 to 4 hours"
+    difficulty: "Moderate"
+    facts:
+      - "Flat walk under big valley oaks along Chalone Creek"
+      - "Unmaintained trail in a quiet corner of the park"
+      - "Good for solitude and birdwatching"
+    quote: "Escape into a quiet part of the park as you walk beneath towering valley oaks."
+    notes: "Route from the park map: Bench Trail from the campground to the fire road junction near Peaks View, then the South Wilderness Trail 2.9 mi south along Chalone Creek. Vague: the trail is unmaintained and its end has no name; the map shows it ending near the park boundary. Page says no elevation gain"
+  - name: "Campground to Balconies Cave"
+    park: pinn
+    url: "https://www.nps.gov/pinn/planyourvisit/trails.htm"
+    distance: { value: 9.4, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Pinnacles Campground", point: null }
+    end: "Balconies Cave"
+    trails: ["Bench Trail", "Old Pinnacles Trail"]
+    via: ["Peaks View Parking Area", "Old Pinnacles Parking Area", "West Fork Chalone Creek"]
+    gain: { value: 300, unit: ft }
+    time: "4 to 6 hours"
+    difficulty: "Moderate"
+    facts:
+      - "Crosses sunny grassland to the Balconies Cliffs rock formations"
+      - "Ends with a passage through Balconies Cave; bring a flashlight"
+      - "Caves can flood after heavy winter rain"
+    quote: "For those seeking adventure, this longer hike takes you through sunny grasslands and along the stunning rock formations of Balconies Cliffs."
+    notes: "Route from the park map: Bench Trail toward Old Pinnacles Parking Area, then Old Pinnacles Trail along West Fork Chalone Creek to the cave"
+  - name: "Moses Spring to Rim Trail Loop"
+    park: pinn
+    url: "https://www.nps.gov/pinn/planyourvisit/trails.htm"
+    distance: { value: 2.2, unit: mi, basis: round trip }
+    shape: loop
+    trailhead: { name: "Bear Gulch Day Use Area (Moses Spring Parking Area)", point: null }
+    trails: ["Moses Spring Trail", "Bear Gulch Cave Trail", "Rim Trail"]
+    via: ["Moses Spring Trail", "Bear Gulch Reservoir", "Rim Trail"]
+    gain: { value: 500, unit: ft }
+    time: "1 to 1-1/2 hours"
+    difficulty: "Moderate"
+    facts:
+      - "Short family loop past rock formations, caves and a reservoir"
+      - "Classic Pinnacles scenery in a small package"
+      - "Bring a flashlight for the Bear Gulch Cave section"
+    quote: "A perfect choice for families, this loop offers the quintessential Pinnacles experience with impressive rock formations, caves, and a serene reservoir."
+    notes: "Park map: Moses Spring Trail (with the Bear Gulch Cave Trail alongside) climbs to Bear Gulch Reservoir; the Rim Trail returns on the west side. Direction from the loop's name, not stated"
+  - name: "Condor Gulch to High Peaks Loop"
+    park: pinn
+    url: "https://www.nps.gov/pinn/planyourvisit/trails.htm"
+    distance: { value: 5.3, unit: mi, basis: round trip }
+    shape: loop
+    trailhead: { name: "Bear Gulch Day Use Area", point: null }
+    trails: ["Condor Gulch Trail", "High Peaks Trail"]
+    via: ["Condor Gulch Overlook", "High Peaks Trail (Steep and Narrow section)", "Scout Peak"]
+    gain: { value: 1300, unit: ft }
+    time: "3 to 5 hours"
+    difficulty: "Strenuous"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/pinn/planyourvisit/pets.htm: For the safety of both pets and wildlife, pets are not allowed in the following areas: All park trails (park-wide rule)"
+    facts:
+      - "Hard climb to wide views of the High Peaks"
+      - "Crosses the exposed Steep and Narrow section"
+    quote: "This challenging hike rewards your efforts with panoramic views of Pinnacles' iconic High Peaks."
+    notes: "Park map: up Condor Gulch Trail past the overlook (Viewpoint) to the High Peaks Trail, west along it through the Steep and Narrow section near Scout Peak, then down the High Peaks Trail to Bear Gulch near Moses Spring Parking Area. Direction from the loop's name"
+  - name: "High Peaks to Bear Gulch Loop"
+    park: pinn
+    url: "https://www.nps.gov/pinn/planyourvisit/trails.htm"
+    distance: { value: 6.7, unit: mi, basis: round trip }
+    shape: loop
+    trailhead: { name: "Bear Gulch Day Use Area", point: null }
+    trails: ["High Peaks Trail"]
+    via: ["High Peaks", "Bear Gulch"]
+    gain: { value: 1425, unit: ft }
+    time: "4 to 5 hours"
+    difficulty: "Strenuous"
+    facts:
+      - "Climbs through meadows full of wildflowers in spring"
+      - "Big views from the High Peaks"
+      - "Descends through shady woodland"
+    quote: "The views from the High Peaks are spectacular, making the effort well worth it."
+    notes: "Vague: the page lists it under Bear Gulch Day Use Area but names no trails besides the High Peaks, and the map offers several loops that could make 6.7 mi"
+  - name: "Condor Gulch Trail"
+    park: pinn
+    url: "https://www.nps.gov/pinn/planyourvisit/trails.htm"
+    distance: { value: 1.7, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Bear Gulch Day Use Area", point: null }
+    end: "Condor Gulch Overlook"
+    trails: ["Condor Gulch Trail"]
+    via: []
+    gain: { value: 1100, unit: ft }
+    time: "1 to 1-1/2 hours"
+    difficulty: "Moderate to Strenuous"
+    facts:
+      - "Short climb with wide views almost from the start"
+      - "Good chance of seeing California condors overhead"
+    quote: "This short but rewarding trail offers sweeping views almost immediately as you climb towards the Condor Gulch Overlook."
+    notes: "Vague: the page gives 1.7 mi for the trail but calls the overlook the goal; on the park map 1.7 mi is the trail's full length to the High Peaks Trail, and the overlook (Viewpoint) is partway"
+  - name: "Chalone Peak Trail"
+    park: pinn
+    url: "https://www.nps.gov/pinn/planyourvisit/trails.htm"
+    distance: { value: 9, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Bear Gulch Day Use Area", point: null }
+    end: "North Chalone Peak"
+    trails: ["Moses Spring Trail", "Chalone Peak Trail"]
+    via: ["Bear Gulch Reservoir"]
+    gain: { value: 2040, unit: ft }
+    time: "3 to 5 hours"
+    difficulty: "Strenuous"
+    facts:
+      - "Hard climb to North Chalone Peak"
+      - "Wide views over the surrounding valleys"
+      - "Unmaintained path continues to South Chalone Peak"
+    quote: "For those looking to challenge themselves, the climb to North Chalone Peak delivers stunning, wide-ranging views of the surrounding valleys."
+    notes: "Park map: the Chalone Peak Trail leaves from Bear Gulch Reservoir, reached by the Moses Spring or Rim Trail"
+  - name: "Old Pinnacles Trail to Balconies Cave"
+    park: pinn
+    url: "https://www.nps.gov/pinn/planyourvisit/trails.htm"
+    distance: { value: 5.3, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Old Pinnacles Trailhead (Old Pinnacles Parking Area)", point: null }
+    end: "Balconies Cave"
+    trails: ["Old Pinnacles Trail"]
+    via: ["West Fork Chalone Creek"]
+    time: "3 to 5 hours"
+    difficulty: "Moderate"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/pinn/planyourvisit/pets.htm: For the safety of both pets and wildlife, pets are not allowed in the following areas: All park trails (park-wide rule)"
+    facts:
+      - "One of the park's most popular hikes, flat along Chalone Creek"
+      - "Machete Ridge and other big rock formations overhead"
+      - "Cave passage at the end; bring a flashlight"
+    quote: "One of the park’s most popular hikes, this trail takes you along Chalone Creek to Balconies Cave, with massive rock formations like Machete Ridge looming overhead."
+    notes: "Page says no elevation gain"
+  - name: "Prewett Point Trail"
+    park: pinn
+    url: "https://www.nps.gov/pinn/planyourvisit/trails.htm"
+    distance: { value: 0.9, unit: mi, basis: round trip }
+    shape: lollipop
+    trailhead: { name: "West Pinnacles Contact Station", point: null }
+    trails: ["Prewett Point Trail"]
+    via: ["Prewett Point"]
+    gain: { value: 70, unit: ft }
+    time: "1/2 to 1 hour"
+    difficulty: "Easy"
+    facts:
+      - "Short, gentle walk from the west entrance"
+      - "Views over the Hain Wilderness"
+    quote: "This short, gentle trail provides wonderful views of the Hain Wilderness and the surrounding landscape."
+    notes: "Shape read from the park map, which draws a short stem and a small loop and labels it 0.9 mi roundtrip; the page does not describe the shape. Vague: no places named along the small loop"
+  - name: "Jawbone Trail"
+    park: pinn
+    url: "https://www.nps.gov/pinn/planyourvisit/trails.htm"
+    distance: { value: 1.2, unit: mi, basis: one way }
+    shape: point-to-point
+    trailhead: { name: "West Pinnacles Contact Station", point: null }
+    end: "Jawbone Parking Area"
+    trails: ["Jawbone Trail"]
+    via: []
+    time: "1/2 to 1 hour"
+    difficulty: "Easy to Moderate"
+    facts:
+      - "Descends 560 ft to the Jawbone Parking Area"
+      - "Rock formations and links to other west-side trails"
+    quote: "Descend along this scenic trail to Jawbone Parking Area, where you can connect to other trails or simply enjoy the unique landscape and rock formations."
+    notes: "One way and downhill (page: elevation -560 feet); walking back means a 560 ft climb"
+  - name: "Balconies Cliffs-Cave Loop"
+    park: pinn
+    url: "https://www.nps.gov/pinn/planyourvisit/trails.htm"
+    distance: { value: 2.4, unit: mi, basis: round trip }
+    shape: lollipop
+    trailhead: { name: "Chaparral (West Pinnacles), Chaparral Parking Area", point: null }
+    trails: ["Balconies Trail", "Balconies Cave Trail", "Balconies Cliffs Trail"]
+    via: ["Balconies Cave", "Balconies Cliffs Trail"]
+    gain: { value: 100, unit: ft }
+    time: "1 to 1-1/2 hours"
+    difficulty: "Easy to Moderate"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/pinn/planyourvisit/pets.htm: For the safety of both pets and wildlife, pets are not allowed in the following areas: All park trails (park-wide rule)"
+    facts:
+      - "Scramble through Balconies Cave; bring a flashlight"
+      - "Views from the Balconies Cliffs Trail above"
+      - "Caves can flood after heavy winter rain"
+    quote: "This loop is a must for cave lovers and rock formation enthusiasts."
+    notes: "Park map: 0.6 mi stem from Chaparral Parking Area, then a loop of the Balconies Cave Trail (0.4 mi) and Balconies Cliffs Trail (0.8 mi). Direction not stated"
+  # Devils Postpile: outdooractivities.htm says all its distances are round trip from the Devils Postpile trailhead near the ranger station.
+  # Second pass: place names, shuttle stops and the trail distance tables come from the NPS park map PDF (https://www.nps.gov/depo/planyourvisit/upload/DEPOmap1.pdf).
+  - name: "Devils Postpile"
+    park: depo
+    url: "https://www.nps.gov/depo/planyourvisit/outdooractivities.htm"
+    distance: { value: 0.8, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Ranger Station (Devils Postpile trailhead, shuttle bus stop 6)", point: null }
+    end: "Devils Postpile"
+    trails: []
+    via: []
+    difficulty: "easy"
+    dogs: "leashed"
+    dogs_source: "https://www.nps.gov/depo/planyourvisit/outdooractivities.htm: If hiking with your pet, it must be on a leash at all times while within the monument. (monument-wide rule)"
+    facts:
+      - "Short walk to the base of the basalt columns"
+      - "About 15 more minutes uphill reaches the top of the postpile"
+      - "Reds Meadow Road usually closed from October to June"
+    quote: "This easy 0.8-mile hike takes you to the base of Devils Postpile."
+    notes: "To the base only; the climb to the top is extra. The park map agrees: 0.4 mi one way, 0.8 mi round trip from the Ranger Station"
+  - name: "Rainbow Falls"
+    park: depo
+    url: "https://www.nps.gov/depo/planyourvisit/outdooractivities.htm"
+    distance: { value: 5, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Ranger Station (Devils Postpile trailhead, shuttle bus stop 6)", point: null }
+    end: "Rainbow Falls Viewpoint"
+    trails: []
+    via: ["Devils Postpile"]
+    dogs: "leashed"
+    dogs_source: "https://www.nps.gov/depo/planyourvisit/outdooractivities.htm: If hiking with your pet, it must be on a leash at all times while within the monument. (monument-wide rule)"
+    facts:
+      - "Rolling trail to Rainbow Falls"
+      - "Hot and dry in summer; carry plenty of water"
+      - "Reds Meadow Road usually closed from October to June"
+    quote: "This hike can be hot and dry in the summer, so bring plenty of water."
+    notes: "Page prints 'five-mile'; the park map agrees (2.5 mi one way, 5.0 mi round trip from the Ranger Station). The map also gives a one-way option ending at the Rainbow Falls Trailhead shuttle stop (3.8 mi)"
+  - name: "Minaret Falls"
+    park: depo
+    url: "https://www.nps.gov/depo/planyourvisit/upload/DEPOmap1.pdf"
+    distance: { value: 1.5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Ranger Station (Devils Postpile trailhead, shuttle bus stop 6)", point: null }
+    end: "Minaret Falls"
+    trails: []
+    via: []
+    difficulty: "easy"
+    dogs: "leashed"
+    facts:
+      - "Easy walk to a small cascading waterfall"
+      - "Falls lie just outside the monument boundary"
+      - "Reds Meadow Road usually closed from October to June"
+    quote: null
+    notes: "Distance from the park map's one-way table (1.5 mi from the Ranger Station). Vague: outdooractivities.htm calls it an easy 1.4-mile hike and says its figures are round trip, which disagrees with the map by half"
+  - name: "Rainbow Falls Trailhead to Rainbow Falls"
+    park: depo
+    url: "https://www.nps.gov/depo/planyourvisit/upload/DEPOmap1.pdf"
+    distance: { value: 2.6, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Rainbow Falls Trailhead (shuttle bus stop 9)", point: null }
+    end: "Rainbow Falls Viewpoint"
+    trails: []
+    via: []
+    dogs: "leashed"
+    facts:
+      - "Shorter way to Rainbow Falls from the Reds Meadow end of the valley"
+      - "Shuttle bus stop at the trailhead"
+      - "Reds Meadow Road usually closed from October to June"
+    quote: null
+    notes: "Park map round-trip table: Rainbow Falls Trailhead to Rainbow Falls 2.6 mi (1.3 mi one way)"
+  # Whiskeytown: agency order is the "favorite trails" list on hiking.htm. Where a trail has its own page, its figure is used and the hub's figure noted.
+  - name: "Kanaka Peak Trail"
+    park: whis
+    url: "https://www.nps.gov/whis/planyourvisit/hiking.htm"
+    distance: { value: 9, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Peltier Bridge Primitive Campground", point: null }
+    end: "Kanaka Peak"
+    trails: ["Kanaka Peak Trail"]
+    via: []
+    gain: { value: 2000, unit: ft }
+    difficulty: "strenuous"
+    facts:
+      - "Hard climb to the top of Kanaka Peak with wide views"
+      - "Fords two streams"
+      - "Last mile and a half is single track through conifers that survived the Carr Fire"
+      - "Expect downed trees in the Carr Fire burn scar"
+    quote: "Enjoy a good workout as you ford two streams and climb to the top of Kanaka Peak."
+    notes: "Via Peltier Bridge Primitive Campground. The hub's trail table on the same page agrees on 9 mi round trip but gives 1,700 ft gain; the shorter start at Kanaka Peak Trailhead on Peltier Valley Road is 7 mi round trip"
+  - name: "Boulder Creek Falls"
+    park: whis
+    url: "https://www.nps.gov/whis/planyourvisit/boulder-creek-falls.htm"
+    distance: { value: 5.5, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Boulder Creek trailhead on South Shore Drive", point: null }
+    end: "Boulder Creek Falls"
+    trails: ["Boulder Creek Trail"]
+    via: ["Boulder Creek (three crossings)", "right fork", "Boulder Creek Falls side trail"]
+    gain: { value: 1000, unit: ft }
+    difficulty: "Strenuous"
+    facts:
+      - "Follows 1950s logging roads up the creek through Carr Fire regrowth"
+      - "Three crossings of Boulder Creek"
+      - "Ends at an 81 ft waterfall with cataracts above"
+      - "Ladybugs gather by the first crossing in the cooler months"
+    quote: "Boulder Creek Falls is 81 feet tall with an additional 28 feet of cataracts above it."
+    notes: "Via South Shore Drive; trailhead is 2.7 mi down South Shore Drive, small brown sign on the right. Take the right fork partway; short signed side trail to the falls base. Hub page says 5.6 mi round trip and its table 2.8 mi one way"
+  - name: "Crystal Creek Falls"
+    park: whis
+    url: "https://www.nps.gov/whis/planyourvisit/crystal-creel-falls.htm"
+    distance: { value: 0.5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Crystal Creek Falls trailhead and parking lot", point: null }
+    end: "Crystal Creek Falls"
+    trails: []
+    via: ["picnic and barbecue area"]
+    difficulty: "easy"
+    facts:
+      - "Flat, wide paved path, wheelchair accessible"
+      - "Picnic tables and grills just before the falls"
+      - "Shaded pool at the base is popular for wading in summer"
+    quote: "Walk the flat, wide, paved trail behind the access gate for about 0.5 miles until you reach a picnic and barbecue area."
+    notes: "Trailhead and parking lot are 2 mi up Crystal Creek Road from Highway 299. Hub page says 0.8 mi round trip and its table 0.4 mi one way"
+  - name: "Davis Gulch"
+    park: whis
+    url: "https://www.nps.gov/whis/planyourvisit/east-side-trails.htm"
+    distance: { value: 3.3, unit: mi, basis: one way }
+    shape: point-to-point
+    trailhead: { name: "Davis Gulch trailhead on Kennedy Memorial Drive, about half a mile past Whiskeytown Dam", point: null }
+    end: "Brandy Creek Beach, Parking Lot B"
+    trails: ["Davis Gulch Trail"]
+    via: ["Whiskeytown Lake shore"]
+    difficulty: "Moderate"
+    facts:
+      - "Shady trail in and out of small canyons with plant plaques"
+      - "About a mile along the lakeshore past quiet coves"
+      - "Wildflowers in spring"
+      - "Hikers only, no bikes or stock"
+    quote: "About two miles into the hike, the trail descends to the lakeshore and winds along scenic coves where you may want to go swimming or fishing."
+    notes: "Trailhead is on Kennedy Memorial Drive about half a mile past Whiskeytown Dam; page suggests a two-car shuttle to Brandy Creek Beach lot B. Hub page calls it a 5.5 mi round trip, which does not match"
+  # Whiskeytown, second pass: continues with the Easy Hikes table on hiking.htm, using each trail's own entry on the West Side or East Side Trails page where it has one.
+  - name: "Camden Water Ditch Trail"
+    park: whis
+    url: "https://www.nps.gov/whis/planyourvisit/west-side-trails.htm"
+    distance: { value: 1.1, unit: mi, basis: loop }
+    shape: lollipop
+    trailhead: { name: "Tower House Historic District parking lot", point: null }
+    trails: ["Camden Water Ditch Trail"]
+    via: ["Clear Creek footbridge", "Camden House", "Levi Tower gravesite", "Tenant Farmhouse"]
+    difficulty: "Easy"
+    facts:
+      - "Mostly level loop through the Tower House Historic District"
+      - "Passes the Camden House and Levi Tower's fenced grave"
+      - "Follows an old water ditch, then returns along Mill Creek past the sawmill site"
+      - "First stretch is a paved self-guided interpretive trail"
+    quote: "The first part of the trail passes behind the historic Camden House and leads you to the picket-fenced gravesite of Levi Tower."
+    notes: "Page: paved trail from the end of the lot over the Clear Creek footbridge, left, over the next bridge, right at the trailhead along Willow Creek; left past the gravesite along the ditch behind the barn, back along Mill Creek past the Tenant Farmhouse. Page says 1.1 mile round trip loop; the hub table says 1.2 mi"
+  - name: "Crystal Creek Water Ditch"
+    park: whis
+    url: "https://www.nps.gov/whis/planyourvisit/west-side-trails.htm"
+    distance: { value: 1, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "dirt pullout on Crystal Creek Road, 1/4 mile past the bridge", point: null }
+    end: "Crystal Creek diversion dam"
+    trails: []
+    via: ["cleanout shed"]
+    difficulty: "Easy"
+    facts:
+      - "Level walk beside an 1850s water ditch built by Charles Camden"
+      - "Seven flumes, stone retaining walls and a carved tunnel"
+      - "Ends at the concrete diversion dam and intake on Crystal Creek"
+      - "Hikers only, no bikes or stock"
+    quote: "Water is introduced into the ditch by means of a concrete diversion dam and intake across Crystal Creek, which you will find at the end of the trail."
+    notes: "From Highway 299 west, the pullout is on the left of Crystal Creek Road a quarter mile past the bridge; stairs down to the cleanout shed foundations, then right along the ditch"
+  - name: "Guardian Rock Vista"
+    park: whis
+    url: "https://www.nps.gov/whis/planyourvisit/hiking.htm"
+    distance: { value: 0.25, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Horse Camp on Paige Bar Road", point: null }
+    end: "Guardian Rock Vista"
+    trails: []
+    via: []
+    facts:
+      - "Paved, mostly level path to a viewpoint"
+      - "View over rugged Clear Creek Canyon"
+    quote: "Paved, mostly level trail to Guardian Rock Vista; view of rugged Clear Creek Canyon from the vista."
+    notes: "Listed under Easy Hikes on the hub page"
+  - name: "Oak Bottom Water Ditch Trail"
+    park: whis
+    url: "https://www.nps.gov/whis/planyourvisit/west-side-trails.htm"
+    distance: { value: 2.3, unit: mi, basis: one way }
+    shape: point-to-point
+    trailhead: { name: "Oak Bottom Campground trailhead (pullout with the large bulletin board before the campground store)", point: null }
+    end: "Carr Powerhouse area on old Highway 299"
+    trails: ["Oak Bottom Water Ditch Trail"]
+    via: ["Whiskeytown Lake shoreline", "gated access road"]
+    difficulty: "Easy"
+    facts:
+      - "Wide, flat path on a gold rush water ditch along Whiskeytown Lake"
+      - "Only park trail right on the lake; good birding, bald eagles and herons"
+      - "Quiet coves for swimming and fishing"
+      - "Popular with mountain bikers and runners"
+    quote: "The canal, now converted to a trail, is wide and flat in most places and provides easy access to the shoreline for those who would like to cool off with a swim."
+    notes: "Take the trail left of the bulletin board, not the boulder-blocked road; down to the shore and right; about 1.5 mi in, cross a gated access road (down and right). Trail page says 2.3 mi one way; the hub table says 2.75"
+  # Lava Beds: agency order is hiking.htm's Short Hiking Trails list. Pets are not allowed on any park trail.
+  - name: "Heppe Cave Trail"
+    park: labe
+    url: "https://www.nps.gov/labe/planyourvisit/hiking.htm"
+    distance: { value: 0.4, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Heppe Cave Trail trailhead on the gravel road (FS Route 49) to Mammoth Crater", point: null }
+    end: "Heppe Ice Cave"
+    trails: ["Heppe Cave Trail"]
+    via: []
+    dogs: "no"
+    facts:
+      - "Starts under tall ponderosa pines, then through mountain mahogany and juniper"
+      - "Views into a huge lava tube collapse at the end"
+      - "Seasonal ice formations inside Heppe Ice Cave"
+      - "No surface water in the park; carry water"
+    quote: "As you reach the end of the trail, you will be afforded spectacular views of an enormous lava tube collapse."
+    notes: "Trailhead is along FS Route 49, the gravel road to Mammoth Crater; the park map (https://www.nps.gov/labe/planyourvisit/images/Park-Map-Large.jpg) shows it north of the road between Hidden Valley and the park boundary, labeled 0.4 mi to Heppe Cave"
+  - name: "Gillem Bluff Trail"
+    park: labe
+    url: "https://www.nps.gov/labe/planyourvisit/hiking.htm"
+    distance: { value: 0.7, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Gillem's Camp parking lot", point: null }
+    end: "Gillem Bluff (Sheepy Ridge)"
+    trails: ["Gillem Bluff Trail"]
+    via: []
+    gain: { value: 550, unit: ft }
+    dogs: "no"
+    facts:
+      - "Climbs 550 ft to the top of Gillem Bluff"
+      - "Wide views over the surrounding country"
+      - "At the monument's northern edge"
+    quote: "This trail climbs 550 feet in elevation to the top of Gillem Bluff (Sheepy Ridge) and affords sweeping views of the surrounding landscape."
+    notes: null
+  - name: "Schonchin Butte Trail"
+    park: labe
+    url: "https://www.nps.gov/labe/planyourvisit/hiking.htm"
+    distance: { value: 0.7, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Schonchin Butte trailhead (end of the spur road off the main park road)", point: null }
+    end: "Schonchin Butte fire lookout"
+    trails: ["Schonchin Butte Trail"]
+    via: []
+    gain: { value: 500, unit: ft }
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/labe/planyourvisit/hiking.htm: Due to resource concerns, pets and bicycles are not permitted on any park trails, in non-developed areas, or in caves. (park-wide rule)"
+    facts:
+      - "Steady 500 ft climb up a cinder cone"
+      - "Fire lookout on top, listed on the National Register of Historic Places"
+      - "Lookout staff welcome visitors in summer"
+      - "Stay on the switchbacks to stop erosion"
+    quote: "This trail steadily climbs 500 feet in elevation to the top of a cinder cone where a fire lookout tower affords breathtaking views of the monument and surrounding basin."
+    notes: "Vague: the hiking page names no trailhead; the park map (https://www.nps.gov/labe/planyourvisit/images/Park-Map-Large.jpg) shows it at the end of a short spur road west of the butte, labeled 0.7 mi"
+  - name: "Symbol Bridge Trail"
+    park: labe
+    url: "https://www.nps.gov/labe/planyourvisit/hiking.htm"
+    distance: { value: 0.8, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "first parking area on the left side of Skull Cave road", point: null }
+    end: "Symbol Bridge Cave"
+    trails: ["Symbol Bridge Trail"]
+    via: ["Big Painted Cave"]
+    dogs: "no"
+    facts:
+      - "Passes lava tube collapses and other volcanic features"
+      - "Vivid pictographs at the bridge and cave entrance"
+      - "Side trip into Big Painted Cave for faint pictographs"
+    quote: "Winding past interesting lava tube collapses and volcanic features, this trail leads to many vivid pictographs at the bridge and entrance to Symbol Bridge Cave."
+    notes: "Big Painted Cave is a side trip, not required"
+  - name: "Bunchgrass Trail"
+    park: labe
+    url: "https://www.nps.gov/labe/planyourvisit/hiking.htm"
+    distance: { value: 1.0, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Indian Well Campground, near site B-7", point: null }
+    end: "Bunchgrass overlook"
+    trails: ["Bunchgrass Trail"]
+    via: []
+    dogs: "no"
+    facts:
+      - "Winds through open brushland and juniper thickets"
+      - "Links the campground with the Bunchgrass overlook"
+      - "Junction with the Missing Link Trail along the way"
+    quote: "This trail meanders through open brushlands and juniper thickets as it connects the campground to the Bunchgrass overlook."
+    notes: "Starts near site B-7 in the campground"
+  # Lava Beds, second pass: continues hiking.htm's list (rest of the short trails, then the long trails). Trailhead positions checked on the park map image.
+  - name: "Thomas-Wright Battlefield Trail"
+    park: labe
+    url: "https://www.nps.gov/labe/planyourvisit/hiking.htm"
+    distance: { value: 1.1, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Thomas-Wright Battlefield trailhead pullout on the main park road", point: null }
+    end: "Thomas-Wright Battlefield"
+    trails: ["Thomas-Wright Battlefield Trail"]
+    via: ["Black Crater Trail junction"]
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/labe/planyourvisit/hiking.htm: Due to resource concerns, pets and bicycles are not permitted on any park trails, in non-developed areas, or in caves. (park-wide rule)"
+    facts:
+      - "Site of one of the last battles of the Modoc War"
+      - "Good examples of volcanic features along the way"
+      - "Strong wildflower displays in late spring and early summer"
+    quote: "Highlights of this trail include rich history of one of the final battles during the Modoc War, as well as fantastic examples of volcanism."
+    notes: "Page says the trailhead is a pullout along the main road; the park map shows it west of Black Crater with the 0.3 mi Black Crater spur near the start"
+  - name: "Big Nasty Trail"
+    park: labe
+    url: "https://www.nps.gov/labe/planyourvisit/hiking.htm"
+    distance: { value: 2.0, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Mammoth Crater/Hidden Valley pullout", point: null }
+    trails: ["Big Nasty Trail"]
+    via: ["Mammoth Crater rim", "Big Nasty", "ponderosa pine forest"]
+    dogs: "no"
+    facts:
+      - "Loop named for a brushy formation of rough lava"
+      - "Follows the rim of Mammoth Crater, then heads west into ponderosa pines"
+      - "Wide views of Lava Beds and the Modoc National Forest; good at sunset"
+    quote: "The Big Nasty Trail is a fantastic loop trail that is named after a brush-covered formation of rough lava rock."
+    notes: "Starts just before the upper overlook at the pullout and follows the crater rim first, then west"
+  - name: "Whitney Butte Trail"
+    park: labe
+    url: "https://www.nps.gov/labe/planyourvisit/hiking.htm"
+    distance: { value: 3.3, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Merrill Cave parking area", point: null }
+    end: "western boundary of the monument"
+    trails: ["Whitney Butte Trail"]
+    via: ["Whitney Butte"]
+    dogs: "no"
+    facts:
+      - "Crosses the wilderness east to west, curving around Whitney Butte"
+      - "Views of Mount Shasta and the Callahan Lava Flow"
+      - "No water anywhere; horses allowed on this trail"
+    quote: "From the Merrill Cave parking area to the western boundary of the monument, this trail crosses the wilderness in an east-west direction, curving around Whitney Butte."
+    notes: "Turnaround is where the trail meets the monument's western boundary, west of Whitney Butte on the park map"
+  # Calaveras Big Trees SP: agency order is the Trails & More page (page_id=1147), "Trails Among the Giants" first. Dogs only in campgrounds and on fire roads.
+  - name: "North Grove Trail"
+    park: calaveras-big-trees
+    url: "https://www.parks.ca.gov/?page_id=1147"
+    distance: { value: 1.7, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "North Grove parking lot", point: null }
+    trails: ["North Grove Trail"]
+    via: ["Big Stump", "Empire State Tree", "Father of the Forest"]
+    time: "at least one hour"
+    difficulty: "gentle"
+    dogs: "no"
+    facts:
+      - "Level loop through a giant sequoia grove, wheelchair accessible in good weather"
+      - "Numbered posts match a self-guided leaflet from boxes at the start"
+      - "Passes the Big Stump, the walk-through Father of the Forest and the Empire State Tree"
+    quote: null
+    notes: "Trailhead name from the park brochure, which mentions the North Grove parking lot; the trails page only says the beginning of the trail. Optional Grove Overlook Trail parallels the loop on the ridge for about half a mile"
+  - name: "South Grove Trail"
+    park: calaveras-big-trees
+    url: "https://www.parks.ca.gov/?page_id=1147"
+    distance: { value: 5.5, unit: mi, basis: loop }
+    shape: lollipop
+    trailhead: { name: "South Grove Trail parking lot", point: null }
+    end: "Agassiz Tree"
+    trails: ["South Grove Trail"]
+    via: ["Beaver Creek", "Palace Hotel", "Agassiz Tree"]
+    gain: { value: 260, unit: ft }
+    time: "3-4 hours"
+    difficulty: "moderate"
+    dogs: "no"
+    dogs_source: "https://www.parks.ca.gov/?page_id=551: Are dogs allowed? Yes: Dogs allowed only in campgrounds and on fire roads. (park-wide rule; this hike is a trail, not a fire road)"
+    facts:
+      - "Steady one-mile climb from the parking lot to the loop"
+      - "Spur to the park's biggest trees, ending at the Agassiz Tree, the largest"
+      - "No drinking water; road access closed about December to April"
+    quote: null
+    notes: "Lollipop: climb to the loop, go left to the out-and-back spur to the Agassiz Tree, return and finish the loop for 5.5 mi (skipping the loop is 5 mi). Gain of 260 ft is for the first mile. Walter W. Smith Parkway closed to cars since 18 November 2026 until May; the park brochure calls it a five-mile trail"
+  - name: "Bradley Grove Trail"
+    park: calaveras-big-trees
+    url: "https://www.parks.ca.gov/?page_id=1147"
+    distance: { value: 2.5, unit: mi, basis: round trip }
+    shape: lollipop
+    trailhead: { name: "South Grove Trail parking lot", point: null }
+    trails: ["South Grove Trail", "Bradley Grove Trail"]
+    via: ["Beaver Creek bridge", "Bradley Grove"]
+    time: "2-3 hours"
+    difficulty: "moderate"
+    dogs: "no"
+    facts:
+      - "Loop to a grove of young sequoias planted in the 1950s by the Bradleys"
+      - "Planted as a hedge against wildfire in the South Grove"
+      - "Good late-spring wildflowers; bring water"
+    quote: null
+    notes: "Start on the South Grove Trail; just past the bridge over Beaver Creek (about 600 yards) turn left at the sign and box of trail guides. Road access closed about December to April"
+  - name: "Lava Bluffs Trail"
+    park: calaveras-big-trees
+    url: "https://www.parks.ca.gov/?page_id=1147"
+    distance: { value: 2.5, unit: mi, basis: loop }
+    shape: lollipop
+    trailhead: { name: "Lava Bluffs parking area", point: null }
+    trails: ["Lava Bluffs Trail"]
+    via: ["volcanic formation (lava bluffs)", "historic water ditch"]
+    time: "2-3 hours"
+    dogs: "no"
+    dogs_source: "https://www.parks.ca.gov/?page_id=551: Are dogs allowed? Yes: Dogs allowed only in campgrounds and on fire roads. (park-wide rule; this hike is a trail, not a fire road)"
+    facts:
+      - "Crosses a volcanic formation and follows a historic water ditch"
+      - "Park's best spring wildflowers and good birding"
+      - "Steep sections with poor footing; hot south-facing slope in summer"
+      - "Only trail in the park with poison oak"
+    quote: null
+    notes: "Parking area is about 5 mi from the park entrance on the main park road. Vague: the page gives no direction and names no places along the loop"
+  # Grover Hot Springs SP: agency order is the hikes paragraph on the park page (page_id=508); distances from the park's 2025 info sheet linked there, whose map labels the Extra Vehicle Parking and the Burnside Lake Trail.
+  - name: "Waterfalls"
+    park: grover-hot-springs
+    url: "https://www.parks.ca.gov/pages/508/files/GroverHotSpringsSP_Infosheet_8.5x11_090225_FINAL.pdf"
+    distance: { value: 1.3, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Extra Vehicle Parking Area", point: null }
+    end: "waterfall"
+    trails: ["Burnside Lake Trail"]
+    via: ["Hot Springs Valley"]
+    gain: { value: 156, unit: ft }
+    difficulty: "moderate"
+    facts:
+      - "Follows the Burnside Lake Trail up Hot Springs Valley"
+      - "Side trip to a waterfall on Forest Service land"
+      - "Valley sits near 5,900 ft among peaks just over 10,000 ft"
+    quote: null
+    notes: "Name is the info sheet's mileage label. Take the side trail to the falls off the Burnside Lake Trail, west of the park boundary. The park's 2015 brochure puts the falls at 1.5 mi; the 2025 info sheet figure is used. 'Moderate' is from the park page. Vague: no agency page names the waterfall or shows where the side trail leaves the Burnside Lake Trail"
+  - name: "Burnside Lake"
+    park: grover-hot-springs
+    url: "https://www.parks.ca.gov/pages/508/files/GroverHotSpringsSP_Infosheet_8.5x11_090225_FINAL.pdf"
+    distance: { value: 4, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Extra Vehicle Parking Area", point: null }
+    end: "Burnside Lake"
+    trails: ["Burnside Lake Trail"]
+    via: ["Hot Springs Valley"]
+    gain: { value: 2300, unit: ft }
+    difficulty: "strenuous"
+    facts:
+      - "Long uphill hike from the valley floor to Burnside Lake"
+      - "Climbs about 2,300 ft, mostly on Forest Service land"
+      - "Same trail as the waterfall side trip for the first stretch"
+    quote: null
+    notes: "Info sheet: 4 mi one way, 2,300 ft ascent. The 2015 brochure puts Burnside Lake at 5.5 mi. 'Strenuous' is from the park page's description of the longer uphill hikes"
+skipped:
+  - name: "Half Dome Trail"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/halfdome.htm"
+    reason: "only a range of distances (14 to 16 mi round trip); permit also required"
+  - name: "Glacier Point Overlook"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/glacierhikes.htm"
+    reason: "distance printed only in yards and meters (300 yds one way), not miles or km"
+  - name: "Big Trees Loop Trail"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/wawonahikes.htm"
+    reason: "0.3 mi round trip, under the 0.5 km floor"
+  - name: "Smith Peak"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/hetchhetchy.htm"
+    reason: "two routes (13 and 16 mi round trip) and the shorter one's trailhead is not named"
+  - name: "Laurel/Vernon/Rancheria Loop"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/hetchhetchy.htm"
+    reason: "multi-day route (29 mi); its 8 mi day-hike option names no turnaround"
+  - name: "White Wolf to Lukens Lake"
+    park: yose
+    url: "https://www.nps.gov/yose/planyourvisit/whitewolf.htm"
+    reason: "doubled park target of 32 reached before this entry; Tuolumne Meadows page not reached"
+  - name: "North Fork Trail"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/foothillhikessum.htm"
+    reason: "no distance; page says access is difficult and to ask a visitor center"
+  - name: "Moro Rock"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/gfdayhikesum.htm"
+    reason: "no trail distance; page gives only the stairway's 300 ft climb"
+  - name: "Crescent Meadow Loop (and the other 'Other popular Giant Forest trails')"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/gfdayhikesum.htm"
+    reason: "listed by name only, no distances"
+  - name: "General Grant Tree Trail"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/ggdayhikesum.htm"
+    reason: "basis not stated (1/3 mi paved trail, not said to be a loop or one way)"
+  - name: "Redwood Canyon"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/ggdayhikesum.htm"
+    reason: "no hike distance; only the 2 mi access road"
+  - name: "Zumwalt Meadow"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/cgdayhikesum.htm"
+    reason: "basis not stated for the 0.8 mi; no longer a loop after 2019 flooding and the route continues another 0.8 mi toward Road's End"
+  - name: "Roaring River Falls, Knapp's Cabin, Don Cecil Trail, Hotel Creek Trail"
+    park: seki
+    url: "https://www.nps.gov/seki/planyourvisit/cgdayhikesum.htm"
+    reason: "no distance given"
+  - name: "Devastated Area Interpretive Trail"
+    park: lavo
+    url: "https://www.nps.gov/thingstodo/walkdevastatedtrail.htm"
+    reason: "0.2 mi loop, under the 0.5 km floor"
+  - name: "Brokeoff Mountain"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    reason: "no trailhead named on any agency page found (table row only, 7.4 mi round trip)"
+  - name: "Mill Creek Falls"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    reason: "no trailhead named; the trail's own page (thingstodo/hikemillcreekfalls.htm) is a 'Page In-Progress' stub (table: 3.7 mi round trip)"
+  - name: "Ridge Lakes"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    reason: "no trailhead named on any agency page found (table: 2.2 mi round trip)"
+  - name: "Terrace, Shadow, and Cliff Lakes"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    reason: "no trailhead named and no single end point (table: 3.4 mi round trip)"
+  - name: "Cold Boiling and Crumbaugh Lakes"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    reason: "no single distance (table: 1.4+ mi); the Hydrothermal Areas page gives the Kings Creek Picnic Area start but no figure"
+  - name: "Sifford Lakes"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    reason: "no trailhead named on any agency page found (table: 6.4 mi round trip)"
+  - name: "Nobles Emigrant Trail"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    reason: "no end point named for the 5.6 mi round trip"
+  - name: "Crags Lake"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    reason: "no page ties it to a trailhead; the Manzanita Lake Area page names a Chaos Crags Trailhead but not as the Crags Lake start (table: 4.0 mi round trip)"
+  - name: "Echo Lake"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    reason: "no trailhead named on any agency page found (table: 4.0 mi round trip)"
+  - name: "Summit Lake to Cluster/Twin Lakes Loop"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    reason: "distance listed as Variable"
+  - name: "Prospect Peak"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    reason: "no trailhead named on any agency page found (table: 6.6 mi round trip)"
+  - name: "Horseshoe Lake, Inspiration Point, Mount Harkness, Crystal Lake"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    reason: "distances listed as Variable; Juniper Lake trailheads closed to vehicles for fire repair"
+  - name: "Dream Lake Basin"
+    park: lavo
+    url: "https://www.nps.gov/lavo/planyourvisit/trail-conditions.htm"
+    reason: "no trailhead named; not among the trails the Warner Valley Day Use Area page lists (table: 1.5 mi round trip)"
+  - name: "Juniper Canyon Loop"
+    park: pinn
+    url: "https://www.nps.gov/pinn/planyourvisit/trails.htm"
+    reason: "doubled park target of 12 reached before this entry (4.3 mi round trip)"
+  - name: "Rainbow Falls, then to Shuttle Bus Stop at Rainbow Falls Trailhead"
+    park: depo
+    url: "https://www.nps.gov/depo/planyourvisit/upload/DEPOmap1.pdf"
+    reason: "doubled park target of 4 reached (3.8 mi one way, Ranger Station to the stop 9 shuttle)"
+  - name: "Ansel Adams Wilderness destinations"
+    park: depo
+    url: "https://www.nps.gov/depo/planyourvisit/outdooractivities.htm"
+    reason: "no distances; page says to ask a ranger"
+  - name: "Boulder Creek (via Mill Creek Road)"
+    park: whis
+    url: "https://www.nps.gov/whis/planyourvisit/hiking.htm"
+    reason: "doubled park target of 8 reached before the Moderate Hikes table"
+  - name: "Captain Jacks Stronghold Trail"
+    park: labe
+    url: "https://www.nps.gov/labe/planyourvisit/hiking.htm"
+    reason: "two trails (0.5 mi inner, 1.5 mi outer) and neither basis is stated"
+  - name: "Missing Link Trail"
+    park: labe
+    url: "https://www.nps.gov/labe/planyourvisit/hiking.htm"
+    reason: "connector segment that starts partway along the Bunchgrass Trail, not a hike to a destination"
+  - name: "Black Crater Trail"
+    park: labe
+    url: "https://www.nps.gov/labe/planyourvisit/hiking.htm"
+    reason: "0.3 mi spur that starts partway along the Thomas-Wright Battlefield Trail; no total from a trailhead"
+  - name: "Petroglyph Point Trail"
+    park: labe
+    url: "https://www.nps.gov/labe/planyourvisit/hiking.htm"
+    reason: "no distance, only 'very short'"
+  - name: "Three Sisters Trail"
+    park: labe
+    url: "https://www.nps.gov/labe/planyourvisit/hiking.htm"
+    reason: "doubled park target of 8 reached before this entry (8.7 mi one way, or a 10 mi loop with the Missing Link and Bunchgrass trails)"
+  - name: "River Canyon Trail"
+    park: calaveras-big-trees
+    url: "https://www.parks.ca.gov/?page_id=1147"
+    reason: "figures disagree (8 mi round trip, but the Scenic Overlook route is described as 3 mi each way) and three starting points"
+  - name: "Grove Overlook Trail"
+    park: calaveras-big-trees
+    url: "https://www.parks.ca.gov/?page_id=1147"
+    reason: "only 'about 1/2 mile' alongside the North Grove Trail, no total"
+  - name: "Three Senses Trail"
+    park: calaveras-big-trees
+    url: "https://www.parks.ca.gov/?page_id=1147"
+    reason: "a few hundred yards, under the 0.5 km floor and not in miles"
+  - name: "Meadow boardwalk"
+    park: grover-hot-springs
+    url: "https://www.parks.ca.gov/?page_id=508"
+    reason: "no distance stated for the stroll around the meadow"
+  - name: "Charity Valley"
+    park: grover-hot-springs
+    url: "https://www.parks.ca.gov/pages/508/files/GroverHotSpringsSP_Infosheet_8.5x11_090225_FINAL.pdf"
+    reason: "doubled park target of 2 reached (5.9 mi one way)"

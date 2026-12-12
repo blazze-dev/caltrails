@@ -1,0 +1,24 @@
+name: Hike data problem
+description: A hike has a wrong distance, a wrong trailhead, a missing route or a bad closure note.
+labels: ["data"]
+body:
+  - type: input
+    id: hike
+    attributes:
+      label: Hike name and park
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: Say what the app shows and what is correct.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to the managing agency's own page. Please do not link hiking sites or review sites.
+    validations:
+      required: true

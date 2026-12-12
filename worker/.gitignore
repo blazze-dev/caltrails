@@ -1,0 +1,5 @@
+# Local secrets and wrangler's local state (R2 simulation) never enter git.
+.dev.vars*
+.env*
+.wrangler/
+node_modules/

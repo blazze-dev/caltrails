@@ -1,0 +1,499 @@
+group: C
+points:
+  # mount-tamalpais
+  - park: mount-tamalpais
+    name: "Steep Ravine Trail and Dipsea Trail to Stinson Beach"
+    trailhead: { osm: n4734491651, source: "page: starts and ends at Pantoll (Pantoll Station); OSM Pantoll Trailhead post beside the ranger station" }
+    via:
+      - { osm: "j:-122.621024,37.891595", name: "Steep Ravine Trail and Dipsea Trail junction", source: "page: down the Steep Ravine Trail, then the Dipsea Trail; junction printed by the lookup at the Steep Ravine Trail's lower end" }
+      - { osm: r5255971, name: "Stinson Beach", source: "page: Dipsea Trail another 1.5 miles to Stinson Beach; OSM beach" }
+  - park: mount-tamalpais
+    name: "Verna Dunshee Trail"
+    trailhead: { source: "unresolved, page says only that the trailhead is at the East Peak summit by the picnic tables; no OSM feature carries that name" }
+    via:
+      - { source: "unresolved, page names no places on the loop" }
+  - park: mount-tamalpais
+    name: "Lower Old Mine Trail"
+    trailhead: { osm: w30086854, source: "accessibility page: starts at the Pantoll Parking Lot; OSM Pantoll Trailhead Parking" }
+    end: { osm: "j:-122.601378,37.897356", source: "page: ends at the Coast View Trail at the Veteran Bench; OSM junction of the Old Mine and Coast View trails (the bench is not in OSM)" }
+  - park: mount-tamalpais
+    name: "Plank Trail"
+    trailhead: { osm: "j:-122.579465,37.927501", source: "page: the Plank Trail climbs from the summit area to Gardner Lookout; OSM Plank Walk Trail leaves the Verna Dunshee Trail here and becomes the Plank Trail" }
+    end: { osm: w112075694, source: "page: Gardner Lookout on the summit's crown; OSM Gardner Lookout tower" }
+  - park: mount-tamalpais
+    name: "Bootjack parking lot to the Mountain Theater"
+    trailhead: { osm: w118390988, source: "page: Bootjack parking lot; OSM Bootjack day use area parking" }
+    end: { source: "unresolved, the Mountain Theater (Cushing Memorial Amphitheater) is not in OSM under either name" }
+  - park: mount-tamalpais
+    name: "Rock Spring parking lot to the Mountain Theater"
+    trailhead: { osm: w172371746, source: "page: Rock Spring parking lot; OSM Rock Spring Trailhead Parking Lot" }
+    end: { source: "unresolved, the Mountain Theater (Cushing Memorial Amphitheater) is not in OSM under either name" }
+  # angel-island
+  - park: angel-island
+    name: "Perimeter Road"
+    trailhead: { osm: w104694632, source: "accessibility page: from the Angel Island Ferry Terminal walk up past the Ayala Cove Visitor Center to the Perimeter Road; the terminal is not in OSM, so the visitor center (a 5-minute walk from the dock, page)" }
+    via:
+      - { osm: w449024651, name: "U.S. Immigration Station", source: "page: historic sites on the road; OSM Angel Island Immigration Station" }
+      - { osm: w747451100, name: "Fort McDowell (East Garrison)", source: "page: a mile past the Immigration Station; OSM Fort McDowell (East Garrison)" }
+      - { osm: w273736768, name: "Camp Reynolds (West Garrison)", source: "page: a mile west of the landing; OSM Camp Reynolds (West Garrison)" }
+  - park: angel-island
+    name: "North Ridge and Sunset Loop"
+    trailhead: { osm: w104694632, source: "page: itineraries count from the dock at Ayala Cove; the terminal is not in OSM, so the Ayala Cove visitor center by it" }
+    via:
+      - { osm: "j:-122.432683,37.864876", name: "Sunset Trail leaves the Perimeter Road", source: "page: hike up the Sunset Trail; junction printed by the lookup" }
+      - { osm: n358803038, name: "Mount Livermore", source: "page: summit of Mount Livermore; OSM Mount Caroline Livermore peak" }
+      - { osm: w16315554, name: "North Ridge Trail", source: "page: return down the Northridge Trail to the dock; OSM North Ridge Trail way below the summit" }
+  - park: angel-island
+    name: "Point Ione"
+    trailhead: { osm: w104694632, source: "page: 15-minute walk from the dock; the terminal is not in OSM, so the Ayala Cove visitor center by it" }
+    end: { source: "unresolved, Point Ione is not in OSM" }
+  - park: angel-island
+    name: "Ledyard Overlook"
+    trailhead: { osm: w104694632, source: "page: 25-minute walk from the dock; the terminal is not in OSM, so the Ayala Cove visitor center by it" }
+    end: { osm: w1013563382, source: "page: Ledyard Overlook; OSM's only Ledyard feature is Battery Ledyard, taken as the overlook site" }
+  # china-camp
+  - park: china-camp
+    name: "Turtle Back Nature Trail"
+    trailhead: { source: "unresolved, the page names only the Turtle Back Nature Trail trailhead with parking across the road; OSM gives neither a name" }
+    via:
+      - { osm: w232461620, name: "Turtle Back Trail loop", source: "page: Turtle Back Nature Trail loop; OSM Turtle Back Trail closed loop way" }
+      - { source: "unresolved, page names no places on the loop to set its direction" }
+  - park: china-camp
+    name: "Shoreline Trail"
+    trailhead: { osm: w629335733, source: "accessibility page: from the Back Ranch Meadows Walk-in Campground; OSM Back Ranch Meadows Campground" }
+    end: { source: "unresolved, page ends at San Pedro Road just north of the Shoreline Trail and Miwok Fire Trail junction; the Miwok Fire Trail is not in OSM" }
+  # samuel-p-taylor
+  - park: samuel-p-taylor
+    name: "South Creek Trail"
+    trailhead: { source: "unresolved, the Camp Taylor entrance is not in OSM" }
+    end: { source: "unresolved, Samuel P. Taylor's paper mill site is not in OSM" }
+  - park: samuel-p-taylor
+    name: "Pioneer Trail"
+    trailhead: { source: "unresolved, the Camp Taylor entrance is not in OSM" }
+    via:
+      - { osm: "j:-122.732273,38.017697", name: "Pioneer Tree Trail at the Cross Marin Trail (west end)", source: "page: the loop climbs the Pioneer Trail to the Pioneer Tree and returns on the Cross Marin Trail; one end of OSM's Pioneer Tree Trail" }
+      - { osm: "j:-122.724707,38.018364", name: "Pioneer Tree Trail at the Cross Marin Trail (east end)", source: "the other end of OSM's Pioneer Tree Trail; the page does not say which end the loop starts from" }
+  # tomales-bay
+  - park: tomales-bay
+    name: "Millerton Point Trail"
+    trailhead: { osm: n5659807554, source: "page: Millerton Point Trailhead at 15475 Highway 1; OSM has no trailhead or trail there, only the Millerton Point locality" }
+    via:
+      - { source: "unresolved, page names no places on the loop and OSM has no Millerton Point Trail" }
+  # mount-diablo
+  - park: mount-diablo
+    name: "Mary Bowerman Trail"
+    trailhead: { osm: "j:-121.917092,37.880821", source: "accessibility page: trailhead with accessible parking in the summit area; OSM Mary Bowerman Trail Loop meets Summit Road here" }
+    end: { osm: n1296946790, source: "page: the accessible section ends at the Ransome Point overlook; OSM's one overlook on the trail, Mary Bowerman Trail Overlook" }
+  # big-basin
+  - park: big-basin
+    name: "Redwood Loop Trail"
+    trailhead: { osm: w336020799, source: "page: parking lot at the former headquarters area; OSM Day Use Parking beside the Redwood Loop trees" }
+    via:
+      - { osm: n1996636136, name: "Mother of the Forest", source: "page names the tree on the loop; OSM Mother-of-the-Forest" }
+      - { osm: n1996636131, name: "Father of the Forest", source: "page names the tree on the loop; OSM Father-of-the-Forest; the page does not give their order" }
+  - park: big-basin
+    name: "Opal Creek Loop"
+    trailhead: { osm: w336020799, source: "page: parking lot at the former headquarters area; OSM Day Use Parking" }
+    via:
+      - { source: "unresolved, OSM has no junction of the Skyline to the Sea Connector Trail with Gazos Creek Road, nor of Gazos Creek Road with North Escape Road, near the lot" }
+  - park: big-basin
+    name: "Dool Trail Loop"
+    trailhead: { osm: w336020799, source: "page: parking lot at the former headquarters area; OSM Day Use Parking" }
+    via:
+      - { osm: "j:-122.222946,37.175306", name: "Skyline to the Sea Trail and Dool Trail junction", source: "page: Skyline to the Sea Connector Trail to Dool Trail; junction printed by the lookup" }
+      - { osm: "j:-122.228642,37.179631", name: "Dool Trail and Gazos Creek Road junction", source: "page: Dool Trail to Gazos Creek Road; junction printed by the lookup" }
+      - { source: "unresolved, OSM has no junction of Gazos Creek Road with North Escape Road near the lot" }
+  - park: big-basin
+    name: "Ocean View Summit Loop"
+    trailhead: { osm: w336020799, source: "page: parking lot at the former headquarters area; OSM Day Use Parking" }
+    via:
+      - { osm: "j:-122.231759,37.182163", name: "Dool Trail and Middle Ridge Road junction", source: "page: Dool Trail to Middle Ridge Road; junction printed by the lookup" }
+      - { osm: n358771965, name: "Ocean View overlook", source: "page: up Middle Ridge Road to Ocean View overlook; OSM Ocean View Summit by Middle Ridge Road" }
+      - { osm: "j:-122.229194,37.176563", name: "Middle Ridge Road and Gazos Creek Road junction", source: "page: down Middle Ridge Road to Gazos Creek Road; junction printed by the lookup" }
+  - park: big-basin
+    name: "Gazos Creek Road Loop"
+    trailhead: { osm: w336020799, source: "page: parking lot at the former headquarters area; OSM Day Use Parking" }
+    via:
+      - { osm: "j:-122.271342,37.194329", name: "Sandy Point (Gazos Creek Road and Johansen Road)", source: "infosheet: Gazos Creek Fire Road to Sandy Point to Johansen Fire Road; OSM junction beside Sandy Point Lookout" }
+      - { osm: "j:-122.236321,37.206508", name: "Johansen Road and Middle Ridge Road junction", source: "page: Johansen Road to Middle Ridge Road; junction printed by the lookup" }
+      - { osm: "j:-122.231759,37.182163", name: "Middle Ridge Road and Dool Trail junction", source: "page: Middle Ridge Road to Dool Trail; junction printed by the lookup" }
+  - park: big-basin
+    name: "Dool-Middle Ridge-Meteor Trail Loop"
+    trailhead: { osm: w336020799, source: "infosheet: main day-use area; OSM Day Use Parking" }
+    via:
+      - { osm: "j:-122.231759,37.182163", name: "Dool Trail and Middle Ridge Road junction", source: "infosheet names the Dool, Middle Ridge and Meteor trails in that order; junction printed by the lookup" }
+      - { osm: "j:-122.232225,37.197147", name: "Middle Ridge Road and Meteor Trail junction", source: "infosheet trail order; junction printed by the lookup" }
+  # castle-rock
+  - park: castle-rock
+    name: "Castle Rock Loop"
+    trailhead: { osm: "j:-122.095946,37.230520", source: "page: main parking lot; OSM names no main lot, so the Saratoga Gap Trail's east end at the Castle Rock Trail, where the park's hikes leave the lot" }
+    via:
+      - { osm: n1854689112, name: "Castle Rock", source: "page: climbs to the park's namesake rock; OSM Castle Rock" }
+      - { source: "unresolved, page names no second place on the loop to set its direction" }
+  - park: castle-rock
+    name: "Castle Rock Falls"
+    trailhead: { osm: "j:-122.095946,37.230520", source: "page: main parking lot; the Saratoga Gap Trail's east end at the Castle Rock Trail (OSM names no main lot)" }
+    end: { osm: n773115181, source: "page: Castle Rock Falls; OSM waterfall" }
+  - park: castle-rock
+    name: "Saratoga Gap Trail to the Interconnector and Ridge trails"
+    trailhead: { osm: "j:-122.095946,37.230520", source: "page: main parking lot; the Saratoga Gap Trail's east end at the Castle Rock Trail (OSM names no main lot)" }
+    end: { osm: "j:-122.114422,37.228546", source: "page: out the Saratoga Gap Trail to the junction with the Interconnector and Ridge trails; OSM junction of the Interconnector and Saratoga Gap trails" }
+    via:
+      - { osm: n773115181, name: "Castle Rock Falls", source: "page: past the falls; OSM waterfall" }
+  - park: castle-rock
+    name: "Ridge/Trail Camp Loop"
+    trailhead: { osm: "j:-122.095946,37.230520", source: "page: main parking lot; the Saratoga Gap Trail's east end at the Castle Rock Trail (OSM names no main lot)" }
+    via:
+      - { osm: n773115181, name: "Castle Rock Falls", source: "page: out the Saratoga Gap Trail past the falls; OSM waterfall" }
+      - { osm: w39947763, name: "Castle Rock Trail Camp", source: "page: on to Castle Rock Trail Camp; OSM camp site" }
+      - { osm: w39947756, name: "Interpretive Shelter", source: "page: back on the Ridge Trail past the Interpretive Shelter; OSM Partridge Farm Interpretive Shelter" }
+  # henry-cowell
+  - park: henry-cowell
+    name: "Redwood Grove Loop Trail"
+    trailhead: { source: "unresolved, page starts at the visitor center; OSM has only a Nature Center, which could be the visitor center or the Mountain Parks Foundation Nature Store the page names separately" }
+    via:
+      - { osm: w41937292, name: "Redwood Grove Loop Trail", source: "page: Redwood Grove Loop Trail; OSM closed loop way of that name" }
+      - { osm: n1090190212, name: "Fremont Tree", source: "page: step inside the Fremont Tree on the loop; OSM The Fremont Tree" }
+  - park: henry-cowell
+    name: "Meadow-River Loop"
+    trailhead: { source: "unresolved, the main entrance and the entrance road's river crossing are not named in OSM" }
+    via:
+      - { osm: w41937283, name: "Meadow Trail", source: "page: start on the Meadow Trail, which ends at the Nature Store; OSM Meadow Trail way" }
+      - { osm: w41937290, name: "River Trail", source: "page: return on the River Trail; OSM River Trail way that meets the Meadow Trail" }
+  - park: henry-cowell
+    name: "Observation Deck from the campground"
+    trailhead: { osm: w1428865048, source: "page: trailhead at the campground at Powdermill Fire Road; OSM Henry Cowell Redwoods State Park Campground beside Powder Mill Fire Road" }
+    end: { osm: n411642604, source: "page: Observation Deck; OSM viewpoint of that name" }
+  - park: henry-cowell
+    name: "Observation Deck from the visitor center"
+    trailhead: { source: "unresolved, page starts at the visitor center; OSM has only a Nature Center, which could be the visitor center or the Nature Store" }
+    end: { osm: n411642604, source: "page: Observation Deck; OSM viewpoint of that name" }
+    via:
+      - { osm: "j:-122.053233,37.029968", name: "Pipeline Road and Eagle Creek Trail junction", source: "page: a mile up Pipeline Road, left onto Eagle Creek Trail; junction printed by the lookup" }
+      - { osm: "j:-122.045744,37.031751", name: "Eagle Creek Trail and Pine Trail junction", source: "page: right onto Pine Trail just before the campground; junction printed by the lookup" }
+  # butano
+  - park: butano
+    name: "Little Butano Creek"
+    trailhead: { osm: "j:-122.332175,37.209677", source: "page: trailhead on the main park road above Olmo Fire Road and below Ben Ries Campground; OSM Little Butano Creek Trail meets Butano State Park Road there, between the two" }
+    end: { osm: "j:-122.316647,37.213867", source: "page names no turnaround; the trail's far end in OSM, where it meets Little Butano Creek Road" }
+  # portola-redwoods
+  - park: portola-redwoods
+    name: "Sequoia Nature Trail"
+    trailhead: { osm: n368173921, source: "page: trailhead behind the visitor center; OSM Portola State Park Office and Visitors Center" }
+    via:
+      - { osm: "j:-122.220124,37.251072", name: "seasonal bridge over Pescadero Creek", source: "page: seasonal bridge across Pescadero Creek; OSM Seasonal Bridge on the Sequoia Nature Trail" }
+      - { osm: n5080465074, name: "Shell Tree", source: "page: Shell Tree across the creek; OSM Shell Tree" }
+  - park: portola-redwoods
+    name: "Tiptoe Falls"
+    trailhead: { osm: n368173921, source: "page: trailhead behind the visitor center; OSM Portola State Park Office and Visitors Center" }
+    via:
+      - { osm: "j:-122.220973,37.251623", name: "Sequoia Nature Trail and Iverson Trail junction", source: "page: follow the Sequoia Nature Trail to the Iverson Trail; junction printed by the lookup" }
+      - { osm: n4227636244, name: "Tiptoe Falls", source: "page: short spur to Tiptoe Falls; OSM Tip Toe Falls" }
+      - { osm: "j:-122.218206,37.250048", name: "Iverson Trail and Trail to Tiptoe Falls junction", source: "page: retrace to the junction of the Iverson Trail and the Trail to Tiptoe Falls; where OSM's Trail to Tiptoe Falls leaves the Iverson Trail" }
+      - { osm: "j:-122.215873,37.251515", name: "Trail to Tiptoe Falls at the park road", source: "page: Tiptoe trail down to the campfire center, then the paved road back; the trail's end at Portola State Park Road" }
+  # nisene-marks
+  - park: nisene-marks
+    name: "Buggy Trail"
+    trailhead: { osm: n850425107, source: "page: trailhead at George's Picnic Area; OSM George's Picnic Area" }
+    end: { osm: "j:-121.905811,36.994936", source: "page names no turnaround; the Buggy Trail's other end in OSM, back at Aptos Creek Road" }
+  - park: nisene-marks
+    name: "Aptos Rancho Trail to George's Picnic Area"
+    trailhead: { osm: n454565605, source: "page: parking lot at the entrance station, where the Emmett Reed picnic area is; OSM Emmet Reed Picnic Area" }
+    end: { osm: n850425107, source: "page: George's Picnic Area; OSM picnic site" }
+    via:
+      - { osm: "j:-121.906173,36.987076", name: "Split Stuff Trail and Aptos Rancho Trail junction", source: "page: Split Stuff Trail 0.2 mile to the Aptos Rancho Trail; junction printed by the lookup" }
+  - park: nisene-marks
+    name: "Loma Prieta Grade Trail"
+    trailhead: { osm: n454565613, source: "page: Porter picnic area; OSM Porter Family Picnic Area" }
+    end: { osm: n358849145, source: "page: Hoffman's historic site; OSM Hoffman Historic Site" }
+  - park: nisene-marks
+    name: "Maple Falls"
+    trailhead: { osm: n454565613, source: "page: Porter Picnic Area; OSM Porter Family Picnic Area" }
+    end: { osm: n500814139, source: "page and brochure: Maple Falls at the end of the Bridge Creek Trail; OSM waterfall" }
+  # wilder-ranch
+  - park: wilder-ranch
+    name: "Old Cove Landing Trail to Ohlone Bluff Trail"
+    trailhead: { osm: w147328294, source: "page: parking lot (infosheet: main parking area) by the cultural preserve; OSM Wilder Highway 1 Parking" }
+    via:
+      - { osm: "j:-122.089664,36.959820", name: "Old Cove Landing Trail and Ohlone Bluff Trail junction", source: "page: down the Old Cove Landing Trail past Old Cove Landing, then the Ohlone Bluff Trail; junction printed by the lookup" }
+      - { osm: w37022887, name: "Sand Plant Beach", source: "page: a quarter mile past the Fern Grotto spur to Sand Plant Beach, then back over the railroad track; OSM Sand Plant Beach" }
+  - park: wilder-ranch
+    name: "Wilder Ridge Loop"
+    trailhead: { osm: r3821761, source: "page: from the cultural preserve; OSM Wilder Dairy Cultural Preserve" }
+    via:
+      - { osm: n848881874, name: "Monterey Bay overlook", source: "page: overlook about two miles in, hiking counterclockwise; OSM Overlook viewpoint, the only one by the loop" }
+      - { osm: "j:-122.097796,36.973586", name: "west side of the Wilder Ridge Loop", source: "page: counterclockwise; the west branch's lower junction, so the loop returns down the west side" }
+  # ano-nuevo
+  - park: ano-nuevo
+    name: "Año Nuevo Point Trail"
+    trailhead: { osm: w34578909, source: "page: the trail begins near the Marine Education Center by the main parking lot; the center is not in OSM; OSM's lot at the trail's start" }
+    end: { source: "unresolved, the staging area at the natural preserve boundary is not in OSM" }
+    via:
+      - { osm: "j:-122.310199,37.118788", name: "New Years Creek Trail junction", source: "page: beyond the junction with the New Years Creek Trail; junction printed by the lookup" }
+  # point-lobos
+  - park: point-lobos
+    name: "Carmelo Meadow Trail"
+    trailhead: { osm: n289682285, source: "accessibility page: begins at the entry station; OSM's unnamed trailhead node where the Carmelo Meadow and Lace Lichen trails start" }
+    end: { osm: "j:-121.937678,36.518835", source: "page: ends at Whalers Cove, where it links to the Granite Point Trail; OSM junction of the two trails" }
+  - park: point-lobos
+    name: "Lace Lichen Trail"
+    trailhead: { osm: n289682285, source: "accessibility page: begins at the entry station; OSM's unnamed trailhead node at the Lace Lichen Trail's east end" }
+    end: { osm: "j:-121.949649,36.519236", source: "page: ends at the Cypress Grove parking area, where the Cypress Grove Trail trailhead is (accessibility page); OSM junction where the Cypress Grove Trail starts" }
+  - park: point-lobos
+    name: "Sand Hill Trail"
+    trailhead: { osm: w246639304, source: "page: Sea Lion Point lot; OSM parking named Sea Lion Point" }
+    via:
+      - { osm: n6404076890, name: "Sea Lion Point", source: "page: the trail is also called the Sea Lion Point Trail; OSM Sea Lion Point viewpoint on the loop" }
+      - { osm: n358807239, name: "Sand Hill", source: "page: Sand Hill Trail; OSM Sand Hill by the trail" }
+  - park: point-lobos
+    name: "Bird Island Trail"
+    trailhead: { osm: w968315650, source: "page: the reserve's southernmost parking lot; OSM parking named Bird Island" }
+    via:
+      - { osm: n12036919094, name: "Bird Island", source: "page: views of Bird Island; OSM Bird Island viewpoint" }
+      - { osm: n369162189, name: "China Cove", source: "page: views of China Cove; OSM China Cove" }
+  # garrapata
+  - park: garrapata
+    name: "Soberanes Canyon Trail"
+    trailhead: { osm: "j:-121.922022,36.454967", source: "page: main gated trailhead on the east side of Highway 1; the Soberanes Canyon Trail's highway end, where OSM's Rocky Ridge Trail leaves it" }
+    end: { osm: "j:-121.904608,36.460051", source: "page: walk the trail to the back of the canyon; the trail's inland end in OSM, where it meets the Rocky Ridge and North Fork Loop trails" }
+  - park: garrapata
+    name: "Soberanes Point Trail"
+    trailhead: { source: "unresolved, brochure says only that trails start from numbered turnouts on Highway 1, not which one" }
+    via:
+      - { osm: n9807038246, name: "Soberanes Point", source: "brochure: the trail loops around Soberanes Point; OSM cape" }
+      - { osm: n358849773, name: "Whale Peak", source: "brochure: spur trail to Whale Peak; OSM peak" }
+  # andrew-molera
+  - park: andrew-molera
+    name: "Creamery Meadow Trail"
+    trailhead: { osm: w45676459, source: "Day Use page: the footbridge near the day use parking lot crosses to the Creamery Meadow Trail; OSM's lot by the trail's east end" }
+    end: { osm: "j:-121.857326,36.281299", source: "page: the trail leads to the ocean beach at the Big Sur River mouth; OSM Creamery Meadows Trail's beach end, where the Bluffs Trail starts" }
+    via:
+      - { source: "unresolved, the Big Sur River is crossed by the seasonal footbridge at the start, not a place along the way; no via pinned" }
+  - park: andrew-molera
+    name: "East Molera Trail"
+    trailhead: { source: "unresolved, the underpass near the large white barn is not in OSM" }
+    end: { source: "unresolved, the redwood and oak grove on the ridge is not named" }
+  - park: andrew-molera
+    name: "Headlands Trail"
+    trailhead: { source: "unresolved, Surfer's Pullout is not in OSM" }
+    end: { source: "unresolved, page says the trail dead-ends at the Big Sur River without naming the spot" }
+    via:
+      - { osm: w165557786, name: "Cooper Cabin", source: "page: passes the Cooper Cabin; OSM Cooper Cabin" }
+  # pfeiffer-big-sur
+  - park: pfeiffer-big-sur
+    name: "Buzzard's Roost"
+    trailhead: { source: "unresolved, neither the Redwood Deck nor the Buzzard's Roost trail is in OSM" }
+    via:
+      - { source: "unresolved, page names no places on the loop beyond the Big Sur River" }
+  - park: pfeiffer-big-sur
+    name: "River Path and Warden's Path"
+    trailhead: { osm: w387944071, source: "accessibility page: River Trail reached from day use lot #1; OSM Day Use Parking Lot #1" }
+    via:
+      - { osm: w810636215, name: "River Path", source: "page: River Path along the Big Sur River; OSM River Path way" }
+      - { source: "unresolved, the Warden's Path, the Redwood Deck and the Ernst Ewoldsen Nature Center are not in OSM" }
+  # julia-pfeiffer-burns
+  - park: julia-pfeiffer-burns
+    name: "Tan Bark Trail"
+    trailhead: { osm: w127969517, source: "page: starts at the Partington Cove turnout; OSM's unnamed lot where the Tan Bark and Partington Cove trails begin" }
+    end: { osm: "j:-121.680149,36.179349", source: "page: ends at Tin House Fire Road; junction printed by the lookup" }
+    via:
+      - { source: "unresolved, page says the trail follows Partington Creek, a long stream with no single point on the trail; no via pinned" }
+  - park: julia-pfeiffer-burns
+    name: "Tin House Road"
+    trailhead: { osm: w121807474, source: "page: starts on the east side of Highway 1 near the Partington Vista Point turnout; OSM's lot beside the vista point at the Tin House Fire Road's lower end" }
+    end: { osm: n1415108788, source: "page: remains of a historic tin house; OSM Tin House" }
+    via:
+      - { source: "unresolved, the Tan Bark Trail joins beyond the end of the road, so its junction is not on the way to the tin house; no via pinned" }
+  # limekiln
+  - park: limekiln
+    name: "Limekiln Trail"
+    trailhead: { source: "unresolved, OSM's lots here are unnamed, so the day-use parking beyond the kiosk cannot be told apart, and the Limekiln Trail is not in OSM" }
+    end: { source: "unresolved, the lime kilns are not in OSM" }
+  # henry-coe
+  - park: henry-coe
+    name: "Springs and Forest Trail Loop"
+    trailhead: { osm: w50977480, source: "page: Coe Ranch Entrance/Visitor Center; OSM Visitor Center at Coe Ranch. The park page also prints 37.2110, -121.5141 for it, about 4 km northeast of this feature, so the printed point looks wrong" }
+    via:
+      - { osm: w29336741, name: "Springs Trail", source: "page: Springs and Forest Trail Loop (park page: Forest Springs trail loop); OSM Springs Trail way" }
+      - { osm: "j:-121.526136,37.181024", name: "Springs Trail and Forest Trail junction", source: "where OSM's Springs and Forest trails meet at the loop's far side; junction printed by the lookup" }
+      - { osm: w35535455, name: "Forest Trail", source: "page: return on the Forest Trail, in the order the hike's name gives; OSM Forest Trail way" }
+  - park: henry-coe
+    name: "Frog Lake Loop"
+    trailhead: { osm: w50977480, source: "page: Coe Ranch Entrance/Visitor Center; OSM Visitor Center at Coe Ranch (the page's printed point lies about 4 km northeast of it)" }
+    end: { osm: w27721153, source: "page: a hike to Frog Lake and back; OSM Frog Lake" }
+  - park: henry-coe
+    name: "Middle Ridge/Fish Trail Loop"
+    trailhead: { osm: w50977480, source: "page: Coe Ranch Entrance/Visitor Center; OSM Visitor Center at Coe Ranch (the page's printed point lies about 4 km northeast of it)" }
+    via:
+      - { osm: "j:-121.539249,37.185512", name: "Fish Trail lower end", source: "page names the Middle Ridge and Fish trails; the Fish Trail's lower junction printed by the lookup" }
+      - { osm: "j:-121.527834,37.196769", name: "Fish Trail and Middle Ridge Trail junction", source: "page names the Middle Ridge and Fish trails; their junction printed by the lookup; the page sets no direction" }
+  - park: henry-coe
+    name: "China Hole Loop"
+    trailhead: { osm: w50977480, source: "page: Coe Ranch Entrance/Visitor Center; OSM Visitor Center at Coe Ranch (the page's printed point lies about 4 km northeast of it)" }
+    via:
+      - { osm: w418816514, name: "China Hole", source: "page: China Hole Loop; OSM China Hole pond" }
+      - { source: "unresolved, page names no second place on the loop to set its direction" }
+  # annadel
+  - park: annadel
+    name: "Channel Trail to Warren Richardson Parking Lot"
+    trailhead: { source: "unresolved, the Visitor Center is not in OSM" }
+    end: { osm: w28639847, source: "page: Warren Richardson Parking Lot; OSM's unnamed lot at the north ends of the Warren Richardson and Channel trails" }
+  - park: annadel
+    name: "Canyon Trail to Spring Creek Trail Loop"
+    trailhead: { source: "unresolved, the Canyon trailhead is not named in OSM" }
+    via:
+      - { osm: "j:-122.628215,38.431139", name: "Canyon Trail and Lake Trail junction", source: "page: Canyon Trail connects to the Lake Trail; junction printed by the lookup" }
+      - { osm: w28639795, name: "Lake Ilsanjo", source: "page: the Lake Trail loops around Lake Ilsanjo; OSM reservoir" }
+      - { osm: "j:-122.646842,38.435449", name: "Spring Creek Trail rejoins the Canyon Trail", source: "page: Spring Creek Trail drops you back at Canyon; junction printed by the lookup" }
+  - park: annadel
+    name: "Central Annadel Loop Trail"
+    trailhead: { osm: "j:-122.627307,38.448681", source: "page: North Burma Trailhead; the North Burma Trail's lower end at the Channel Trail" }
+    via:
+      - { osm: w28639795, name: "Lake Ilsanjo", source: "page: Live Oak, Rough Go and Canyon trails form a loop around the lake; OSM Lake Ilsanjo" }
+      - { osm: "j:-122.621610,38.440146", name: "Warren Richardson Trail and Steve's S Trail junction", source: "page: take the Warren Richardson Trail to the Steve S Trail; the first junction coming from the lake" }
+      - { osm: "j:-122.616698,38.442779", name: "Steve's S Trail lower end", source: "page: follow the Steve S Trail back down toward the Channel Trail; its lower junction printed by the lookup" }
+  - park: annadel
+    name: "Orchard Trail and Cobblestone Trail"
+    trailhead: { source: "unresolved, the Cobblestone Trailhead is not named in OSM" }
+    via:
+      - { osm: "j:-122.641527,38.447037", name: "Cobblestone Trail and Orchard Trail junction", source: "page: Cobblestone Trail to the Orchard Trail; junction printed by the lookup" }
+      - { osm: "j:-122.639056,38.436055", name: "Orchard Trail and Rough Go Trail junction", source: "page: Orchard Trail down to the Rough Go Trail; junction printed by the lookup" }
+      - { osm: "j:-122.642129,38.436534", name: "Rough Go Trail and Cobblestone Trail junction", source: "page: Rough Go connects with the Cobblestone Trail back to the start; junction printed by the lookup" }
+  # sugarloaf-ridge
+  - park: sugarloaf-ridge
+    name: "Creekside Nature Trail"
+    trailhead: { osm: w342668528, source: "accessibility page: main day-use area just northeast of the visitor center and entry kiosk; OSM Day Use Parking by the Kiosk" }
+    end: { osm: w342248085, source: "accessibility page: parking area by the equestrian staging area and the observatory; OSM Robert Ferguson Observatory (the lot itself is unnamed)" }
+    via:
+      - { source: "unresolved, the trail runs beside Sonoma Creek, a long stream with no single point to pin; no via pinned" }
+  # rl-stevenson
+  - park: rl-stevenson
+    name: "Mt. St. Helena"
+    trailhead: { source: "unresolved, the signed dirt lot on Highway 29 is not named in OSM" }
+    end: { osm: n358774174, source: "page: top of Mt. St. Helena; OSM Mount Saint Helena peak" }
+    via:
+      - { osm: n328360768, name: "Stevenson's cabin site", source: "page: the honeymoon cabin site is marked on the trail to the summit; OSM Stevenson Memorial" }
+  # bothe-napa
+  - park: bothe-napa
+    name: "History Trail"
+    trailhead: { osm: n2964578162, source: "brochure: from the picnic area (day-use area at the park's southeast end); OSM's unnamed lot at the History Trail's north end" }
+    end: { osm: w1414931923, source: "brochure: to Bale Grist Mill State Historic Park; OSM Bale Grist Mill at the trail's south end" }
+    via:
+      - { source: "unresolved, the Pioneer Cemetery is not in OSM" }
+  # armstrong-redwoods
+  - park: armstrong-redwoods
+    name: "Parking lot to Armstrong Tree and Picnic Area"
+    trailhead: { osm: w364988426, source: "walks page: Parking lot; OSM's lot beside the Armstrong Redwoods Visitors Center, where the Pioneer Nature Trail starts (accessibility page)" }
+    via:
+      - { osm: n3690182676, name: "Armstrong Tree", source: "walks page: parking lot to the Armstrong Tree; OSM Colonel Armstrong Tree" }
+      - { osm: "j:-123.003085,38.541902", name: "Picnic Area", source: "walks page: on to the Picnic Area along the Pioneer Trail, back along the road; the accessibility page runs the Pioneer Nature Trail to the picnic area, and this is its end at Armstrong Woods Road" }
+  - park: armstrong-redwoods
+    name: "Parking lot to Picnic Area by way of the East Ridge"
+    trailhead: { osm: w364988426, source: "walks page: Parking lot; OSM's lot beside the Armstrong Redwoods Visitors Center" }
+    via:
+      - { osm: w312533147, name: "East Ridge Trail", source: "walks page: parking lot to Picnic Area by way of the East Ridge along East Ridge Trail; OSM East Ridge Trail way from the visitor center" }
+      - { source: "unresolved, the East Ridge Trail at Picnic Area Cutoff is not named in OSM" }
+      - { osm: "j:-123.003085,38.541902", name: "Picnic Area", source: "walks page: to the Picnic Area, back along the road or Pioneer Trail; the Pioneer Nature Trail's end at the picnic area (accessibility page)" }
+  # salt-point
+  - park: salt-point
+    name: "Salt Point Trail to Stump Beach"
+    trailhead: { osm: w196768157, source: "accessibility page: the Salt Point Trail starts at the Gerstle Cove day-use parking area; OSM's unnamed lot at the trail's south end" }
+    end: { osm: w274471498, source: "infosheet: Stump Beach; OSM beach" }
+  # sonoma-coast
+  - park: sonoma-coast
+    name: "Vista Trail"
+    trailhead: { osm: n5311310533, source: "infosheet: Vista Trail at the park's north boundary; OSM viewpoint named Vista Trail" }
+    via:
+      - { source: "unresolved, no page names places on the loop" }
+  - park: sonoma-coast
+    name: "Bodega Head Trail"
+    trailhead: { source: "unresolved, the westernmost parking lot at the end of Westshore Road is not named in OSM" }
+    via:
+      - { source: "unresolved, no page names places on the loop" }
+  # van-damme
+  - park: van-damme
+    name: "Pygmy Forest and Fern Canyon Loop"
+    trailhead: { osm: w1065378103, source: "page: Airport Road parking area by the pygmy forest; OSM Pygmy Forest Parking Area" }
+    via:
+      - { osm: w293383873, name: "pygmy forest boardwalk loop", source: "page: 0.25-mile boardwalk loop first; OSM Pygmy Forest Self-Guided Trail loop" }
+      - { osm: "j:-123.735971,39.265788", name: "fork in the trail", source: "page: fire road 0.2 mile to a fork, Old Logging Road Trail on the left; OSM junction of the Fern Canyon and Old Logging Road trails" }
+      - { osm: w219923772, name: "Old Logging Road Trail", source: "page: take the Old Logging Road Trail downhill 1.2 miles; OSM Old Logging Road Trail way" }
+      - { osm: "j:-123.743254,39.277120", name: "Old Logging Road Trail and Fern Canyon Trail junction", source: "page: junction with the Fern Canyon Trail and a picnic site, then right and uphill on the Fern Canyon Trail; junction printed by the lookup" }
+  - park: van-damme
+    name: "Fern Canyon from the Campground"
+    trailhead: { osm: n6162028988, source: "page: end of the main road just east of the campground; OSM Fern Canyon Trailhead Parking" }
+    end: { osm: "j:-123.743254,39.277120", source: "page: picnic site at a trail junction after 2.5 miles, read as the Old Logging Road Trail junction; junction of the Fern Canyon Scenic, Fern Canyon and Old Logging Road trails" }
+    via:
+      - { source: "unresolved, the environmental campsites are not in OSM" }
+  # russian-gulch
+  - park: russian-gulch
+    name: "Headlands Trail"
+    trailhead: { osm: w131561279, source: "page: picnic area overlooking Panhorst Bridge; OSM's unnamed lot beside the Frederick W. Panhorst Bridge" }
+    end: { osm: w131561277, source: "page: Devil's Punchbowl sinkhole; OSM Devil's Punch Bowl" }
+  # humboldt-redwoods
+  - park: humboldt-redwoods
+    name: "Gould Grove Loop Nature Trail"
+    trailhead: { osm: n4098068259, source: "infosheet: stop at the visitor center for the Gould Grove loop; OSM Humboldt Redwoods State Park Visitor Center" }
+    via:
+      - { osm: w620353257, name: "Gould Grove Nature Loop Trail", source: "page names the loop; OSM closed loop way of that name" }
+      - { osm: "j:-123.908867,40.307378", name: "Fleischmann Grove Trail junction", source: "accessibility page: the Fleishmann Grove Trail branches off the loop; junction printed by the lookup" }
+  - park: humboldt-redwoods
+    name: "Drury-Chaney Loop Trail"
+    trailhead: { osm: n5861066289, source: "accessibility page: pullout on the Avenue of the Giants at mile marker 43.9; OSM Drury-Chaney Trail Head" }
+    via:
+      - { source: "unresolved, no page names places on the stem or the loop" }
+  - park: humboldt-redwoods
+    name: "Founders Grove Loop Trail"
+    trailhead: { osm: "j:-123.923838,40.352515", source: "accessibility page: trailhead off Dyerville Loop Road; OSM Founders Grove Trail meets Dyerville Loop Road here" }
+    via:
+      - { osm: n1795255391, name: "Founder's Tree", source: "accessibility page: features the Founder's Tree; OSM Founders Tree" }
+      - { osm: n1795255389, name: "Dyerville Giant", source: "infosheet: walk along the fallen Dyerville Giant; OSM Dyerville Giant" }
+  - park: humboldt-redwoods
+    name: "Rockefeller Loop Trail"
+    trailhead: { osm: n85898672, source: "accessibility page: accessible parking at the trailhead; OSM's unnamed lot beside the Rockefeller Loop Trail" }
+    via:
+      - { osm: w430028760, name: "Rockefeller Loop Trail", source: "page names the loop; OSM closed loop way of that name" }
+  # sue-meg
+  - park: sue-meg
+    name: "Rim/Campfire Center Trail"
+    trailhead: { source: "unresolved, the Wedding Rock parking lot is not named in OSM" }
+    end: { source: "unresolved, the Campfire Center parking lot is not named in OSM" }
+  - park: sue-meg
+    name: "Ceremonial Rock/Sumeg Village Trail"
+    trailhead: { osm: w776277618, source: "accessibility page: starts at the park visitor center; OSM visitor center (still named Patrick's Point Visitor Center)" }
+    end: { osm: "j:-124.160917,41.138057", source: "page: joins the Rim/Campfire Center Trail near the Wedding Rock parking lot; OSM junction of the Ceremonial Rock Trail and the Rim Trail" }
+    via:
+      - { osm: "j:-124.152800,41.135444", name: "Native Plant Garden", source: "page: passes near the Native Plant Garden; OSM Native Plant Garden Trail meets the Sumeg Village Trail here" }
+      - { osm: w776277616, name: "Sumeg Village", source: "page: passes near Sumeg Village; OSM Sumeg Village" }
+      - { osm: n3602622534, name: "Ceremonial Rock", source: "page: passes near Ceremonial Rock; OSM Ceremonial Rock" }
+  # castle-crags
+  - park: castle-crags
+    name: "Vista Point Trail"
+    trailhead: { osm: w437524645, source: "infosheet: from the Vista Point parking lot; OSM parking named Vista Point Trailhead" }
+    end: { source: "unresolved, the viewpoint itself is not in OSM and the trail runs on past the road, so its end cannot be told from the map" }
+  - park: castle-crags
+    name: "Root Creek Trail"
+    trailhead: { osm: w437524645, source: "infosheet: leaves from the Vista Point area; OSM Vista Point Trailhead lot, where the Root Creek Trail way begins" }
+    end: { source: "unresolved, page says the trail ends at Root Creek but not where; Root Creek is a long stream" }
+  - park: castle-crags
+    name: "Indian Creek Nature Loop"
+    trailhead: { source: "unresolved, the infosheet places it only near the park's main entrance" }
+    via:
+      - { osm: w574354180, name: "Indian Creek Nature Loop Trail", source: "infosheet names the loop, a spur of which becomes the Flume Trail; OSM way of that name between its two Flume Trail junctions" }
+  - park: castle-crags
+    name: "Crags Trail to Castle Dome"
+    trailhead: { osm: w437524645, source: "infosheet: the PCT crossing is about a quarter mile into the Crags Trail, and the Root Creek Trail leaves the Vista Point area; OSM Vista Point Trailhead lot, where the Root Creek Trail way leads to the Crags Trail just before that crossing" }
+    end: { osm: n358808979, source: "page: to Castle Dome; OSM Castle Dome peak" }
+    via:
+      - { osm: "j:-122.322273,41.166170", name: "Indian Springs spur junction", source: "infosheet: just beyond 1.5 miles a spur leads to Indian Springs; junction of the Crags and Indian Springs trails (the spur itself is not walked)" }
+  # burney-falls
+  - park: burney-falls
+    name: "Pioneer Cemetery Trail"
+    trailhead: { osm: w1558239339, source: "accessibility page: trailhead near campsite #75 in the Pioneer Campground; OSM Pioneer Camp" }
+    end: { source: "unresolved, the cemetery is not in OSM; the trail's far end is the only candidate" }
+  - park: burney-falls
+    name: "Headwaters Trail"
+    trailhead: { osm: "j:-121.651884,41.011010", source: "accessibility page: trailhead at the Falls Overlook parking area; OSM Headwaters Trail starts at the Falls Loop Trail here (the lots are unnamed)" }
+    end: { source: "unresolved, page names no turnaround for the 0.71-mile accessible section" }
+    via:
+      - { source: "unresolved, the accessible fishing pier is not in OSM" }

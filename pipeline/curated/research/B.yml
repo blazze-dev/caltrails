@@ -1,0 +1,1431 @@
+group: B
+read: 2026-11-28
+hikes:
+  # goga: the hiking page features 10 entries; Fisherman's Trail and the Milagra Ridge map have no
+  # distance, Muir Woods Main Trail is entered under muwo. Tennessee Valley added from the park's
+  # own Places to Go page. Target 12 not reachable from agency pages that state a distance.
+  - name: "Batteries Loop Trail"
+    park: goga
+    url: "https://www.nps.gov/goga/planyourvisit/batteries-loop-trail.htm"
+    distance: { value: 0.5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Battery Alexander", point: null }
+    trails: ["Batteries Loop Trail"]
+    via: ["Battery Smith-Guthrie", "Battery O'rorke", "Battery Alexander"]
+    gain: { value: 60, unit: ft }
+    time: "1 hour"
+    dogs: "leashed"
+    dogs_source: "https://www.nps.gov/goga/planyourvisit/batteries-loop-trail.htm: Leashed dogs are permitted on the Batteries Loop Trail."
+    facts:
+      - "Old jeep road between coastal gun batteries"
+      - "Views over Rodeo Beach and the Pacific"
+      - "Farallones visible on very clear days"
+      - "Compacted natural surface"
+    quote: "The loop can be completed in either direction from Battery Alexander."
+    notes: null
+  - name: "Dias Ridge Trail"
+    park: goga
+    url: "https://www.nps.gov/goga/planyourvisit/dias-ridge-trail.htm"
+    distance: { value: 3.1, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Golden Gate Dairy", point: null }
+    end: "Peak"
+    trails: ["Dias Ridge Trail"]
+    via: []
+    gain: { value: 780, unit: ft }
+    time: "1.5 hour"
+    dogs: no
+    facts:
+      - "Climbs through coastal chaparral and grassland to about 800 feet"
+      - "Views of Muir Beach, Mt. Tamalpais and the Marin Headlands"
+      - "Shared with bikes and horses"
+      - "Native soil surface"
+    quote: "Hike, bike, or horseback ride to the Peak and back for a 3.1 mile trip."
+    notes: "Vague end: the page names the turnaround only as the Peak, the trail's 800 ft crest. Trailhead parking is at Muir Beach"
+  - name: "Gerbode Valley Loop Trail"
+    park: goga
+    url: "https://www.nps.gov/goga/planyourvisit/gerbode-valley-loop-trail.htm"
+    distance: { value: 5.0, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Smith Road Trailhead", point: null }
+    trails: ["Rodeo Valley Trail", "Alta Trail", "Bobcat Trail"]
+    via: ["Rodeo Valley Trail and Alta Trail junction", "Alta Trail and Bobcat Trail junction", "Gerbode Valley"]
+    gain: { value: 900, unit: ft }
+    time: "3 hours"
+    difficulty: "strenuous"
+    dogs: no
+    facts:
+      - "Climbs through chaparral and grassland to 980 feet"
+      - "Views of the Marin Headlands, the ocean and the bay"
+      - "Multi-use trail shared with bikes and horses"
+    quote: "Follow the Rodeo Valley Trail as it gradually winds uphill to turn north on the Alta Trail. Then return down the Bobcat Trail skirting the south side of Gerbode Valley to this parking lot."
+    notes: null
+  - name: "Point Bonita Lighthouse Trail"
+    park: goga
+    url: "https://www.nps.gov/goga/planyourvisit/point-bonita-lighthouse-trail.htm"
+    distance: { value: 0.5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Point Bonita", point: null }
+    end: "Point Bonita Lighthouse"
+    trails: ["Point Bonita Lighthouse Trail"]
+    via: []
+    time: "1 hour"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/goga/planyourvisit/point-bonita-lighthouse-trail.htm: No Pets and No Bikes allowed anywhere on the trail (including the paved path that leads to the tunnel)."
+    facts:
+      - "Steep, uneven path with loose gravel"
+      - "Passes a tunnel that is open only during lighthouse hours"
+      - "Harbor seals and views of Bonita Cove and San Francisco"
+      - "No pets or bikes anywhere on the trail"
+    quote: "Walk along the continent’s edge for views of Bonita Cove, San Francisco and the wild Pacific."
+    notes: "Page calls it the half-mile trail to the lighthouse, so the walk is out and back; it descends about 75 ft. The suspension bridge at the end is closed for maintenance (page updated 2026-11-19), so the lighthouse itself cannot be reached"
+  - name: "Coastal Trail"
+    park: goga
+    url: "https://www.nps.gov/goga/planyourvisit/coastal-trail.htm"
+    distance: { value: 3, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Baker Beach", point: null }
+    end: "Golden Gate Bridge"
+    trails: ["Coastal Trail"]
+    via: []
+    gain: { value: 260, unit: ft }
+    dogs: "leashed"
+    dogs_source: "https://www.nps.gov/goga/planyourvisit/coastal-trail.htm: Leashed dogs are permitted on the Coastal Trail."
+    facts:
+      - "Part of the California Coastal Trail through the Presidio"
+      - "Passes historic gun batteries on the bluffs"
+      - "Views of the Pacific and the bay entrance"
+      - "Compacted crushed rock surface"
+    quote: "For breathtaking views of the Pacific and the entrance to the bay, take a 3-mile roundtrip walk on the Coastal Trail to the Golden Gate Bridge and back."
+    notes: "Overview lists 1.5 mi (one way) and 1 hour; the 3 mi figure is the stated round trip to the bridge"
+  - name: "Old Mori Trail"
+    park: goga
+    url: "https://www.nps.gov/goga/planyourvisit/old-mori-trail.htm"
+    distance: { value: 1.0, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Mori Point", point: null }
+    end: "Mori Point"
+    trails: ["Old Mori Trail"]
+    via: []
+    gain: { value: 30, unit: ft }
+    time: "1 hour"
+    dogs: leashed
+    facts:
+      - "Boardwalk protects the fragile habitat at Mori Point"
+      - "Listen for Pacific tree frogs"
+      - "Scan for migrating whales offshore"
+    quote: "Old Mori Trail is a 1 mile round-trip out and back hike to the cliffs overlooking the Pacific Ocean."
+    notes: "Vague end: the page sends the walk to the cliffs overlooking the Pacific Ocean at Mori Point, and also names the trailhead parking Mori Point"
+  - name: "Sneath Lane Trail"
+    park: goga
+    url: "https://www.nps.gov/goga/planyourvisit/sneath-lane-trail.htm"
+    distance: { value: 1.8, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Sneath Lane", point: null }
+    end: "Sweeney Ridge"
+    trails: ["Sneath Lane Trail"]
+    via: []
+    gain: { value: 600, unit: ft }
+    time: "1.5 hour"
+    dogs: leashed
+    facts:
+      - "Easiest grade up to Sweeney Ridge"
+      - "Paved surface, open to bikes"
+      - "Views of San Andreas Reservoir and the bay"
+      - "Vault toilet on the ridge, no water"
+    quote: "From the ridgetop go south to visit the Portola Discovery Site, or north to the former Radar Control Site for Nike Site SF-51."
+    notes: "Distance stops at the ridge crest; the side trips south or north along the ridge are extra"
+  - name: "Crissy Field Promenade"
+    park: goga
+    url: "https://www.nps.gov/goga/planyourvisit/crissy-field-promenade.htm"
+    distance: { value: 2, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Crissy Field/East Beach", point: null }
+    trails: ["Crissy Field Promenade", "Mason St"]
+    via: ["East Beach", "West Bluff", "Mason St"]
+    gain: { value: 10, unit: ft }
+    time: "1 hour"
+    facts:
+      - "Level path along the bay with Golden Gate Bridge views"
+      - "Boardwalks over the beach and into the marsh"
+      - "Decomposed granite, boardwalk and paved surfaces"
+      - "Accessible parking and restrooms at East Beach and West Bluff"
+    quote: "Completing this loop is approximately 2 miles."
+    notes: "Loop is out along the promenade and back on the paved path beside Mason St, part of the Bay Trail. The overview also prints 2.3 mi with no basis; this entry uses the stated loop"
+  - name: "Tennessee Valley Trail"
+    park: goga
+    url: "https://www.nps.gov/goga/planyourvisit/tennessee_valley.htm"
+    distance: { value: 1.7, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Tennessee Valley parking area", point: null }
+    end: "Tennessee Beach"
+    trails: ["Tennessee Valley Trail"]
+    via: []
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/goga/planyourvisit/tennessee_valley.htm: Dogs, even on leash, are not allowed on the Tennessee Valley Trail."
+    facts:
+      - "Mostly level walk down the valley to the beach"
+      - "Engine of the SS Tennessee wreck shows at some low tides"
+      - "Spring wildflowers, raptors, deer and coyote"
+      - "High tide can cut off the cove from the main beach"
+    quote: "The Tennessee Valley Trail is mostly level; it begins at the parking area and travels 1.7 miles to Tennessee Beach."
+    notes: "From the park's Places to Go page, not the hiking page"
+  # pore: the hiking guide's By Time lists load from a search service and show nothing to a plain
+  # fetch, so hikes follow the park's Trip Ideas page (linked from Plan Your Visit), then its Places
+  # to Go, Tomales Point and Accessibility pages.
+  - name: "Walk the Earthquake Trail"
+    park: pore
+    url: "https://www.nps.gov/thingstodo/walk-the-earthquake-trail.htm"
+    distance: { value: 0.6, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Earthquake Trailhead", point: [-122.799376303, 38.0401879375] }
+    trails: ["Earthquake Trail"]
+    via: []
+    time: "15-40 Minutes"
+    dogs: no
+    facts:
+      - "Paved loop through the San Andreas Fault Zone"
+      - "Fence shows the 16 feet of offset from the 1906 earthquake"
+      - "Meadows and an alder and willow lined stream"
+    quote: "Discover the geology of the San Andreas Fault through interpretive signs on this paved loop through meadows and along a stream lined with alders and willows."
+    notes: "Trailhead is at the northeast corner of the Trailhead and Picnic Area parking area at Bear Valley. Point is the Bear Valley Trailhead Parking Lot as printed on https://www.nps.gov/pore/planyourvisit/alamere_falls.htm. Vague: a short loop with no named places on it"
+  - name: "Walk the Woodpecker Nature Trail"
+    park: pore
+    url: "https://www.nps.gov/thingstodo/walk-the-woodpecker-nature-trail.htm"
+    distance: { value: 0.9, unit: mi, basis: round trip }
+    shape: loop
+    trailhead: { name: "Bear Valley Trailhead", point: [-122.799376303, 38.0401879375] }
+    trails: ["Woodpecker Trail"]
+    via: ["Morgan Horse Ranch"]
+    time: "25-40 Minutes"
+    dogs: no
+    facts:
+      - "Meadow, deep Douglas fir and bay laurel forest, and a creek"
+      - "Coyotes, bobcats and herons hunt in the open meadow"
+      - "Interpretive guide at the trailhead or visitor center"
+    quote: "The Woodpecker Nature Trail is a loop trail that explores the beautiful local forest and meadow ecosystems of Bear Valley."
+    notes: "Starts at the south end of the Bear Valley parking lot; leaves the wooded part of the loop near the Morgan Horse Ranch. The Trip Ideas page gives 0.7 mi. Point is the Bear Valley Trailhead Parking Lot as printed on https://www.nps.gov/pore/planyourvisit/alamere_falls.htm. Vague: only one named place on the loop"
+  - name: "Walk the Kule Loklo Trail"
+    park: pore
+    url: "https://www.nps.gov/thingstodo/walk-the-kule-loklo-trail.htm"
+    distance: { value: 0.8, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Kule Loklo Trailhead", point: [-122.799376303, 38.0401879375] }
+    end: "Kule Loklo"
+    trails: ["Kule Loklo Trail"]
+    via: []
+    time: "20-60 Minutes"
+    dogs: no
+    facts:
+      - "Short climb to a replica Coast Miwok village"
+      - "Signs on Coast Miwok culture, history and structures"
+      - "Optional return around the horse pasture on the Morgan Trail"
+    quote: "A short path leads from the Bear Valley Visitor Center up a small hill to a replica of a Coast Miwok Indian village."
+    notes: "Trailhead is at the north end of the Bear Valley parking lot, about 110 yards from the visitor center; the distance is for returning the same way. Point is the Bear Valley Trailhead Parking Lot as printed on https://www.nps.gov/pore/planyourvisit/alamere_falls.htm."
+  - name: "Point Reyes Lighthouse"
+    park: pore
+    url: "https://www.nps.gov/pore/planyourvisit/lighthouse.htm"
+    distance: { value: 0.65, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Point Reyes Lighthouse Visitors' Parking Lot", point: [-123.011789929, 37.9977397184] }
+    end: "Point Reyes Lighthouse"
+    via: ["Lighthouse Visitor Center"]
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/pore/planyourvisit/lighthouse.htm: Pets: Dogs and other pets may be walked in the parking lot and along Sir Francis Drake Boulevard east of the parking lot; otherwise, dogs and pets are prohibited."
+    facts:
+      - "Mostly uphill to the Lighthouse Visitor Center, then 313 steps down"
+      - "Stairs close when winds pass 40 mph"
+      - "Historic 1870 lighthouse at the tip of the headlands"
+      - "Expect wind, fog and cold"
+    quote: "When wind speeds exceed 40 mph, the stairs leading down to the lighthouse are closed for visitors' safety."
+    notes: "Page names it the 0.65-mile (1.05-km) walk to the lighthouse: 0.45 mi mostly uphill to the Lighthouse Visitor Center, then 313 steps down. Walkers follow the service road past the gate"
+  - name: "Hike the Tomales Point Trail to Windy Gap"
+    park: pore
+    url: "https://www.nps.gov/thingstodo/hike-the-tomales-point-traill-to-windy-gap.htm"
+    distance: { value: 2, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Tomales Point Trailhead", point: [-122.954032343, 38.1890709381] }
+    end: "Windy Gap"
+    trails: ["Tomales Point Trail"]
+    via: ["Pierce Ranch"]
+    time: "40-90 Minutes"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/thingstodo/hike-the-tomales-point-traill-to-windy-gap.htm: Pets are prohibited on the Tomales Point Trail and everywhere else on Tomales Point beyond Pierce Point Road and the parking lots."
+    facts:
+      - "Old ranch road along coastal bluffs"
+      - "Tule elk usually seen; they gather at a spring in White Gulch"
+      - "Good sunset walk, nearly level for the first mile"
+      - "View of Hog Island in Tomales Bay"
+    quote: "This is a good destination and turn-around location for visitors wanting a shorter hike."
+    notes: "Mostly in the Phillip Burton Wilderness"
+  - name: "Hike to Divide Meadow"
+    park: pore
+    url: "https://www.nps.gov/thingstodo/hike-to-divide-meadow.htm"
+    distance: { value: 3.2, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Bear Valley Trailhead", point: [-122.799376303, 38.0401879375] }
+    end: "Divide Meadow"
+    trails: ["Bear Valley Trail"]
+    via: []
+    gain: { value: 240, unit: ft }
+    time: "1-2 Hours"
+    difficulty: "easy"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/thingstodo/hike-to-divide-meadow.htm: Pets are prohibited on all of the trails that depart from Bear Valley."
+    facts:
+      - "Shaded walk under Douglas fir beside Bear Valley Creek"
+      - "Benches along the way; vault toilets but no water at the meadow"
+      - "Shared with bikes and horses"
+      - "Traces of 2020 Woodward Fire backfires"
+    quote: "Start from the Bear Valley Trailhead and stroll through a forest of towering Douglas fir trees alongside Bear Valley Creek."
+    notes: null
+  - name: "Hike to Mount Wittenberg from Bear Valley"
+    park: pore
+    url: "https://www.nps.gov/thingstodo/hike-to-mount-wittenberg-from-bear-valley.htm"
+    distance: { value: 4.8, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Bear Valley Trailhead", point: [-122.799376303, 38.0401879375] }
+    end: "Mount Wittenberg"
+    trails: ["Bear Valley Trail", "Mount Wittenberg Trail", "Mount Wittenberg Summit Trail"]
+    via: ["Mount Wittenberg-Z Ranch trail junction"]
+    gain: { value: 1300, unit: ft }
+    time: "2-3 Hours"
+    difficulty: "strenuous"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/thingstodo/hike-to-mount-wittenberg-from-bear-valley.htm: Pets are prohibited on all of the trails that lead to Mount Wittenberg."
+    facts:
+      - "Steep climb to the highest point on the Point Reyes Peninsula"
+      - "Dense Douglas fir and oak forest with a few meadows"
+      - "Summit views now mostly blocked by young fir thickets"
+    quote: "Retrace your route back to the Bear Valley trailhead for a total of 4.8 miles (7.7 km) roundtrip."
+    notes: "Header prints a range (4.8 to 6.5 mi) for three variants; this entry is the retrace variant. Loop variants: 5.4 mi returning by the Meadow Trail, 6.5 mi by the Z Ranch, Horse and Morgan trails"
+  - name: "Alamere Falls"
+    park: pore
+    url: "https://www.nps.gov/pore/planyourvisit/alamere_falls.htm"
+    distance: { value: 6.5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Palomarin Trailhead", point: [-122.74708449840546, 37.934077606665916] }
+    end: "Alamere Falls"
+    trails: ["Coast Trail"]
+    via: ["Bass Lake", "Pelican Lake", "Wildcat Lake", "Wildcat Campground", "Wildcat Beach"]
+    facts:
+      - "Waterfall drops about 40 feet onto Wildcat Beach"
+      - "Coast Trail passes Bass Lake and Pelican Lake"
+      - "Last mile is a beach walk south from Wildcat Campground"
+      - "Palomarin lot fills early; no water at the trailhead"
+    quote: "From the Palomarin Trailhead, the minimum hiking distance to Alamere Falls is 6.5 miles (10.4 km)."
+    notes: "Point is the Palomarin Trailhead parking lot as printed. Route: Coast Trail 5.5 mi to Wildcat Campground, then 1 mi south on Wildcat Beach. Do not route on the unmaintained Alamere Falls Trail shortcut, which the park warns against"
+  - name: "Chimney Rock Trail"
+    park: pore
+    url: "https://www.nps.gov/pore/planyourvisit/chimney_rock.htm"
+    distance: { value: 1.75, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Chimney Rock Trailhead", point: [-122.979734524, 37.9951248205] }
+    end: "Chimney Rock"
+    trails: ["Chimney Rock Trail"]
+    via: []
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/pore/planyourvisit/chimney_rock.htm: Pets: Dogs may be walked in the parking lot and along Chimney Rock Road west of the parking lot (i.e., back toward Sir Francis Drake Boulevard); otherwise, dogs are prohibited."
+    facts:
+      - "Ridge-crest walk on a narrow peninsula over Drakes Bay"
+      - "Known for spring wildflowers"
+      - "Gray whales pass close from March through May"
+      - "Sheer cliffs, no beach access"
+    quote: "This spectacular 1.75-mile (2.8 km) hike offers views of Drakes Bay and the Pacific Ocean and is renowned for great spring wildflowers."
+    notes: "Start from the southeast corner of the Chimney Rock Parking Lot (point as printed on the page). Vague end: the page does not name the turnaround; the trail runs out the narrow peninsula toward Chimney Rock"
+  - name: "Tomales Point Trail to Lower Pierce Ranch site"
+    park: pore
+    url: "https://www.nps.gov/thingstodo/hike-the-tomales-point-trail.htm"
+    distance: { value: 6, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Tomales Point Trailhead", point: [-122.954032343, 38.1890709381] }
+    end: "Lower Pierce Ranch site"
+    trails: ["Tomales Point Trail"]
+    via: ["Windy Gap"]
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/thingstodo/hike-the-tomales-point-trail.htm: Pets are prohibited on the Tomales Point Trail and everywhere else on Tomales Point beyond Pierce Point Road and the parking lots."
+    facts:
+      - "Ridge-crest ranch road with views of Tomales Bay and Bodega Bay"
+      - "High point about 2.25 miles out, then a steep drop"
+      - "Stock pond at the old ranch site draws elk, herons and ducks"
+    quote: "Turn around here if you desire a 6-mile (~10 km) round-trip hike."
+    notes: "Beyond the Lower Pierce Ranch site the trail to Tomales Point is unmaintained and sandy, so this entry turns at the ranch site. Same trailhead as the Windy Gap hike"
+  - name: "McClures Beach"
+    park: pore
+    url: "https://www.nps.gov/pore/planyourvisit/tomales_point.htm"
+    distance: { value: 0.4, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "McClures Beach Trailhead Parking Lot", point: [-122.957921344, 38.188492638] }
+    end: "McClures Beach"
+    via: []
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/pore/planyourvisit/tomales_point.htm: Dogs are prohibited beyond Pierce Point Road and the parking lots."
+    facts:
+      - "Short, moderately steep path down to a cove beach"
+      - "Rocky cliffs and heavy surf; dangerous water"
+    quote: "A short, moderately steep 0.4-mile (0.6 km) hike leads down to a beautiful beach in a small cove with intense surf that is surrounded by rocky cliffs."
+    notes: "Parking lot is 0.2 mi down a side road just before the Pierce Ranch lot"
+  - name: "Five Brooks Pond"
+    park: pore
+    url: "https://www.nps.gov/pore/planyourvisit/accessibility.htm"
+    distance: { value: 0.7, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Five Brooks Pond", point: null }
+    via: ["Five Brooks Pond"]
+    facts:
+      - "Dirt loop around the pond"
+      - "Good for picnics and bird watching"
+      - "No accessible restrooms"
+    quote: "This 1.1 kilometer (0.7 mile) dirt loop trail around the pond is a lovely place to picnic or bird watch."
+    notes: "Vague: the accessibility page names no trailhead and no place but the pond. The Alamere Falls page prints the Five Brooks Parking Lot at 37.99725335121016, -122.75767385959625, which may be the start"
+  # muwo: the Main Trail bridge loops (0.5, 1 and 2 mi) are one walk with three turnarounds, taken
+  # as the 2 mi Bridge 4 loop; next in the agency's order is the Fern Creek loop.
+  - name: "Main Trail: Bridge 4 loop"
+    park: muwo
+    url: "https://www.nps.gov/muwo/planyourvisit/hike.htm"
+    distance: { value: 2, unit: mi, basis: round trip }
+    shape: loop
+    trailhead: { name: "Muir Woods Visitor Center", point: null }
+    trails: ["Main Trail"]
+    via: ["Bridge 4", "Bridge 3"]
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/muwo/planyourvisit/hike.htm: Pets, bicycles, smoking, horseback riding, amplified music, and picnics are not permitted in the park. (park-wide rule)"
+    facts:
+      - "Old-growth coast redwoods along Redwood Creek"
+      - "Boardwalk and paved surface, stroller and wheelchair friendly"
+      - "Shorter loops cross back at Bridge 2 (0.5 mi) or Bridge 3 (1 mi)"
+      - "About an hour and a half"
+    quote: "These loops are on the park's easiest and most used trails."
+    notes: "Accessible route: walk up to Bridge 4, retrace to Bridge 3 and cross to the other bank. The GOGA hiking page lists the same walk as Muir Woods Main Trail, 2.0 mi"
+  - name: "Fern Creek to Camp Alice Eastwood Loop"
+    park: muwo
+    url: "https://www.nps.gov/muwo/planyourvisit/hike.htm"
+    distance: { value: 3, unit: mi, basis: round trip }
+    shape: loop
+    trailhead: { name: "Muir Woods Visitor Center", point: null }
+    trails: ["Main Trail", "Fern Creek Trail", "Camp Alice Eastwood Trail"]
+    via: ["Cathedral Grove", "Camp Alice Eastwood"]
+    gain: { value: 340, unit: ft }
+    time: "+/- 2 hours"
+    dogs: no
+    facts:
+      - "Follows Fern Creek through a redwood canyon"
+      - "Water, restrooms and picnic tables at Camp Alice Eastwood"
+      - "A favorite with families"
+      - "Partly in Mount Tamalpais State Park"
+    quote: "A family favorite, especially for those with kids!"
+    notes: "Fern Creek trailhead is 0.25 mi past Cathedral Grove; after 0.5 mi on Fern Creek, cross the bridge on the left and climb to Camp Alice Eastwood. Return to the Main Trail by the Plevin Cut Trail or the Camp Alice Eastwood Trail"
+  # muwo extras (target doubled): next two in the agency's order.
+  - name: "Canopy View to Lost Creek to Fern Creek loop"
+    park: muwo
+    url: "https://www.nps.gov/muwo/planyourvisit/hike.htm"
+    distance: { value: 3, unit: mi, basis: round trip }
+    shape: loop
+    trailhead: { name: "Muir Woods Visitor Center", point: null }
+    trails: ["Main Trail", "Canopy View Trail", "Lost Trail", "Fern Creek Trail"]
+    via: ["Founder's Grove", "Canopy View Trail and Lost Trail junction", "Lost Trail and Fern Creek Trail junction"]
+    gain: { value: 530, unit: ft }
+    time: "+/- 2.5 hours"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/muwo/planyourvisit/hike.htm: Pets, bicycles, smoking, horseback riding, amplified music, and picnics are not permitted in the park. (park-wide rule)"
+    facts:
+      - "Uphill into quiet forest above the valley floor"
+      - "Descends through Douglas fir back into the redwoods"
+      - "Returns along Fern Creek to the Main Trail"
+    quote: "An uphill hike takes you into the quiet, peaceful forest, look for the Canopy View Trailhead located just after Founder's Grove."
+    notes: "Climb about 1.3 mi on the Canopy View Trail to the Lost Trail turnoff on the left"
+  - name: "Ben Johnson, Return Via Dipsea Loop"
+    park: muwo
+    url: "https://www.nps.gov/muwo/planyourvisit/hike.htm"
+    distance: { value: 4, unit: mi, basis: round trip }
+    shape: loop
+    trailhead: { name: "Muir Woods Visitor Center", point: null }
+    trails: ["Main Trail", "Ben Johnson Trail", "Dipsea Trail"]
+    via: ["Bridge 4", "Deer Park Fire Road", "Redwood Creek Footbridge"]
+    gain: { value: 925, unit: ft }
+    time: "Summer: +/- 3 hours"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/muwo/planyourvisit/hike.htm: Pets, bicycles, smoking, horseback riding, amplified music, and picnics are not permitted in the park. (park-wide rule)"
+    facts:
+      - "Steep climb up a redwood canyon"
+      - "Returns through grassland with views of Mt. Tamalpais, the ocean and San Francisco"
+      - "Redwood Creek Footbridge closes each winter for coho salmon spawning"
+    quote: "Want to take a walk through the redwoods and then climb to a view of Mt. Tamalpais, the Pacific Ocean, and San Francisco?"
+    notes: "Vague: two figures by season. Summer 4 mi crosses the Redwood Creek Footbridge; in winter the detour by the Deer Park Fire Road and the main road makes it 5 mi (8 km)"
+  # redw: hikes in the order of the hiking page's Hikes By Time features (trip ideas pages),
+  # distances from each hike's own NPS page or the Trails North of the Klamath River page.
+  - name: "Simpson-Reed Trail"
+    park: redw
+    url: "https://www.nps.gov/redw/planyourvisit/hiking-trails-north.htm"
+    distance: { value: 1, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Simpson-Reed Trail trailhead, Walker Road", point: null }
+    trails: ["Simpson-Reed Trail"]
+    via: []
+    time: "30-60 Minutes"
+    difficulty: "Easy, level (Rated: barrier free)"
+    dogs: no
+    facts:
+      - "1,000-year-old redwoods over a lush stream corridor"
+      - "Nurse logs, ferns and hemlocks along a level path"
+      - "Wheelchair accessible aggregate gravel trail"
+      - "No parking for RVs or trailers"
+    quote: "Enter an ancient forest where 1,000-year-old redwoods form a towering canopy over a mixture of hardwood trees, shrubs, and ferns."
+    notes: "In Jedediah Smith Redwoods State Park; trailhead is about 0.1 mile north on Walker Road from U.S. 199. Time and dogs are from the trip idea page https://www.nps.gov/thingstodo/simspon-reed_trail.htm, which gives 0.8 mile (1.3 km) instead, as does https://www.nps.gov/places/simpson-reed.htm. Vague: no named places on the loop"
+  - name: "Lady Bird Johnson Grove"
+    park: redw
+    url: "https://www.nps.gov/thingstodo/lbjgrove.htm"
+    distance: { value: 1.5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Lady Bird Johnson Grove Trailhead", point: null }
+    via: []
+    time: "45-60 Minutes"
+    dogs: no
+    facts:
+      - "Famous grove ten minutes north of Orick on Bald Hills Road"
+      - "Plaque honoring Lady Bird Johnson"
+      - "Hikers' bridge over Bald Hills Road"
+      - "Small lot, often full on summer days"
+    quote: "This 1.5 mile (2km) loop is located ten minutes drive north of Orick on the Bald Hills Road."
+    notes: "Trailhead is up Bald Hills Road; RVs and trailers not advised. https://www.nps.gov/places/lbjtrailhead.htm also gives a 1.5 mile (2.5 km) loop, but the Trails South page lists a 1-mile loop. Vague: no named places on the loop besides the Lady Bird Johnson plaque and the hikers' bridge over Bald Hills Road"
+  - name: "Karl Knapp (Prairie Creek) to Foothill Trail Loop"
+    park: redw
+    url: "https://www.nps.gov/thingstodo/knapp_foothill-trail.htm"
+    distance: { value: 2.5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Prairie Creek Visitor Center", point: null }
+    trails: ["Karl Knapp Trail", "Foothills Trail", "Cathedral Trees Trail"]
+    via: ["Karl Knapp Trail and Foothills Trail junction", "Big Tree Wayside", "Foothills Trail and Cathedral Trees Trail junction"]
+    time: "1-2 Hours"
+    dogs: no
+    facts:
+      - "Flat loop beside Prairie Creek under very tall redwoods"
+      - "Coho salmon spawn in the creek in autumn"
+      - "History panels along the way"
+      - "Crosses the Newton B. Drury Scenic Parkway three times"
+    quote: "This flat 2.5 mile (4 km) trail meanders along a babbling creek and under some of the tallest redwood trees in the world."
+    notes: "Described clockwise: north on the Karl Knapp Trail about 1 mile, fork east and cross the parkway, south on the Foothills Trail past the Big Tree, then west a few hundred yards on the Cathedral Trees Trail back to the visitor center. The Karl Knapp Trail was the Prairie Creek Trail before 2021"
+  - name: "Trillium Falls"
+    park: redw
+    url: "https://www.nps.gov/thingstodo/hiking-trilliumfalls.htm"
+    distance: { value: 0.5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Elk Meadow Day Use Area", point: null }
+    end: "Trillium Falls"
+    trails: ["Trillium Falls Trail"]
+    via: []
+    gain: { value: 200, unit: ft }
+    time: "30-90 Minutes"
+    dogs: no
+    facts:
+      - "Old-growth redwoods, maples, ferns and trillium flowers"
+      - "Small waterfall viewed from a hikers' bridge"
+      - "Roosevelt elk often near the trailhead"
+      - "Parking for any size vehicle, toilets and picnic tables"
+    quote: "Trillium Falls is 1/2 mile from the trailhead and is a great photo stop and turn-around point."
+    notes: "Elk Meadow is off Davison Road, three miles north of Orick. The full loop back to the parking area is given only as less than 3 miles, so this entry is the out-and-back to the falls"
+  - name: "Stout Memorial Grove"
+    park: redw
+    url: "https://www.nps.gov/redw/planyourvisit/hiking-trails-north.htm"
+    distance: { value: 0.5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Stout Memorial Grove Trailhead", point: null }
+    via: []
+    time: "1-2 Hours"
+    dogs: no
+    facts:
+      - "300-foot redwoods on Smith River flood soils"
+      - "Short spur down to a cobbled river beach"
+      - "Reached by narrow, mostly unpaved Howland Hill Road"
+      - "Summer footbridge from the Jedediah Smith campground"
+    quote: "A walk along this loop trail reveals colossal redwoods thriving in rich soil deposited during periodic flooding of the Smith River."
+    notes: "Trailhead is on the paved access road at the east end of Howland Hill Road. Time and dogs are from https://www.nps.gov/thingstodo/stout-grove-trail.htm, which also gives 0.5 mile (0.8 km). Vague: no named places on the loop; a short spur reaches the Smith River"
+  - name: "Grove Of Titans Trail"
+    park: redw
+    url: "https://www.nps.gov/thingstodo/got.htm"
+    distance: { value: 1.5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Grove of Titans Trail", point: null }
+    via: []
+    time: "1-2 Hours"
+    dogs: no
+    facts:
+      - "1,500 feet of elevated boardwalk protects the forest floor"
+      - "Grove of unusually tall and wide redwoods"
+      - "Steps on the boardwalk; not wheelchair accessible"
+      - "Very limited summer parking; no RVs on Howland Hill Road"
+    quote: "This 1.5 mile ( 2km) loop trail also connects to the Mill Creek Trail."
+    notes: "Main trailhead is on the eastern side of Howland Hill Road in Jedediah Smith Redwoods State Park. Vague: no named places on the loop; it connects to the Mill Creek Trail"
+  - name: "Boy Scout Tree Trail"
+    park: redw
+    url: "https://www.nps.gov/thingstodo/boyscouttrail.htm"
+    distance: { value: 5.5, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Boy Scout Tree Trail", point: null }
+    end: "Fern Falls"
+    trails: ["Boy Scout Tree Trail"]
+    via: ["Boy Scout Tree"]
+    time: "3-5 Hours"
+    difficulty: "Moderate"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/thingstodo/boyscouttrail.htm: Pets are not permitted on trails. Service animals are welcome."
+    facts:
+      - "Deep old-growth redwood forest along streams"
+      - "Ends at Fern Falls"
+      - "Spur at about 2.5 miles to the double-trunk Boy Scout Tree"
+      - "Some steep grades and switchbacks"
+    quote: "Located in Jedediah Smith Redwoods State Park, a twisting but scenic drive leads to this 5.5 mile round trip trail."
+    notes: "Trailhead parking is on the north side of Howland Hill Road. The Trails North page gives 2.8 miles one way; the Boy Scout Tree spur is unmarked and not part of the distance"
+  - name: "James Irvine Trail to Fern Canyon Loop"
+    park: redw
+    url: "https://www.nps.gov/thingstodo/jamesirvine-ferncanyonloop.htm"
+    distance: { value: 12, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "James Irvine Trailhead", point: null }
+    trails: ["James Irvine Trail", "Friendship Ridge Trail", "Fern Canyon Loop Trail", "Davison Road", "Miners Ridge Trail"]
+    via: ["Fern Canyon", "Gold Bluffs Beach"]
+    time: "4-8 Hours"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/redw/planyourvisit/hiking.htm: Pets are not allowed on national and state park trails, as even well-behaved animals can disturb wildlife and impact the fragile ecosystem. (park-wide rule)"
+    facts:
+      - "Old-growth redwoods, then coastal spruce forest"
+      - "Through Fern Canyon to Gold Bluffs Beach"
+      - "Starts and ends beside the Prairie Creek Visitor Center"
+    quote: "This 12-mile (19 km) loop starts and ends adjacent to the Prairie Creek Visitor Center - all hikers should pick up a hiking map for these trails from any park visitor center."
+    notes: "Loop return is 1.5 mi south on Davison Road then the 4.1 mi Miners Ridge Trail; the page also allows returning the same way. Fern Canyon requires wading"
+  - name: "Fern Canyon Loop Trail"
+    park: redw
+    url: "https://www.nps.gov/thingstodo/ferncanyon.htm"
+    distance: { value: 1, unit: mi, basis: loop }
+    shape: lollipop
+    trailhead: { name: "Fern Canyon parking area", point: null }
+    trails: ["Fern Canyon Loop Trail"]
+    via: ["Home Creek"]
+    gain: { value: 150, unit: ft }
+    time: "about 45 minutes"
+    dogs: no
+    facts:
+      - "Fern-covered canyon walls above Home Creek"
+      - "Wading and climbing over log jams required"
+      - "Seasonal footbridges June to September"
+      - "Roosevelt elk often nearby; keep a bus length away"
+    quote: "Want to experience the entire canyon? Hike the 1-mile ‘lolly-pop’ loop to see in and above the canyon."
+    notes: "Parking reservation needed May 15 to Sept 15 to drive in on gravel Davison Road; starts from the Fern Canyon parking area at Gold Bluffs Beach. The Trails South page lists a 0.7-mile loop. Vague: Home Creek is the only named place"
+  - name: "Tall Trees Grove"
+    park: redw
+    url: "https://www.nps.gov/thingstodo/talltreeshike.htm"
+    distance: { value: 4.5, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Tall Trees Trailhead", point: null }
+    end: "Tall Trees Grove"
+    trails: ["Tall Trees Trail"]
+    via: ["Redwood Creek"]
+    time: "3-6 Hours"
+    difficulty: "moderately strenuous"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/redw/planyourvisit/hiking.htm: Pets are not allowed on national and state park trails, as even well-behaved animals can disturb wildlife and impact the fragile ecosystem. (park-wide rule)"
+    facts:
+      - "Descends 800 feet to the Redwood Creek floodplain"
+      - "Many redwoods over 350 feet tall"
+      - "Free online permit required, 50 parties a day"
+      - "Trailhead reached by 7 miles of dirt road and a locked gate"
+    quote: "The Tall Trees Trail is a moderately strenuous hike that descends 800-feet down to the alluvial floodplain of Redwood Creek."
+    notes: "Page prints 4.5-mile (6.5km); 4.5 mi is 7.2 km, so test against the mile figure. Total elevation change 1,600 ft"
+  # redw extras (target doubled): Trails North page entries with a stated basis, in page order, then
+  # the Trails South page.
+  - name: "Leiffer-Ellsworth Loop Trail"
+    park: redw
+    url: "https://www.nps.gov/redw/planyourvisit/hiking-trails-north.htm"
+    distance: { value: 2.6, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Walker Road", point: null }
+    trails: ["Leiffer-Ellsworth Loop Trail"]
+    via: ["Crescent City Plank Road"]
+    difficulty: "Non-level, some grades, not steep"
+    facts:
+      - "Follows part of the 19th-century Crescent City Plank Road"
+      - "Drops into a canyon of hazel and vine maple"
+      - "Spring wildflowers under old-growth redwoods"
+      - "Limited parking; RVs and trailers not advised"
+    quote: "Take a step back in time on a trail that travels along a section of the 19th-century Crescent City Plank Road before descending into a canyon filled with hazel and vine maple."
+    notes: "Marked trailhead off Walker Road, 0.4 miles from the Hwy 199 junction, in Jedediah Smith Redwoods State Park. Vague: one named place on the loop"
+  - name: "Mill Creek Trail"
+    park: redw
+    url: "https://www.nps.gov/redw/planyourvisit/hiking-trails-north.htm"
+    distance: { value: 2.6, unit: mi, basis: one way }
+    shape: point-to-point
+    trailhead: { name: "Mill Creek Trail west trailhead, Howland Hill Road", point: null }
+    end: "Jedediah Smith Campground"
+    trails: ["Mill Creek Trail"]
+    via: ["Mill Creek"]
+    difficulty: "Moderate, non-level grades. Not steep."
+    facts:
+      - "Half-day walk through old-growth redwoods beside Mill Creek"
+      - "Salmon and trout habitat"
+      - "Maples turn red and gold from October to December"
+      - "East end reached by a summer footbridge from Jedediah Smith Campground"
+    quote: "This half-day hike wanders through an old-growth redwood forest."
+    notes: "West trailhead is midway up Howland Hill Road. Vague end: the east trailhead is reached by the seasonal footbridge from the campground; outside summer, walk out and back from the west trailhead"
+  - name: "Enderts Beach"
+    park: redw
+    url: "https://www.nps.gov/redw/planyourvisit/hiking-trails-north.htm"
+    distance: { value: 0.6, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Enderts Beach Road trailhead", point: null }
+    end: "Enderts Beach"
+    trails: ["Coastal Trail"]
+    via: ["Nickel Creek"]
+    difficulty: "Moderate, some steep grades."
+    facts:
+      - "Tidepools at the end; check low tide times first"
+      - "Part of the walk uses the old coast highway"
+      - "Signs on coastal plants and tidepool life"
+    quote: "Spectacular tidepools reward you at the end of this short hike."
+    notes: "Marked trailhead at the end of Enderts Beach Road off Hwy 101; uses the Last Chance section of the Coastal Trail. https://www.nps.gov/places/endertsbeach.htm calls it a half-mile hike, with a spur at a junction before Nickel Creek dropping 200 feet to the beach"
+  - name: "Nature Loop Trail"
+    park: redw
+    url: "https://www.nps.gov/redw/planyourvisit/hiking-trails-north.htm"
+    distance: { value: 1, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Mill Creek Campground entrance station", point: null }
+    trails: ["Nature Loop Trail"]
+    via: []
+    difficulty: "Non-level, some steep grades"
+    facts:
+      - "Interpretive signs about the redwood forest"
+      - "Madrone, alder, tanoak and vine maple among the redwoods"
+      - "About a 20-minute walk"
+    quote: "This easy 20-minute stroll allows visitors to learn about the redwood forest through interpretive signs along the path."
+    notes: "Del Norte Coast Redwoods State Park; trailhead across from the campground entrance station. The campground road is gated off-season; park on Hwy 101. Vague: no named places on the loop"
+  - name: "Trestle Loop Trail"
+    park: redw
+    url: "https://www.nps.gov/redw/planyourvisit/hiking-trails-north.htm"
+    distance: { value: 1, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Mill Creek Campground campfire center", point: null }
+    trails: ["Trestle Loop Trail"]
+    via: ["Mill Creek"]
+    difficulty: "Non-level, some steep grades"
+    facts:
+      - "Follows old railroad trestles along Mill Creek"
+      - "Second-growth redwood, spruce, maple and alder"
+      - "Berry picking allowed, one gallon per person a day"
+    quote: "Follow the trestles of a long-ago railroad route along Mill Creek through second-growth redwood, spruce, maple, and alder forest."
+    notes: "Trailhead across from the campfire center in Mill Creek Campground; the campground road is gated off-season. Vague: Mill Creek is the only named place"
+  - name: "Damnation Creek Trail"
+    park: redw
+    url: "https://www.nps.gov/redw/planyourvisit/hiking-trails-north.htm"
+    distance: { value: 2.2, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Milepost 16.0 on Hwy 101", point: null }
+    end: "Damnation Creek"
+    trails: ["Damnation Creek Trail"]
+    via: []
+    difficulty: "Strenuous, numerous steep grades and switchbacks. Trail drops 1,000 feet (16 percent grade)"
+    facts:
+      - "Drops 1,000 feet through ancient redwoods to the coast"
+      - "Beach and tidepools below the bluff at low tide"
+      - "Many vehicle break-ins reported at the trailhead"
+    quote: "Experience the ancient redwood forest and the jagged Pacific coastline."
+    notes: "Vague end: the trail ends on the bluff by the coast at Damnation Creek; the beach is a careful scramble at low tide. The 1,000 ft drop is the climb back"
+  - name: "Yurok Loop Trail"
+    park: redw
+    url: "https://www.nps.gov/redw/planyourvisit/hiking-trails-north.htm"
+    distance: { value: 1, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Lagoon Creek picnic area parking lot", point: null }
+    trails: ["Yurok Loop Trail"]
+    via: ["False Klamath Cove", "Lagoon Creek"]
+    difficulty: "Non-level, some grades, not steep."
+    facts:
+      - "Coastal scrub forest of spruce, fir and berries"
+      - "Seabirds on the sea stacks; bring binoculars"
+      - "Good RV and trailer parking"
+    quote: "Explore the coastal environment along this easy trail and take in views of False Klamath Cove and Lagoon Creek."
+    notes: "Marked trailhead on the north side of the picnic area lot. Vague: the walking order of the two named places is not stated"
+  - name: "Ten Taypo-Hope Creek Loop Trail"
+    park: redw
+    url: "https://www.nps.gov/redw/planyourvisit/hiking-trails-south.htm"
+    distance: { value: 4, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Newton B. Drury Scenic Parkway mile marker 132.74", point: null }
+    trails: ["Ten Taypo-Hope Creek Loop Trail"]
+    via: []
+    difficulty: "Moderate, some steep grades"
+    facts:
+      - "Climbs beside a creek through old-growth redwoods to a broad ridge"
+      - "Fern-lined trail"
+      - "Huge fire-scarred redwoods still standing"
+      - "Limited parking"
+    quote: "This moderate loop follows a creek through streamside habitat and stately old-growth redwood forest up to a broad ridge."
+    notes: "Marked trailhead on the east side of the parkway, opposite the Ossagon Creek trailhead, in Prairie Creek Redwoods State Park. Vague: no named places on the loop besides its creek and ridge"
+  - name: "Trillium Falls Trail"
+    park: redw
+    url: "https://www.nps.gov/redw/planyourvisit/hiking-trails-south.htm"
+    distance: { value: 2.5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Elk Meadow Day Use Area", point: null }
+    trails: ["Trillium Falls Trail"]
+    via: ["Trillium Falls"]
+    difficulty: "Moderate, some steep grades"
+    facts:
+      - "Old-growth redwood with fir, hemlock and spruce"
+      - "Trillium blooms by the creek in spring"
+      - "10-foot cascade over mossy rocks"
+      - "Plenty of RV parking"
+    quote: "Near the waterfall (a 10-foot cascade over deep green, moss-covered rocks), the heavy, sloping limbs of big-leaf maple reach out in every direction."
+    notes: "Full loop of the Trillium Falls walk; Elk Meadow Day Use Area is half a mile up Davison Road from U.S. 101, 3 miles north of Orick. The trip idea page calls the loop less than 3 miles. Vague: the falls are the only named place"
+  - name: "Berry Glen Trail"
+    park: redw
+    url: "https://www.nps.gov/redw/planyourvisit/hiking-trails-south.htm"
+    distance: { value: 3.5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Elk Meadow Day Use Area", point: null }
+    end: "Ladybird Johnson Grove Trail"
+    trails: ["Berry Glen Trail"]
+    via: []
+    gain: { value: 1200, unit: ft }
+    difficulty: "Moderate to Strenuous"
+    facts:
+      - "Follows parts of the original Bald Hills Road"
+      - "Old-growth redwoods all the way"
+      - "Named for a Depression-era store and berry pie stand"
+    quote: "Following portions of the original Bald Hills Road, hikers follow in the footsteps of native Yuroks, gold seekers, and United States presidents through magnificent old-growth redwoods."
+    notes: "Vague start: the Trailhead line names the Elk Meadow Day Use Area, but the description says the trail starts near Berry Glen. No RV parking at Lady Bird Johnson Grove"
+  # orca: the page's six trails in order; Cliff Nature Trail skipped (two figures, no basis).
+  - name: "Big Tree Trail"
+    park: orca
+    url: "https://www.nps.gov/orca/planyourvisit/hikingtrailsatorca.htm"
+    distance: { value: 3.3, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Visitor Center", point: null }
+    trails: ["Big Tree Trail"]
+    via: ["Big Tree"]
+    gain: { value: 1125, unit: ft }
+    time: "3 hours (loop)"
+    facts:
+      - "Steep climb through forest and grassy meadows"
+      - "Passes one of Oregon's largest Douglas firs, the Big Tree"
+      - "Shorter option: 1.3 miles to the Big Tree and back the same way"
+    quote: "It’s a challenging hike with rewarding views and the opportunity to see one of the most impressive natural landmarks in the park."
+    notes: "Loop figure used; the page also gives 1.3 mi (2.1 km) to the Big Tree, 2.5 hours there and back. Vague: the Big Tree is the only named place on the loop"
+  - name: "Old Growth Trail"
+    park: orca
+    url: "https://www.nps.gov/orca/planyourvisit/hikingtrailsatorca.htm"
+    distance: { value: 1, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Visitor Center", point: null }
+    trails: ["Old Growth Trail"]
+    via: []
+    gain: { value: 200, unit: ft }
+    time: "30 to 45 minutes"
+    facts:
+      - "Gentle walk through old-growth forest"
+      - "Crosses marble outcrops tied to the cave below"
+      - "Passes oak trees"
+    quote: "Ideal for a leisurely stroll, this trail winds through old-growth forests, over marble outcrops, and past oak trees."
+    notes: "Vague: no named places on the loop"
+  # orca extras (target doubled): next trails on the page with a stated basis.
+  - name: "Cave Creek Trail"
+    park: orca
+    url: "https://www.nps.gov/orca/planyourvisit/hikingtrailsatorca.htm"
+    distance: { value: 3.6, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Chateau parking lot", point: null }
+    end: "Cave Creek Campground"
+    trails: ["Cave Creek Trail"]
+    via: []
+    gain: { value: 1245, unit: ft }
+    time: "2 to 4 hours"
+    facts:
+      - "Downhill through dense forest past cascading streams"
+      - "Quieter side of the monument"
+      - "The climb comes on the way back"
+    quote: "This longer hike takes you downhill to the Cave Creek Campground, winding through dense forest and past cascading streams."
+    notes: null
+  - name: "Bigelow Lakes - Mt. Elijah Loop Trail"
+    park: orca
+    url: "https://www.nps.gov/orca/planyourvisit/hikingtrailsatorca.htm"
+    distance: { value: 9.2, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Visitor Center", point: null }
+    trails: ["Big Tree Trail"]
+    via: ["Big Tree", "Bigelow Lakes", "Mt. Elijah"]
+    gain: { value: 2390, unit: ft }
+    time: "5 to 7 hours"
+    dogs: "no"
+    dogs_source: "https://www.nps.gov/orca/planyourvisit/pets.htm: Pets are not permitted in the cave, on any hiking trail, in any body of water, or inside of the visitor center or other park facilities. (park-wide rule)"
+    facts:
+      - "Full-day climb to the summit of Mt. Elijah"
+      - "Meadows and mountain lakes along the way"
+      - "Summit views of Mt. Shasta on clear days"
+    quote: "This full-day hike leads to the summit of Mt. Elijah, offering a challenging adventure for experienced hikers."
+    notes: "The page joins Bigelow Lakes and Mt. Elijah Loop Trail with a dash, written here as a hyphen. Starts up the Big Tree Trail; to Mt. Elijah and back is 8 miles (12.8 km). Vague: the loop's direction is not stated"
+  # king-range: BLM fact sheet trails in its order; both Lost Coast Trail routes skipped as through-routes.
+  - name: "Chemise Mountain Trail"
+    park: king-range
+    url: "https://www.blm.gov/sites/blm.gov/files/programs-nlcs-california-king-range-campgrounds-and-trails.pdf"
+    distance: { value: 1.5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Wailaki Campground", point: null }
+    end: "Chemise Mountain"
+    trails: ["Chemise Mountain Trail"]
+    via: []
+    gain: { value: 800, unit: ft }
+    facts:
+      - "Counted among the easier King Range hikes"
+      - "Summit at 2,598 ft"
+      - "Views of the coast and the inland ranges"
+    quote: null
+    notes: "Sheet says the trail runs from Wailaki or Nadelos Campground, both on Chemise Mountain Road with a Chemise Mountain Trailhead; all sheet distances are one way"
+  - name: "Lightning Trail"
+    park: king-range
+    url: "https://www.blm.gov/sites/blm.gov/files/programs-nlcs-california-king-range-campgrounds-and-trails.pdf"
+    distance: { value: 3, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Lightning Trailhead", point: null }
+    end: "King Peak"
+    trails: ["Lightning Trail"]
+    via: ["Maple Camp"]
+    gain: { value: 1900, unit: ft }
+    facts:
+      - "Shortest route to King Peak"
+      - "Steady climb through old-growth forest in the Honeydew Creek basin"
+      - "Year-round water at Maple Camp"
+      - "Summit views over the Pacific and inland ridges"
+    quote: null
+    notes: null
+  # king-range extras (target doubled): Horse Mountain Creek Trail sits between Chemise Mountain and
+  # Lightning on the sheet; Buck Creek follows Lightning.
+  - name: "Horse Mountain Creek Trail"
+    park: king-range
+    url: "https://www.blm.gov/sites/blm.gov/files/programs-nlcs-california-king-range-campgrounds-and-trails.pdf"
+    distance: { value: 4.2, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Horse Mountain Creek Trailhead", point: null }
+    end: "Horse Mountain Creek"
+    trails: ["Horse Mountain Creek Trail"]
+    via: []
+    facts:
+      - "The most gradual trail from the ridge to the beach"
+      - "Several water sources"
+      - "Forest with a few grassy openings"
+      - "300 ft of climbing and 1,700 ft of descent on the way down"
+    quote: null
+    notes: "Reaches the beach about 0.2 mi north of Horse Mountain Creek; the return climbs 1,700 ft"
+  - name: "Buck Creek Trail"
+    park: king-range
+    url: "https://www.blm.gov/sites/blm.gov/files/programs-nlcs-california-king-range-campgrounds-and-trails.pdf"
+    distance: { value: 4.5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Saddle Mountain Trailhead", point: null }
+    end: "Buck Creek"
+    trails: ["Buck Creek Trail"]
+    via: []
+    facts:
+      - "One of the steepest trails in northern California"
+      - "Follows an old logging road through forest to the coast"
+      - "Water only at the mouth of Buck Creek"
+      - "Shelter Cove is 5.2 miles south along the beach"
+    quote: null
+    notes: "Turnaround is the beach at the mouth of Buck Creek; 3,300 ft of descent means the same climb back"
+  # lake-tahoe-nevada: hiking trails from the Spooner Lake unit page, which the park page links.
+  - name: "Marlette Lake"
+    park: lake-tahoe-nevada
+    url: "https://parks.nv.gov/parks/spooner-lake"
+    distance: { value: 5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Spooner Lake", point: null }
+    end: "Marlette Lake"
+    trails: ["North Canyon Road"]
+    via: []
+    dogs: "leashed"
+    dogs_source: "https://parks.nv.gov/parks/spooner-lake: Pets are welcome, but they must be kept on a leash of not more than six feet in length. (park-wide rule for the Spooner Backcountry)"
+    facts:
+      - "The park's most popular backcountry trail"
+      - "A hiker and horse trail runs beside the road for four miles"
+      - "Marlette Lake is catch-and-release fishing, July 15 to Sept 30"
+      - "Groomed ski trail up North Canyon in winter, snow permitting"
+    quote: null
+    notes: "Page: the 5-mile trail to Marlette Lake via North Canyon Road; router may use the parallel hiker and horse trail for four of those miles"
+  - name: "Spooner Lake"
+    park: lake-tahoe-nevada
+    url: "https://parks.nv.gov/parks/spooner-lake"
+    distance: { value: 2, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Spooner Lake", point: null }
+    via: ["Spooner Lake"]
+    dogs: leashed
+    facts:
+      - "Flat trail all the way around the lake"
+      - "Good for nature study; aspens ring the lake"
+      - "Spooner Lake Visitor Center and amphitheater by the lake"
+    quote: null
+    notes: "Page: Spooner Lake is surrounded by a flat 2-mile trail. Vague: the lake is the only named place"
+  # lake-tahoe-nevada extras (target doubled): Sand Harbor trails on the park page.
+  - name: "Sand Harbor to Memorial Point Trail"
+    park: lake-tahoe-nevada
+    url: "https://parks.nv.gov/parks/lake-tahoe-nevada-state-park"
+    distance: { value: 0.5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Sand Harbor", point: null }
+    end: "Memorial Point"
+    trails: ["Sand Harbor to Memorial Point Trail"]
+    via: []
+    facts:
+      - "Short shoreline trail from Sand Harbor"
+      - "Reaches secluded beaches and rocks"
+    quote: null
+    notes: "Vague basis: the page calls it a short half-mile trail linking to Memorial Point; the name gives both ends, so the half mile is read as one way"
+  - name: "Tahoe East Shore Trail"
+    park: lake-tahoe-nevada
+    url: "https://parks.nv.gov/parks/lake-tahoe-nevada-state-park"
+    distance: { value: 3, unit: mi, basis: one way }
+    shape: point-to-point
+    trailhead: { name: "Tahoe East Shore Trailhead", point: null }
+    end: "Sand Harbor"
+    trails: ["Tahoe East Shore Trail"]
+    via: []
+    facts:
+      - "Paved path along the Nevada shoreline"
+      - "Reaches public beaches and coves"
+      - "Billed as a bikeway; shared with bikes"
+      - "Paid hourly parking at the Tunnel Creek lot"
+    quote: null
+    notes: "Page: the 3-mile paved trail connects Incline Village south to Sand Harbor; trailhead parking at the Tunnel Creek parking lot, 1102 Tahoe Blvd"
+  # washoe: Galena Creek Regional Park
+  - name: "Galena Creek Nature Trail"
+    park: washoe
+    url: "https://www.washoecounty.gov/parks/files/images/park%20images/2018%20Nature%20Trail%20Guide%20GCRP%20Mobile%20Version%201.3.pdf"
+    distance: { value: 1.2, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Galena Creek Regional Park", point: null }
+    via: ["Galena Creek", "Fish Hatchery", "Galena Campground"]
+    facts:
+      - "Forest walk at the base of Mt. Rose along Galena Creek"
+      - "18 numbered stops in the park's own guide"
+      - "Rare snow plants bloom until about early July"
+    quote: null
+    notes: "Linked as the Galena Creek Nature Trail Guide from https://www.washoecounty.gov/parks/parks/park_directory_pages/south_region/galena_creek_regional_park.php. Start point not stated; via lists guide stops 1, 9 and 17 in order. Park entrances at 18250 and 18350 Mt. Rose Highway"
+  # inyo: the hiking list (A to Z) gave no distance on its first five Day Hikes pages and then
+  # answered 403; hikes come from the forest's "Hiking in Mono Basin" guide (Mono Basin Day Hikes,
+  # revised 6/06), linked from https://www.fs.usda.gov/r05/inyo/maps-guides. Its table gives
+  # trailhead-to-destination miles, read as one way.
+  - name: "Lundy Canyon Trail"
+    park: inyo
+    url: "https://www.fs.usda.gov/media/123306"
+    distance: { value: 5.4, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Lundy Canyon trailhead parking area", point: null }
+    end: "20 Lakes Basin"
+    trails: ["Lundy Canyon Trail"]
+    via: ["Lundy Canyon"]
+    difficulty: "Bottom 2/3 easiest - Top 1/3 Most difficult"
+    facts:
+      - "Trailhead parking two miles west of Lundy Lake"
+      - "Follows Lundy Canyon, then steep switchbacks up to the 20 Lakes Basin"
+      - "Easy lower canyon, hard upper third"
+    quote: null
+    notes: "Table splits it: trailhead to Lundy Canyon 3.0 mi (840 ft), Lundy Canyon to 20 Lakes Basin 2.4 mi (1400 ft); the text gives 5.4 mi in total. Access from Lundy Lake Road, 7 miles north of Lee Vining"
+  - name: "Lakes Canyon Trail"
+    park: inyo
+    url: "https://www.fs.usda.gov/media/123306"
+    distance: { value: 3.0, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "east end of Lundy Lake next to the dam", point: null }
+    end: "Oneida Lake"
+    trails: ["Lakes Canyon Trail"]
+    via: []
+    gain: { value: 1780, unit: ft }
+    difficulty: "Moderate"
+    facts:
+      - "Follows a mining road held under a Forest Service permit"
+      - "Hikers and horses may pass the locked gates"
+      - "Climbs out of Lundy Canyon into Lakes Canyon"
+    quote: null
+    notes: "Table: trailhead to Oneida Lake 3.0 mi; the text says the trail runs 3.2 miles up out of Lundy Canyon into Lakes Canyon. Vague start: the trailhead is described, not named"
+  - name: "Glacier Canyon"
+    park: inyo
+    url: "https://www.fs.usda.gov/media/123306"
+    distance: { value: 2.3, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Tioga Lake", point: null }
+    end: "Dana Lakes"
+    via: []
+    gain: { value: 1200, unit: ft }
+    difficulty: "Moderate"
+    facts:
+      - "Starts on the west side of Tioga Lake off Highway 120"
+      - "Crosses a meadow, then follows the drainage up the canyon"
+    quote: null
+    notes: "Table: Yosemite Park entrance to Dana Lakes 2.3 mi; text: a 2.3 mile walk to the end of the canyon, following the drainage from the west end of Tioga Lake, so there may be no mapped trail. Vague: route and end differ between table and text"
+  - name: "Walker Lake Trail"
+    park: inyo
+    url: "https://www.fs.usda.gov/media/123306"
+    distance: { value: 1.0, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Walker Lake Trailhead", point: null }
+    end: "Walker Lake"
+    trails: ["Walker Lake Trail"]
+    via: []
+    gain: { value: 600, unit: ft }
+    difficulty: "Most difficult"
+    facts:
+      - "Short, steep walk to Walker Lake"
+      - "Reached from the June Lake Loop north of Grant Lake"
+      - "The trail goes on 6 miles to Mono Pass"
+    quote: null
+    notes: "Drive the Aqueduct Road (1N17), then road 1523 west to the trailhead. Guide also calls it Walker Lake/Bloody Canyon"
+  - name: "Parker Lake Trail"
+    park: inyo
+    url: "https://www.fs.usda.gov/media/123306"
+    distance: { value: 1.8, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Parker Lake trailhead", point: null }
+    end: "Parker Lake"
+    trails: ["Parker Lake Trail"]
+    via: []
+    difficulty: "Easiest"
+    facts:
+      - "Gentle walk to Parker Lake"
+      - "Trailhead two miles up Parker Lake Road off the June Lake Loop"
+    quote: null
+    notes: "Parker Lake Road leaves Hwy 158 north of Grant Lake. Table gain is about 400 ft (print unclear)"
+  # inyo extras (target doubled): guide entries 9, 10 and 12, then Other Hikes A and C (B, Mt. Dana,
+  # is inside Yosemite).
+  - name: "Parker Bench Trail"
+    park: inyo
+    url: "https://www.fs.usda.gov/media/123306"
+    distance: { value: 5.0, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Rush Creek Trailhead", point: null }
+    end: "Parker Lake"
+    trails: ["Parker Bench Trail"]
+    via: []
+    gain: { value: 1200, unit: ft }
+    difficulty: "Moderate"
+    facts:
+      - "Starts across from Silver Lake Campground on the June Lake Loop"
+      - "A major stock route"
+      - "Longer way to Parker Lake than the Parker Lake trail"
+    quote: null
+    notes: "Table and text agree: 5 miles from the trailhead to Parker Lake"
+  - name: "Yost Creek"
+    park: inyo
+    url: "https://www.fs.usda.gov/media/123306"
+    distance: { value: 3.8, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Yost Lake/Fern Lake trailhead", point: null }
+    end: "Yost Lake"
+    via: ["Fern Lake junction"]
+    gain: { value: 1600, unit: ft }
+    difficulty: "Moderate"
+    facts:
+      - "Trailhead about a mile south of Silver Lake on Hwy 158"
+      - "Splits at 1.5 miles: right to Fern Lake, left to Yost Lake"
+    quote: null
+    notes: "Table 3.8 mi; text 1.5 mi to the split plus 2.3 mi to Yost Lake. Vague start: the trailhead is described by location only"
+  - name: "Yost Meadows Trail"
+    park: inyo
+    url: "https://www.fs.usda.gov/media/123306"
+    distance: { value: 5.0, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "June Lake Firehouse", point: null }
+    end: "Yost Meadows"
+    trails: ["Yost Meadows Trail"]
+    via: []
+    gain: { value: 1500, unit: ft }
+    difficulty: "Moderate"
+    facts:
+      - "Climbs through the June Mountain Ski Area"
+      - "Ski area land is under a Forest Service permit"
+    quote: null
+    notes: "Trailhead is across from the June Lake Firehouse. Vague end: the table ends at Yost Meadows, the text at Yost Lake, both at 5 miles"
+  - name: "Saddlebag Lake (20 Lakes Basin)"
+    park: inyo
+    url: "https://www.fs.usda.gov/media/123306"
+    distance: { value: 6, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Saddlebag Dam", point: null }
+    via: ["Saddlebag Lake", "20 Lakes Basin"]
+    difficulty: "Easiest"
+    facts:
+      - "Trails on both sides of Saddlebag Lake join a loop"
+      - "Passes many of the lakes in the basin"
+      - "Reached by Saddlebag Lake Road off Hwy 120 west of Ellery Lake"
+    quote: null
+    notes: "Parking is across from the Saddlebag Dam. Vague: total given as approximately 6 miles, and the loop's route among the lakes is not described"
+  - name: "Tioga Tarns Nature Walk"
+    park: inyo
+    url: "https://www.fs.usda.gov/media/123306"
+    distance: { value: 0.5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Tioga Tarns Nature Trail", point: null }
+    via: []
+    difficulty: "Easiest"
+    facts:
+      - "Signed stops on natural history and geology"
+      - "Short loop off Hwy 120 just east of Tioga Lake"
+    quote: null
+    notes: "Vague: approximately a half mile; trailhead given only as Hwy 120 west, just east of Tioga Lake (the map labels it Tioga Tarns Nature Trail); no named stops"
+  # stanislaus: the hiking list (A to Z) gave one distance in its first ten results, then 403; the
+  # second hike is the first entry in the forest's Favorite Hiking Trails brochure (ROG 16-41).
+  - name: "Andresen Mine Trail"
+    park: stanislaus
+    url: "https://www.fs.usda.gov/r05/stanislaus/recreation/trails/andresen-mine-trail"
+    distance: { value: 4.9, unit: mi, basis: one way }
+    shape: point-to-point
+    trailhead: { name: "Holm Powerhouse", point: null }
+    end: "Lumsden Road (1N10)"
+    trails: ["Andresen Mine Trail"]
+    via: []
+    dogs: "leashed"
+    dogs_source: "https://www.fs.usda.gov/media/237269: If you plan to bring your pet, keep it on a leash and under control. (forest-wide, Hiking Trails in the Stanislaus National Forest brochure)"
+    facts:
+      - "Hiking and horse trail; no bikes or motor vehicles"
+      - "Loose and falling rock, flash flood and debris flow hazards"
+      - "Road closures can block access at the north end"
+      - "Runs along Cherry Creek and the Tuolumne Wild and Scenic River"
+    quote: null
+    notes: "Page: a 4.9 mile trail between Holm Powerhouse and Lumsden Road (1N10), trail 18E12; trailhead next to Holm Powerhouse off Cherry Lake Road. Page read through WebFetch"
+  - name: "Pinecrest Lake Loop"
+    park: stanislaus
+    url: "https://www.fs.usda.gov/media/237269"
+    distance: { value: 4, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Pinecrest Lake", point: null }
+    trails: ["Pinecrest Lake Loop"]
+    via: ["Pinecrest Lake"]
+    difficulty: "fairly easy"
+    dogs: leashed
+    facts:
+      - "National Recreation Trail around Pinecrest Lake"
+      - "One mile off Highway 108"
+      - "Side trail to Catfish Lake from the north shore"
+    quote: null
+    notes: "Brochure (Hiking Trails in the Stanislaus National Forest, 11/2018) lists four miles for the loop around the lake. Vague: the lake is the only named place; trailhead not named"
+  # stanislaus extras (target doubled): next brochure entries with a trailhead.
+  - name: "Camp Lake"
+    park: stanislaus
+    url: "https://www.fs.usda.gov/media/237269"
+    distance: { value: 3, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Crabtree Trailhead", point: null }
+    end: "Camp Lake"
+    via: []
+    difficulty: "Moderate"
+    facts:
+      - "Small granite lake in the Emigrant Wilderness"
+      - "Very popular; one-night camping limit"
+      - "Wilderness permit needed only to camp"
+    quote: null
+    notes: "Brochure: mileage listed for day hikes is one way"
+  - name: "Bear Lake"
+    park: stanislaus
+    url: "https://www.fs.usda.gov/media/237269"
+    distance: { value: 4, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Crabtree Trailhead", point: null }
+    end: "Bear Lake"
+    via: ["Camp Lake"]
+    difficulty: "Moderate"
+    dogs: "leashed"
+    dogs_source: "https://www.fs.usda.gov/media/237269: If you plan to bring your pet, keep it on a leash and under control. (forest-wide, Hiking Trails in the Stanislaus National Forest brochure)"
+    facts:
+      - "Continues one mile past Camp Lake"
+      - "Small granite lake in the Emigrant Wilderness"
+      - "Very popular; one-night camping limit"
+    quote: null
+    notes: "Brochure: mileage listed for day hikes is one way"
+  # sierra-nf: first two Day Hikes results whose page states a distance (WebFetch, then checked directly).
+  - name: "A30 Onion Springs Trail"
+    park: sierra-nf
+    url: "https://www.fs.usda.gov/r05/sierra/recreation/trails/a30-onion-springs-trail"
+    distance: { value: 4.7, unit: mi, basis: one way }
+    shape: point-to-point
+    trailhead: { name: "High Sierra Pack Station", point: null }
+    end: "Four Forks Creek"
+    trails: ["Onion Springs Trail"]
+    via: []
+    facts:
+      - "Shared with off-highway vehicles, horses and bikes"
+      - "Season June to October, snow permitting"
+      - "Early season creek crossings may be impassable"
+      - "No campfires above 10,000 ft"
+    quote: null
+    notes: "Page: 4.7 miles long, starts near High Sierra Pack Station and ends at Four Forks Creek near the wilderness boundary; trail 27E223. Directions mention 5 miles on the Onion Springs OHV Route to Margaret Lakes Trailhead"
+  - name: "A31 Mono Meadow Trailhead"
+    park: sierra-nf
+    url: "https://www.fs.usda.gov/r05/sierra/recreation/trails/a31-mono-meadow-trailhead"
+    distance: { value: 4.3, unit: mi, basis: one way }
+    shape: point-to-point
+    trailhead: { name: "Mono Meadow Trailhead", point: null }
+    end: "Mono Hot Springs Resort"
+    trails: ["Mono Meadow Trail"]
+    via: []
+    facts:
+      - "Links Lake Thomas Edison with Mono Hot Springs"
+      - "Meets the Tule Lake and Doris Lake trails and faint paths to Warm Creek Trail"
+      - "Season June to October, snow permitting"
+      - "Parking at the trailhead"
+    quote: null
+    notes: "Page: the Mono Meadow trail is 4.3 miles long and spans from Lake Tomas Edison (spelling as printed) to Mono Hot Springs Resort; trail 27E21. The trailhead is unsigned, on the south side of the road 1.75 miles past the dam and Vermilion. Vague: the page does not say which end of the trail the trailhead serves"
+  # sierra-nf extras: next two Day Hikes results, read directly, then the promoted Chimney Tree Trail.
+  - name: "A32 Doris/Tule Trailhead"
+    park: sierra-nf
+    url: "https://www.fs.usda.gov/r05/sierra/recreation/trails/a32-doris-tule-trailhead"
+    distance: { value: 3.1, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Doris/Tule Trailhead", point: [-119.01997, 37.3315204] }
+    end: "Doris Lake"
+    trails: ["Doris/Tule Trail"]
+    via: []
+    facts:
+      - "Starts at Mono Hot Springs Resort beside the campground"
+      - "Popular with day hikers and anglers"
+      - "Season June to October, snow permitting"
+      - "Bear-proof food storage required"
+    quote: null
+    notes: "Point as printed under Trailhead/Starting Points; road sign reads Mono Hot Springs Trail; trail 27E70/27E71. Vague end: the page says the trail leads to Doris and Tule Lakes without saying which one the 3.1 mi reaches"
+  - name: "A33 Mono Hot Springs Trailhead"
+    park: sierra-nf
+    url: "https://www.fs.usda.gov/r05/sierra/recreation/trails/a33-mono-hot-springs-trailhead"
+    distance: { value: 1.9, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "High Sierra Ranger Station", point: null }
+    end: "San Joaquin River"
+    trails: ["Mono Hot Springs Trail"]
+    via: []
+    facts:
+      - "Drops from 7,400 ft at the ranger station to the river at 6,550 ft"
+      - "Good early in the season while the high country holds snow"
+      - "Quiet fishing downstream of Mono Hot Springs"
+      - "Ansel Adams Wilderness rules and overnight quota apply"
+    quote: null
+    notes: "Page: a 1.9-mile trail; the popular route starts at the High Sierra Ranger Station and walks down to the middle fork of the San Joaquin River; trail 27E25. The climb is on the way back"
+  - name: "Chimney Tree Trail"
+    park: sierra-nf
+    url: "https://www.fs.usda.gov/media/262002"
+    distance: { value: 1.4, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Nelder Grove of Giant Sequoias Historical Area", point: null }
+    trails: ["Chimney Tree Trail"]
+    via: ["California Creek"]
+    facts:
+      - "Quiet loop beside California Creek"
+      - "Giant sequoias along the way"
+      - "Nelder Grove lost 38 of its 106 mature sequoias in the 2017 Railroad Fire"
+    quote: null
+    notes: "From the Sierra Traveler 2025 guide, linked from https://www.fs.usda.gov/r05/sierra/maps-guides. Nelder Grove is two miles up a dirt road off Sky Ranch Road (Sierra Vista Scenic Byway). Vague: the guide names no trailhead, and California Creek is the only named place on the loop"
+  # sequoia-nf: first Day Hikes result whose page states a distance (read through WebFetch).
+  - name: "Alaska Flat Trail"
+    park: sequoia-nf
+    url: "https://www.fs.usda.gov/r05/sequoia/recreation/trails/alaska-flat-trail"
+    distance: { value: 1.5, unit: mi, basis: one way }
+    shape: point-to-point
+    trailhead: { name: "Alaska Flat", point: null }
+    end: "Piute Lookout Road (28S17)"
+    trails: ["Alaska Flat Trail"]
+    via: []
+    facts:
+      - "Shared with motorcycles, bikes and horses"
+      - "No water along the trail"
+      - "Campfire permit needed for fires and stoves"
+    quote: null
+    notes: "Page: 1.5 miles long, begins on the west side of Alaska Flat and ends at Piute Lookout Road (28S17); trail 34E45"
+  - name: "Albanita Trail"
+    park: sequoia-nf
+    url: "https://www.fs.usda.gov/r05/sequoia/recreation/trails/albanita-trail"
+    distance: { value: 3, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Forest Road 21S36A", point: null }
+    end: "Albanita Meadow"
+    trails: ["Albanita Trail"]
+    via: []
+    facts:
+      - "Little elevation change and very little water"
+      - "Runs into the South Sierra Wilderness"
+      - "Links to the Hooker Meadow and Lost Meadow trails for a longer day"
+    quote: null
+    notes: "Vague: about 3 miles, northeast from Forest Road 21S36A to Albanita Meadow; the part outside the wilderness is open to motorcycles and bikes; trail 35E06"
+skipped:
+  - name: "No Name Trail"
+    park: orca
+    url: "https://www.nps.gov/orca/planyourvisit/hikingtrailsatorca.htm"
+    reason: "1.3 miles with no one way, round trip or loop basis"
+  - name: "Fern Lake Trail"
+    park: inyo
+    url: "https://www.fs.usda.gov/media/123306"
+    reason: "two figures for one walk: table 1.0 mi from the trail junction, text another .7 miles"
+  - name: "Mt. Dana"
+    park: inyo
+    url: "https://www.fs.usda.gov/media/123306"
+    reason: "starts at the Tioga Pass entrance station and climbs inside Yosemite National Park (group A); unmaintained trail"
+  - name: "Trails North and South list entries with a bare mileage"
+    park: redw
+    url: "https://www.nps.gov/redw/planyourvisit/hiking-trails-south.htm"
+    reason: "Hatton, Hatton-Hiouchi, Hiouchi, River, Nickerson Ranch, Rellim Ridge, Hobbs-Wall, Saddler Skyline, Alder Basin, Carruthers Cove, Ossagon, Brown Creek, Cathedral Trees, Elk Prairie and others give a mileage with no one way, round trip or loop basis"
+  - name: "Secret Beach and Skylight Cave"
+    park: pore
+    url: "https://www.nps.gov/pore/planyourvisit/secret-beach-skylight-cave.htm"
+    reason: "beach route safe only at tides of -1 ft or lower, with a rock wall to climb; not a trail route"
+  - name: "Gardisky Lake Trail"
+    park: inyo
+    url: "https://www.fs.usda.gov/media/123306"
+    reason: "two figures for one walk: table 1.3 mi, text 1 mile"
+  - name: "Bennettville Trail"
+    park: inyo
+    url: "https://www.fs.usda.gov/media/123306"
+    reason: "two figures for one walk: table 2.0 mi, text approximately 1 mile"
+  - name: "Gibbs Lake Trail"
+    park: inyo
+    url: "https://www.fs.usda.gov/media/123306"
+    reason: "two figures for one walk: table 3.0 mi, text 3.8 miles"
+  - name: "Inyo Day Hikes list, results 1 to 5 and beyond"
+    park: inyo
+    url: "https://www.fs.usda.gov/r05/inyo/recreation/opportunities/hiking"
+    reason: "Agnew Meadow, Ancient Bristlecone Pine Forest, Baker Lakes, Baxter Pass and Big Pine Creek North Fork pages state no distance; later pages and list page 2 answered 403: site refused automated fetch"
+  - name: "Catfish Lake"
+    park: stanislaus
+    url: "https://www.fs.usda.gov/media/237269"
+    reason: "1 mi side trip from an unnamed point on the Pinecrest Lake Loop; no trailhead"
+  - name: "Lost Coast Trail North (Mattole to Black Sands Beach)"
+    park: king-range
+    url: "https://www.blm.gov/sites/blm.gov/files/programs-nlcs-california-king-range-campgrounds-and-trails.pdf"
+    reason: "24.6 mi one way, at least three days; overnight route"
+  - name: "Lost Coast Trail South (Hidden Valley to Needle Rock in Sinkyone Wilderness State Park)"
+    park: king-range
+    url: "https://www.blm.gov/sites/blm.gov/files/programs-nlcs-california-king-range-campgrounds-and-trails.pdf"
+    reason: "9 mi one-way through route ending in another park; not offered as a day hike"
+  - name: "Fort Ord National Monument trails"
+    park: fort-ord
+    url: "https://www.blm.gov/programs/national-conservation-lands/california/fort-ord-national-monument"
+    reason: "BLM page, visit page and map and guide PDF describe 86 miles of trails but feature no hike with a distance; target 2 not reached"
+  - name: "Sand Point Nature Trail"
+    park: lake-tahoe-nevada
+    url: "https://parks.nv.gov/parks/lake-tahoe-nevada-state-park"
+    reason: "one-third mile with no basis"
+  - name: "Cliff Nature Trail"
+    park: orca
+    url: "https://www.nps.gov/orca/planyourvisit/hikingtrailsatorca.htm"
+    reason: "two distances by starting point (0.7 mi from cave exit, 1 mi from Visitor Center) and no one way, round trip or loop basis"
+  - name: "Stroll to the Big Tree Wayside"
+    park: redw
+    url: "https://www.nps.gov/thingstodo/bigtreewayside.htm"
+    reason: "under 200 yards from parking; below the 0.5 km minimum and no single figure"
+  - name: "Fisherman's Trail"
+    park: goga
+    url: "https://www.nps.gov/goga/planyourvisit/hiking.htm"
+    reason: "featured link opens the Batteries Loop Trail page; no distance stated anywhere"
+  - name: "Muir Woods Main Trail"
+    park: goga
+    url: "https://www.nps.gov/goga/planyourvisit/muir-woods-main-trail.htm"
+    reason: "inside Muir Woods National Monument; the same walk is entered under muwo as Main Trail: Bridge 4 loop"
+  - name: "Milagra Ridge Map"
+    park: goga
+    url: "https://www.nps.gov/goga/planyourvisit/upload/Milagra-Ridge-trail-map-2021.pdf"
+    reason: "a trail map, not a hike; no hike distance"
+  - name: "Bolinas Ridge Trail"
+    park: goga
+    url: "https://www.nps.gov/goga/planyourvisit/bolinas.htm"
+    reason: "11 mi one way; as an out-and-back it exceeds 30 km, and no loop distance is given"

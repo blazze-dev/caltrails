@@ -1,0 +1,18 @@
+{
+  "name": "switchback-recorder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hike recorder for CalTrails. A location foreground service writes every fix to disk, so the track survives a sleeping screen, a dead web view or a killed activity.",
+  "files": [
+    "android/src/main/",
+    "android/build.gradle"
+  ],
+  "capacitor": {
+    "android": {
+      "src": "android"
+    }
+  },
+  "peerDependencies": {
+    "@capacitor/core": ">=8.0.0"
+  }
+}

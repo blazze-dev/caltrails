@@ -1,0 +1,93 @@
+// The idle Record screen's lower half (designers review, job 5): your last hike, which opens its
+// page on You, and up to three routes you followed lately, each one tap from following again.
+import type { TabContext } from "../frame";
+import { exploreData } from "../explore/explore-tab";
+import { planHike, planImported } from "../live/nav";
+import { Library, distanceDigits, formatDistance, formatDuration, type TrackSummary } from "../shared";
+
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+const DAY = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric" });
+const CHEVRON = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>`;
+
+type Route = NonNullable<TrackSummary["route"]>;
+
+export function mountRecent(box: HTMLElement, ctx: TabContext, say: (text: string) => void) {
+  let routes: Route[] = [];
+  let last: TrackSummary | null = null;
+
+  const render = () => {
+    if (!last) {
+      box.hidden = true;
+      box.innerHTML = "";
+      return;
+    }
+    const title = last.title || `Hike on ${DAY.format(last.startedAt)}`;
+    const took = last.stoppedAt ? formatDuration(Math.max(0, (last.stoppedAt - last.startedAt) / 1000)) : null;
+    const meta = [DAY.format(last.startedAt), took].filter(Boolean).join(", ");
+    box.hidden = false;
+    const routeDigits = distanceDigits(routes.map((r) => r.lengthM));
+    box.innerHTML = `<h2 class="rec-h2">Last hike</h2>
+      <button type="button" class="rec-last" data-hike="${esc(last.hikeId)}"><span class="rec-last-text"><span class="rec-last-title">${esc(title)}</span><span class="rec-last-meta">${esc(meta)}</span></span>${CHEVRON}</button>
+      ${
+        routes.length
+          ? `<h2 class="rec-h2">Follow again</h2><ul class="rec-again">${routes
+              .map((r, i) => `<li><button type="button" class="rec-again-row" data-i="${i}"><span class="rec-last-title">${esc(r.name)}</span><span class="rec-last-meta">${esc(formatDistance(r.lengthM, undefined, { digits: routeDigits }))}</span></button></li>`)
+              .join("")}</ul>`
+          : ""
+      }`;
+  };
+
+  const refresh = async () => {
+    try {
+      const { tracks } = await Library.listTracks();
+      const done = tracks.filter((t) => !t.recording).sort((a, b) => b.startedAt - a.startedAt);
+      last = done[0] ?? null;
+      const seen = new Set<string>();
+      routes = [];
+      for (const t of done) {
+        const r = t.route;
+        if (!r || !r.ref || r.kind === "wayback" || seen.has(`${r.kind}:${r.ref}`)) continue;
+        seen.add(`${r.kind}:${r.ref}`);
+        routes.push(r);
+        if (routes.length === 3) break;
+      }
+    } catch {
+      last = null;
+      routes = [];
+    }
+    render();
+  };
+
+  box.addEventListener("click", async (e) => {
+    const t = e.target as HTMLElement;
+    const open = t.closest<HTMLElement>(".rec-last");
+    if (open) {
+      ctx.show("you");
+      // You lists its hikes on first show; open the page once this one is among them.
+      type You = { open(id: string): Promise<void>; state(): { hikes: Array<{ hikeId: string }> } };
+      const id = open.dataset.hike!;
+      for (let i = 0; i < 50; i++) {
+        const you = (window as unknown as { __sbYou?: You }).__sbYou;
+        if (you?.state().hikes.some((h) => h.hikeId === id)) return void you.open(id);
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      return;
+    }
+    const again = t.closest<HTMLElement>(".rec-again-row");
+    if (!again) return;
+    const r = routes[Number(again.dataset.i)];
+    if (!r?.ref) return;
+    try {
+      if (r.kind === "route") {
+        if (!(await planImported(r.ref))) say("That route has too few points to follow");
+        return;
+      }
+      const h = (await exploreData)?.hikes.find((x) => x.id === r.ref);
+      if (!h || !(await planHike(h))) say("That hike is not in the maps on this phone");
+    } catch {
+      say("The route could not be read");
+    }
+  });
+
+  return { refresh };
+}

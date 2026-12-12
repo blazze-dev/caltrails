@@ -1,0 +1,426 @@
+# Points overlay for group A (job 2.4 pointing pass). Points chosen from the agency's words and maps only,
+# with pipeline/curate-lookup.mjs; nothing was routed. Parts the agency's words do not pin carry
+# source "unresolved, <reason>". Loop-direction notes sit under `loop`, unpinned vias under `via_unresolved`
+# (both ignored by curate.mjs), so an unresolved via never empties a pinned via list.
+group: A
+points:
+  # ---------- Yosemite ----------
+  - park: yose
+    name: "Bridalveil Fall Trail"
+    trailhead: { osm: n2948697435, source: "page: begin at Bridalveil Fall Parking Area; OSM Bridalveil Falls Trailhead node at the lot" }
+    end: { osm: n3580851998, source: "page: paved trail to a viewing platform at the base of the fall; OSM Bridalveil Fall Viewpoint" }
+  - park: yose
+    name: "Lower Yosemite Fall Trail"
+    trailhead: { osm: "j:-119.596466,37.746708", source: "page: trailhead at shuttle stop #6, western trail first; junction of the Lower Yosemite Fall Trail and Valley Loop Trail at the south end of the western trail" }
+    via:
+      - { osm: w291680478, name: "Yosemite Creek footbridge", source: "page: footbridge over Yosemite Creek near the base; OSM way tagged bridge:name=Yosemite Creek Footbridge" }
+      - { osm: w162322713, name: "eastern trail", source: "page: return on the eastern trail (clockwise); OSM Lower Yosemite Fall Trail way east of the bridge" }
+  - park: yose
+    name: "Cook's Meadow Loop"
+    trailhead: { osm: n11779836412, source: "page: begin at the Yosemite Valley Visitor Center; OSM names the visitor office in Yosemite Village 'Yosemite Welcome Center'" }
+    via:
+      - { osm: "j:-119.596466,37.746708", name: "Lower Yosemite Fall shuttle stop #6", source: "page: west on the bike path to shuttle stop #6; Lower Yosemite Fall Trail junction there" }
+      - { osm: w1189849421, name: "Sentinel Bridge", source: "page: out to Sentinel Bridge, then back over the meadow boardwalk; OSM Sentinel Bridge" }
+  - park: yose
+    name: "Mirror Lake Loop"
+    via_unresolved:
+      - { name: "Snow Creek Trail junction", source: "unresolved, the lookup prints no junction of the Snow Creek Trail with the Mirror Lake loop; names left to resolve" }
+  - park: yose
+    name: "Valley Loop Trail"
+    trailhead: { osm: "j:-119.596466,37.746708", source: "page: mileage starts at the Lower Yosemite Fall area (shuttle stop #6); junction of the Lower Yosemite Fall Trail and Valley Loop Trail" }
+  - park: yose
+    name: "Top of Nevada Fall"
+    trailhead: { osm: n1742208425, source: "page: all begin at Happy Isles (shuttle stop #16); OSM Happy Isles Trailhead" }
+    end: { osm: n243671720, source: "page: top of Nevada Fall; the footbridge above it is not in OSM, so the waterfall node" }
+    via:
+      - { osm: w40247988, name: "Vernal Fall Footbridge", source: "page: Vernal Fall footbridge at 0.8 mi; OSM Vernal Fall Bridge" }
+      - { osm: n243671668, name: "Vernal Fall", source: "page: Mist Trail climbs to the top of Vernal Fall; waterfall node" }
+  - park: yose
+    name: "Top of Yosemite Falls"
+    trailhead: { osm: n1742213296, source: "page: starts near Camp 4 along the Valley Loop Trail; OSM Yosemite Falls Trailhead at that junction" }
+    end: { osm: n4776041623, source: "page: top of Yosemite Falls; OSM Yosemite Falls Overlook" }
+    via:
+      - { osm: n4791664323, name: "Columbia Rock", source: "page: Columbia Rock one mile up; OSM viewpoint" }
+  - park: yose
+    name: "Snow Creek Trail"
+    end: { source: "unresolved, page turns at the footbridge near Snow Creek; no footbridge or Snow Creek crossing in OSM by the trail" }
+  - park: yose
+    name: "Four Mile Trail"
+    trailhead: { osm: n89280467, source: "page: Four Mile Trailhead on Southside Drive; OSM Four Mile Trail Trailhead by the Four Mile Trail Parking Lot" }
+    end: { osm: n1742907887, source: "page: ends at Glacier Point; OSM node at the trail's Glacier Point end" }
+  - park: yose
+    name: "Wawona Meadow Loop"
+    loop: { source: "unresolved, page gives no direction around the meadow and names no place on the far side" }
+  - park: yose
+    name: "Swinging Bridge"
+    trailhead: { osm: n4022629851, source: "page: Swinging Bridge Trailhead at the end of Forest Dr. in Wawona; OSM trailhead (the Valley's Swinging Bridge is another place)" }
+    end: { osm: w915118437, source: "page: suspended footbridge on the South Fork Merced; OSM way tagged bridge:name=Wawona Swinging Bridge" }
+  - park: yose
+    name: "Chilnualna Falls"
+    trailhead: { osm: n11163374899, source: "page: Chilnualna Falls Trailhead near the end of Chilnualna Falls Rd.; OSM trailhead of that name" }
+  - park: yose
+    name: "Alder Creek"
+    trailhead: { osm: n10883959311, source: "page: Alder Creek Trailhead on Chilnualna Falls Rd.; OSM trailhead of that name" }
+    end: { osm: n9202793916, source: "page: the 100-foot cascade on Alder Creek; OSM waterfall Alder Creek Falls" }
+  - park: yose
+    name: "Grizzly Giant Loop Trail"
+    trailhead: { osm: n6780114099, source: "page: Mariposa Grove Arrival Area & Trailhead; OSM Mariposa Grove Trailhead" }
+    via:
+      - { osm: n3331427772, name: "Bachelor and Three Graces", source: "page names the tree; OSM tree node" }
+      - { osm: n3331427773, name: "Grizzly Giant", source: "page names the tree; OSM tree node" }
+      - { osm: n3331427774, name: "California Tunnel Tree", source: "page names the tree; OSM tree node" }
+  - park: yose
+    name: "Guardians Loop Trail"
+    trailhead: { osm: n6780114099, source: "page: begin at Mariposa Grove Arrival Area & Trailhead; OSM Mariposa Grove Trailhead" }
+    via:
+      - { osm: n3331427773, name: "Grizzly Giant", source: "page: beyond the Grizzly Giant to the upper grove; OSM tree node" }
+      - { osm: n3331427777, name: "Telescope Tree", source: "page: the upper loop passes the Telescope Tree; OSM tree node" }
+    via_unresolved:
+      - { name: "Wawona Tunnel Tree", source: "unresolved, the fallen tree is not in OSM" }
+      - { name: "Mariposa Grove Cabin", source: "unresolved, no OSM feature named for the cabin" }
+    loop: { source: "unresolved, page gives no direction for the upper loop" }
+  - park: yose
+    name: "Mariposa Grove Trail to Wawona Point"
+    trailhead: { osm: n6780114099, source: "page: Mariposa Grove Arrival Area & Trailhead; OSM Mariposa Grove Trailhead" }
+    end: { osm: n358800547, source: "page: continue to Wawona Point overlook; OSM Wawona Point" }
+    via:
+      - { osm: n3331427772, name: "Bachelor and Three Graces", source: "page names the tree on the way up; OSM tree node" }
+      - { osm: n3331427775, name: "Faithful Couple", source: "page names the tree; OSM Faithful Couple Tree" }
+      - { osm: n3331427776, name: "Clothespin Tree", source: "page names the tree; OSM tree node" }
+  - park: yose
+    name: "Lookout Point Trail"
+    trailhead: { source: "unresolved, page begins at the Hetch Hetchy entrance station, which is not in OSM; the ranger station the name lookup finds is at the dam, not the entrance" }
+    end: { osm: n772793921, source: "page: rocky outcrop overlooking Hetch Hetchy Valley; OSM Lookout Point viewpoint near the entrance (the other two Lookout Points are 17 km north)" }
+  - park: yose
+    name: "Wapama Falls"
+    trailhead: { source: "unresolved, page starts by crossing the dam; the dam is not in the lookup's places" }
+    end: { osm: n394484980, source: "page: trail gives views of Wapama Falls; OSM Wapama Falls viewpoint on the shore trail" }
+    via:
+      - { osm: n2389340047, name: "Tueeulala Falls", source: "page names Tueeulala Falls before Wapama; OSM waterfall" }
+  - park: yose
+    name: "Rancheria Falls"
+    trailhead: { source: "unresolved, page starts by crossing the dam; the dam is not in the lookup's places" }
+    end: { osm: n2389340024, source: "page: Rancheria Falls; OSM waterfall" }
+    via:
+      - { osm: n2389340047, name: "Tueeulala Falls", source: "page: continues past the Wapama trail's falls; OSM waterfall" }
+      - { osm: n394484980, name: "Wapama Falls", source: "page: continues past Wapama Falls; OSM viewpoint" }
+  - park: yose
+    name: "Poopenaut Valley"
+    trailhead: { osm: n1744968211, source: "page: signed trailhead 4 mi past the entrance station; OSM Poopenaut Valley Trailhead" }
+  - park: yose
+    name: "Tuolumne Grove & Nature Trail"
+    trailhead: { osm: n4156594198, source: "page: Tuolumne Grove Trailhead; OSM trailhead of that name" }
+    end: { osm: n4156594203, source: "page: down the wagon road to the grove; OSM 'Welcome to the Tuolumne Grove' map board at the grove" }
+  - park: yose
+    name: "Tioga Road to Lukens Lake"
+    trailhead: { osm: n89115200, source: "page: Lukens Trailhead on Tioga Road; OSM Lukens Lake Trailhead south of the lake" }
+  # ---------- Sequoia and Kings Canyon ----------
+  - park: seki
+    name: "Middle Fork Trail"
+    trailhead: { osm: n1748066555, source: "page: parking area 1.3 mi down the dirt road before Buckeye Flat Campground; OSM Middle Fork Kaweah Trailhead east of the campground" }
+    end: { osm: n10195636627, source: "page: Panther Creek Falls 3 mi from the parking area; OSM waterfall" }
+  - park: seki
+    name: "Lady Bug Trail"
+    via:
+      - { osm: w163858758, name: "footbridge over the South Fork", source: "page: cross the river by footbridge from South Fork Campground; OSM Ladybug Trail bridge" }
+    end: { source: "unresolved, page names no place at the trail's end, only a nearby sequoia grove it does not name" }
+  - park: seki
+    name: "Garfield Grove Trail"
+    end: { source: "unresolved, Garfield Sequoia Grove is not in OSM" }
+  - park: seki
+    name: "Congress Trail"
+    loop: { source: "unresolved, page names no place on the loop besides its start near the Sherman Tree" }
+  - park: seki
+    name: "The Big Trees Trail"
+    trailhead: { osm: w229138120, source: "page: start at Giant Forest Museum; OSM museum" }
+    via:
+      - { osm: w79587775, name: "Round Meadow", source: "page: circles Round Meadow; the OSM Round Meadow beside the museum (the other is at Grant Grove)" }
+    loop: { source: "unresolved, page gives no direction around the meadow" }
+  - park: seki
+    name: "Tokopah Falls"
+    trailhead: { osm: n1749087612, source: "page: starts beyond the Marble Fork Bridge in Lodgepole Campground; OSM Tokopah Falls Trailhead" }
+    end: { osm: n928925142, source: "page: Tokopah Falls; OSM waterfall" }
+    via:
+      - { osm: w79590780, name: "Marble Fork of the Kaweah River", source: "page: walk along the Marble Fork; the OSM river segment at Lodgepole" }
+  - park: seki
+    name: "North Grove Loop"
+    loop: { source: "unresolved, page names no place on the loop, only meadows and creeks" }
+  - park: seki
+    name: "Big Stump Loop Trail"
+    loop: { source: "unresolved, page names no place on the loop, only an unnamed meadow" }
+  - park: seki
+    name: "Buena Vista Peak"
+    trailhead: { osm: n1902059456, source: "page: begins just south of the Kings Canyon Overlook on the Generals Highway; OSM Kings Canyon Overlook viewpoint" }
+    end: { osm: n5868912787, source: "page: top of Buena Vista Peak; OSM peak" }
+  - park: seki
+    name: "Big Baldy Ridge"
+    trailhead: { source: "unresolved, page gives only '8 miles south of Grant Grove Village on Generals Highway'; no OSM trailhead or parking by name" }
+    end: { osm: n358806093, source: "page: summit at 8,209 ft; OSM Big Baldy peak" }
+  - park: seki
+    name: "Sheep Creek Cascade"
+    trailhead: { osm: n13121965161, source: "page: Don Cecil trailhead across Highway 180 from the Cedar Grove visitor center; OSM Don Cecil - Lower Trailhead" }
+    end: { source: "unresolved, page names a shady glen on Sheep Creek; Sheep Creek is a long stream in OSM with no named crossing" }
+  - park: seki
+    name: "Lookout Peak"
+    trailhead: { osm: n13121965161, source: "page: same start as Sheep Creek Cascade; OSM Don Cecil - Lower Trailhead" }
+    end: { osm: n358798635, source: "page: Lookout Peak summit; OSM peak" }
+  - park: seki
+    name: "Cedar Grove Overlook"
+    trailhead: { osm: n13121445458, source: "page: Hotel Creek Trail trailhead past the village, right at the fork; OSM Hotel Creek Trailhead" }
+    end: { osm: n1278643157, source: "page: Cedar Grove Overlook; OSM viewpoint" }
+  - park: seki
+    name: "Hotel Creek - Lewis Creek Loop"
+    trailhead: { osm: n13121445458, source: "page: Hotel Creek Trail trailhead; OSM Hotel Creek Trailhead" }
+    via_unresolved:
+      - { name: "Lewis Creek Trailhead", source: "unresolved, not a lookup place (only the Lewis Creek Trail's lower way end); junction pins alone could let the loop fold back on the Hotel Creek Trail" }
+  - park: seki
+    name: "Mist Falls"
+    trailhead: { osm: w279697028, source: "page: trailhead just past the Road's End Permit Station; OSM Roads End Permit Station" }
+    end: { osm: n909890764, source: "page: Mist Falls; OSM waterfall" }
+  - park: seki
+    name: "Monarch Lakes"
+    trailhead: { osm: n4875372925, source: "page: Sawtooth Trail parking area 1 mi past the ranger station; OSM Sawtooth Trailhead" }
+    end: { osm: "j:-118.566341,36.454180", source: "page: lakes at the end of the trail, which then climbs to Sawtooth Pass; junction of the Monarch Lakes and Sawtooth Pass trails" }
+    via:
+      - { osm: "j:-118.579872,36.448791", name: "Chihuahua Bowl", source: "page: Crystal Lake trail branches off at Chihuahua Bowl; junction of the Crystal Lake and Monarch Lakes trails" }
+  - park: seki
+    name: "Crystal Lake"
+    trailhead: { osm: n4875372925, source: "page: Sawtooth Trail parking area; OSM Sawtooth Trailhead" }
+    via:
+      - { osm: "j:-118.579872,36.448791", name: "Chihuahua Bowl", source: "page: branches off the Monarch Lakes Trail at Chihuahua Bowl; junction of the two trails" }
+  - park: seki
+    name: "Timber Gap"
+    trailhead: { osm: n4875372925, source: "page: Sawtooth Trail parking area; OSM Sawtooth Trailhead" }
+    end: { osm: n3054890702, source: "page: Timber Gap; OSM saddle" }
+    via:
+      - { osm: "j:-118.595511,36.456263", name: "Monarch Lakes trail fork", source: "page: branches off the trail to Monarch and Crystal Lakes; junction of the Monarch Lakes and Timber Gap trails" }
+  - park: seki
+    name: "Franklin Lakes"
+    trailhead: { osm: n2840840673, source: "page: park at the White Chief or Sawtooth lot, trail begins by the pack station at the road end; OSM Farewell Gap - Franklin Lakes Trailhead at the end of Mineral King Road" }
+    end: { osm: w79588202, source: "page: Franklin Lakes; OSM lake" }
+  - park: seki
+    name: "White Chief Trail"
+    trailhead: { osm: n2382074194, source: "page: White Chief Trailhead parking area at the end of Mineral King Road; OSM Eagle-Mosquito Trailhead at the road end" }
+    via:
+      - { osm: "j:-118.592015,36.433264", name: "Eagle/Mosquito Lakes Trail junction", source: "page: past the junction with the Eagle/Mosquito Lakes Trail; junction printed by the lookup" }
+    end: { source: "unresolved, White Chief Bowl is not in OSM" }
+  - park: seki
+    name: "Eagle Lake"
+    trailhead: { osm: n2382074194, source: "page: White Chief Trailhead parking area at the end of Mineral King Road; OSM Eagle-Mosquito Trailhead" }
+    via:
+      - { osm: n13731275681, name: "Eagle Basin rim split", source: "page: trails split at the lower rim of Eagle Basin; OSM guidepost 'Eagle/Mosquito Lk trail junction'" }
+    end: { osm: r1198328, source: "page: Eagle Lake; OSM lake" }
+  - park: seki
+    name: "Mosquito Lake #1"
+    trailhead: { osm: n2382074194, source: "page: White Chief Trailhead parking area at the end of Mineral King Road; OSM Eagle-Mosquito Trailhead" }
+    via:
+      - { osm: "j:-118.599232,36.429066", name: "Eagle Basin rim split", source: "page: right-hand trail at the split; junction of the Eagle Lake and Mosquito Lakes trails" }
+    end: { source: "unresolved, Mosquito Lake #1 is not a lookup place; the Mosquito Lakes Trail's far end is printed only as a way end" }
+  # ---------- Lassen Volcanic ----------
+  - park: lavo
+    name: "Manzanita Lake Trail"
+    trailhead: { osm: n5099979440, source: "page: begin at the Day Use Area or Loomis Plaza; OSM Manzanita Lake Trailhead by Loomis Plaza" }
+    loop: { source: "unresolved, page gives no direction and names no place across the lake" }
+  - park: lavo
+    name: "Cinder Cone Trail"
+    trailhead: { osm: n3547696550, source: "page: Butte Lake parking area by the boat ramp; OSM Cinder Cone Trailhead" }
+  - park: lavo
+    name: "Lily Pond Interpretive Trail"
+    trailhead: { osm: n11251824913, source: "page: across the highway from Loomis Museum; OSM Lily Pond Trailhead" }
+    loop: { source: "unresolved, page gives no direction and names no place past Reflection Lake" }
+  - park: lavo
+    name: "Bumpass Hell Trail"
+    trailhead: { osm: n3547552721, source: "page: Bumpass Hell parking area on the park highway; OSM Bumpass Hell Trailhead at the lot" }
+    via:
+      - { osm: n12222544889, name: "Bumpass Hell basin overlook", source: "page: basin overlook before the descent; OSM information point 'Bumpass Hell' above the basin" }
+    end: { osm: n332588713, source: "page: the Bumpass Hell hydrothermal basin; OSM attraction" }
+  - park: lavo
+    name: "Kings Creek Falls"
+    via:
+      - { osm: n5106518884, name: "Upper Cascades", source: "page: clockwise, down the Upper Cascades section first; OSM Upper Cascades Viewpoint" }
+      - { osm: n5106518878, name: "Kings Creek Falls", source: "page: fenced overlook of the falls; OSM waterfall" }
+    via_unresolved:
+      - { name: "Cascades Foot", source: "unresolved, the uphill-only return section is not named in OSM" }
+  - park: lavo
+    name: "Manzanita Creek"
+    trailhead: { osm: n5857357102, source: "page: trailhead in the Manzanita Lake Campground D-Loop; OSM Manzanita Lake Campground Trailhead" }
+    end: { source: "unresolved, page names the end only as a marshy meadow" }
+  - park: lavo
+    name: "Hat Lake to Paradise Meadow"
+    trailhead: { osm: n9991663497, source: "page: start at Hat Lake; OSM Hat Lake Trailhead" }
+    end: { source: "unresolved, Paradise Meadow is not in OSM" }
+  - park: lavo
+    name: "Bathtub Lake Loop"
+    trailhead: { osm: n4033491988, source: "Butte Lake Day Use Area page lists the Bathtub Lake trailhead; OSM Bathtub Lake Trailhead" }
+    loop: { source: "unresolved, page names only Bathtub Lake and no direction" }
+  - park: lavo
+    name: "Butte Lake to Widow Lake"
+    trailhead: { osm: n2638147185, source: "page: start at Butte Lake; OSM Butte Lake-East Trailhead at the day use area, beside the Bathtub Lake Trailhead" }
+    end: { osm: w90303551, source: "page: Widow Lake; OSM lake" }
+  - park: lavo
+    name: "Snag Lake Loop"
+    trailhead: { osm: n2638147185, source: "Butte Lake Day Use Area page: Snag Lake Trailhead there; OSM Butte Lake-East Trailhead at the day use area" }
+    loop: { source: "unresolved, page names only Snag Lake and no direction" }
+  - park: lavo
+    name: "Devils Kitchen"
+    loop: { source: "unresolved, Hydrothermal Areas page describes a short loop at Devils Kitchen with no direction or places" }
+  - park: lavo
+    name: "Warner Valley Road to Juniper Lake (a.k.a. Heart Rate Hill)"
+    trailhead: { source: "unresolved, page names only Warner Valley Road; nothing says the Warner Valley Trailhead is this trail's start" }
+  # ---------- Pinnacles ----------
+  - park: pinn
+    name: "Campground to South Wilderness Trail"
+    via:
+      - { osm: w131327172, name: "Peaks View Parking Area", source: "park map: Bench Trail passes Peaks View before the South Wilderness Trail; OSM Peaks View Area" }
+    end: { source: "unresolved, the trail's end has no name; park map shows it near the park boundary" }
+  - park: pinn
+    name: "Campground to Balconies Cave"
+    via:
+      - { osm: w131327172, name: "Peaks View Parking Area", source: "park map: Bench Trail passes Peaks View; OSM Peaks View Area" }
+      - { osm: w131327183, name: "Old Pinnacles Parking Area", source: "park map: route reaches Old Pinnacles Parking Area, then the Old Pinnacles Trail; OSM parking of that name" }
+  - park: pinn
+    name: "Moses Spring to Rim Trail Loop"
+    trailhead: { osm: w131327175, source: "page: Bear Gulch Day Use Area; park map: Moses Spring Parking Area; OSM parking of that name" }
+    via:
+      - { osm: "j:-121.186121,36.475578", name: "Moses Spring Trail", source: "park map: up the Moses Spring Trail beside the Bear Gulch Cave Trail; their junction" }
+      - { osm: "j:-121.187506,36.472912", name: "Bear Gulch Reservoir", source: "park map: trails meet at the reservoir; Chalone Peak / Moses Spring / Rim Trail junction" }
+      - { osm: "j:-121.187178,36.477192", name: "Rim Trail", source: "park map: Rim Trail returns on the west side to the High Peaks Trail; their junction" }
+  - park: pinn
+    name: "Condor Gulch to High Peaks Loop"
+    trailhead: { osm: w1220180156, source: "page: Bear Gulch Day Use Area; OSM area of that name" }
+    via:
+      - { osm: n3441672882, name: "Condor Gulch Overlook", source: "page and park map: up Condor Gulch past the overlook; OSM viewpoint (spelled 'Overloook')" }
+      - { osm: "j:-121.191259,36.489858", name: "High Peaks Trail", source: "park map: Condor Gulch Trail meets the High Peaks Trail; Blue Oak / Condor Gulch / High Peaks junction" }
+      - { osm: "j:-121.199275,36.481498", name: "Scout Peak", source: "park map: west through the Steep and Narrow section to Scout Peak, where the Juniper Canyon Trail joins; that junction" }
+  - park: pinn
+    name: "High Peaks to Bear Gulch Loop"
+    trailhead: { osm: w1220180156, source: "page: listed under Bear Gulch Day Use Area; OSM area of that name" }
+    loop: { source: "unresolved, page names no trails besides the High Peaks; several map loops could fit" }
+  - park: pinn
+    name: "Condor Gulch Trail"
+    trailhead: { osm: w1220180156, source: "page: Bear Gulch Day Use Area; OSM area of that name" }
+    end: { osm: n3441672882, source: "page: climb toward the Condor Gulch Overlook; OSM viewpoint" }
+  - park: pinn
+    name: "Chalone Peak Trail"
+    trailhead: { osm: w1220180156, source: "page: Bear Gulch Day Use Area; OSM area of that name" }
+    via:
+      - { osm: "j:-121.187506,36.472912", name: "Bear Gulch Reservoir", source: "park map: Chalone Peak Trail leaves from Bear Gulch Reservoir; the junction there" }
+    end: { osm: n358789798, source: "page: North Chalone Peak; OSM peak" }
+  - park: pinn
+    name: "Old Pinnacles Trail to Balconies Cave"
+    trailhead: { osm: w131327183, source: "page: Old Pinnacles Trailhead; park map: Old Pinnacles Parking Area; OSM parking of that name" }
+  - park: pinn
+    name: "Prewett Point Trail"
+    trailhead: { osm: w506142577, source: "page: West Pinnacles Contact Station; OSM West Pinnacles Visitor Contact Station" }
+    loop: { source: "unresolved, Prewett Point is not in OSM and the map's small loop has no named places" }
+  - park: pinn
+    name: "Jawbone Trail"
+    trailhead: { osm: w506142577, source: "page: West Pinnacles Contact Station; OSM West Pinnacles Visitor Contact Station" }
+    end: { osm: r10719083, source: "page: descend to Jawbone Parking Area; OSM parking of that name" }
+  - park: pinn
+    name: "Balconies Cliffs-Cave Loop"
+    trailhead: { osm: w200501687, source: "page: Chaparral (West Pinnacles); park map: Chaparral Parking Area; OSM parking of that name" }
+  # ---------- Devils Postpile ----------
+  - park: depo
+    name: "Devils Postpile"
+    trailhead: { osm: w721069251, source: "page: trailhead near the ranger station; park map: Ranger Station; OSM Devils Postpile Ranger Station" }
+  - park: depo
+    name: "Rainbow Falls"
+    trailhead: { osm: w721069251, source: "page and park map: from the Ranger Station; OSM Devils Postpile Ranger Station" }
+  - park: depo
+    name: "Minaret Falls"
+    trailhead: { osm: w721069251, source: "park map: from the Ranger Station; OSM Devils Postpile Ranger Station" }
+    end: { source: "unresolved, Minaret Falls is not in OSM; the Minaret Falls Campground the name lookup may find is across the river" }
+  - park: depo
+    name: "Rainbow Falls Trailhead to Rainbow Falls"
+    trailhead: { osm: n4375807985, source: "park map: Rainbow Falls Trailhead (shuttle stop 9); OSM trailhead of that name" }
+  # ---------- Whiskeytown ----------
+  - park: whis
+    name: "Kanaka Peak Trail"
+    trailhead: { osm: n12789612928, source: "page: via Peltier Bridge Primitive Campground; OSM Peltier Bridge Campground" }
+    end: { osm: n358768557, source: "page: top of Kanaka Peak; OSM peak" }
+  - park: whis
+    name: "Boulder Creek Falls"
+    trailhead: { source: "unresolved, the South Shore Drive trailhead (small brown sign) is not in OSM" }
+  - park: whis
+    name: "Crystal Creek Falls"
+    trailhead: { source: "unresolved, the Crystal Creek Falls trailhead and lot on Crystal Creek Road are not in OSM" }
+    end: { osm: n1066323834, source: "page: Crystal Creek Falls; OSM waterfall" }
+  - park: whis
+    name: "Davis Gulch"
+    trailhead: { source: "unresolved, the Kennedy Memorial Drive trailhead half a mile past the dam is not in OSM; the name lookup's lot is at the far end" }
+    end: { osm: w509045701, source: "page: ends at Brandy Creek Beach, Parking Lot B; OSM Brandy Creek Beach" }
+  - park: whis
+    name: "Camden Water Ditch Trail"
+    trailhead: { source: "unresolved, Tower House Historic District parking lot is not in OSM" }
+  - park: whis
+    name: "Crystal Creek Water Ditch"
+    trailhead: { source: "unresolved, the dirt pullout on Crystal Creek Road is not in OSM" }
+  - park: whis
+    name: "Guardian Rock Vista"
+    trailhead: { osm: n12789612984, source: "page: trailhead at Horse Camp on Paige Bar Road; OSM Horse Camp" }
+    end: { source: "unresolved, Guardian Rock Vista is not in OSM" }
+  - park: whis
+    name: "Oak Bottom Water Ditch Trail"
+    trailhead: { osm: n7928699065, source: "page: trailhead at the pullout as you enter Oak Bottom Campground; OSM Oak Bottom Campground" }
+    end: { source: "unresolved, the Carr Powerhouse area on old Highway 299 is not in OSM" }
+  # ---------- Lava Beds ----------
+  - park: labe
+    name: "Heppe Cave Trail"
+    trailhead: { osm: n59949965, source: "page: trailhead on FS Route 49 to Mammoth Crater; OSM parking named Heppe Cave" }
+    end: { osm: n59949964, source: "page: end at Heppe Ice Cave; OSM cave entrance Heppe Cave" }
+  - park: labe
+    name: "Gillem Bluff Trail"
+    trailhead: { osm: n59948825, source: "page: from the Gillem's Camp parking lot; OSM Gillems Camp" }
+    end: { source: "unresolved, the top of Gillem Bluff is a long cliff in OSM, no single point" }
+  - park: labe
+    name: "Schonchin Butte Trail"
+    trailhead: { osm: n35677199, source: "park map: trailhead at the end of the spur road; OSM Schonchin Butte Parking" }
+    end: { osm: n298626081, source: "page: fire lookout on top; OSM Schonchin Butte Fire Lookout" }
+  - park: labe
+    name: "Symbol Bridge Trail"
+    trailhead: { osm: n35677198, source: "page: first parking area on the left of Skull Cave road; OSM Big Painted Cave Trail Parking (Big Painted Cave is on this trail)" }
+    end: { osm: n59946477, source: "page: pictographs at the bridge and entrance to Symbol Bridge Cave; OSM cave entrance Symbol Bridge" }
+  - park: labe
+    name: "Bunchgrass Trail"
+    trailhead: { osm: "j:-121.506260,41.718437", source: "page: begins near site B-7 in the campground; junction of the Bunchgrass Trail and Camp Loop B Road" }
+    end: { osm: n59951079, source: "page: Bunchgrass overlook; OSM Bunchgrass Overlook" }
+  - park: labe
+    name: "Thomas-Wright Battlefield Trail"
+    trailhead: { osm: n59949870, source: "page: pullout along the main road; park map shows it west of Black Crater; OSM parking there" }
+    end: { osm: n59949890, source: "page: Thomas-Wright Battlefield; OSM attraction" }
+  - park: labe
+    name: "Big Nasty Trail"
+    trailhead: { osm: n59949981, source: "page: Mammoth Crater/Hidden Valley pullout; OSM parking between Mammoth Crater and Hidden Valley" }
+    loop: { source: "unresolved, the Big Nasty formation and the ponderosa forest are not in OSM; only the crater rim at the start is" }
+  - park: labe
+    name: "Whitney Butte Trail"
+    trailhead: { osm: n59948750, source: "page: Merrill Cave parking area; OSM parking beside Merrill Ice Cave" }
+    end: { source: "unresolved, the monument's western boundary is not a lookup place; the named trail's far end stands for it" }
+  # ---------- Calaveras Big Trees ----------
+  - park: calaveras-big-trees
+    name: "North Grove Trail"
+    trailhead: { osm: w1307841896, source: "park brochure: North Grove parking lot; OSM lot beside the visitor center and the Big Stump" }
+    loop: { source: "unresolved, Empire State Tree and Father of the Forest are not in OSM; the Big Stump is at the start" }
+  - park: calaveras-big-trees
+    name: "South Grove Trail"
+    trailhead: { osm: n820066021, source: "page: from the parking lot; OSM South Grove Trailhead at the South Grove Parking Lot" }
+    via:
+      - { osm: n820065968, name: "Palace Hotel", source: "page: spur to the Palace Hotel tree; OSM Palace Hotel Tree" }
+      - { osm: n820066085, name: "Agassiz Tree", source: "page: trail ends at the Agassiz Tree; OSM tree" }
+    loop: { source: "unresolved, page names no place on the loop's far side, so the 0.5 mi loop may not be forced" }
+  - park: calaveras-big-trees
+    name: "Bradley Grove Trail"
+    trailhead: { osm: n820066021, source: "page: start on the South Grove Trail; OSM South Grove Trailhead" }
+    loop: { source: "unresolved, Bradley Grove is not in OSM; page names only the turn-off past the Beaver Creek bridge" }
+  - park: calaveras-big-trees
+    name: "Lava Bluffs Trail"
+    loop: { source: "unresolved, page names no place on the loop (a volcanic formation and a water ditch, unnamed)" }
+  # ---------- Grover Hot Springs ----------
+  - park: grover-hot-springs
+    name: "Waterfalls"
+    trailhead: { source: "unresolved, the Extra Vehicle Parking Area on the info sheet map is not in OSM" }
+  - park: grover-hot-springs
+    name: "Burnside Lake"
+    trailhead: { source: "unresolved, the Extra Vehicle Parking Area on the info sheet map is not in OSM" }
+    end: { osm: w358977452, source: "info sheet: Burnside Lake; OSM lake" }

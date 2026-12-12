@@ -1,0 +1,8 @@
+title = "caltrails"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "The share-secret test fixture is a fake value written to prove the secret is blanked."
+paths = ['''app/test/gate-4-share\.mjs''']

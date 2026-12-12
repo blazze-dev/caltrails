@@ -1,0 +1,300 @@
+# Pointing pass for group B (job 2.4). Points chosen from the agency's words and the lookup tool only;
+# no routed distance was seen. A field marked "unresolved" is left for name lookup, with the reason.
+group: B
+points:
+  # goga
+  - park: goga
+    name: "Batteries Loop Trail"
+    trailhead: { osm: n14195730326, source: "page: trailhead Battery Alexander; OSM Battery Alexander Trailhead" }
+    via:
+      - { osm: w968885030, name: "Battery Smith-Guthrie", source: "page: loop takes in Battery Smith-Guthrie" }
+      - { osm: w968875048, name: "Battery O'rorke", source: "page: Battery O'rorke; OSM spells it Battery O'Rourke" }
+  - park: goga
+    name: "Dias Ridge Trail"
+    trailhead: { source: "unresolved, page names Golden Gate Dairy and parking at Muir Beach; neither the dairy, a Muir Beach lot nor the Dias Ridge Trail is named in OSM" }
+    end: { source: "unresolved, page names the turnaround only as the Peak, the trail's 800 ft crest" }
+  - park: goga
+    name: "Gerbode Valley Loop Trail"
+    trailhead: { osm: "j:-122.517738,37.835593", source: "page: starts up the Rodeo Valley Trail and returns down the Bobcat Trail to the Smith Road lot, which is not in OSM; where those two trails meet" }
+    via:
+      - { osm: "j:-122.495398,37.850260", name: "Rodeo Valley Trail and Alta Trail junction", source: "page: Rodeo Valley Trail winds uphill to the Alta Trail; the Rodeo Valley Trail's north end, beside the Alta Trail's east end" }
+      - { osm: "j:-122.504614,37.854935", name: "Alta Trail and Bobcat Trail junction", source: "page: north on the Alta Trail, then return down the Bobcat Trail" }
+  - park: goga
+    name: "Point Bonita Lighthouse Trail"
+    trailhead: { osm: n14195730327, source: "page: trailhead Point Bonita; OSM Point Bonita Lighthouse Trailhead" }
+    end: { osm: w423023928, source: "page: the half-mile trail to the lighthouse; OSM Point Bonita Lighthouse at the point, not the visitor node by the trailhead" }
+  - park: goga
+    name: "Old Mori Trail"
+    trailhead: { source: "unresolved, page: trailhead parking at Mori Point; no Mori Point lot or trailhead named in OSM" }
+    end: { osm: n1269519997, source: "page: out and back to the cliffs overlooking the Pacific at Mori Point; OSM viewpoint Mori Point" }
+  - park: goga
+    name: "Sneath Lane Trail"
+    trailhead: { osm: w263654842, source: "page: trailhead parking at the end of Sneath Lane; OSM Sneath Lane Trailhead Parking" }
+    end: { osm: w1380087709, source: "page: up to the crest of Sweeney Ridge; OSM ridge Sweeney Ridge, not the visitor node by the lot" }
+  - park: goga
+    name: "Crissy Field Promenade"
+    trailhead: { osm: w69342329, source: "page: trailhead Crissy Field/East Beach; OSM East Beach" }
+    via:
+      - { osm: w32777549, name: "West Bluff", source: "page: the promenade runs between East Beach and West Bluff; OSM West Bluff lot" }
+      - { osm: "j:-122.467653,37.803364", name: "Mason St", source: "page: return along the paved path on Mason St; Crissy Field Avenue and Mason Street junction" }
+  - park: goga
+    name: "Tennessee Valley Trail"
+    trailhead: { osm: n12881300811, source: "page: begins at the parking area; OSM Tennessee Valley Trail Trailhead" }
+  # pore
+  - park: pore
+    name: "Walk the Woodpecker Nature Trail"
+    via:
+      - { osm: "j:-122.799817,38.039477", name: "Bear Valley Trailhead", source: "page: begins at the Bear Valley Trailhead; Woodpecker Trail meets the Bear Valley Trail" }
+      - { osm: "j:-122.802668,38.039669", name: "Morgan Horse Ranch", source: "page: exits the wooded loop near the Morgan Horse Ranch; Woodpecker Trail meets the Morgan Trail" }
+  - park: pore
+    name: "Hike the Tomales Point Trail to Windy Gap"
+    via:
+      - { osm: w334110863, name: "Pierce Ranch", source: "page: passes the west side of Pierce Ranch; OSM Historic Pierce Point Ranch" }
+  - park: pore
+    name: "Hike to Mount Wittenberg from Bear Valley"
+    via:
+      - { osm: "j:-122.823561,38.037470", name: "Mount Wittenberg-Z Ranch trail junction", source: "page: Mount Wittenberg-Z Ranch trail junction in the ridge meadow" }
+  - park: pore
+    name: "Five Brooks Pond"
+    trailhead: { point: [-122.75767385959625, 37.99725335121016], source: "Five Brooks Parking Lot as printed on https://www.nps.gov/pore/planyourvisit/alamere_falls.htm; the accessibility page names only the pond" }
+    via:
+      - { source: "unresolved, the page names no place on the pond loop and no direction" }
+  # muwo
+  - park: muwo
+    name: "Main Trail: Bridge 4 loop"
+    trailhead: { osm: n1250312226, source: "page: from the Muir Woods Visitor Center; OSM Muir Woods National Monument Visitor Center" }
+    via:
+      - { osm: w84458073, name: "Bridge 4", source: "page: continue on the main trail until the 4th bridge" }
+      - { osm: w515571851, name: "Bridge 3", source: "page: retrace to the third bridge and cross" }
+  - park: muwo
+    name: "Fern Creek to Camp Alice Eastwood Loop"
+    trailhead: { osm: n1250312226, source: "page: from the Muir Woods Visitor Center" }
+    via:
+      - { osm: "j:-122.578256,37.900713", name: "Fern Creek trailhead", source: "page: Fern Creek trailhead sign past Cathedral Grove; Fern Creek Trail leaves the Redwood Creek (main) trail" }
+      - { osm: w1094031221, name: "Camp Alice Eastwood", source: "page: climb to Camp Alice Eastwood; OSM Alice Eastwood Group Campground" }
+  - park: muwo
+    name: "Canopy View to Lost Creek to Fern Creek loop"
+    trailhead: { osm: n1250312226, source: "page: from the Muir Woods Visitor Center" }
+    via:
+      - { osm: n981394462, name: "Founder's Grove", source: "page: Canopy View Trailhead just after Founder's Grove" }
+      - { osm: "j:-122.575125,37.903536", name: "Canopy View Trail and Lost Trail junction", source: "page: take the Lost Trail turnoff on the left" }
+      - { osm: "j:-122.578862,37.905739", name: "Lost Trail and Fern Creek Trail junction", source: "page: the Lost Trail ends at the Fern Creek Trail; turn left" }
+  - park: muwo
+    name: "Ben Johnson, Return Via Dipsea Loop"
+    trailhead: { osm: n1250312226, source: "page: from the Muir Woods Visitor Center" }
+    via:
+      - { osm: w84458073, name: "Bridge 4", source: "page: cross Bridge 4 and continue uphill to the Ben Johnson Trail" }
+      - { osm: "j:-122.595631,37.898455", name: "Deer Park Fire Road", source: "page: cross the Deer Park Fire Road" }
+      - { osm: "j:-122.595553,37.898186", name: "Dipsea Trail", source: "page: turn left on the Dipsea Trail back to Muir Woods" }
+  # redw
+  - park: redw
+    name: "Simpson-Reed Trail"
+    trailhead: { source: "unresolved, page: marked trailhead about 0.1 mile north on Walker Road from US 199; no named trailhead or lot in OSM" }
+    via:
+      - { source: "unresolved, the page names no place on the loop and no direction" }
+  - park: redw
+    name: "Lady Bird Johnson Grove"
+    trailhead: { source: "unresolved, page: Lady Bird Johnson Grove Trailhead up Bald Hills Road; no trailhead or lot by the OSM Lady Bird Grove Trail" }
+    via:
+      - { osm: n3468686131, name: "Lady Bird Johnson Grove", source: "page: the grove and its dedication plaque; OSM Lady Bird Grove" }
+  - park: redw
+    name: "Karl Knapp (Prairie Creek) to Foothill Trail Loop"
+    via:
+      - { osm: n1795255388, name: "Big Tree Wayside", source: "page: clockwise; south on the Foothills Trail past the Big Tree" }
+      - { osm: "j:-124.019135,41.364782", name: "Foothills Trail and Cathedral Trees Trail junction", source: "page: at the south end of the Foothills Trail, west on the Cathedral Trees Trail to the visitor center" }
+  - park: redw
+    name: "Trillium Falls"
+    trailhead: { source: "unresolved, page names the Elk Meadow day-use area; OSM has the Elk Meadow grassland but no named lot" }
+  - park: redw
+    name: "Stout Memorial Grove"
+    trailhead: { osm: n10220794755, source: "page: Stout Memorial Grove Trailhead off Howland Hill Road; OSM Stout Memorial Grove Parking" }
+    via:
+      - { osm: n369168214, name: "Stout Memorial Grove", source: "page: loop through the grove; second place unresolved, the page gives no direction" }
+  - park: redw
+    name: "Grove Of Titans Trail"
+    trailhead: { osm: n9622754478, source: "page: main trailhead on the eastern side of Howland Hill Road; OSM Grove of the Titans Trailhead" }
+    via:
+      - { osm: n8856290479, name: "Grove of Titans", source: "page: the grove on the boardwalk loop" }
+      - { osm: "j:-124.100677,41.778362", name: "Mill Creek Trail", source: "page: the loop connects to the Mill Creek Trail; direction not stated" }
+  - park: redw
+    name: "Boy Scout Tree Trail"
+    trailhead: { osm: n3359694927, source: "page: marked trailhead on the north side of Howland Hill Road; OSM Boy Scout Tree Trailhead" }
+    end: { osm: n4406325169, source: "page: concludes at Fern Falls; OSM waterfall Fern Fall" }
+  - park: redw
+    name: "James Irvine Trail to Fern Canyon Loop"
+    trailhead: { osm: w251386758, source: "page: starts and ends adjacent to the Prairie Creek Visitor Center" }
+    via:
+      - { osm: n1795255390, name: "Fern Canyon", source: "page: through Fern Canyon" }
+      - { osm: n358821846, name: "Gold Bluffs Beach", source: "page: onto Gold Bluffs Beach, then south on Davison Road to the Miners Ridge Trail" }
+  - park: redw
+    name: "Fern Canyon Loop Trail"
+    trailhead: { osm: w124826701, source: "page: Fern Canyon parking area; OSM Fern Canyon Car Park" }
+    via:
+      - { osm: n1795255390, name: "Fern Canyon", source: "page: up Home Creek into the canyon" }
+      - { osm: "j:-124.063727,41.403680", name: "Fern Canyon Loop Trail and James Irvine Trail junction", source: "page: the loop sees in and above the canyon; its upper side meets the James Irvine Trail; direction not stated" }
+  - park: redw
+    name: "Tall Trees Grove"
+    end: { osm: "j:-124.012048,41.207860", name: "Tall Trees Grove", source: "page: descends to the Tall Trees Grove; the grove is not named in OSM, its Tall Trees Loop Trail begins at this junction" }
+  - park: redw
+    name: "Leiffer-Ellsworth Loop Trail"
+    trailhead: { source: "unresolved, page: off Walker Road 0.4 miles from Hwy 199; OSM shows two Leiffer Loop Trail junctions with Walker Road and the page does not single one out" }
+    via:
+      - { osm: "j:-124.118018,41.818562", name: "Ellsworth Loop Trail junction", source: "page: the Leiffer-Ellsworth Loop; where the Ellsworth Loop leaves the Leiffer Loop" }
+  - park: redw
+    name: "Mill Creek Trail"
+    trailhead: { osm: n9622754478, source: "page: west trailhead midway up Howland Hill Road; OSM Mill Creek Trailhead" }
+    end: { osm: w1303588928, source: "page: east end reached by the summer footbridge from Jedediah Smith Campground" }
+  - park: redw
+    name: "Enderts Beach"
+    trailhead: { osm: n2295112111, source: "page: marked trailhead at the end of Enderts Beach Road, Coastal Trail Last Chance section; OSM Coastal Trailhead (Last Chance)" }
+  - park: redw
+    name: "Nature Loop Trail"
+    trailhead: { osm: w1303588246, source: "page: across from the Mill Creek Campground entrance station; OSM Mill Creek Campground (no station in OSM)" }
+    via:
+      - { source: "unresolved, the page names no place on the loop and no direction" }
+  - park: redw
+    name: "Trestle Loop Trail"
+    trailhead: { osm: w1303588246, source: "page: across from the campfire center in Mill Creek Campground; OSM Mill Creek Campground" }
+    via:
+      - { source: "unresolved, the page names only Mill Creek and gives no direction" }
+  - park: redw
+    name: "Damnation Creek Trail"
+    trailhead: { source: "unresolved, page: Milepost 16.0 on Hwy 101; no trailhead, lot or named Damnation Creek Trail in OSM" }
+  - park: redw
+    name: "Yurok Loop Trail"
+    trailhead: { source: "unresolved, page: north side of the Lagoon Creek picnic area parking lot; lot not named in OSM" }
+    via:
+      - { osm: n369166452, name: "False Klamath Cove", source: "page: views of False Klamath Cove; Lagoon Creek not in OSM, direction not stated" }
+  - park: redw
+    name: "Ten Taypo-Hope Creek Loop Trail"
+    trailhead: { osm: "j:-124.036913,41.440553", source: "page: marked trailhead on the east side of the parkway opposite the Ossagon Creek trailhead; the Ten Taypo and Hope Creek trails meet here at their parkway end" }
+    via:
+      - { osm: "j:-124.025710,41.440943", name: "Ten Taypo and Hope Creek trails, far junction", source: "page: creek up to a broad ridge; the loop's far junction; direction not stated" }
+  - park: redw
+    name: "Trillium Falls Trail"
+    trailhead: { source: "unresolved, page names the Elk Meadow Day Use Area; no named lot in OSM" }
+    via:
+      - { osm: n3003930526, name: "Trillium Falls", source: "page: the waterfall on the loop; direction not stated" }
+  - park: redw
+    name: "Berry Glen Trail"
+    trailhead: { osm: n147133839, source: "page description: the trail starts near Berry Glen; OSM hamlet Berry Glenn at the trail's west end (the page's Trailhead line names Elk Meadow instead)" }
+    end: { osm: "j:-124.025680,41.308932", name: "Ladybird Johnson Grove Trail", source: "page: 3.5 miles one way to the Ladybird Johnson Grove Trail; Berry Glen Trail meets the Lady Bird Grove Trail" }
+  # orca
+  - park: orca
+    name: "Big Tree Trail"
+    trailhead: { osm: w146399964, source: "page: trailhead Visitor Center; OSM Oregon Caves Visitor Center" }
+    via:
+      - { osm: n5463704893, name: "Big Tree", source: "page: climb to the Big Tree; direction of the loop not stated" }
+  - park: orca
+    name: "Old Growth Trail"
+    trailhead: { osm: w146399964, source: "page: trailhead Visitor Center" }
+    via:
+      - { source: "unresolved, the Old Growth Trail is not named in OSM and the page names no place on it" }
+  - park: orca
+    name: "Cave Creek Trail"
+    trailhead: { osm: w146399962, source: "page: trailhead Chateau parking lot; OSM Oregon Caves Chateau" }
+    end: { source: "unresolved, page: downhill to the Cave Creek Campground; no campground of that name in OSM" }
+  - park: orca
+    name: "Bigelow Lakes - Mt. Elijah Loop Trail"
+    trailhead: { osm: w146399964, source: "page: trailhead Visitor Center, follow Big Tree Trail" }
+    via:
+      - { osm: n5463704893, name: "Big Tree", source: "page: start up the Big Tree Trail" }
+      - { osm: w88150590, name: "Bigelow Lakes", source: "page: pass meadows and lakes on the way to the summit" }
+      - { osm: n357309114, name: "Mt. Elijah", source: "page: summit of Mt. Elijah" }
+  # king-range
+  - park: king-range
+    name: "Chemise Mountain Trail"
+    trailhead: { osm: n4339353489, source: "sheet: trail from Wailaki or Nadelos Campground; OSM Wailaki Campground" }
+    end: { source: "unresolved, Chemise Mountain is not in OSM (only Chemise Creek)" }
+  - park: king-range
+    name: "Horse Mountain Creek Trail"
+    end: { osm: n6720210373, source: "sheet: joins the beach about 0.2 mi north of Horse Mountain Creek; OSM beach campsite Horse Mountain Creek" }
+  - park: king-range
+    name: "Buck Creek Trail"
+    end: { osm: n2501874595, source: "sheet: the trail meets the beach at the mouth of Buck Creek; OSM campsite Buck Creek at the Buck Creek Trail's beach end" }
+  # lake-tahoe-nevada
+  - park: lake-tahoe-nevada
+    name: "Spooner Lake"
+    via:
+      - { source: "unresolved, page says only that a flat 2-mile trail surrounds the lake; no place or direction" }
+  - park: lake-tahoe-nevada
+    name: "Sand Harbor to Memorial Point Trail"
+    end: { osm: w503293918, source: "page: half-mile trail linking Sand Harbor to Memorial Point; OSM Memorial Point" }
+  - park: lake-tahoe-nevada
+    name: "Tahoe East Shore Trail"
+    trailhead: { source: "unresolved, neither the Tahoe East Shore Trail nor its trailhead or the Tunnel Creek lot is named in OSM" }
+  # washoe
+  - park: washoe
+    name: "Galena Creek Nature Trail"
+    trailhead: { source: "unresolved, the guide names no start; its Fish Hatchery and Galena Campground stops are not in OSM" }
+  # inyo
+  - park: inyo
+    name: "Lundy Canyon Trail"
+    trailhead: { osm: n3979042564, source: "guide: trailhead parking two miles west of Lundy Lake; OSM Lundy Canyon Trailhead" }
+    end: { osm: w162652319, source: "guide: trailhead to the 20 Lakes Basin; OSM Lakes Basin Loop Trail, the trail through that basin" }
+  - park: inyo
+    name: "Lakes Canyon Trail"
+    trailhead: { osm: n7989284990, source: "guide: trailhead at the east end of Lundy Lake next to the dam; OSM Lakes Canyon Trailhead" }
+    end: { osm: w841427720, source: "guide table: trailhead to Oneida Lake" }
+  - park: inyo
+    name: "Glacier Canyon"
+    trailhead: { osm: n7783128731, source: "guide: access on the west side of Tioga Lake; OSM Glacier Canyon Trailhead" }
+    end: { osm: w1225030484, source: "guide text: walk to the end of the canyon (table: Dana Lakes, not in OSM); OSM valley Glacier Canyon" }
+  - park: inyo
+    name: "Yost Creek"
+    trailhead: { osm: n468388962, source: "guide: Yost Lake/Fern Lake trailhead a mile south of Silver Lake; OSM Yost Creek and Fern Lake Trailhead" }
+  - park: inyo
+    name: "Yost Meadows Trail"
+    trailhead: { source: "unresolved, guide: across from the June Lake Firehouse; no firehouse in OSM" }
+    end: { osm: w157992073, source: "guide table: June Lake Firehouse to Yost Meadows; OSM Yost Meadow" }
+  - park: inyo
+    name: "Saddlebag Lake (20 Lakes Basin)"
+    trailhead: { osm: n89761615, source: "guide: parking across from the Saddlebag Dam; OSM Saddlebag Lake Trailhead" }
+    via:
+      - { osm: "j:-119.286541,37.981168", name: "20 Lakes Basin", source: "guide: trails beside Saddlebag Lake lead to a loop through the basin; Saddlebag Lake Loop Trail meets the Lakes Basin Loop Trail; direction not stated" }
+  - park: inyo
+    name: "Tioga Tarns Nature Walk"
+    trailhead: { osm: n1967245682, source: "guide: Hwy 120 just east of Tioga Lake; OSM Nunatak Tioga Tarns Trailhead" }
+    via:
+      - { source: "unresolved, the guide names no stop on the loop and no direction" }
+  # stanislaus
+  - park: stanislaus
+    name: "Andresen Mine Trail"
+    end: { osm: "j:-120.027480,37.873888", name: "Lumsden Road (1N10)", source: "page: trail between Holm Powerhouse and Lumsden Road (1N10); Andresen Mine Trail meets Forest Route 1N10" }
+  - park: stanislaus
+    name: "Pinecrest Lake Loop"
+    via:
+      - { source: "unresolved, the brochure names only the lake and gives no direction" }
+  - park: stanislaus
+    name: "Bear Lake"
+    trailhead: { osm: n919325788, source: "brochure: starts at Crabtree Trailhead; OSM Crabtree Trailhead" }
+    end: { osm: w78290811, source: "brochure: one mile past Camp Lake; the Bear Lake beside Camp Lake" }
+    via:
+      - { osm: w78290806, name: "Camp Lake", source: "brochure: continues one mile past Camp Lake" }
+  # sierra-nf
+  - park: sierra-nf
+    name: "A30 Onion Springs Trail"
+    trailhead: { osm: "j:-119.018945,37.382963", source: "page: begins near the High Sierra Pack Station and ends at Four Forks Creek to the west; the pack station is not in OSM, this is the easternmost Onion Springs Trail junction (with the Warm Creek Trail)" }
+  - park: sierra-nf
+    name: "A31 Mono Meadow Trailhead"
+    trailhead: { osm: "j:-119.007329,37.372818", source: "page: Mono Meadow Trailhead on the south side of the road toward Edison Lake; the OSM Mono Meadow Trail meets Edison Lake Road here (the sheet's pick was Yosemite's Mono Meadow Trailhead)" }
+    end: { osm: w291717584, source: "page: the trail spans to Mono Hot Springs Resort" }
+    via:
+      - { osm: w169325676, name: "Mono Meadow", source: "page: Mono Meadow Trail; OSM meadow Mono Meadow" }
+  - park: sierra-nf
+    name: "A33 Mono Hot Springs Trailhead"
+    trailhead: { osm: w403006908, source: "page: start at the High Sierra Ranger Station, 7400 ft; the one of two OSM High Sierra Ranger Stations at the Mono Hot Springs Trail's upper end" }
+    end: { source: "unresolved, page: down to the middle fork of the San Joaquin River downstream of Mono Hot Springs; OSM has no river segment of that name near the trail" }
+  - park: sierra-nf
+    name: "Chimney Tree Trail"
+    trailhead: { osm: w952399348, source: "guide: Nelder Grove; no trailhead named, Nelder Grove Campground is the hub the guide describes" }
+    via:
+      - { osm: w76161468, name: "California Creek", source: "guide: loop along the banks of California Creek; direction not stated" }
+  # sequoia-nf
+  - park: sequoia-nf
+    name: "Alaska Flat Trail"
+    trailhead: { source: "unresolved, neither Alaska Flat, Piute Lookout Road (28S17) nor the trail is named in OSM" }
+  - park: sequoia-nf
+    name: "Albanita Trail"
+    trailhead: { source: "unresolved, page: begins off Forest Road 21S36A, which is not named in OSM" }
+    end: { osm: w169323431, source: "page: about 3 miles northeast to Albanita Meadow; OSM Albanita Meadows" }

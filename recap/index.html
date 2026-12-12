@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c211e" media="(prefers-color-scheme: dark)" />
+    <title>Hike recap</title>
+    <meta name="description" content="" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="" />
+    <meta property="og:description" content="" />
+    <meta property="og:image" content="" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="" />
+    <meta name="twitter:card" content="" />
+    <link rel="preload" href="/fonts/roboto-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4a31'/%3E%3Cpath d='M5 24l7-10 5 6 4-5 6 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app" class="rc" data-state="loading" aria-busy="true">
+      <header class="rc-head">
+        <h1 class="rc-title" id="title" dir="auto"></h1>
+        <p class="rc-when" id="when"></p>
+        <p class="rc-where" id="where" dir="auto"></p>
+        <dl class="rc-lead" id="lead"></dl>
+        <div class="rc-more">
+          <dl class="rc-second" id="second"></dl>
+          <div class="rc-units" role="group" aria-label="Units">
+            <button type="button" data-units="imperial" aria-pressed="true">mi</button>
+            <button type="button" data-units="metric" aria-pressed="false">km</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="rc-stage" aria-label="Map of the hike">
+        <div class="rc-map" id="map">
+          <p class="rc-map-wait" id="map-wait">Loading the map</p>
+          <figure class="rc-card" id="card" hidden>
+            <button type="button" class="rc-card-open" id="card-open" aria-label="Open the photo">
+              <img id="card-img" alt="" />
+            </button>
+            <figcaption><span class="rc-cap-at" id="card-at"></span><span class="rc-cap-name" id="card-name"></span></figcaption>
+          </figure>
+        </div>
+        <div class="rc-dock">
+          <div class="rc-controls">
+            <button type="button" class="rc-play" id="play" aria-label="Play the flyover"></button>
+            <p class="rc-read" id="read" aria-live="off"><span class="rc-read-d" id="read-d"></span><span class="rc-read-t" id="read-t"></span><span class="rc-read-e" id="read-e"></span></p>
+            <button type="button" class="rc-tool" id="whole" aria-label="Follow the dot"></button>
+          </div>
+          <div class="rc-lane" id="lane"></div>
+          <div class="rc-profile" id="profile" tabindex="0" role="slider" aria-label="Position along the hike" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-keyshortcuts="Space K">
+            <svg class="rc-profile-svg" id="profile-svg" aria-hidden="true"></svg>
+          </div>
+          <div class="rc-axis"><span id="axis-0"></span><span id="axis-1"></span></div>
+          <p class="rc-credits">
+            <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>,
+            <a href="https://protomaps.com">Protomaps</a>,
+            <a href="https://mapterhorn.com/attribution">Mapterhorn</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="rc-splits" id="splits-section" aria-labelledby="splits-title">
+        <h2 id="splits-title">Splits</h2>
+        <table class="rc-table" id="splits"></table>
+      </section>
+
+      <section class="rc-photos" id="photos-section" aria-labelledby="photos-title" hidden>
+        <h2 id="photos-title">Photos</h2>
+        <ul class="rc-thumbs" id="thumbs"></ul>
+      </section>
+      <div class="rc-end"></div>
+
+      <div class="rc-state" id="state" hidden>
+        <svg class="rc-state-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M6 38l12-17 8 10 6-7 10 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="34" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+        <h1 id="state-title"></h1>
+        <p id="state-text"></p>
+        <button type="button" class="rc-retry" id="retry" hidden>Try again</button>
+      </div>
+    </div>
+
+    <dialog class="rc-view" id="view" aria-labelledby="view-at">
+      <img id="view-img" alt="" />
+      <div class="rc-view-bar">
+        <button type="button" class="rc-tool" id="view-prev" aria-label="Previous photo"></button>
+        <p><span class="rc-cap-at" id="view-at"></span><span class="rc-cap-name" id="view-name"></span></p>
+        <button type="button" class="rc-tool" id="view-next" aria-label="Next photo"></button>
+        <button type="button" class="rc-view-close" id="view-close">Close</button>
+      </div>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

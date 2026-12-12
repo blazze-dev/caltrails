@@ -1,0 +1,1221 @@
+group: D
+read: 2026-11-28
+hikes:
+  # ebrpd: East Bay Regional Park District 2026 Trails Challenge guidebook (the district's own featured routes).
+  # All 20 guidebook routes are here (the ten in the row's listed parks and nearest park routes first, the rest added in the second pass). GPS is printed in each route's box.
+  - name: "Del Valle Regional Park"
+    park: ebrpd
+    url: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2"
+    distance: { value: 1, unit: mi, basis: loop }
+    shape: lollipop
+    trailhead: { name: "Visitors Center", point: [-121.688953, 37.584269] }
+    trails: ["West Shore Trail", "Sailor Camp Trail", "Oak Hills Trail", "West Shore Trail"]
+    via: ["Lichen Bark", "Sailor Camp Trail junction", "Oak Hills Trail"]
+    gain: { value: 164, unit: ft }
+    difficulty: "Easy"
+    facts:
+      - "Loop through blue oak and gray pine woodland above the lake"
+      - "Resident bald eagle pair, best seen January to April"
+      - "Little shade except on Oak Hills Trail; hot in summer"
+      - "Numbered nature posts along Oak Hills Trail"
+    quote: null
+    notes: "Trails Challenge 2026, printed page 18. Starts at the Visitors Center with the lake on the right; retraces West Shore Trail at the end. Vehicle fee."
+  - name: "Briones Regional Park"
+    park: ebrpd
+    url: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2"
+    distance: { value: 4.7, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Bear Creek Staging Area", point: [-122.16291, 37.93007] }
+    trails: ["Deer Creek Trail", "Pereira Trail", "Deer Creek Trail", "Briones Crest Trail", "Santos Trail", "Abrigo Valley Trail"]
+    via: ["Oak Grove picnic area", "Ivan Dickson Memorial Point", "Briones Crest Trail marker 13"]
+    gain: { value: 794, unit: ft }
+    difficulty: "Moderate"
+    facts:
+      - "Steep climb on Pereira Trail to a memorial bench"
+      - "All-round views over Briones Reservoir"
+      - "Grassland, forest and seasonal ponds"
+      - "Long sunny stretches in summer, muddy in the rainy season"
+    quote: null
+    notes: "Trails Challenge 2026, printed page 28. Starts at the Oak Grove picnic area kiosk; short out-and-back spur to Ivan Dickson Memorial Point. Vehicle fee."
+  - name: "Brushy Peak Regional Preserve"
+    park: ebrpd
+    url: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2"
+    distance: { value: 4.6, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Laughlin Ranch Staging Area", point: [-121.70891, 37.74717] }
+    trails: ["Brushy Peak Loop Trail", "West Side Loop Trail"]
+    via: ["Tamcan Trail junction", "Brushy Peak signpost", "West Side Loop Trail junction"]
+    gain: { value: 948, unit: ft }
+    difficulty: "Moderate"
+    facts:
+      - "Quieter than most district parks"
+      - "Views over the Livermore Valley and Mt. Diablo"
+      - "Little shade and no drinking water on the trail"
+      - "Best in spring and early fall"
+    quote: null
+    notes: "Trails Challenge 2026, printed page 30. Goes past the summit on the new Brushy Peak Trail section, not to the top; returns on West Side Loop Trail. No fee."
+  - name: "Carquinez Strait Regional Shoreline"
+    park: ebrpd
+    url: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2"
+    distance: { value: 3.7, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Nejedly Staging Area", point: [-122.14713, 38.01819] }
+    trails: ["Hulet Hornbeck Trail", "Franklin Ridge Loop Trail", "Rankin Park Trail", "Nejedly-Rankin Connector Path"]
+    via: ["Old Martinez Summit", "windmill", "cemetery"]
+    gain: { value: 928, unit: ft }
+    difficulty: "Moderate"
+    facts:
+      - "Shaded climb under oak, bay and buckeye, then open grassland"
+      - "Ridge views of Martinez and the Benicia-Martinez Bridge"
+      - "Spring wildflowers in the grasslands"
+    quote: null
+    notes: "Trails Challenge 2026, printed page 32. Begins at the Hulet Hornbeck Trailhead gate at the staging area. No fee."
+  - name: "Las Trampas Wilderness Regional Preserve"
+    park: ebrpd
+    url: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2"
+    distance: { value: 3.2, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Las Trampas Public Parking Lot", point: [-122.04966, 37.81595] }
+    trails: ["Bollinger Creek Loop Trail", "Las Trampas Ridge Trail", "Chamise Trail", "Bollinger Creek Loop Trail"]
+    via: ["Las Trampas Ridge Trail junction", "Chamise Trail junction"]
+    gain: { value: 755, unit: ft }
+    difficulty: "Moderate"
+    dogs: leashed
+    facts:
+      - "Hiked clockwise, with a hard 1.5 mile fire road climb first"
+      - "Ridge views with hawks and vultures overhead"
+      - "Mostly exposed, poison oak on the ridge"
+      - "No restrooms or water on the trail"
+    quote: null
+    notes: "Trails Challenge 2026, printed page 36. Clockwise: up Bollinger Creek Loop fire road from the gate on Bollinger Canyon Road, back down by switchbacks. No fee."
+  - name: "Roberts Regional Recreation Area"
+    park: ebrpd
+    url: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2"
+    distance: { value: 5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "lower parking lot beyond the Roberts Swim Complex", point: [-122.17456, 37.81240] }
+    trails: ["Graham Trail", "Dunn Trail", "Baccharis Trail", "West Ridge Trail", "Madrone Trail", "Redwood Peak Trail", "French Trail", "Tres Sendas Trail", "West Ridge Trail", "Roberts Ridge Trail"]
+    via: ["Diablo Vista picnic site", "Redwood Peak Trail junction", "Tres Sendas Trail junction"]
+    gain: { value: 1112, unit: ft }
+    difficulty: "Moderate"
+    dogs: leashed
+    facts:
+      - "Redwood groves and fern-lined canyon"
+      - "Mount Diablo views from Graham Trail on clear days"
+      - "Poison oak on Redwood Peak Trail; Tres Sendas can flood after heavy rain"
+      - "Water and restrooms only at the main entrances"
+    quote: null
+    notes: "Trails Challenge 2026, printed page 38. Turns off onto Redwood Peak Trail before the top of Redwood Peak. Vehicle fee."
+  - name: "Black Diamond Mines Regional Preserve"
+    park: ebrpd
+    url: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2"
+    distance: { value: 5.2, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "upper parking lot", point: [-121.86151, 37.97415] }
+    trails: ["Nortonville Trail", "Black Diamond Trail", "Coal Canyon Trail", "Black Diamond Trail", "Manhattan Canyon Trail", "Chaparral Loop Trail", "Nortonville Trail"]
+    via: ["Rose Hill Cemetery", "Jim's Place", "Greathouse Visitor Center"]
+    gain: { value: 1266, unit: ft }
+    difficulty: "Challenging"
+    facts:
+      - "Two steep climbs, one past the historic Rose Hill Cemetery"
+      - "Coal mining history from the late 1800s"
+      - "Coulter pines and red-barked manzanita in Coal Canyon"
+      - "Hot and exposed in summer, muddy in winter"
+    quote: null
+    notes: "Trails Challenge 2026, printed page 42. Somersville Rd entrance. Vehicle fee."
+  - name: "Ohlone Wilderness Trail"
+    park: ebrpd
+    url: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2"
+    distance: { value: 10.6, unit: mi, basis: round trip }
+    shape: lollipop
+    trailhead: { name: "Sunol Visitor Center", point: [-121.83160, 37.52566] }
+    end: "Mission Peak summit"
+    trails: ["Ohlone Wilderness Trail", "Laurel Loop Trail", "Eagle Trail", "Peak Trail"]
+    via: ["Mission Peak Regional Preserve gate", "Eagle Springs Backpack Camp"]
+    gain: { value: 2287, unit: ft }
+    difficulty: "Challenging"
+    facts:
+      - "Climbs from the Sunol Valley floor to Mission Peak"
+      - "Strenuous, steep and mostly unshaded, no water on the trail"
+      - "Spring wildflowers; best from late fall to early spring"
+      - "Hikers and horses only"
+    quote: null
+    notes: "Trails Challenge 2026, printed page 46. Starts near the footbridge parking lot, crosses Geary Road and Calaveras Road; enters Mission Peak Regional Preserve. Returns down the Peak Trail, then Eagle Trail and Laurel Loop Trail back to the Ohlone Wilderness Trail."
+  - name: "Tilden Regional Park"
+    park: ebrpd
+    url: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2"
+    distance: { value: 6, unit: mi, basis: round trip }
+    shape: lollipop
+    trailhead: { name: "Lone Oak Road Parking Lot", point: [-122.26106, 37.90598] }
+    trails: ["Meadows Canyon Trail", "Seaview Trail", "Quarry Trail", "Lower Big Springs Trail", "Seaview Trail", "Meadows Canyon Trail"]
+    via: ["Curran Trail junction", "Wildcat Canyon Road", "South Park Drive"]
+    gain: { value: 1050, unit: ft }
+    difficulty: "Challenging"
+    dogs: "leashed"
+    dogs_source: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2: Dogs are welcome on leash."
+    facts:
+      - "Meadows Canyon Trail through shaded woodland and along a creek"
+      - "Climbs to open ridge views on Seaview Trail"
+      - "Crosses Wildcat Canyon Road and South Park Drive"
+      - "Water and restrooms only at the parking lot"
+    quote: null
+    notes: "Trails Challenge 2026, printed page 50. Retraces Seaview and Meadows Canyon trails at the end. South Park Drive is closed to cars November to March."
+  - name: "Wildcat Canyon Regional Park"
+    park: ebrpd
+    url: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2"
+    distance: { value: 7.6, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Alvarado Staging Area", point: [-122.31837, 37.95204] }
+    trails: ["Wildcat Creek Trail", "Havey Canyon Trail", "Nimitz Way", "San Pablo Ridge Trail", "Mezue Trail", "Leonard's Trail", "Wildcat Creek Trail"]
+    via: ["Havey Canyon Trail junction", "Nimitz Way", "Mezue Trail junction"]
+    gain: { value: 1411, unit: ft }
+    difficulty: "Challenging"
+    facts:
+      - "Shaded creek start, then a climb up Havey Canyon"
+      - "Near all-round bay and San Pablo Reservoir views from the ridge"
+      - "Havey Canyon Trail muddy in winter and spring"
+      - "Drinking water at the Alvarado Staging Area"
+    quote: null
+    notes: "Trails Challenge 2026, printed page 52. Havey Canyon Trail is closed to bikes and horses December to February."
+  # mrosd: Midpeninsula Regional Open Space District preserve pages, trail highlights with a stated distance and basis.
+  - name: "Wildcat Loop Trail"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/rancho-san-antonio"
+    distance: { value: 3, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Deer Hollow Farm", point: null }
+    trails: ["Wildcat Loop Trail"]
+    via: ["Upper Wildcat Canyon Trail junction", "Vista point", "High Meadow Trail junction"]
+    dogs: no
+    facts:
+      - "Follows a creek into a narrow fern-lined canyon"
+      - "Climbs through chaparral to meadows on the middle ridge"
+      - "Spring lupine and poppies; Mount Tamalpais and Mount Hamilton views on clear days"
+      - "Popular with hikers and joggers"
+    quote: null
+    notes: "Rancho San Antonio. The page measures the loop from Deer Hollow Farm, which is reached on foot from the county park lots; that walk is not in the 3 miles. Via places and direction read from the preserve map (https://www.openspace.org/sites/default/files/maps/map_RSA.pdf): up Wildcat Canyon to the vista point, down by High Meadow Trail. No point: the page links no map pin for Deer Hollow Farm."
+  - name: "Sausal Pond Loop"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/windy-hill"
+    distance: { value: 1.6, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Lower Windy Hill Parking Area", point: [-122.223121, 37.375513] }
+    trails: ["Spring Ridge Trail", "Betsy Crowder Trail"]
+    via: ["Spring Ridge Trail", "Sausal Pond", "Betsy Crowder Trail"]
+    gain: { value: 200, unit: ft }
+    dogs: leashed
+    facts:
+      - "Oak woodland and grassy meadows with spring wildflowers"
+      - "Sausal Pond, with herons, egrets, wood ducks and pond turtles"
+      - "Suits most skill levels"
+    quote: null
+    notes: "Windy Hill. The entry names no start or trails; the preserve map (https://www.openspace.org/sites/default/files/maps/map_WH.pdf) shows the pond beside the Lower Windy Hill lot with Spring Ridge Trail on one side and Betsy Crowder Trail on the other, so the loop is read as those two. Point is the pin of the page's Google Maps link for the lot. Vague: start, trails and direction are from the map, not the hike text."
+  - name: "Windy Hill Loop"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/windy-hill"
+    distance: { value: 7.2, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Lower Windy Hill Parking Area", point: [-122.223121, 37.375513] }
+    trails: ["Spring Ridge Trail", "Lost Trail", "Hamm's Gulch Trail"]
+    via: ["Sausal Pond", "Windy Hill summit", "Hamms Gulch Trail junction"]
+    dogs: "leashed"
+    dogs_source: "https://www.openspace.org/preserves/windy-hill: Dogs are allowed only on designated trails in this preserve (marked on map) and must be controlled on a 6-foot or less leash. (preserve map https://www.openspace.org/sites/default/files/maps/map_WH.pdf marks Spring Ridge, Anniversary, Lost north of Hamms Gulch, and Hamms Gulch trails for dogs)"
+    facts:
+      - "Takes in all the preserve's highlights"
+      - "Oak woodland, chaparral and grassy meadows"
+      - "Summit views of the Bay and the Pacific when fog allows"
+    quote: null
+    notes: "Windy Hill. The page names the trails in the order Spring Ridge, Lost, Hamm's Gulch and says the loop passes Sausal Pond and the summit; on the preserve map that means up Spring Ridge Trail from the lower lot, a short detour to the 1,905 foot summit near the Upper Spring lot, south on Lost Trail, down Hamms Gulch Trail. Point is the pin of the page's Google Maps link for the lot. Vague: direction and the summit detour are read from the map."
+  - name: "Grabtown Gulch Trail/Borden Hatch Mill Trail Loop"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/purisima-creek-redwoods"
+    distance: { value: 5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Tunitas Creek Road pull-outs", point: null }
+    trails: ["Grabtown Gulch Trail", "Borden Hatch Mill Trail"]
+    via: []
+    dogs: no
+    facts:
+      - "Remote loop deep in redwood forest"
+      - "Limited pull-out parking on Tunitas Creek Road"
+      - "Also reachable by a one-mile walk up Purisima Creek Trail"
+    quote: null
+    notes: "Purisima Creek Redwoods. The page says nearly five miles, not an exact figure. Alternative start: Purisima Creek Road Parking Area plus one mile each way on Purisima Creek Trail, not counted in the figure. Vague: no point (the page links no pin for the Tunitas Creek Road pull-outs) and no named places on the loop beyond its two trails."
+  - name: "Mount Umunhum Trail"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/sierra-azul"
+    distance: { value: 3.9, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Bald Mountain Parking Area", point: [-121.87537, 37.159638] }
+    end: "Mount Umunhum summit"
+    trails: ["Mount Umunhum Trail"]
+    via: ["Trailhead Shelter"]
+    dogs: "no"
+    dogs_source: "https://www.openspace.org/preserves/sierra-azul: Dogs are NOT allowed at Mount Umunhum on the trail, summit, parking lots, or Mt. Umunhum road (includes dogs in cars)."
+    facts:
+      - "Climbs through varied habitat to the summit with valley and ridgeline views"
+      - "Summit is the highest point on the Bay Area Ridge Trail"
+      - "Hikers only above the Trailhead Shelter, 3.5 miles up"
+      - "Accessible summit path to the ceremonial circle and east summit viewpoint"
+    quote: null
+    notes: "Sierra Azul. The page gives the trail length from the Bald Mountain parking area to the summit; the walk back is the same way. Point is the pin of the page's Google Maps link for the Bald Mountain Parking Area."
+  - name: "Stevens Creek Nature Trail"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/monte-bello"
+    distance: { value: 3, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Monte Bello Parking Area", point: [-122.178808, 37.325558] }
+    trails: ["Stevens Creek Nature Trail"]
+    via: ["vista point", "Stevens Creek", "San Andreas Fault"]
+    gain: { value: 450, unit: ft }
+    time: "about three hours at a leisurely pace"
+    dogs: "no"
+    dogs_source: "https://www.openspace.org/preserves/monte-bello: Dogs are not allowed in this Preserve. (preserve-wide)"
+    facts:
+      - "Self-guided loop with interpretive signs"
+      - "Gentle easy-access first stretch to a vista point bench over Stevens Creek Canyon"
+      - "Drops into the Stevens Creek headwaters and returns along the San Andreas Fault"
+    quote: null
+    notes: "Monte Bello. Gain is the page's 450 foot descent into the creek headwaters, climbed again on the return. Parking on Page Mill Road. Point is the pin of the page's Google Maps link for the lot. Via in the order the page describes: vista point bench, down to the creek, back along the fault."
+  - name: "Seven Springs Loop"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/fremont-older"
+    distance: { value: 2.5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Prospect Parking Area", point: null }
+    trails: ["Cora Older Trail", "Seven Springs Loop Trail", "Woodhills Loop Trail", "Hayfield Trail"]
+    via: ["Seven Springs", "Hunters Point"]
+    dogs: leashed
+    facts:
+      - "Open hayfields and oak-shaded trail"
+      - "Exposed hilltop at Hunters Point with Santa Clara Valley views"
+      - "Old hayfields and fruit trees from the Garrod ranch years"
+    quote: null
+    notes: "Fremont Older. The loop entry does not name the lot; the page's other route starts on the Cora Older Trail at the Prospect Road parking lot, the preserve's main lot. No point: the page links no map pin for the Prospect lot."
+  - name: "Long Ridge Loop"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/long-ridge"
+    distance: { value: 4.3, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Peters Creek Roadside Parking", point: [-122.15416, 37.290133] }
+    trails: ["Peters Creek Trail", "Long Ridge Trail", "Peters Creek Trail"]
+    via: ["Peters Creek headwaters", "Wallace Stegner bench"]
+    facts:
+      - "Flat loop through a small valley to the headwaters of Peters Creek"
+      - "Ridge views over the Santa Cruz Mountains"
+      - "Oak woodland and spring wildflowers"
+      - "Granite bench honoring Wallace Stegner"
+    quote: null
+    notes: "Long Ridge. Starts from the Peters Creek trailhead pullout on the west side of Skyline Boulevard. Point is the pin of the page's Google Maps link for Peters Creek Roadside Parking."
+  # smc-parks: San Mateo County Parks trail pages; the few entries that give a loop or a start and end with one figure.
+  - name: "Heritage Grove Trail"
+    park: smc-parks
+    url: "https://www.smcgov.org/parks/sam-mcdonald-park-trails"
+    distance: { value: 2.6, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Sam McDonald Park parking lot, 13435 Pescadero Creek Rd.", point: null }
+    end: "Heritage Grove"
+    trails: ["Heritage Grove Trail"]
+    via: []
+    facts:
+      - "Leads to the old-growth redwoods of Heritage Grove"
+      - "Ends near the Sierra Club Hiker's Hut at the Towne Fire Road junction"
+    quote: null
+    notes: "Sam McDonald Park. The page gives the trail length from the parking lot to the grove; back the same way. The park's trail pages carry a note that some trail information is being updated."
+  - name: "Brooks Creek Trail"
+    park: smc-parks
+    url: "https://www.smcgov.org/parks/san-pedro-valley-park-trails"
+    distance: { value: 2.2, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "San Pedro Valley Park visitor center parking area, 600 Oddstad Blvd", point: null }
+    trails: ["Brooks Creek Trail", "Montara Mountain Trail"]
+    via: ["Trout Farm Loop Trail junction 13", "Brooks Falls", "Montara Mountain Trail junction 14"]
+    facts:
+      - "View of Brooks Falls, a three-tier 175 foot drop"
+      - "Falls run in the rainy months of winter and spring"
+      - "Loop closes on the Montara Mountain Trail, with Pacific and Farallon views"
+    quote: null
+    notes: "San Pedro Valley Park. The trail page names no start; the park brochure map (https://www.smcgov.org/media/157671/download?inline=) shows Brooks Creek Trail leaving the Trout Farm Loop Trail near the visitor center lot at junction 13, passing Brooks Falls, meeting the Montara Mountain Trail at junction 14, which returns to the lot. Direction is not stated; clockwise is assumed. Brochure lists Brooks Creek Trail alone as 1 mile."
+  - name: "Homestead Trail and Creek Trail loop"
+    park: smc-parks
+    url: "https://www.smcgov.org/parks/memorial-park-trails"
+    distance: { value: 2.4, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Memorial Park headquarters, 9500 Pescadero Creek Rd.", point: null }
+    trails: ["Homestead Trail", "Creek Trail"]
+    via: ["Homestead Flat", "Wurr Road Bridge"]
+    facts:
+      - "Both trails follow Pescadero Creek"
+      - "Native azaleas bloom from early May through June along Creek Trail"
+      - "Small waterfalls west of the campground road later in the year"
+    quote: null
+    notes: "Memorial Park. The page names the loop by its two trails; Homestead Trail runs from Park Headquarters to Homestead Flat, Creek Trail from Homestead Flat back to Wurr Road Bridge."
+  # sonoma-parks: Sonoma County Regional Parks Trails Challenge guidebook (PDF linked from the agency's Trails Challenge page).
+  - name: "Foothill Regional Park suggested loop"
+    park: sonoma-parks
+    url: "https://parks.sonomacounty.ca.gov/Microsites/Regional%20Parks/Documents/Play/Trails%20Challenge/TrailsChallenge.pdf"
+    distance: { value: 3, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Foothill Regional Park parking lot, 1351 Arata Lane", point: [-122.7978086, 38.56113278] }
+    trails: ["Westside Trail", "Oakwood Trail", "Alta Vista Trail", "Three Lakes Trail"]
+    via: ["Oakwood Trail junction", "Alta Vista high point", "Pond C"]
+    gain: { value: 770, unit: ft }
+    difficulty: "Moderate"
+    facts:
+      - "Follows the park perimeter through oak, bay, madrone and buckeye"
+      - "Sustained climb on Alta Vista Trail, then steep switchbacks down"
+      - "Fishing ponds on the last leg"
+      - "Burned in the 2019 Kincade Fire; regrowth visible"
+    quote: null
+    notes: "Guidebook printed pages 9 and 10. Turn-by-turn: Westside left from the lot, Oakwood at 0.44 mile, Alta Vista at 1.49 miles, Three Lakes from Pond C. Parking fee. Point is the park page's Google Maps directions target for the park address (https://parks.sonomacounty.ca.gov/visit/find-a-park/foothill-regional-park)."
+  - name: "North Sonoma Mountain Ridge Trail"
+    park: sonoma-parks
+    url: "https://parks.sonomacounty.ca.gov/Microsites/Regional%20Parks/Documents/Play/Trails%20Challenge/TrailsChallenge.pdf"
+    distance: { value: 7.4, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "North Sonoma Mountain parking lot, 5297 Sonoma Mountain Road", point: [-122.611029, 38.368126] }
+    end: "Jack London State Historic Park"
+    trails: ["North Sonoma Mountain Ridge Trail"]
+    via: ["Matanzas Creek"]
+    gain: { value: 1043, unit: ft }
+    difficulty: "Moderate/Strenuous"
+    dogs: no
+    facts:
+      - "Part of the Bay Area Ridge Trail, climbing to nearly 2,000 feet"
+      - "Starts by a redwood grove and crosses Matanzas Creek"
+      - "Views of the Santa Rosa Plain, Sonoma Valley and Mount St. Helena after about 2 miles"
+      - "Restroom but no drinking water at the lot"
+    quote: null
+    notes: "Guidebook printed pages 13 and 14, option 2. Start on the crushed gravel path behind the restroom, not the road above the ranger residence. Turnaround where the trail meets Jack London State Historic Park, about 3.7 miles in. Gain printed as min 1,043, max 2,097 feet; the minimum is given here. Point is the park page's Google Maps directions target for the park address (https://parks.sonomacounty.ca.gov/visit/find-a-park/north-sonoma-mountain-regional-park-and-preserve)."
+  - name: "Shiloh Ranch Regional Park option 1 loop"
+    park: sonoma-parks
+    url: "https://parks.sonomacounty.ca.gov/Microsites/Regional%20Parks/Documents/Play/Trails%20Challenge/TrailsChallenge.pdf"
+    distance: { value: 4.2, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Shiloh Ranch Regional Park parking lot, 5750 Faught Road", point: [-122.7625303, 38.52529444] }
+    trails: ["Ridge Trail", "Creekside Trail", "Pond Trail", "South Ridge Trail", "Ridge Trail", "Big Leaf Trail"]
+    via: ["Creekside Trail junction", "Pond Trail", "Ridge Trail overlook"]
+    gain: { value: 1500, unit: ft }
+    difficulty: "Moderate/Strenuous"
+    dogs: "no"
+    dogs_source: "https://parks.sonomacounty.ca.gov/visit/find-a-park/shiloh-ranch-regional-park: Dogs on leash are not allowed on trails but are allowed in the picnic area and parking lot. (park-wide)"
+    facts:
+      - "Fern-filled canyon on Creekside Trail with signs on fire ecology"
+      - "Steep half-mile climb, then ridge views of Windsor"
+      - "Oak woodland, Douglas fir and big leaf maple"
+      - "Burned in the 2017 Tubbs Fire"
+    quote: null
+    notes: "Guidebook printed pages 19 and 20, option 1 (option 2 is 4 miles via Mark West Creek and Canyon trails). Parking fee. Point is the park page's Google Maps directions target for the park address (https://parks.sonomacounty.ca.gov/visit/find-a-park/shiloh-ranch-regional-park)."
+  # mprpd: Monterey Peninsula Regional Park District self-guided hike guides for Garland Ranch Regional Park, in the agency's list order.
+  - name: "Lupine Loop"
+    park: mprpd
+    url: "https://www.mprpd.org/files/90adc68f2/LupineLoop-SelfGuidedHike-2015.pdf"
+    distance: { value: 1.4, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Garland Ranch Visitor Center", point: null }
+    trails: ["Lupine Loop Trail"]
+    via: ["Yanes Bench", "John Norris & Murphy Bench", "Lewis Bench"]
+    gain: { value: 102, unit: ft }
+    time: "35 min"
+    dogs: yes
+    facts:
+      - "Short Garland Ranch walk with little climbing"
+      - "Passes the Sycamore, Cottonwood and Mesa trail junctions"
+      - "Water only at the Visitor Center and La Mesa"
+      - "Dogs may be off leash under control"
+    quote: null
+    notes: "Garland Ranch Regional Park. Heads east from the Visitor Center, turns right downhill at the wooden gate and returns along the fence toward the Vehicle Bridge."
+  - name: "Rancho Loop"
+    park: mprpd
+    url: "https://www.mprpd.org/files/34b5dbe96/RanchoLoop-SelfGuidedHike-2015.pdf"
+    distance: { value: 1.5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Garland Ranch Visitor Center", point: null }
+    trails: ["Cooper Trail", "Rancho Loop Trail", "Shortcut Trail"]
+    via: ["Cooper Trail junction", "eucalyptus grove", "packing shed and barn"]
+    gain: { value: 127, unit: ft }
+    time: "40 min"
+    dogs: yes
+    facts:
+      - "Skirts a meadow; the eucalyptus grove draws birders"
+      - "Old packing shed, barn and farm equipment displays"
+      - "Bikes allowed; Cooper Trail also carries ranger vehicles"
+    quote: null
+    notes: "Garland Ranch Regional Park. Heads west on the roadway from the Visitor Center, left on Cooper Trail, right on Rancho Loop Trail, back on Shortcut Trail."
+  # napa-osd: Napa Open Space District, Moore Creek Park hike list (PDF linked from the park page).
+  - name: "Valentine Vista Trail"
+    park: napa-osd
+    url: "https://napaoutdoors.org/wp-content/uploads/2020/09/MC-Park-Hike-List-rev9.3.pdf"
+    distance: { value: 3, unit: mi, basis: one way }
+    shape: point-to-point
+    trailhead: { name: "Main Parking Lot, 2602 Chiles Pope Valley Rd", point: [-122.3538995, 38.5083482] }
+    end: "caretaker cottage"
+    trails: ["Valentine Vista Trail"]
+    via: []
+    dogs: no
+    facts:
+      - "Single track contouring up the hillside from the parking lot"
+      - "Crosses several run-off streams"
+      - "Joins Moore Creek Trail for a loop back to the lot"
+      - "No drinking water in the park"
+    quote: null
+    notes: "Moore Creek Park, Moore Creek Unit (no dogs north of the parking area). The 3 miles is Valentine Vista alone; closing the loop adds Moore Creek Trail back to the lot, which the list puts at approximately one mile, not counted here. Point is the pin of the park page's Google Map link for the Main Parking Area."
+  # Tahoe and Sierra state parks (California State Parks pages and park infosheets or brochures linked from them).
+  - name: "Vikingsholm Trail"
+    park: emerald-bay
+    url: "https://www.parks.ca.gov/?page_id=506"
+    distance: { value: 2, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Vikingsholm Parking Lot", point: [-120.1097957, 38.9543529] }
+    end: "Vikingsholm"
+    trails: []
+    via: []
+    gain: { value: 400, unit: ft }
+    dogs: no
+    facts:
+      - "Steep walk down to Vikingsholm, a Scandinavian-style mansion on the bay"
+      - "The climb back is about 400 feet within a mile at around 6,800 feet"
+      - "Restrooms at the bottom year-round; no water or services October to May"
+      - "Lot fills early and may be gated when full; summer shuttle"
+    quote: null
+    notes: "Also called the Harvey West parking lot, by Highway 89 at Emerald Bay. Snow and ice make the trail hazardous in winter. Point is the start of the park page's Google Maps walking directions to Vikingsholm."
+  - name: "Rubicon Trail from Eagle Point to Vikingsholm"
+    park: emerald-bay
+    url: "https://www.parks.ca.gov/?page_id=506"
+    distance: { value: 2.5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Rubicon Trailhead South, Eagle Point Campground", point: [-120.0857873, 38.9513307] }
+    end: "Vikingsholm"
+    trails: ["Rubicon Trail"]
+    via: []
+    dogs: no
+    facts:
+      - "Southern end of the Rubicon Trail around Emerald Bay"
+      - "Hikers may walk in through the campground when it is closed"
+      - "Busy in summer"
+    quote: null
+    notes: "The page says almost 2.5 miles from the Eagle Point entrance to Vikingsholm, not an exact figure. Back the same way, or up the Vikingsholm Trail to the highway lot with a car or the summer shuttle. Point is the end of the park page's Google Maps walking directions linked from that sentence (Vikingsholm to Rubicon Trailhead South)."
+  - name: "Rubicon Trail"
+    park: dl-bliss
+    url: "https://www.parks.ca.gov/?page_id=505"
+    distance: { value: 7.4, unit: mi, basis: one way }
+    shape: point-to-point
+    trailhead: { name: "Rubicon Trailhead at Calawee Cove", point: [-120.0975045, 38.9985995] }
+    end: "Eagle Point Campground"
+    trails: ["Rubicon Trail"]
+    via: ["Lighthouse Trailhead Parking Area", "Vikingsholm"]
+    dogs: no
+    facts:
+      - "Shoreline trail wrapping around Emerald Bay to Emerald Bay State Park"
+      - "Moderate to strenuous, with Emerald Bay and Lake Tahoe views"
+      - "Lighthouse Trailhead at mile 1.3, Vikingsholm access at mile 5.7"
+      - "Heavily used in summer"
+    quote: null
+    notes: "Needs a car shuttle or the summer Emerald Bay shuttle; Vikingsholm is the nearest shuttle access. The same figures appear on the Emerald Bay page. Point is the pin of the page's map link for access point (1), Rubicon Trailhead North."
+  - name: "Dolder Nature Trail"
+    park: sugar-pine-point
+    url: "https://www.parks.ca.gov/pages/510/files/EdZbergSugarPinePointSPWebBrochure2013.pdf"
+    distance: { value: 1.5, unit: mi, basis: loop }
+    shape: lollipop
+    trailhead: { name: "Rod Beaudry Trail, east of the Nature Center and park office", point: null }
+    trails: ["Rod Beaudry Trail", "Dolder Nature Trail", "Rod Beaudry Trail"]
+    via: ["Rod Beaudry Trail junction", "Edwin L. Z'berg Natural Preserve", "navigational light"]
+    dogs: no
+    facts:
+      - "Circles the Edwin L. Z'berg Natural Preserve through mixed forest"
+      - "Passes the highest-elevation operating navigational light in the world"
+      - "Good views of Lake Tahoe"
+      - "Open year-round"
+    quote: null
+    notes: "Brochure (2013) linked from the park page; the 2025 infosheet names it the Edward F. Dolder Nature Trail. The Dolder loop leaves the paved Rod Beaudry Trail about 1/4 mile in, first dirt path on the right; the brochure does not say whether the 1.5 miles counts that approach."
+  - name: "Lakeside Interpretive Trail"
+    park: donner-memorial
+    url: "https://www.parks.ca.gov/pages/503/files/DonnerMemorialSP_InfoSheet_8.5x14_102924_FINAL.pdf"
+    distance: { value: 1.4, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "East Beach", point: null }
+    end: "China Cove"
+    trails: ["Lakeside Interpretive Trail"]
+    via: []
+    difficulty: "easy"
+    facts:
+      - "Accessible packed gravel trail along the south shore of Donner Lake"
+      - "Interpretive panels along the way"
+      - "Ends at China Cove, where the Splitrock Trail continues to Michel's Pond"
+    quote: null
+    notes: "The infosheet gives the length to China Cove but not the start; the 2017 park brochure map (https://www.parks.ca.gov/pages/503/files/DonnerMemorialSPFinalWebLayout2017.pdf) shows the Lakeside Interpretive Trail running west along the south shore from East Beach, near the Visitor Center lot and the Museum Lakeside Trail, to China Cove. Vague: start read from the map."
+  - name: "Madora Lake Trail"
+    park: plumas-eureka
+    url: "https://www.parks.ca.gov/pages/507/files/PlumasEurekaSP_Infosheet_8.5x11_022726_FINAL.pdf"
+    distance: { value: 1.6, unit: mi, basis: loop }
+    shape: lollipop
+    trailhead: { name: "Madora Lake parking area, Graeagle-Johnsville Road (County Road A-14)", point: null }
+    trails: ["Madora Lake Trail", "Madora Lake Loop Trail"]
+    via: ["Madora Lake"]
+    difficulty: "easy"
+    dogs: no
+    facts:
+      - "Easy loop, ADA accessible"
+      - "Dogs allowed only on the Lakes Basin Trail, not here"
+    quote: null
+    notes: "Printed as 1.60 miles. The infosheet's own map (page 2) shows the accessible trail running north from a parking area at Madora Lake Road on Graeagle-Johnsville Road to a loop around Madora Lake, labeled Madora Lake Loop Trail. Vague: only one named place on the route."
+  - name: "Buttermilk Bend Trail"
+    park: south-yuba
+    url: "https://www.parks.ca.gov/?page_id=25632"
+    distance: { value: 1.2, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Bridgeport north parking lot", point: null }
+    end: "end of the Buttermilk Bend Trail, 1.2 miles upstream"
+    trails: ["Buttermilk Bend Trail"]
+    via: []
+    facts:
+      - "Level walk upstream along the north side of the South Yuba River"
+      - "River views and a big spring wildflower display"
+      - "Guided hikes on weekends from mid-March to mid-May"
+    quote: null
+    notes: "Bridgeport area of the park. Vague: the page names no turnaround; turn at the end of the trail, 1.2 miles upstream from the north parking lot."
+  # ltbmu: USDA Forest Service, Lake Tahoe Basin Management Unit trail and trailhead pages (Day Hikes listing, A to Z).
+  - name: "Cascade Falls"
+    park: ltbmu
+    url: "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/cascade-falls"
+    distance: { value: 2, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Bayview Trailhead and Day-Use Area", point: [-120.0990406, 38.94526627] }
+    end: "Cascade Falls"
+    trails: []
+    via: []
+    facts:
+      - "Easy and mostly level but rocky; sturdy shoes advised"
+      - "Stays outside Desolation Wilderness, so no permit"
+      - "Cascade Lake below is private; the trail is public"
+      - "Parking fee; open late spring to early fall"
+    quote: null
+    notes: "Page says approximately one mile each way. Bayview is off Highway 89 about eight miles northwest of South Lake Tahoe and is very crowded on weekends. Point printed on the Bayview Trailhead and Day-Use Area page (https://www.fs.usda.gov/r05/laketahoebasin/recreation/bayview-trailhead-and-day-use-area)."
+  - name: "Lake of the Sky Trail"
+    park: ltbmu
+    url: "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/lake-sky-trail"
+    distance: { value: 0.375, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Taylor Creek Visitor Center", point: [-120.0534906, 38.93563493] }
+    end: "Kiva Beach"
+    trails: ["Lake of the Sky Trail"]
+    via: []
+    facts:
+      - "Easy walk through Jeffrey pine forest"
+      - "Views across Taylor Marsh to Mt. Tallac"
+      - "Connects at the beach to the Tallac Historic Site Trail"
+    quote: null
+    notes: "Printed as 3/8 mile. Starts behind the visitor center. Point printed on the Taylor Creek Visitor Center page (https://www.fs.usda.gov/r05/laketahoebasin/recreation/taylor-creek-visitor-center)."
+  - name: "Moraine Trail"
+    park: ltbmu
+    url: "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/moraine-trail"
+    distance: { value: 1.1, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Fallen Leaf Campground overflow parking lot", point: null }
+    trails: ["Moraine Trail"]
+    via: ["Fallen Leaf Lake", "Taylor Creek"]
+    time: "30 to 45 minutes"
+    difficulty: "easy"
+    facts:
+      - "Old-growth forest and quiet Fallen Leaf Lake shoreline"
+      - "Very little climbing; family friendly"
+      - "No day-use fee"
+    quote: null
+    notes: "Park just before campsite 75 in Fallen Leaf Campground; when the campground is closed in winter, park beyond it off Fallen Leaf Lake Road and walk in. Page gives gain as 35 to 72 feet."
+  - name: "Floating Island Lake"
+    park: ltbmu
+    url: "https://www.fs.usda.gov/r05/laketahoebasin/recreation/mt-tallac-trailhead"
+    distance: { value: 1.7, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Mt. Tallac Trailhead", point: null }
+    end: "Floating Island Lake"
+    trails: []
+    via: []
+    difficulty: "easy to moderate"
+    dogs: "leashed"
+    dogs_source: "https://www.fs.usda.gov/r05/laketahoebasin/recreation/opportunities/hiking: If you bring your pet on the trail, put it on a leash to minimize its impact on wildlife and other visitors. (unit-wide, Lake Tahoe Basin hiking page)"
+    facts:
+      - "Easy to moderate first section of the Mt. Tallac route"
+      - "Into Desolation Wilderness"
+      - "Seasonal parking; no water at the trailhead"
+    quote: null
+    notes: "Trailhead is down a dirt road across Highway 89 from the Baldwin Beach entrance. No campfires in the wilderness."
+  - name: "Cathedral Lake"
+    park: ltbmu
+    url: "https://www.fs.usda.gov/r05/laketahoebasin/recreation/mt-tallac-trailhead"
+    distance: { value: 2.5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Mt. Tallac Trailhead", point: null }
+    end: "Cathedral Lake"
+    trails: []
+    via: ["Floating Island Lake"]
+    difficulty: "easy to moderate"
+    dogs: "leashed"
+    dogs_source: "https://www.fs.usda.gov/r05/laketahoebasin/recreation/opportunities/hiking: If you bring your pet on the trail, put it on a leash to minimize its impact on wildlife and other visitors. (unit-wide, Lake Tahoe Basin hiking page)"
+    facts:
+      - "Continues past Floating Island Lake"
+      - "Last easy stretch before the steep climb up Mt. Tallac"
+      - "Seasonal parking; no water at the trailhead"
+    quote: null
+    notes: "Same trailhead and route as Floating Island Lake, 0.8 mile farther."
+  - name: "Mount Tallac"
+    park: ltbmu
+    url: "https://www.fs.usda.gov/r05/laketahoebasin/recreation/mt-tallac-trailhead"
+    distance: { value: 5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Mt. Tallac Trailhead", point: null }
+    end: "Mount Tallac summit"
+    trails: []
+    via: ["Floating Island Lake", "Cathedral Lake"]
+    difficulty: "difficult"
+    dogs: "leashed"
+    dogs_source: "https://www.fs.usda.gov/r05/laketahoebasin/recreation/opportunities/hiking: If you bring your pet on the trail, put it on a leash to minimize its impact on wildlife and other visitors. (unit-wide, Lake Tahoe Basin hiking page)"
+    facts:
+      - "Steep, strenuous climb up the front face beyond Cathedral Lake"
+      - "Views of Fallen Leaf Lake, Lake Tahoe and Desolation Wilderness"
+      - "Weather changes fast; carry a jacket and plenty of water"
+    quote: null
+    notes: "Seasonal parking; no restrooms or trash service in winter."
+  - name: "Grass Lake"
+    park: ltbmu
+    url: "https://www.fs.usda.gov/r05/laketahoebasin/recreation/glen-alpine-trailhead"
+    distance: { value: 3, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Glen Alpine Trailhead", point: [-120.0802252, 38.87711338] }
+    end: "Grass Lake"
+    trails: []
+    via: []
+    facts:
+      - "The page's short walk from Glen Alpine, on the southern spur"
+      - "Enters Desolation Wilderness; day permits at the trailhead kiosk"
+      - "Narrow one-lane road around Fallen Leaf Lake to reach the trailhead"
+    quote: null
+    notes: "Page: take the southern spur three miles to Grass Lake. The same spur continues to Lake Aloha; that figure is ambiguous and not used. Point printed on the trailhead page."
+  # eldorado: USDA Forest Service, Eldorado National Forest trail pages (hiking listing, A to Z).
+  - name: "Caples Creek Trail"
+    park: eldorado
+    url: "https://www.fs.usda.gov/r05/eldorado/recreation/trails/caples-creek-trail"
+    distance: { value: 4, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Caples Creek Trailhead", point: null }
+    end: "Caples Creek Trail turnaround, 2 miles in"
+    trails: ["Caples Creek Trail"]
+    via: []
+    difficulty: "moderate"
+    facts:
+      - "Red fir forest and wet meadows"
+      - "Views of cascading Caples Creek and the Silver Fork of the American River"
+      - "Wildflowers in early summer"
+    quote: null
+    notes: "Trailhead on Silver Fork Road, 10 miles south of U.S. 50; the equestrian trailhead is 0.2 mile farther south. Vague: the page names no turnaround. The forest's trails guide (https://www.fs.usda.gov/media/122077) lists the whole trail as 4 miles, passing the Silver Fork trail junction and Jake Schneider's Meadow to the Government Meadows trail junction, so the 4 mile round trip turns somewhere short of that; the router should check both readings."
+  - name: "Carson Pass to Lake Winnemucca Trail"
+    park: eldorado
+    url: "https://www.fs.usda.gov/r05/eldorado/recreation/trails/carson-pass-lake-winnemucca-trail"
+    distance: { value: 2.5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Carson Pass Information Center", point: null }
+    end: "Lake Winnemucca"
+    trails: ["Carson Pass to Lake Winnemucca Trail"]
+    via: []
+    dogs: "leashed"
+    dogs_source: "https://www.fs.usda.gov/r05/eldorado/recreation/trails/carson-pass-lake-winnemucca-trail: Dogs must always be leashed and controlled."
+    facts:
+      - "One of the forest's most popular trails"
+      - "Open forest and meadow with top mid-summer wildflower displays"
+      - "In Mokelumne Wilderness; no bikes, no campfires"
+      - "Parking pass needed May 31 to October 31"
+    quote: null
+    notes: "Trailhead is the parking lot at the Carson Pass Information Center, on the south side of the highway. Day group size limit 12."
+  # tahoe-nf: USDA Forest Service, Tahoe National Forest trail pages (hiking listing, A to Z).
+  - name: "Beacroft Trail"
+    park: tahoe-nf
+    url: "https://www.fs.usda.gov/r05/tahoe/recreation/trails/beacroft-trail"
+    distance: { value: 2.36, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Forest Road 88-036 off Foresthill Divide", point: null }
+    end: "American River Trail"
+    trails: ["Beacroft Trail"]
+    via: ["Iowa Hill ditch"]
+    difficulty: "very steep and difficult"
+    facts:
+      - "Many switchbacks down to the river"
+      - "Ferns along small streams"
+      - "Fishing at times at the bottom"
+    quote: null
+    notes: "Page gives the trail as 2.36 miles from its start to the American River Trail; back up the same way. Drive 21 miles past the Foresthill Ranger Station on Foresthill Road, then up a rocky road."
+  # shasta-trinity: USDA Forest Service, Shasta-Trinity National Forest trail pages (A to Z).
+  - name: "Adams Lake"
+    park: shasta-trinity
+    url: "https://www.fs.usda.gov/r05/shasta-trinity/recreation/trails/adams-lake"
+    distance: { value: 2.5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "start of trail 09W73", point: null }
+    end: "Small Adams Lake"
+    trails: ["09W73"]
+    via: []
+    facts:
+      - "Stiff climb through steep forest"
+      - "Good odds of solitude"
+      - "In the Trinity Alps Wilderness"
+    quote: null
+    notes: "Page says the lake is reached after a 2 1/2 mile hike; it names no trailhead, only trail number 09W73 and the legal location R9W T38N S30. Vague: no trailhead name or point anywhere on the page."
+  - name: "Bailey Cove Trail"
+    park: shasta-trinity
+    url: "https://www.fs.usda.gov/r05/shasta-trinity/recreation/trails/bailey-cove-trail"
+    distance: { value: 3.1, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Bailey Cove day use area upper parking lot", point: null }
+    trails: ["Bailey Cove Trail"]
+    via: []
+    facts:
+      - "Circles a peninsula on the lower McCloud Arm of Shasta Lake"
+      - "Hot, dry manzanita slopes on the south side, fir and cedar on the north"
+      - "Some steep drop-offs; no drinking water"
+      - "Open all year, best in spring and fall; day use fee"
+    quote: null
+    notes: "Page says the trail circles a mountain peninsula, read as a loop. From I-5 exit 695, Shasta Caverns Road 0.4 mile, then Bailey Cove road 0.6 mile. Vague: the page names no places on the loop."
+  - name: "Bear Lake"
+    park: shasta-trinity
+    url: "https://www.fs.usda.gov/r05/shasta-trinity/recreation/trails/bear-lake"
+    distance: { value: 5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "start of trail 07W03", point: null }
+    end: "Big Bear Lake"
+    trails: ["07W03"]
+    via: []
+    facts:
+      - "Steep, exposed trail to an isolated group of lakes"
+      - "Big views and some seclusion"
+      - "Cross-country route on to Little and Wee Bear Lakes"
+      - "In the Trinity Alps Wilderness"
+    quote: null
+    notes: "Page: the 5-mile trail to Big Bear Lake. It names no trailhead, only trail number 07W03 and the legal location R7W T39N S34. Vague: no trailhead name or point anywhere on the page."
+  # htnf-carson: USDA Forest Service, Humboldt-Toiyabe National Forest, Carson Ranger District trailhead pages.
+  - name: "Whites Creek Trail"
+    park: htnf-carson
+    url: "https://www.fs.usda.gov/r04/humboldt-toiyabe/recreation/whites-creek-trailhead"
+    distance: { value: 1.8, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Whites Creek Trailhead", point: [-119.84768, 39.37794] }
+    end: "Jones/Whites Creek Loop junction"
+    trails: ["Whites Creek Trail"]
+    via: []
+    dogs: leashed
+    facts:
+      - "Gateway to the Mt. Rose Wilderness on Reno's southwest side"
+      - "Links to the Jones/Whites Creek Loop and Thomas Creek trails"
+      - "Open May to November; no drinking water"
+    quote: null
+    notes: "Page gives the trail as 1.8 miles long from the trailhead on Forest Road 41047; back the same way. Dogs on leash at the trailhead and for the first mile."
+  # ebrpd additions (second pass): the other ten 2026 Trails Challenge routes, each with one total and a printed GPS point.
+  - name: "Ardenwood Historic Farm"
+    park: ebrpd
+    url: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2"
+    distance: { value: 0.8, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Ardenwood Visitor Center, 34600 Ardenwood Blvd.", point: [-122.05438, 37.55382] }
+    trails: ["Ardenwood Loop"]
+    via: ["Patterson House", "Tractor Shed", "Haybarn"]
+    gain: { value: 3, unit: ft }
+    difficulty: "Easy"
+    facts:
+      - "Level, mostly paved paths through gardens, orchards and fields"
+      - "Working farm of 1890 to 1930 with animals and historic buildings"
+      - "Open Tuesday to Sunday; entry fee per person"
+    quote: null
+    notes: "Trails Challenge 2026, printed page 14. Left fork toward Deer Park and Patterson House, then the Tractor Shed, Chicken Coop and Haybarn, back to the Visitor Center. Farm paths may be thin in OpenStreetMap."
+  - name: "Contra Costa Canal Regional Trail"
+    park: ebrpd
+    url: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2"
+    distance: { value: 5.8, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Heather Farm Field 3, N. San Carlos Dr.", point: [-122.04307, 37.922222] }
+    end: "Treat Boulevard"
+    trails: ["Briones to Mount Diablo Regional Trail", "Contra Costa Canal Regional Trail"]
+    via: ["Citrus Avenue"]
+    gain: { value: 16, unit: ft }
+    difficulty: "Easy"
+    facts:
+      - "Paved path beside the fenced canal; look for otters and egrets"
+      - "Long stretches in full sun; busy on weekends"
+      - "Parking, water and restrooms at Heather Farm Park"
+    quote: null
+    notes: "Trails Challenge 2026, printed page 16. Cross the canal on the footbridge by the dog park, right on the canal trail toward Lime Ridge, over Citrus Avenue, turn at Treat Boulevard and return the same way."
+  - name: "Don Castro Regional Recreation Area"
+    park: ebrpd
+    url: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2"
+    distance: { value: 1.7, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Don Castro parking area, 22400 Woodroe Ave.", point: [-122.05562, 37.69049] }
+    trails: ["Whispering Creek Trail", "Ridgetop Trail", "Lagoon Trail"]
+    via: ["dam and spillway", "Ridgetop Picnic Area"]
+    gain: { value: 82, unit: ft }
+    difficulty: "Easy"
+    facts:
+      - "Lakeshore loop with waterbirds, songbirds and hawks"
+      - "Three bridges, then open meadow and lake views"
+      - "Water and restrooms at the Ridgetop Picnic Area"
+    quote: null
+    notes: "Trails Challenge 2026, printed page 20. Along Woodroe Avenue, across the dam, left on Whispering Creek Trail with the lake on the left. The western extension of Whispering Creek Trail has a crossing that floods fall to spring. Vehicle fee summer weekends."
+  - name: "Marsh Creek Regional Trail"
+    park: ebrpd
+    url: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2"
+    distance: { value: 2.8, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Marsh Creek trailhead parking lot, Concord Avenue at Creek Rd.", point: [-121.71657, 37.90406] }
+    end: "Creekside Disc Golf Course"
+    trails: ["Marsh Creek Trail", "Creek Road"]
+    via: []
+    gain: { value: 39, unit: ft }
+    difficulty: "Easy"
+    facts:
+      - "Shaded creekside walk under oak, sycamore and walnut"
+      - "Pond turtles, frogs and herons along Marsh Creek"
+      - "Part of the route is on Creek Road; watch for cars"
+      - "Limited cell service"
+    quote: null
+    notes: "Trails Challenge 2026, printed page 22. Retrace from the disc golf course."
+  - name: "McLaughlin Eastshore State Park"
+    park: ebrpd
+    url: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2"
+    distance: { value: 2, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Albany Beach parking lot, Buchanan Street Entrance", point: [-122.31632, 37.88865] }
+    end: "Gilman Street"
+    trails: ["San Francisco Bay Trail"]
+    via: []
+    gain: { value: 69, unit: ft }
+    difficulty: "Easy"
+    dogs: "leashed"
+    dogs_source: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2: The trail is wheelchair-and stroller-accessible, and leashed dogs are welcome."
+    facts:
+      - "Flat paved Bay Trail along the shoreline"
+      - "Views of the bay and the Golden Gate Bridge, with public art"
+      - "Windy and sunny; shorebirds late summer to early spring"
+    quote: null
+    notes: "Trails Challenge 2026, printed page 24. Head left toward Berkeley from the Albany Beach lot, turn at the Gilman Street area."
+  - name: "Tilden Regional Parks Botanic Garden"
+    park: ebrpd
+    url: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2"
+    distance: { value: 0.5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Botanic Garden main entrance, 1550 Wildcat Canyon Rd.", point: [-122.24296, 37.89290] }
+    trails: ["Botanic Garden outer ring loop"]
+    via: ["sequoia grove", "Section 11", "Glass House"]
+    gain: { value: 36, unit: ft }
+    difficulty: "Easy"
+    dogs: no
+    facts:
+      - "California native plant collection, redwood understory and manzanitas"
+      - "Something in bloom from mid-December for about seven months"
+      - "Stone steps and narrow paths in places"
+    quote: null
+    notes: "Trails Challenge 2026, printed page 26. Garden paths are short and many may be missing from OpenStreetMap. South Park Drive is closed November 1 to March 31."
+  - name: "Lafayette-Moraga Regional Trail"
+    park: ebrpd
+    url: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2"
+    distance: { value: 7.5, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Olympic Boulevard Staging Area", point: [-122.09438, 37.88628] }
+    end: "St. Mary's Road"
+    trails: ["Lafayette-Moraga Regional Trail"]
+    via: ["Reliez Station Road"]
+    gain: { value: 354, unit: ft }
+    difficulty: "Moderate"
+    facts:
+      - "Paved former rail route beside Las Trampas Creek"
+      - "Shaded by live oak and bay; hot in summer"
+      - "Many street crossings; water stations along the way"
+    quote: null
+    notes: "Trails Challenge 2026, printed page 34. West from the staging area toward Reliez Station Road; turn where the trail meets St. Mary's Road."
+  - name: "Vargas Plateau Regional Park"
+    park: ebrpd
+    url: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2"
+    distance: { value: 3.9, unit: mi, basis: loop }
+    shape: lollipop
+    trailhead: { name: "Vargas Plateau staging area, 2536 Morrison Canyon Rd.", point: [-121.93268, 37.57496] }
+    trails: ["Golden Eagle Trail", "Upper Ranch Trail", "Viewpoint Trail", "Upper Ranch Trail", "Golden Eagle Trail"]
+    via: ["Upper Ranch Trail junction", "viewpoint"]
+    gain: { value: 541, unit: ft }
+    difficulty: "Moderate"
+    facts:
+      - "Plateau views over Niles Canyon and the bay"
+      - "Full sun; restrooms only at the staging area"
+      - "Spring wildflowers; cattle with calves August to October"
+    quote: null
+    notes: "Trails Challenge 2026, printed page 40. Keep right on Upper Ranch Trail as it loops to the viewpoint, then back down and left on Golden Eagle Trail."
+  - name: "Lake Chabot Regional Park"
+    park: ebrpd
+    url: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2"
+    distance: { value: 8.7, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Lake Chabot Marina & Café, 17600 Lake Chabot Rd.", point: [-122.10442, 37.71745] }
+    trails: ["East Shore Trail", "Indian Cove Trail", "McGregor George Trail", "Ten Hills Trail", "Brandon Trail", "Towhee Trail", "Live Oak Trail", "Cameron Loop Trail", "Ten Hills Trail", "McGregor George Trail"]
+    via: ["Nike Classroom parking lot", "Redwood Canyon Golf Course", "Public Safety headquarters"]
+    gain: { value: 1421, unit: ft }
+    difficulty: "Challenging"
+    dogs: "leashed"
+    dogs_source: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2: Keep dog on leash unless specifically posted that they can be off leash. (guidebook-wide trail rule; the route's at-a-glance row marks dogs allowed)"
+    facts:
+      - "Shaded start in bay and live oak, then lake and hill views"
+      - "Bench at the top overlooking the lake"
+      - "No bikes on Indian Cove Trail"
+    quote: null
+    notes: "Trails Challenge 2026, printed page 44. GPS printed as '37.71745, - 122.10442'. Ends through the overflow lot back to the Marina lot. Vehicle fee."
+  - name: "Pleasanton Ridge Regional Park"
+    park: ebrpd
+    url: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2"
+    distance: { value: 6.5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Castleridge Trailhead", point: [-121.911618, 37.660081] }
+    trails: ["Courdet Trail", "Ridgeline Trail", "Schuhart Trail", "Bay Leaf Trail", "Shady Creek Trail", "Ridgeline Trail", "Courdet Trail"]
+    via: ["yellow hydrant", "trail marker 27", "trail marker 28"]
+    gain: { value: 1424, unit: ft }
+    difficulty: "Challenging"
+    dogs: "leashed"
+    dogs_source: "https://www.ebparks.org/sites/default/files/TC-2026-Guidebook-web.pdf?v=2: Keep dog on leash unless specifically posted that they can be off leash. (guidebook-wide trail rule; the route's at-a-glance row marks dogs allowed)"
+    facts:
+      - "Climbs nearly 1,000 feet in the first 2 miles"
+      - "Ridge views east over Pleasanton"
+      - "Shady creek corridor on the return; muddy after rain"
+    quote: null
+    notes: "Trails Challenge 2026, printed page 48. Avoid summer heat; creek crossings after steady rain."
+  # mrosd additions (second pass): other preserve pages with one distance and basis. Points are the pins of each page's Google Maps link for the named lot.
+  - name: "Nonette Hanko San Andreas Fault Trail"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/los-trancos"
+    distance: { value: 1.5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Los Trancos Parking Area", point: [-122.179589, 37.326146] }
+    trails: ["Nonette Hanko San Andreas Fault Trail"]
+    via: ["Station 1", "Station 5", "Station 9"]
+    dogs: no
+    facts:
+      - "Easy self-guided walk on how the San Andreas Fault shaped the land"
+      - "Numbered stations explain the 1906 earthquake"
+      - "Page Mill Road entrance"
+    quote: null
+    notes: "Los Trancos. The preserve page gives 1.5 miles; the linked guide (https://www.openspace.org/sites/default/files/San_Andreas_Fault_Trail.pdf) starts on the west side of the lot and closes the loop back to it after Station 9."
+  - name: "Triple Loop Trail"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/los-trancos"
+    distance: { value: 2.5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Los Trancos Parking Area", point: [-122.179589, 37.326146] }
+    trails: ["Triple Loop Trail"]
+    via: []
+    gain: { value: 500, unit: ft }
+    time: "about one to three hours"
+    dogs: no
+    facts:
+      - "Self-guided walk with seven points of interest"
+      - "Grassland, chaparral and mixed evergreen forest"
+    quote: null
+    notes: "Los Trancos. Vague: basis read from the trail's name (the page says a 2.5-mile long trail), the start is assumed to be the preserve's lot, and no places are named; gain is 'about 500 feet'."
+  - name: "Cordilleras Trail"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/pulgas-ridge"
+    distance: { value: 0.8, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Pulgas Ridge Parking Area", point: [-122.283079, 37.474979] }
+    end: "Cordilleras Creek bench"
+    trails: ["Cordilleras Trail"]
+    via: []
+    dogs: leashed
+    facts:
+      - "Gentle easy-access trail, built for wheelchairs and strollers"
+      - "Meadow walk to a quiet wooded bench by Cordilleras Creek"
+      - "First part runs beside a paved road"
+    quote: null
+    notes: "Pulgas Ridge. The page: the trail extends 0.8 miles to the bench; back the same way. The preserve map puts the bench at gate PR01."
+  - name: "Polly Geraci Trail loop"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/pulgas-ridge"
+    distance: { value: 2, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Pulgas Ridge Parking Area", point: [-122.283079, 37.474979] }
+    trails: ["Cordilleras Trail", "Polly Geraci Trail", "Hassler Trail", "Cordilleras Trail"]
+    via: ["gate PR01", "Polly Geraci Trail bench", "gate PR02"]
+    dogs: leashed
+    facts:
+      - "Climbs an oak-covered hillside into chaparral"
+      - "Views of the Santa Cruz Mountains"
+      - "Off-leash dog area in the middle of the preserve"
+    quote: null
+    notes: "Pulgas Ridge. Vague: the page names the loop's trails (Polly Geraci, Hassler, Dick Bishop, Dusky-footed Woodrat, Cordilleras) but not its start or direction; this route is read from the preserve map (https://www.openspace.org/sites/default/files/maps/map_PR.pdf)."
+  - name: "Schilling Trail"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/thornewood"
+    distance: { value: 0.75, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Thornewood Parking Area", point: [-122.256194, 37.395675] }
+    end: "Schilling Lake"
+    trails: ["Schilling Trail"]
+    via: []
+    facts:
+      - "Sunlit bigleaf maples and moss-covered oaks"
+      - "Ends among redwoods around a quiet lake"
+      - "Small lot reached by a narrow driveway off La Honda Road"
+    quote: null
+    notes: "Thornewood. Vague: the page does not say where the trail starts; the preserve's only lot is assumed."
+  - name: "Wilbur's Watch Trail"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/cloverdale-ranch"
+    distance: { value: 1, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Wilbur's Watch Trail parking area", point: [-122.3791802, 37.1831109] }
+    end: "Wilbur's Watch"
+    trails: ["Wilbur's Watch Trail"]
+    via: []
+    dogs: no
+    facts:
+      - "Short coastal trail that does not loop"
+      - "Small unpaved lot off Pigeon Point Road, south of the lighthouse"
+    quote: null
+    notes: "Cloverdale Ranch. Vague: the trail page says the trail is 1 mile long and returns the same way, while the parking note calls it the 1-mile, out-and-back trail, so the round trip may be 1 mile rather than 2; the end point is not named beyond the trail's name."
+  - name: "Crazy Pete's Road/Coal Road Loop"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/coal-creek"
+    distance: { value: 1.7, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Upper Alpine Roadside Parking", point: null }
+    trails: ["Crazy Pete's Road", "Coal Road"]
+    via: ["seasonal waterfall"]
+    dogs: leashed
+    facts:
+      - "Oak woodland loop, almost entirely shaded"
+      - "Small seasonal waterfall and South Bay views"
+      - "Pleasant even at midday"
+    quote: null
+    notes: "Coal Creek. Vague: the page names no start (its two lots are Upper Alpine Roadside Parking and the Caltrans Silicon Valley Vista Point pull-out, which is temporarily closed) and only one place on the loop."
+  - name: "Grasshopper Loop Trail"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/la-honda-creek"
+    distance: { value: 1.3, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Sears Ranch Road Parking Area", point: null }
+    trails: ["Grasshopper Loop Trail"]
+    via: []
+    facts:
+      - "Easy-access trail through working ranchland with grazing cattle"
+      - "Coastal grassland, oak woodland and redwoods with viewpoints"
+      - "Leashed dogs allowed except in calving season, August 1 to December 15"
+    quote: null
+    notes: "La Honda Creek. Vague: basis read from the trail's name (the page says a 1.3-mile trail); the start is assumed to be the Sears Ranch Road lot, the preserve's public lot for Lower La Honda Creek; no places named."
+skipped:
+  - name: "Black Mountain Trail"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/rancho-san-antonio"
+    reason: "trail length only (four miles to the top), no start point or basis stated"
+  - name: "Stephen E. Abbors Trail"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/rancho-san-antonio"
+    reason: "trail length only, no start point or basis stated"
+  - name: "Chamise Trail"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/rancho-san-antonio"
+    reason: "trail length only, no start point or basis stated"
+  - name: "Anniversary Trail"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/windy-hill"
+    reason: "0.6 miles between two lots, loop given only as approximately one mile"
+  - name: "Russian Ridge trails (Ancient Oaks, Bay Area Ridge, Fog Drift Vista, Mindego Hill)"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/russian-ridge"
+    reason: "no distance stated"
+  - name: "El Corte de Madera Creek trails (Manzanita, Oljon, Resolution, Sierra Morena, Timberview)"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/el-corte-de-madera-creek"
+    reason: "no distance stated"
+  - name: "Alpine Pond Loop, Horseshoe Loop, Ipiwa Trail"
+    park: mrosd
+    url: "https://www.openspace.org/preserves/skyline-ridge"
+    reason: "no distance stated"
+  - name: "Mt. Tamalpais Watershed (all trails)"
+    park: marin-water
+    url: "https://marinwater.org/mt-tam-watershed/visitor-information/"
+    reason: "agency site describes no hike with a distance; its self-guided walk PDFs (Lake Lagunitas, Rock Springs) give none and the site map lists no other hike pages"
+  - name: "Huddart Park trails"
+    park: smc-parks
+    url: "https://www.smcgov.org/parks/huddart-park-trails"
+    reason: "no distance stated"
+  - name: "Madrone Trail loop"
+    park: smc-parks
+    url: "https://www.smcgov.org/parks/wunderlich-park-trails"
+    reason: "2.6 mile loop stated but no start; reached from Bear Gulch or Meadow trails"
+  - name: "Helen Putnam Regional Park suggested loop"
+    park: sonoma-parks
+    url: "https://parks.sonomacounty.ca.gov/Microsites/Regional%20Parks/Documents/Play/Trails%20Challenge/TrailsChallenge.pdf"
+    reason: "two figures (2.9 or 3.3 miles, listed elsewhere as 2.8 or 3.3) with no single route"
+  - name: "Yip Trip Trail"
+    park: napa-osd
+    url: "https://napaoutdoors.org/parks/moore-creek-park/"
+    reason: "only an approximate length (approximately 3 miles)"
+  - name: "Berryessa Peak Trail"
+    park: napa-osd
+    url: "https://napaoutdoors.org/parks/berryessa-peak-trail/"
+    reason: "two different one-way figures on the page (eight miles and 7.25 miles); landslide blocks the last 2 miles"
+  - name: "Balancing Rock Nature Trail"
+    park: dl-bliss
+    url: "https://www.parks.ca.gov/?page_id=505"
+    reason: "half mile stated with no basis (loop or one way) and no start"
+  - name: "Lower Eagle Falls"
+    park: emerald-bay
+    url: "https://www.parks.ca.gov/?page_id=506"
+    reason: "1/4 mile behind the Visitor Center, but the page does not say which visitor center"
+  - name: "Marin County Parks preserves (Ring Mountain, Mount Burdell, Roy's Redwoods, Lucas Valley)"
+    park: marin-county-parks
+    url: "https://www.parks.marincounty.gov/parkspreserves"
+    reason: "site refused automated fetch (HTTP 403 to curl and WebFetch)"
+  - name: "Santa Clara County Parks (Grant, Almaden Quicksilver, Sanborn, Mount Madonna, Uvas Canyon, Ed R. Levin)"
+    park: scc-parks
+    url: "https://parks.santaclaracounty.gov/"
+    reason: "site refused automated fetch (HTTP 403 to curl and WebFetch)"
+  - name: "Rainbow Trail"
+    park: ltbmu
+    url: "https://www.fs.usda.gov/r05/laketahoebasin/recreation/trails/rainbow-trail"
+    reason: "1/2 mile stated with no basis and no end"
+  - name: "Lake Aloha via Glen Alpine"
+    park: ltbmu
+    url: "https://www.fs.usda.gov/r05/laketahoebasin/recreation/glen-alpine-trailhead"
+    reason: "six miles stated as stretching the hike, unclear whether one way or total"
+  - name: "Eagle Falls, Echo Lakes, Angora Lakes, Big Meadow, Meeks Bay, Stateline Lookout, High Meadows, McKinney/Rubicon"
+    park: ltbmu
+    url: "https://www.fs.usda.gov/r05/laketahoebasin/recreation/opportunities/hiking"
+    reason: "no hiking distance stated on these trailhead pages"
+  - name: "Beebe Lake Trail and Black Rock Lake Trail"
+    park: eldorado
+    url: "https://www.fs.usda.gov/r05/eldorado/recreation/opportunities/hiking"
+    reason: "listing gives lengths from Hungalelti Ridge and from the Munson Meadow Trail; no trailhead named"
+  - name: "Big Trees Nature Trail"
+    park: tahoe-nf
+    url: "https://www.fs.usda.gov/r05/tahoe/recreation/trails/big-trees-nature-trail"
+    reason: "only 'under 1 mile', no single figure"
+  - name: "American River Trail, Beyers Lake Trail, Bear Pen Trail, Big Spring Trail"
+    park: tahoe-nf
+    url: "https://www.fs.usda.gov/r05/tahoe/recreation/opportunities/hiking"
+    reason: "each starts from another trail rather than a trailhead"
+  - name: "Badenaugh Canyon Trail"
+    park: tahoe-nf
+    url: "https://www.fs.usda.gov/r05/tahoe/recreation/opportunities/hiking"
+    reason: "only 'just over 3 miles', no single figure"
+  - name: "Sisson-Callahan National Recreation Trail"
+    park: shasta-trinity
+    url: "https://www.fs.usda.gov/r05/shasta-trinity/recreation/opportunities/hiking"
+    reason: "ten-mile linear trail with no basis; not a day-hike figure"
+  - name: "Jones/Whites Creek Loop, Thomas Creek, Tahoe Meadows, Mt. Rose Welcome Plaza, Fay-Luther"
+    park: htnf-carson
+    url: "https://www.fs.usda.gov/r04/humboldt-toiyabe/recreation/carson-ranger-district"
+    reason: "no hiking distance stated on these trailhead pages"
+  - name: "Zinfandel Trail, Pete Siemens Trail, Jones Trail, Bay Trail (Ravenswood), Saratoga Gap Trail"
+    park: mrosd
+    url: "https://www.openspace.org/preserves"
+    reason: "trail length only, no basis or no start (Picchetti Ranch, Bear Creek Redwoods, St. Joseph's Hill, Ravenswood, Saratoga Gap pages)"
+  - name: "Cloud's Rest Trail and Harrington Creek Trail"
+    park: mrosd
+    url: "https://www.openspace.org/preserves"
+    reason: "called out-and-back with one figure (0.9 mile, six miles) but not clear whether that is each way or in total"
+  - name: "Hidden Lake, Plasse's and Granite Lake loop"
+    park: eldorado
+    url: "https://www.fs.usda.gov/media/122077"
+    reason: "5.3-mile loop in the forest's trails guide, but it starts at Hidden Lake rather than a trailhead; Eldorado already at target"

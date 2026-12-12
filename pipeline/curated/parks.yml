@@ -1,0 +1,679 @@
+# Parks and units in the NorCal box whose agency lists day hikes (job 2.4, first step).
+# Written 2026-11-28 by lane D from PAD-US 4 (units in the box with open or restricted public
+# access, queried from the USGS PAD-US Public Access feature service) and the agencies' own sites.
+# PAD-US is public domain (USGS data manual and copyright page); cite it as: U.S. Geological
+# Survey (USGS) Gap Analysis Project (GAP), 2024, Protected Areas Database of the United States
+# (PAD-US) 4: U.S. Geological Survey data release, https://doi.org/10.5066/P96WBCHS
+#
+# Fields: id; name as the agency writes it; agency; url, the agency page that lists the park's
+# hikes; checked, how url was confirmed on 2026-11-28 (200: fetched; search: found by web search,
+# not fetched; pattern: the forest's standard address, not fetched because fs.usda.gov answered
+# with a bot challenge; blocked: the site refuses plain fetches); target, curated hikes to find;
+# group, the research group (A to D); padus, PAD-US unit names for job 2.5; parks, park pages for
+# agencies listed as one row; note.
+# Never a hiking site, never AllTrails.
+# Targets: 229 hikes over 79 rows; groups A 57 hikes in 9 rows, B 55 hikes in 13 rows, C 58 hikes in 37 rows, D 59 hikes in 20 rows.
+
+- id: yose
+  name: "Yosemite National Park"
+  agency: "National Park Service"
+  url: "https://www.nps.gov/yose/planyourvisit/hiking.htm"
+  checked: 200
+  target: 16
+  group: A
+  padus: ["Yosemite National Park", "Yosemite Wilderness Area"]
+  note: "Trail descriptions with distances also at https://www.nps.gov/yose/planyourvisit/trails.htm"
+- id: seki
+  name: "Sequoia and Kings Canyon National Parks"
+  agency: "National Park Service"
+  url: "https://www.nps.gov/seki/planyourvisit/dayhikes.htm"
+  checked: 200
+  target: 12
+  group: A
+  padus: ["Sequoia National Park", "Kings Canyon National Park", "Sequoia-Kings Canyon Wilderness Area", "John Krebs Wilderness Area"]
+- id: lavo
+  name: "Lassen Volcanic National Park"
+  agency: "National Park Service"
+  url: "https://www.nps.gov/lavo/planyourvisit/hiking_lassen_park.htm"
+  checked: 200
+  target: 10
+  group: A
+  padus: ["Lassen Volcanic National Park", "Lassen Volcanic Wilderness Area"]
+- id: pinn
+  name: "Pinnacles National Park"
+  agency: "National Park Service"
+  url: "https://www.nps.gov/pinn/planyourvisit/trails.htm"
+  checked: 200
+  target: 6
+  group: A
+  padus: ["Pinnacles National Park", "Hain Wilderness Area"]
+- id: depo
+  name: "Devils Postpile National Monument"
+  agency: "National Park Service"
+  url: "https://www.nps.gov/depo/planyourvisit/outdooractivities.htm"
+  checked: 200
+  target: 2
+  group: A
+  padus: ["Devils Postpile National Monument"]
+- id: whis
+  name: "Whiskeytown National Recreation Area"
+  agency: "National Park Service"
+  url: "https://www.nps.gov/whis/planyourvisit/hiking.htm"
+  checked: 200
+  target: 4
+  group: A
+  padus: ["Whiskeytown-Shasta-Trinity National Recreation Area"]
+- id: labe
+  name: "Lava Beds National Monument"
+  agency: "National Park Service"
+  url: "https://www.nps.gov/labe/planyourvisit/hiking.htm"
+  checked: 200
+  target: 4
+  group: A
+  padus: ["Lava Beds National Monument", "Lava Beds Wilderness Area"]
+- id: goga
+  name: "Golden Gate National Recreation Area"
+  agency: "National Park Service"
+  url: "https://www.nps.gov/goga/planyourvisit/hiking.htm"
+  checked: 200
+  target: 12
+  group: B
+  padus: ["Golden Gate National Recreation Area"]
+- id: pore
+  name: "Point Reyes National Seashore"
+  agency: "National Park Service"
+  url: "https://www.nps.gov/pore/planyourvisit/hiking.htm"
+  checked: 200
+  target: 12
+  group: B
+  padus: ["Point Reyes National Seashore", "Phillip Burton Wilderness Area"]
+- id: muwo
+  name: "Muir Woods National Monument"
+  agency: "National Park Service"
+  url: "https://www.nps.gov/muwo/planyourvisit/hike.htm"
+  checked: 200
+  target: 2
+  group: B
+  padus: ["Muir Woods National Monument"]
+- id: redw
+  name: "Redwood National and State Parks"
+  agency: "National Park Service"
+  url: "https://www.nps.gov/redw/planyourvisit/hiking.htm"
+  checked: 200
+  target: 10
+  group: B
+  padus: ["Redwood National Park", "Prairie Creek Redwoods State Park", "Jedediah Smith Redwoods State Park", "Del Norte Coast Redwoods State Park"]
+  note: "Covers the three state parks inside the national park too; they are not listed again under California State Parks"
+- id: orca
+  name: "Oregon Caves National Monument and Preserve"
+  agency: "National Park Service"
+  url: "https://www.nps.gov/orca/planyourvisit/hikingtrailsatorca.htm"
+  checked: 200
+  target: 2
+  group: B
+  padus: ["Oregon Caves National Monument and Preserve"]
+- id: king-range
+  name: "King Range National Conservation Area"
+  agency: "Bureau of Land Management"
+  url: "https://www.blm.gov/sites/blm.gov/files/programs-nlcs-california-king-range-campgrounds-and-trails.pdf"
+  checked: search
+  target: 2
+  group: B
+  padus: ["King Range National Conservation Area"]
+  note: "BLM campgrounds and trails fact sheet (PDF)"
+- id: fort-ord
+  name: "Fort Ord National Monument"
+  agency: "Bureau of Land Management"
+  url: "https://www.blm.gov/programs/national-conservation-lands/california/fort-ord-national-monument"
+  checked: 200
+  target: 2
+  group: B
+  padus: ["Fort Ord National Monument"]
+- id: lake-tahoe-nevada
+  name: "Lake Tahoe Nevada State Park"
+  agency: "Nevada State Parks"
+  url: "https://parks.nv.gov/parks/lake-tahoe-nevada-state-park"
+  checked: 200
+  target: 2
+  group: B
+  padus: ["Lake Tahoe Nevada State Park"]
+- id: washoe
+  name: "Washoe County regional parks"
+  agency: "Washoe County Regional Parks and Open Space"
+  url: "https://www.washoecounty.gov/parks/"
+  checked: 200
+  target: 1
+  group: B
+  padus: ["Galena Creek Regional Park"]
+  parks:
+    - "Galena Creek Regional Park"
+- id: inyo
+  name: "Inyo National Forest"
+  agency: "USDA Forest Service"
+  url: "https://www.fs.usda.gov/r05/inyo/recreation/opportunities/hiking"
+  checked: pattern
+  target: 5
+  group: B
+  padus: ["Inyo National Forest", "John Muir Wilderness", "Ansel Adams Wilderness", "Hoover Wilderness"]
+- id: stanislaus
+  name: "Stanislaus National Forest"
+  agency: "USDA Forest Service"
+  url: "https://www.fs.usda.gov/r05/stanislaus/recreation/opportunities/hiking"
+  checked: pattern
+  target: 2
+  group: B
+  padus: ["Stanislaus National Forest", "Emigrant Wilderness", "Carson-Iceberg Wilderness"]
+- id: sierra-nf
+  name: "Sierra National Forest"
+  agency: "USDA Forest Service"
+  url: "https://www.fs.usda.gov/r05/sierra/recreation/opportunities/hiking"
+  checked: pattern
+  target: 2
+  group: B
+  padus: ["Sierra National Forest", "Ansel Adams Wilderness", "John Muir Wilderness"]
+- id: sequoia-nf
+  name: "Sequoia National Forest and Giant Sequoia National Monument"
+  agency: "USDA Forest Service"
+  url: "https://www.fs.usda.gov/r05/sequoia/recreation/opportunities/hiking"
+  checked: pattern
+  target: 1
+  group: B
+  padus: ["Sequoia National Forest", "Giant Sequoia National Monument", "Golden Trout Wilderness"]
+- id: mount-tamalpais
+  name: "Mount Tamalpais State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=471"
+  checked: 200
+  target: 4
+  group: C
+  padus: ["Mount Tamalpais State Park"]
+- id: angel-island
+  name: "Angel Island State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=468"
+  checked: 200
+  target: 2
+  group: C
+  padus: ["Angel Island State Park"]
+- id: china-camp
+  name: "China Camp State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=466"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["China Camp State Park"]
+- id: samuel-p-taylor
+  name: "Samuel P. Taylor State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=469"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["Samuel P. Taylor State Park"]
+- id: tomales-bay
+  name: "Tomales Bay State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=470"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["Tomales Bay State Park"]
+- id: mount-diablo
+  name: "Mount Diablo State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=517"
+  checked: 200
+  target: 4
+  group: C
+  padus: ["Mount Diablo State Park"]
+- id: big-basin
+  name: "Big Basin Redwoods State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=540"
+  checked: 200
+  target: 3
+  group: C
+  padus: ["Big Basin Redwoods State Park"]
+- id: castle-rock
+  name: "Castle Rock State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=538"
+  checked: 200
+  target: 2
+  group: C
+  padus: ["Castle Rock State Park"]
+- id: henry-cowell
+  name: "Henry Cowell Redwoods State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=546"
+  checked: 200
+  target: 2
+  group: C
+  padus: ["Henry Cowell Redwoods State Park"]
+- id: butano
+  name: "Butano State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=536"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["Butano State Park"]
+- id: portola-redwoods
+  name: "Portola Redwoods State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=539"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["Portola Redwoods State Park"]
+- id: nisene-marks
+  name: "The Forest of Nisene Marks State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=666"
+  checked: 200
+  target: 2
+  group: C
+  padus: ["The Forest of Nisene Marks State Park"]
+- id: wilder-ranch
+  name: "Wilder Ranch State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=549"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["Wilder Ranch State Park"]
+- id: ano-nuevo
+  name: "Año Nuevo State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=523"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["Año Nuevo State Park"]
+- id: point-lobos
+  name: "Point Lobos State Natural Reserve"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=571"
+  checked: 200
+  target: 3
+  group: C
+  padus: ["Point Lobos State Natural Reserve"]
+- id: garrapata
+  name: "Garrapata State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=579"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["Garrapata State Park"]
+- id: andrew-molera
+  name: "Andrew Molera State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=582"
+  checked: 200
+  target: 2
+  group: C
+  padus: ["Andrew Molera State Park"]
+- id: pfeiffer-big-sur
+  name: "Pfeiffer Big Sur State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=570"
+  checked: 200
+  target: 2
+  group: C
+  padus: ["Pfeiffer Big Sur State Park"]
+- id: julia-pfeiffer-burns
+  name: "Julia Pfeiffer Burns State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=578"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["Julia Pfeiffer Burns State Park"]
+- id: limekiln
+  name: "Limekiln State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=577"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["Limekiln State Park"]
+- id: henry-coe
+  name: "Henry W. Coe State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=561"
+  checked: 200
+  target: 2
+  group: C
+  padus: ["Henry W. Coe State Park"]
+- id: annadel
+  name: "Trione-Annadel State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=480"
+  checked: 200
+  target: 2
+  group: C
+  padus: ["Trione-Annadel State Park"]
+- id: sugarloaf-ridge
+  name: "Sugarloaf Ridge State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=481"
+  checked: 200
+  target: 2
+  group: C
+  padus: ["Sugarloaf Ridge State Park"]
+- id: jack-london
+  name: "Jack London State Historic Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=478"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["Jack London State Historic Park"]
+- id: rl-stevenson
+  name: "Robert Louis Stevenson State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=472"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["Robert Louis Stevenson State Park"]
+- id: bothe-napa
+  name: "Bothe-Napa Valley State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=477"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["Bothe-Napa Valley State Park"]
+- id: armstrong-redwoods
+  name: "Armstrong Redwoods State Natural Reserve"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=450"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["Armstrong Redwoods State Natural Reserve"]
+- id: salt-point
+  name: "Salt Point State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=453"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["Salt Point State Park"]
+- id: sonoma-coast
+  name: "Sonoma Coast State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=451"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["Sonoma Coast State Park"]
+- id: van-damme
+  name: "Van Damme State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=433"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["Van Damme State Park"]
+- id: russian-gulch
+  name: "Russian Gulch State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=432"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["Russian Gulch State Park"]
+- id: mendocino-headlands
+  name: "Mendocino Headlands State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=442"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["Mendocino Headlands State Park"]
+- id: humboldt-redwoods
+  name: "Humboldt Redwoods State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=425"
+  checked: 200
+  target: 2
+  group: C
+  padus: ["Humboldt Redwoods State Park"]
+- id: sue-meg
+  name: "Sue-meg State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=417"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["Sue-meg State Park"]
+- id: sinkyone
+  name: "Sinkyone Wilderness State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=429"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["Sinkyone Wilderness State Park"]
+- id: castle-crags
+  name: "Castle Crags State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=454"
+  checked: 200
+  target: 2
+  group: C
+  padus: ["Castle Crags State Park"]
+- id: burney-falls
+  name: "McArthur-Burney Falls Memorial State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=455"
+  checked: 200
+  target: 1
+  group: C
+  padus: ["McArthur-Burney Falls Memorial State Park"]
+- id: ebrpd
+  name: "East Bay Regional Park District parks"
+  agency: "East Bay Regional Park District"
+  url: "https://www.ebparks.org/parks"
+  checked: 200
+  target: 10
+  group: D
+  padus: ["Tilden Regional Park", "Redwood Regional Park", "Sunol Regional Wilderness", "Mission Peak Regional Preserve", "Briones Regional Park", "Las Trampas Wilderness Regional Preserve", "Black Diamond Mines Regional Preserve", "Lake Del Valle State Recreation Area", "Anthony Chabot Regional Park", "Huckleberry Botanic Regional Preserve", "Wildcat Canyon Regional Park", "Ohlone Regional Wilderness"]
+  parks:
+    - "https://www.ebparks.org/parks/tilden"
+    - "https://www.ebparks.org/parks/redwood"
+    - "https://www.ebparks.org/parks/sunol"
+    - "https://www.ebparks.org/parks/mission-peak"
+    - "https://www.ebparks.org/parks/briones"
+    - "https://www.ebparks.org/parks/las-trampas"
+    - "https://www.ebparks.org/parks/black-diamond"
+    - "https://www.ebparks.org/parks/del-valle"
+    - "https://www.ebparks.org/parks/anthony-chabot"
+    - "https://www.ebparks.org/parks/huckleberry"
+    - "https://www.ebparks.org/parks/wildcat-canyon"
+    - "https://www.ebparks.org/parks/ohlone"
+- id: mrosd
+  name: "Midpeninsula Regional Open Space District preserves"
+  agency: "Midpeninsula Regional Open Space District"
+  url: "https://www.openspace.org/preserves"
+  checked: 200
+  target: 8
+  group: D
+  padus: ["Rancho San Antonio Open Space Preserve", "Windy Hill Open Space Preserve", "Russian Ridge Open Space Preserve", "Purisima Creek Redwoods Open Space Preserve", "El Corte de Madera Creek Open Space Preserve", "Sierra Azul Open Space Preserve", "Monte Bello Open Space Preserve", "Skyline Ridge Open Space Preserve", "Fremont Older Open Space Preserve", "Long Ridge Open Space Preserve"]
+  parks:
+    - "https://www.openspace.org/preserves/rancho-san-antonio"
+    - "https://www.openspace.org/preserves/windy-hill"
+    - "https://www.openspace.org/preserves/russian-ridge"
+    - "https://www.openspace.org/preserves/purisima-creek-redwoods"
+    - "https://www.openspace.org/preserves/el-corte-de-madera-creek"
+    - "https://www.openspace.org/preserves/sierra-azul"
+    - "https://www.openspace.org/preserves/monte-bello"
+    - "https://www.openspace.org/preserves/skyline-ridge"
+    - "https://www.openspace.org/preserves/fremont-older"
+    - "https://www.openspace.org/preserves/long-ridge"
+- id: marin-county-parks
+  name: "Marin County Parks preserves"
+  agency: "Marin County Parks"
+  url: "https://www.parks.marincounty.gov/parkspreserves"
+  checked: blocked
+  target: 2
+  group: D
+  padus: ["Ring Mountain Open Space Preserve", "Mount Burdell Open Space Preserve", "Roy's Redwoods Open Space Preserve", "Lucas Valley Open Space Preserve"]
+  note: "Answers curl with 403; needs a browser-like fetch"
+- id: marin-water
+  name: "Mount Tamalpais Watershed"
+  agency: "Marin Water"
+  url: "https://marinwater.org/mt-tam-watershed/visitor-information/"
+  checked: search
+  target: 3
+  group: D
+  padus: ["Marin Municipal Water District Watershed"]
+- id: scc-parks
+  name: "Santa Clara County Parks"
+  agency: "Santa Clara County Parks"
+  url: "https://parks.santaclaracounty.gov/"
+  checked: blocked
+  target: 3
+  group: D
+  padus: ["Joseph D. Grant Park", "Almaden Quicksilver Park", "Sanborn County Park", "Mount Madonna County Park", "Uvas Canyon County Park", "Edward R. Levin Park"]
+  note: "Answers curl with 403; needs a browser-like fetch"
+- id: smc-parks
+  name: "San Mateo County Parks"
+  agency: "San Mateo County Parks"
+  url: "https://www.smcgov.org/parks"
+  checked: 200
+  target: 3
+  group: D
+  padus: ["Huddart Park", "Wunderlich Park", "Sam McDonald Park", "San Pedro Valley Park", "Pescadero Creek Park"]
+- id: sonoma-parks
+  name: "Sonoma County Regional Parks"
+  agency: "Sonoma County Regional Parks"
+  url: "https://parks.sonomacounty.ca.gov/"
+  checked: 200
+  target: 3
+  group: D
+  padus: ["Shiloh Ranch Regional Park", "Helen Putnam Regional Park", "Hood Mountain Regional Park and Open Space Preserve", "Foothill Regional Park"]
+- id: mprpd
+  name: "Monterey Peninsula Regional Park District parks"
+  agency: "Monterey Peninsula Regional Park District"
+  url: "https://www.mprpd.org/"
+  checked: 200
+  target: 2
+  group: D
+  padus: ["Garland Ranch Regional Park", "Palo Corona Regional Park"]
+- id: napa-osd
+  name: "Napa County regional parks"
+  agency: "Napa Open Space District"
+  url: "https://www.napaoutdoors.org/"
+  checked: 200
+  target: 1
+  group: D
+  padus: ["Moore Creek Park", "Westwood Hills Park"]
+- id: ltbmu
+  name: "Lake Tahoe Basin Management Unit"
+  agency: "USDA Forest Service"
+  url: "https://www.fs.usda.gov/r05/laketahoebasin/recreation/opportunities/hiking"
+  checked: search
+  target: 8
+  group: D
+  padus: ["Lake Tahoe Basin Management Unit", "Desolation Wilderness", "Mount Rose Wilderness"]
+- id: eldorado
+  name: "Eldorado National Forest"
+  agency: "USDA Forest Service"
+  url: "https://www.fs.usda.gov/r05/eldorado/recreation/opportunities/hiking"
+  checked: pattern
+  target: 2
+  group: D
+  padus: ["Eldorado National Forest", "Desolation Wilderness", "Mokelumne Wilderness"]
+- id: tahoe-nf
+  name: "Tahoe National Forest"
+  agency: "USDA Forest Service"
+  url: "https://www.fs.usda.gov/r05/tahoe/recreation/opportunities/hiking"
+  checked: pattern
+  target: 2
+  group: D
+  padus: ["Tahoe National Forest", "Granite Chief Wilderness"]
+- id: shasta-trinity
+  name: "Shasta-Trinity National Forest"
+  agency: "USDA Forest Service"
+  url: "https://www.fs.usda.gov/r05/shasta-trinity/recreation/opportunities/hiking"
+  checked: search
+  target: 3
+  group: D
+  padus: ["Shasta National Forest", "Trinity National Forest", "Mount Shasta Wilderness", "Trinity Alps Wilderness", "Castle Crags Wilderness"]
+- id: htnf-carson
+  name: "Humboldt-Toiyabe National Forest, Carson Ranger District"
+  agency: "USDA Forest Service"
+  url: "https://www.fs.usda.gov/r04/humboldt-toiyabe/recreation/carson-ranger-district"
+  checked: search
+  target: 2
+  group: D
+  padus: ["Toiyabe National Forest", "Mount Rose Wilderness"]
+- id: emerald-bay
+  name: "Emerald Bay State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=506"
+  checked: 200
+  target: 2
+  group: D
+  padus: ["Emerald Bay State Park"]
+- id: dl-bliss
+  name: "D. L. Bliss State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=505"
+  checked: 200
+  target: 1
+  group: D
+  padus: ["D.L. Bliss State Park"]
+- id: sugar-pine-point
+  name: "Ed Z'berg Sugar Pine Point State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=510"
+  checked: 200
+  target: 1
+  group: D
+  padus: ["Ed Z'Berg Sugar Pine Point State Park"]
+- id: donner-memorial
+  name: "Donner Memorial State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=503"
+  checked: 200
+  target: 1
+  group: D
+  padus: ["Donner Memorial State Park"]
+- id: calaveras-big-trees
+  name: "Calaveras Big Trees State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=551"
+  checked: 200
+  target: 2
+  group: A
+  padus: ["Calaveras Big Trees State Park"]
+- id: plumas-eureka
+  name: "Plumas-Eureka State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=507"
+  checked: 200
+  target: 1
+  group: D
+  padus: ["Plumas-Eureka State Park"]
+- id: grover-hot-springs
+  name: "Grover Hot Springs State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=508"
+  checked: 200
+  target: 1
+  group: A
+  padus: ["Grover Hot Springs State Park"]
+- id: south-yuba
+  name: "South Yuba River State Park"
+  agency: "California State Parks"
+  url: "https://www.parks.ca.gov/?page_id=496"
+  checked: 200
+  target: 1
+  group: D
+  padus: ["South Yuba River State Park"]

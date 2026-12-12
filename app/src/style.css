@@ -1,0 +1,2184 @@
+/* CalTrails app frame (job 2.8). Every text, icon and border colour is checked at 7:1 against
+   the surface it sits on, light and dark, by app/test/gate-2.8.mjs. No borders: rule 9 holds
+   them to 7:1 too, so surfaces are separated by fill and space instead. */
+@import "maplibre-gl/dist/maplibre-gl.css";
+/* The named themes (job T): generated tokens and fonts, then their treatments. */
+@import "./themes.gen.css";
+@import "./themes.css";
+
+:root {
+  /* The one curve for sheets, app and You (design plan D.5). */
+  --ease-sheet: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: light dark;
+  --paper: #ffffff;
+  --ink: #17231c; /* 16.2:1 on paper */
+  --ink-2: #3d4a42; /* 9.3:1 on paper */
+  --pill: #dce8df; /* ink on it 12.9:1 */
+  --primary: #1f4a31; /* white on it 10.1:1 */
+  --on-primary: #ffffff;
+  --stop: #9e1b1b; /* white on it 8.0:1 */
+  --on-stop: #ffffff;
+  --problem: #8a1c1c; /* 9.3:1 on paper */
+  --track: #dce3de;
+  --bar: #1f4a31; /* 7.7:1 on track */
+  --tonal: #e6ebe7; /* skeletons, You tiles and tonal buttons: ink 13.7:1, problem 7.7:1 */
+  --me: #003a99; /* 10.2:1 on its halo, 7.7:1 on bare land */
+  --me-halo: #ffffff;
+  --field: #edf1ee; /* ink 14.2:1, ink-2 8.2:1 */
+  --card: #f2f5f3; /* ink-2 8.5:1 */
+  /* Difficulty marks use the trail line colours from app/style/style.ts, so a card matches the map. */
+  --diff-easy: #0d3d1f;
+  --diff-moderate: #18316c;
+  --diff-hard: #141414;
+  --diff-unknown: #512b0b;
+  /* Lines on every map (Phase 3): the route to follow, wide with a casing, and your own track,
+     thin, in a hue no trail class uses (trails are green, navy, black and brown). Each holds 7:1
+     on the trail map's land, forest and park fills under full hillshade (gate-3, gate-2.13). */
+  --map-route: #4f1078; /* lowest 7.35:1, land + shadow */
+  --map-route-casing: #ffffff;
+  --map-track: #00383e; /* lowest 7.54:1, land + shadow */
+  --map-track-casing: #ffffff;
+  --me-ring: rgba(0, 58, 153, 0.12);
+  /* The walked part of an elevation profile, over --track for the part ahead. A fill, not a line. */
+  --walked: #b8d2c0;
+  --scrim: rgb(10 16 12 / 0.45);
+  --shadow: 0 1px 2px rgb(23 35 28 / 0.18), 0 4px 14px rgb(23 35 28 / 0.14);
+  --safe-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+  --gutter: 20px;
+  /* The ground of full screens and the tab bar. A named theme with a gradient ground sets both
+     (themes.gen.css); the status band and every small surface keep --paper. */
+  --paper-bg: var(--paper);
+  --tabbar: var(--paper);
+  /* Your location ring's line on the map: --me in Trailhead, held at 7:1 on the map ground in a
+     named theme (job T). */
+  --map-me: var(--me);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c211e;
+    --ink: #edf2ee; /* 14.4:1 */
+    --ink-2: #b9c4bd; /* 9.1:1 */
+    --pill: #33463a; /* ink on it 8.9:1 */
+    --primary: #a9d9b8; /* on-primary on it 10.1:1 */
+    --on-primary: #10261a;
+    --stop: #ffb4ab; /* on-stop on it 10.1:1 */
+    --on-stop: #410002;
+    --problem: #ffb4ab; /* 9.6:1 */
+    --track: #2e3631;
+    --bar: #a9d9b8; /* 7.9:1 on track */
+    --tonal: #2a312c; /* ink 11.2:1, problem 7.9:1 */
+    --me: #9ec5ff;
+    --me-halo: #1c211e;
+    --field: #2a312c; /* ink 11.8:1, ink-2 7.4:1 */
+    --card: #262c28; /* ink-2 7.9:1 */
+    --diff-easy: #82d99f;
+    --diff-moderate: #b0c8f8;
+    --diff-hard: #ffffff;
+    --diff-unknown: #dfc3a5;
+    --map-route: #e7c6ef; /* lowest 7.95:1, park + highlight */
+    --map-route-casing: #1c211e;
+    --map-track: #8be9ef; /* lowest 8.69:1, park + highlight */
+    --map-track-casing: #1c211e;
+    --me-ring: rgba(158, 197, 255, 0.14);
+    --walked: #2d4637; /* same as the recap; its ridge line holds 7.3:1 on it */
+    --scrim: rgb(0 0 0 / 0.6);
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 4px 14px rgb(0 0 0 / 0.4);
+  }
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--paper-bg);
+  color: var(--ink);
+  font: 16px/1.4 system-ui, Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A band behind the status bar on every screen, so scrolled text never runs under the clock
+   and the bar's icons always sit on paper, not on a busy map (found on the phone, 2026-11-29).
+   Above every page and toast (lists 4, trail 5, toast 6, a You hike page 10), below each scrim that dims
+   the screen (the You tab's edit sheet 20, the bottom sheet 50), so a dimmed screen dims it too. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--safe-top);
+  background: var(--paper);
+  z-index: 15;
+  pointer-events: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  transition: transform 90ms ease-out;
+}
+
+/* Every button answers the press at once and lets go within 90 ms (Phase 3 board). Wide rows
+   and cards press by a fill change; anything smaller by a slight shrink. */
+button:not(:disabled):active {
+  transform: scale(0.96);
+  transition-duration: 0s;
+}
+
+.card-open:not(:disabled):active,
+.live-row:not(:disabled):active,
+.list-row:not(:disabled):active,
+.place-row:not(:disabled):active,
+.option:not(:disabled):active,
+.you-row:not(:disabled):active,
+.save-row:not(:disabled):active {
+  transform: none;
+  background-color: var(--field);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled):active {
+    transform: none;
+    filter: brightness(0.92);
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.app {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100%;
+}
+
+.panels {
+  position: relative;
+  min-height: 0;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding: calc(var(--safe-top) + 12px) var(--gutter) 32px;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panel-map {
+  padding: 0;
+  overflow: hidden;
+}
+
+.screen-title {
+  margin: 12px 0 24px;
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+/* Tab bar: four equal tabs, icon over label, the current one marked with a filled pill. */
+.tabbar {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 4px 4px calc(var(--safe-bottom) + 4px);
+  background: var(--tabbar);
+  box-shadow: 0 -1px 0 rgb(0 0 0 / 0.04), 0 -6px 16px rgb(0 0 0 / 0.08);
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 64px;
+  padding: 6px 0 4px;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.tab-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 32px;
+  border-radius: 16px;
+}
+
+.tab-label {
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tab[aria-selected="true"] {
+  color: var(--ink);
+}
+
+.tab[aria-selected="true"] .tab-icon {
+  background: var(--pill);
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.button-stop {
+  background: var(--stop);
+  color: var(--on-stop);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* Region pack state */
+.pack-state {
+  max-width: 34rem;
+}
+
+.pack-state-map {
+  padding: calc(var(--safe-top) + 36px) var(--gutter) 32px;
+}
+
+.pack-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 650;
+}
+
+.pack-lede {
+  margin: 0 0 18px;
+  font-size: 17px;
+  text-wrap: balance;
+}
+
+.pack-meta {
+  margin: -10px 0 24px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.pack-problem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  color: var(--problem);
+}
+
+.pack-problem .pack-title {
+  margin: 0;
+  color: var(--ink);
+}
+
+.pack-problem svg {
+  flex: none;
+}
+
+.meter {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+/* The fill is scaled, never resized: transform moves on the compositor (design plan V10). */
+.meter-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--bar);
+  transform-origin: left center;
+  transition: transform 0.25s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meter-fill {
+    transition: none;
+  }
+}
+
+.pack-count {
+  margin: 10px 0 20px;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+}
+
+.pack-files {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+}
+
+.pack-files li {
+  display: grid;
+  grid-template-columns: 1fr auto 6.5rem;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.pack-file-size {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  text-align: right;
+}
+
+.pack-file-state {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  text-align: right;
+}
+
+/* Icons are drawn on a 24 px grid at stroke 2 and some are shown at 18, 20 or 28 px. The stroke stays
+   2 px at every size, the same as the tab bar's (design plan V7). */
+svg[stroke="currentColor"] :is(path, circle, rect, line, polyline, polygon, ellipse) {
+  vector-effect: non-scaling-stroke;
+}
+
+.pack-file-state svg {
+  width: 18px;
+  height: 18px;
+}
+
+.pack-file-state.is-done {
+  color: var(--ink);
+}
+
+.pack-file-state.is-failed {
+  color: var(--problem);
+}
+
+/* Map tab */
+.map-wrap,
+.map {
+  position: absolute;
+  inset: 0;
+}
+
+.map-wrap[hidden] {
+  display: none;
+}
+
+.map-button {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+.map-locate {
+  top: calc(var(--safe-top) + 12px);
+  right: 12px;
+}
+
+/* Search over the map: the Explore pill, left of the locate button, with results under it. */
+.map-search {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--safe-top) + 12px);
+  left: 12px;
+  right: 72px;
+  max-width: 480px;
+}
+
+.map-search .search {
+  height: 48px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+/* The Map tab's Filters chip and its count, under the search pill (map-hikes.ts). */
+.map-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.map-chips .chip {
+  box-shadow: var(--shadow);
+}
+
+.map-chips .chip:not(.is-on) {
+  background: var(--paper);
+}
+
+.map-filter-note {
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.map-filter-note[hidden] {
+  display: none;
+}
+
+.map-search-list {
+  max-height: min(60vh, 420px);
+  margin: 8px 0 0;
+  padding: 6px 0;
+  overflow-y: auto;
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  list-style: none;
+}
+
+.map-search-list[hidden] {
+  display: none;
+}
+
+.map-search-hit {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 16px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.map-search-hit:hover,
+.map-search-hit:focus-visible {
+  background: var(--field);
+}
+
+.map-search-name {
+  font-size: 16px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-search-sub {
+  color: var(--ink-2);
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.map-search-none {
+  padding: 14px 16px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+/* Messages about your location sit at the bottom like an Android snackbar, clear of the
+   attribution line. */
+.map-banner {
+  position: absolute;
+  z-index: 2;
+  bottom: 40px;
+  left: 12px;
+  right: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  font-size: 15px;
+  text-wrap: balance;
+}
+
+.map-banner[hidden] {
+  display: none;
+}
+
+/* The credit line stays small, but each link is a 48 px tall target (designers review). */
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  margin: 0 6px 6px 0;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink-2);
+  font: 11px/16px system-ui, Roboto, sans-serif;
+}
+
+.maplibregl-ctrl-attrib a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 2px;
+  color: var(--ink-2);
+}
+
+/* Your position: a dot with a halo, and a pointer ahead of it for heading. */
+.me {
+  position: relative;
+  width: 22px;
+  height: 22px;
+}
+
+.me-dot {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--me);
+  border: 3px solid var(--me-halo);
+  box-sizing: border-box;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+}
+
+.me-cone {
+  position: absolute;
+  left: 50%;
+  top: -11px;
+  width: 0;
+  height: 0;
+  margin-left: -7px;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 11px solid var(--me);
+  filter: drop-shadow(0 0 1.5px var(--me-halo));
+}
+
+.me-cone[hidden] {
+  display: none;
+}
+
+/* Record tab */
+.rec-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 16px;
+  margin-bottom: 28px;
+}
+
+.rec-time {
+  grid-column: 1 / -1;
+}
+
+.rec-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rec-label {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.rec-value {
+  font-size: calc(40px * var(--num-scale, 1));
+  line-height: 1.1;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.rec-time .rec-value {
+  font-size: calc(64px * var(--num-scale, 1));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* A unit follows its number after a no-break space in the text itself (live-screen.ts parts),
+   none before a slash, so the gap is a real space and never a margin. */
+.rec-unit {
+  color: var(--ink-2);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.rec-status {
+  margin: 0 0 20px;
+  font-size: 16px;
+  text-wrap: balance;
+}
+
+.rec-status[data-tone="problem"] {
+  color: var(--problem);
+}
+
+.rec-button {
+  width: 100%;
+  min-height: 56px;
+  font-size: 17px;
+}
+
+/* Loading state for a tab whose content has not arrived. */
+.skeleton {
+  display: grid;
+  gap: 14px;
+}
+
+.skeleton span {
+  display: block;
+  height: 72px;
+  border-radius: 12px;
+  background: var(--tonal);
+}
+
+.button-quiet {
+  background: var(--field);
+  color: var(--ink);
+}
+
+.text-button {
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Explore tab (job 2.9): a fixed header with search, sort and filters; the list scrolls. */
+.panel-explore {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* On wide screens the list and its head keep a 720 px column, centred, so a card's bookmark
+   stays near its title. Below 720 + 2 gutters the gutter wins and nothing changes. */
+.explore-head {
+  flex: none;
+  padding: calc(var(--safe-top) + 12px) max(var(--gutter), calc((100% - 720px) / 2)) 4px;
+}
+
+.explore-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.explore-title-row .screen-title {
+  margin-bottom: 16px;
+}
+
+.seg {
+  display: flex;
+  margin-bottom: 4px;
+  padding: 3px;
+  border-radius: 25px; /* the 44 px buttons' 22 px plus the 3 px inset, so the corners nest */
+  background: var(--field);
+}
+
+.seg[hidden] {
+  display: none;
+}
+
+.seg-button {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* An icon over its label (Record's activity picker), so five still fit at 360 px. */
+.seg-button-icon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 60px;
+  padding: 6px 4px;
+  font-size: 13px;
+}
+
+.option-icon {
+  display: inline-flex;
+  margin-right: 12px;
+}
+
+.seg-button[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.16);
+}
+
+.explore-tools[hidden] {
+  display: none;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  padding: 0 4px 0 14px;
+  border-radius: 999px;
+  background: var(--field);
+  color: var(--ink-2);
+}
+
+.search svg {
+  flex: none;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+}
+
+.search-input::placeholder {
+  color: var(--ink-2);
+  opacity: 1;
+}
+
+.search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 0;
+}
+
+.search-clear {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.search-clear[hidden] {
+  display: none;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.chip.is-on {
+  background: var(--pill);
+}
+
+.chip-count {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+}
+
+.chip-count[hidden] {
+  display: none;
+}
+
+.explore-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.explore-body > .pack-state {
+  padding: 0 max(var(--gutter), calc((100% - 720px) / 2));
+}
+
+.explore-list {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0 max(var(--gutter), calc((100% - 720px) / 2)) 24px;
+}
+
+.explore-list[hidden],
+.explore-map[hidden],
+.pack-state[hidden] {
+  display: none;
+}
+
+.list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+  min-height: 44px;
+}
+
+.list-head .text-button {
+  margin-left: -4px;
+}
+
+/* A long park name fits in smaller type rather than pushing the page sideways (B15). */
+.list-count {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  white-space: nowrap;
+}
+
+.list-count.card-line-long {
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.list-note {
+  margin: 0 0 8px;
+  font-size: 15px;
+  text-wrap: balance;
+}
+
+.list-section {
+  margin: 18px 0 10px;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 650;
+}
+
+.places {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 6px 0 4px;
+}
+
+.place-row > span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.place-row {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Hike cards */
+.card {
+  position: relative;
+  margin: 0 0 10px;
+  border-radius: 14px;
+  background: var(--card);
+}
+
+/* Card and page differ by less than 1.2 to 1 in most themes, which is fine on a phone but loses
+   the card's edge on a wide screen. There it gets a hairline in the theme's own ink. */
+@media (min-width: 720px) {
+  .card {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent);
+  }
+}
+
+.card-open {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The bookmark sits in the card's top corner; names and parks leave room for it. */
+.card-save {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.card-save .bookmark-shape {
+  fill: none;
+}
+
+.card-save[aria-pressed="true"] .bookmark-shape {
+  fill: currentColor;
+}
+
+.card-meta {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.card-name,
+.card-park {
+  margin-right: 40px;
+}
+
+.card-name {
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.card-park {
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.card-name.card-line-long,
+.card-park.card-line-long {
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.card-stats {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  white-space: nowrap;
+}
+
+/* Distance leads; climb and time follow, quieter (design plan D.3). */
+.card-stats > span:first-child {
+  min-width: 8ch; /* a fixed distance column: one decimal count per list, same width in every card */
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.card-stats > span + span {
+  color: var(--ink-2);
+}
+
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.card-diff {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.diff-mark {
+  width: 20px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.diff-easy {
+  background: var(--diff-easy);
+}
+
+.diff-moderate {
+  background: var(--diff-moderate);
+}
+
+.diff-hard {
+  background: var(--diff-hard);
+}
+
+.diff-unknown {
+  background: var(--diff-unknown);
+}
+
+.card-away {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+}
+
+.empty {
+  padding: 20px 0;
+}
+
+.empty-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 650;
+}
+
+.empty-body {
+  margin: 0 0 18px;
+  color: var(--ink-2);
+  font-size: 16px;
+  text-wrap: balance;
+}
+
+/* Explore's map view */
+.explore-map {
+  position: absolute;
+  inset: 0;
+}
+
+.explore-map .map {
+  position: absolute;
+  inset: 0;
+}
+
+.area-button {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.area-button[hidden],
+.map-card[hidden] {
+  display: none;
+}
+
+.map-card {
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  right: 12px;
+  bottom: 40px;
+}
+
+.map-card .card {
+  margin: 0;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+/* Bottom sheet */
+.sheet-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  opacity: 0;
+  transition: opacity 0.2s var(--ease-sheet);
+}
+
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 88%;
+  border-radius: 20px 20px 0 0;
+  background: var(--paper);
+  color: var(--ink);
+  transform: translateY(100%);
+  transition: transform 0.2s var(--ease-sheet);
+}
+
+.sheet-layer.is-open .sheet {
+  transform: none;
+}
+
+.sheet-layer.is-open .sheet-backdrop {
+  opacity: 1;
+}
+
+/* Leaving is quicker than arriving: 160 ms, LEAVE_MS in shared/motion.ts. */
+.sheet-layer.is-open.is-leaving .sheet {
+  transform: translateY(100%);
+  transition-duration: 160ms;
+}
+
+.sheet-layer.is-open.is-leaving .sheet-backdrop {
+  opacity: 0;
+  transition-duration: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .sheet-backdrop {
+    transition: none;
+  }
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 8px 4px var(--gutter);
+}
+
+.sheet-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.sheet-close {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.sheet-body {
+  overflow-y: auto;
+  padding: 4px var(--gutter) 12px;
+}
+
+.sheet-foot {
+  display: flex;
+  gap: 10px;
+  padding: 12px var(--gutter) calc(var(--safe-bottom) + 12px);
+}
+
+.sheet-foot:empty {
+  display: none;
+}
+
+.sheet-foot .button-primary {
+  flex: 1;
+}
+
+.filter-group {
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.filter-title {
+  margin: 0 0 10px;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fchip {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.fchip[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.options {
+  display: grid;
+  padding-bottom: 8px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 17px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.option:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.option-mark {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.option[aria-checked="true"] .option-mark {
+  background: var(--ink);
+  box-shadow: inset 0 0 0 4px var(--paper);
+}
+
+/* Trail page (job 2.10): a layer over Explore with the route map on top and the hike below. */
+.trail-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: var(--paper-bg);
+}
+
+.trail-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.trail-map {
+  position: relative;
+  height: 300px;
+  background: var(--field);
+}
+
+.trail-map .map {
+  position: absolute;
+  inset: 0;
+}
+
+.trail-back {
+  top: calc(var(--safe-top) + 12px);
+  left: 12px;
+}
+
+.trail-body {
+  padding: 20px var(--gutter) 40px;
+}
+
+.trail-name {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.trail-park,
+.trail-agency {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.trail-agency {
+  margin-top: 0;
+  font-size: 15px;
+}
+
+.fit-line.card-line-long {
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.trail-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px 12px;
+  margin: 22px 0;
+}
+
+.trail-stats dt,
+.sun dt {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.trail-stats dd,
+.sun dd {
+  margin: 2px 0 0;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  white-space: nowrap;
+}
+
+.trail-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+/* Start is the one loud action; Save, Mark done and Directions are a quiet row under it (D.3). */
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.action svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.action[aria-pressed="true"] {
+  background: var(--pill);
+}
+
+.trail-start {
+  width: 100%;
+  margin: 16px 0 8px;
+  min-height: 56px;
+  font-size: 17px;
+}
+
+.trail-section {
+  margin-top: 30px;
+}
+
+.trail-h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 650;
+}
+
+/* Descriptions are two or three sentences: balanced lines keep every line five words or more. */
+.trail-text {
+  margin: 0 0 12px;
+  font-size: 16px;
+  text-wrap: balance;
+}
+
+.trail-meta {
+  margin: 8px 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  text-wrap: balance;
+}
+
+/* Two whole lines of five words each, never wrapped (the forecast's age, then its source). */
+.trail-meta-lines > span {
+  display: block;
+  white-space: nowrap;
+}
+
+.trail-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+}
+
+.profile-chart {
+  position: relative;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.profile-range {
+  margin: 6px 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  white-space: nowrap;
+}
+
+.profile-svg {
+  display: block;
+  width: 100%;
+}
+
+.profile-area {
+  fill: var(--pill);
+}
+
+.profile-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.profile-label {
+  color: var(--ink-2);
+  fill: currentColor;
+  font: 12px system-ui, Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+}
+
+.profile-rule {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.profile-dot {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.profile-readout {
+  position: absolute;
+  top: 0;
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.profile-readout[data-edge="start"] {
+  transform: none;
+}
+
+.profile-readout[data-edge="end"] {
+  transform: translateX(-100%);
+}
+
+.profile-readout[hidden] {
+  display: none;
+}
+
+.poi-list,
+.place-list,
+.wx-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.poi-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  align-items: center;
+  font-size: 16px;
+}
+
+.poi-at {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  white-space: nowrap;
+}
+
+.place {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+}
+
+.place-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.place-label {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.place-name {
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.place-go {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.sun {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 0;
+}
+
+.wx-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 2px 14px;
+  margin-bottom: 14px;
+}
+
+.wx-rain {
+  color: var(--ink-2);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  white-space: nowrap;
+}
+
+.trail-msg {
+  margin: 0 0 12px;
+  font-size: 16px;
+  text-wrap: balance;
+}
+
+.wx-name {
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wx-temp {
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  white-space: nowrap;
+}
+
+.wx-short {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.toast {
+  position: absolute;
+  z-index: 6;
+  left: 12px;
+  right: 12px;
+  bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 15px;
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+.skeleton-short span {
+  height: 44px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.field-label {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.field-input::placeholder {
+  color: var(--ink-2);
+  opacity: 1;
+}
+
+.field-note {
+  margin: 6px 0 0;
+  color: var(--problem);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.field-input[aria-invalid="true"] {
+  border-color: var(--problem);
+}
+
+.field-input {
+  height: 52px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+}
+
+/* Record: the hike a recording follows */
+.rec-route {
+  margin: -8px 0 24px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.rec-route[hidden] {
+  display: none;
+}
+
+.rec-route-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rec-route-label {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.rec-route-name {
+  margin: 0;
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.rec-route-svg {
+  display: block;
+  width: 100%;
+  height: 120px;
+}
+
+.rec-route-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.rec-route-start {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+/* Lists (job 2.11): a layer over Explore, under any trail page opened from it. */
+.lists-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: var(--paper-bg);
+}
+
+.lists-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.lists-body {
+  padding: calc(var(--safe-top) + 12px) var(--gutter) 40px;
+}
+
+/* The back button sits on its own row, so a long list name has the full width for its title. */
+.lists-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.lists-back {
+  position: static;
+  flex: none;
+  background: var(--field);
+  box-shadow: none;
+}
+
+.lists-title {
+  align-self: stretch;
+  min-width: 0;
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.lists-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+  min-height: 44px;
+  margin-bottom: 8px;
+}
+
+.lists-tools {
+  display: flex;
+  gap: 12px;
+}
+
+.list-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.list-row {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 0 12px 0 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.list-row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.list-row-name {
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.list-row-count {
+  color: var(--ink-2);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  white-space: nowrap;
+}
+
+.new-list-row {
+  display: flex;
+  gap: 8px;
+}
+
+.new-list-row .field-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.new-list-row .button {
+  min-height: 52px;
+  padding: 0 18px;
+}
+
+.save-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: 18px;
+}
+
+.save-row {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.save-box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--ink);
+  border-radius: 7px;
+  box-sizing: border-box;
+}
+
+.save-row[aria-checked="false"] .save-box svg {
+  visibility: hidden;
+}
+
+.save-row[aria-checked="true"] .save-box {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.save-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.save-count {
+  color: var(--ink-2);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+}
+
+.done-entry {
+  margin-bottom: 12px;
+}
+
+.done-entry .card {
+  margin-bottom: 2px;
+}
+
+.done-gone {
+  margin: 0 0 2px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--card);
+  font-size: 16px;
+}
+
+.wx + .sun {
+  margin-top: 16px;
+}
+
+/* Trail photos: a sideways strip of Commons pictures, each with its credit. */
+.photo-strip {
+  display: flex;
+  gap: 12px;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0 var(--gutter);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.photo-strip > li {
+  flex: 0 0 min(80%, 320px);
+  scroll-snap-align: start;
+}
+.photo {
+  margin: 0;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--card);
+}
+.photo figcaption {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.photo figcaption a {
+  color: var(--ink-2);
+  display: inline-block;
+  min-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+/* Big text (src/shared/text-zoom.ts): stats and long lines wrap instead of clipping. */
+[data-big-text] .card-stats {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+
+[data-big-text] .card-stats > span {
+  white-space: normal;
+}
+
+[data-big-text] .explore-title-row,
+[data-big-text] .chips {
+  flex-wrap: wrap;
+}
+
+[data-big-text] .trail-stats {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9ch), 1fr));
+}
+
+[data-big-text] .trail-stats dd {
+  white-space: normal;
+}
+
+[data-big-text] .trail-actions {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12ch), 1fr));
+}
+
+[data-big-text] .action {
+  min-width: 0;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+[data-big-text] .card-foot {
+  flex-wrap: wrap;
+  white-space: normal;
+}
+
+[data-big-text] .trail-park,
+[data-big-text] .trail-agency,
+[data-big-text] .text-button {
+  white-space: normal;
+  text-align: left;
+}
+
+[data-big-text] .profile-range,
+[data-big-text] .profile-readout {
+  white-space: normal;
+}
+
+[data-big-text] h1,
+[data-big-text] h2,
+[data-big-text] h3 {
+  white-space: normal;
+}
+
+[data-big-text] .card-stats > span:first-child {
+  min-width: 0;
+}
+
+/* "Back by X, N min before sunset, rain Y%" (D.6): plain, full-strength text under the stats. */
+.trail-backby,
+.rec-backby {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.trail-backby > span,
+.rec-backby > span {
+  white-space: nowrap;
+}
+
+[data-big-text] .trail-backby > span,
+[data-big-text] .rec-backby > span {
+  white-space: normal;
+}
+
+.trail-backby:empty,
+.rec-backby:empty {
+  display: none;
+}
+
+/* Labels on the elevation profile (D.6): the summit, the low point and named places. */
+.profile-mark-dot {
+  fill: var(--ink);
+}
+
+.profile-mark-label {
+  fill: var(--ink);
+  font: 600 12px system-ui, Roboto, sans-serif;
+  font-kerning: none;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.profile-leader {
+  stroke: var(--ink-2);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}

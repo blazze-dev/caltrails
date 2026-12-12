@@ -1,0 +1,53 @@
+{
+  "name": "caltrails",
+  "version": "0.1.0",
+  "description": "An offline hiking app for Android: topo maps, trail search, live navigation and a hike recorder, all on the phone.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jsabutis/caltrails.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jsabutis/caltrails/issues"
+  },
+  "keywords": [
+    "hiking",
+    "offline-maps",
+    "maplibre",
+    "pmtiles",
+    "capacitor",
+    "android",
+    "openstreetmap",
+    "gpx"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "cap": "cap",
+    "sync": "npm run build && cap sync android",
+    "android": "npm run sync && cap run android",
+    "track": "node native/track-report.mjs",
+    "check:themes": "node docs/themes/check.mjs",
+    "test": "node --experimental-strip-types scripts/test.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.2",
+    "@capacitor/core": "8.6.2",
+    "@protomaps/basemaps": "5.7.2",
+    "maplibre-contour": "0.2.0",
+    "maplibre-gl": "6.20.0",
+    "pmtiles": "4.5.0",
+    "switchback-recorder": "file:native/switchback-recorder"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.2",
+    "typescript": "5.9.3",
+    "vite": "8.3.8"
+  }
+}

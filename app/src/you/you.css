@@ -1,0 +1,1638 @@
+/* You tab (job 2.13, lane Y). Built on the frame's tokens in app/src/style.css; every text, icon
+   and border colour here is audited at 7:1 against what it sits on, light and dark, by
+   app/src/you/test/gate-2.13.mjs. No borders except inputs, which hold 7:1 too. */
+
+:root {
+  /* Your own lines: on maps, drawings and the profile's dot. Checked at 7:1 against land,
+     forest and full hillshade of the trail style, and against the tile behind a drawing. */
+  --you-route: var(--map-track); /* the shared track colour, style.css */
+  --you-route-casing: var(--map-track-casing);
+  --you-area: color-mix(in srgb, var(--map-track) 12%, transparent);
+  --you-scrim: rgba(13, 20, 16, 0.45);
+  --you-snack: #17231c;
+  --you-on-snack: #ffffff;
+  --you-snack-action: #c8ead3; /* 12.4:1 on snack */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --you-scrim: rgba(0, 0, 0, 0.6);
+    --you-snack: #edf2ee;
+    --you-on-snack: #10261a;
+    --you-snack-action: #1f4a31; /* 8.5:1 on snack */
+  }
+}
+
+.you {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.you[hidden],
+.you-view[hidden],
+.you-profile[hidden] {
+  display: none;
+}
+
+/* Header: title with Import beside it. */
+.you-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 20px;
+}
+
+.you-head .screen-title {
+  margin: 0;
+}
+
+.you-head-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.you-icon-button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* Settings: radio and switch rows, a whole row to tap. */
+.you-settings .you-title {
+  margin-bottom: 24px;
+}
+
+.you-settings .you-section > h2 {
+  margin-bottom: 4px;
+}
+
+.you-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 56px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.you-option > span {
+  flex: 1;
+}
+
+/* Units: a segmented pair. The radio stays for the keyboard and the reader, drawn as the segment. */
+.you-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--tonal);
+}
+
+.you-seg-option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  border-radius: 10px;
+  color: var(--ink-2);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.you-seg-option .you-radio {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.you-seg-option:has(:checked) {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.you-seg-option:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Theme rows end in three dots: ground, button colour and route colour (job T). */
+.you-swatch {
+  display: inline-flex;
+  flex: none;
+  gap: 4px;
+}
+
+.you-swatch i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--ink-2);
+}
+
+.you-radio {
+  order: -1;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 2px solid var(--ink-2);
+  border-radius: 50%;
+  background: var(--paper);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* --primary-line: the button colour where it is a line on the ground, held at 7:1 there (job T). */
+.you-radio:checked {
+  border-color: var(--primary-line, var(--primary));
+  background: radial-gradient(circle, var(--primary-line, var(--primary)) 0 5px, var(--paper) 6px);
+}
+
+.you-switch {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 32px;
+  margin: 0;
+  border: 2px solid var(--ink-2);
+  border-radius: 16px;
+  background: var(--paper);
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background 0.15s;
+}
+
+.you-switch::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink-2);
+  transition: transform 0.15s;
+}
+
+.you-switch:checked {
+  border-color: var(--primary-line, var(--primary));
+  background: var(--primary-line, var(--primary));
+}
+
+.you-switch:checked::after {
+  background: var(--paper);
+  transform: translateX(20px);
+}
+
+/* Buttons beside the frame's .button: a quiet filled one, and a text one. */
+.you-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.you-button svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.you-tonal {
+  background: var(--tonal);
+  color: var(--ink);
+}
+
+.you-danger {
+  color: var(--problem);
+}
+
+.you-text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 0 8px;
+  margin-left: -8px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Totals: four periods, four numbers. */
+.you-periods {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--tonal);
+}
+
+.you-periods button {
+  min-height: 48px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.you-periods button[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.you-totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 16px;
+  margin: 20px 0 32px;
+}
+
+.you-totals div,
+.you-stats div,
+.you-trim-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.you-totals dt,
+.you-stats dt,
+.you-trim-stats dt {
+  color: var(--ink-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.you-totals dd,
+.you-stats dd,
+.you-trim-stats dd {
+  margin: 0;
+  font-size: calc(28px * var(--num-scale, 1));
+  line-height: 1.15;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.you-unit {
+  color: var(--ink-2);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.you-unknown {
+  color: var(--ink-2);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* Sections */
+.you-section {
+  margin: 0 0 28px;
+}
+
+.you-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.you h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.you-section > h2 {
+  margin-bottom: 10px;
+}
+
+/* The map of every hike, as a preview that opens full screen. */
+.you-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 200px;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--tonal);
+  color: var(--you-route);
+  cursor: pointer;
+}
+
+.you-preview-map,
+.you-preview .you-sketch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.you-preview-map .maplibregl-ctrl-bottom-right {
+  display: none;
+}
+
+/* Hike rows: drawing, then title, when, and three numbers. */
+.you-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.you-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.you-tile {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: var(--tonal);
+  color: var(--you-route);
+}
+
+.you-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.you-row-title {
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+.you-row-when {
+  color: var(--ink-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.you-row-stats {
+  display: flex;
+  gap: 14px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  white-space: nowrap;
+}
+
+.you-row-stats span {
+  white-space: nowrap;
+}
+
+/* Distance leads; time and climb follow, quieter (design plan D.3). */
+.you-row-stats > span:first-child {
+  min-width: 6ch; /* a fixed distance column; 8ch pushed the climb off a 360 px row */
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.you-row-stats > span + span {
+  color: var(--ink-2);
+}
+
+.you-live {
+  font-weight: 650;
+}
+
+/* Empty, error and phone-only states. */
+.you-state {
+  max-width: 30rem;
+  margin-top: 8px;
+}
+
+.you-state p {
+  margin: 8px 0 20px;
+  font-size: 17px;
+  text-wrap: balance;
+}
+
+.you-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* A hike */
+.you-bar {
+  display: flex;
+  align-items: center;
+  margin: 0 0 4px;
+}
+
+.you-title {
+  margin: 4px 0 4px;
+  font-size: clamp(22px, 6.4vw, 28px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.you-when {
+  margin: 0 0 16px;
+  color: var(--ink-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.you-hike-map {
+  position: relative;
+  height: 260px;
+  margin: 0 calc(-1 * var(--gutter)) 20px;
+  overflow: hidden;
+  background: var(--tonal);
+  color: var(--you-route);
+}
+
+.you-hike-map > div,
+.you-hike-map .you-sketch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.you-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 16px;
+  margin: 0 0 24px;
+}
+
+.you-did {
+  display: block;
+  margin: 0 0 24px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--tonal);
+}
+
+.you-did-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.you-did-name {
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+.you-did-park {
+  color: var(--ink-2);
+  font-size: 15px;
+  text-wrap: balance;
+}
+
+/* Elevation profile */
+.you-readout {
+  min-height: 22px;
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  white-space: nowrap;
+}
+
+.you-chart {
+  position: relative;
+  height: 150px;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.you-chart-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.you-chart-area {
+  fill: var(--you-area);
+}
+
+.you-chart-line {
+  stroke: var(--ink);
+}
+
+.you-chart-cursor {
+  stroke: var(--ink);
+}
+
+.you-chart-dot {
+  fill: var(--you-route);
+  stroke: var(--paper);
+}
+
+.you-chart-hi,
+.you-chart-lo {
+  position: absolute;
+  left: 0;
+  padding: 0 4px 0 0;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  white-space: nowrap;
+}
+
+.you-chart-hi {
+  top: 0;
+}
+
+.you-chart-lo {
+  bottom: 0;
+}
+
+.you-chart-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+}
+
+.you-chart-axis span {
+  white-space: nowrap;
+}
+
+/* Splits */
+.you-splits {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+}
+
+.you-splits th {
+  padding: 0 0 6px;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 500;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.you-splits td {
+  padding: 7px 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Every column right-aligned, the mile or kilometre number too, so the figures line up. */
+.you-splits th:first-child,
+.you-splits td:first-child {
+  text-align: right;
+}
+
+.you-splits tbody tr:nth-child(odd) td {
+  background: var(--tonal);
+}
+
+.you-splits td:first-child {
+  padding-left: 10px;
+  border-radius: 8px 0 0 8px;
+}
+
+.you-splits td:last-child {
+  padding-right: 10px;
+  border-radius: 0 8px 8px 0;
+}
+
+.you-notes p {
+  margin: 0;
+  font-size: 17px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.you-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 8px 0 24px;
+}
+
+/* Bottom sheets: edit, trim. */
+.you-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--you-scrim);
+}
+
+.you-sheet {
+  width: 100%;
+  max-width: 40rem;
+  max-height: 88%;
+  overflow-y: auto;
+  padding: 20px var(--gutter) calc(var(--safe-bottom) + 20px);
+  border-radius: 20px 20px 0 0;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.you-sheet h2 {
+  margin: 0 0 16px;
+}
+
+.you-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.you-field > span {
+  color: var(--ink-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.you-field input[type="text"],
+.you-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1.5px solid var(--ink-2);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.you-field textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.you-field input::placeholder,
+.you-field textarea::placeholder {
+  color: var(--ink-2);
+  opacity: 1;
+}
+
+.you-sheet-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.you-sheet-actions .you-spacer {
+  flex: 1;
+}
+
+/* Trim: two sliders over the hike, with the trimmed numbers above them. */
+.you-trim-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0 0 20px;
+}
+
+.you-trim-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.you-trim-row output {
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.you-range {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  margin: 0;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.you-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ink-2);
+}
+
+/* The thumb's box is 48 dp for the finger; the drawn dot inside it stays 26 px. */
+.you-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 48px;
+  height: 48px;
+  margin-top: -22px;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--primary) 0 10px, var(--paper) 10.5px 13px, transparent 13.5px);
+}
+
+.you-range-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.you-nudge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tonal);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* Messages with an action, above the tab bar. */
+.you-snack {
+  position: fixed;
+  z-index: 30;
+  left: 12px;
+  right: 12px;
+  bottom: calc(var(--safe-bottom) + 88px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 6px 8px 6px 16px;
+  min-height: 48px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: var(--you-snack);
+  color: var(--you-on-snack);
+  box-shadow: var(--shadow);
+}
+
+.you-snack[hidden] {
+  display: none;
+}
+
+.you-snack-text {
+  font-size: 15px;
+  text-wrap: balance;
+}
+
+.you-snack button {
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--you-snack-action);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* The map of every hike, full screen. */
+.you-full {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--paper-bg);
+}
+
+.you-full[hidden] {
+  display: none;
+}
+
+.you-full-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: calc(var(--safe-top) + 8px) var(--gutter) 8px;
+}
+
+.you-full-bar h2 {
+  margin: 0;
+}
+
+.you-full-map {
+  position: relative;
+}
+
+.you-full-map > div {
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .you-sheet {
+    animation: you-rise 0.2s var(--ease-sheet);
+  }
+  .you-scrim.is-leaving {
+    animation: you-fade 160ms var(--ease-sheet) forwards;
+  }
+  .you-scrim.is-leaving .you-sheet {
+    animation: you-fall 160ms var(--ease-sheet) forwards;
+  }
+  @keyframes you-fade {
+    to {
+      background: transparent;
+    }
+  }
+  @keyframes you-fall {
+    to {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes you-rise {
+    from {
+      transform: translateY(24px);
+      opacity: 0.6;
+    }
+  }
+}
+
+/* Phase 3: the activity and route under a hike's date, and a pin's photo. */
+.you-meta {
+  margin: -10px 0 16px;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.you-photo {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  border-radius: 12px;
+  background: var(--field);
+}
+
+.you-mark-when {
+  margin: 12px 0 8px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+/* ---- Phase 4: milestones, park stamps and the hike summary ---------------------------------
+   Every colour is a token, so all twelve themes carry it; audited at 7:1 by app/test/gate-4-you.mjs.
+   The one strong element is the stamp, in the button colour where that holds 7:1 on the ground
+   (--primary-line, job T), else --primary; everything around it stays in ink. */
+
+/* Long names here are set on one line by live/fit.ts (smaller, then cut after a word); a park
+   name of ten words or more wraps instead, in balanced lines (html.ts fitAll). */
+.you-sum-title,
+.you-record-title,
+.you-stamp-name,
+.you-stamp-agency,
+.you-stamp-hike-title,
+.you-earned-title,
+.you-earned-park {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* The milestones under an empty You tab stand apart from its two buttons. */
+.you-state + .you-achieve {
+  margin-top: 40px;
+}
+
+.you-wrapped {
+  overflow: visible;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+/* Milestones: a meter list, one row per series, the reached thresholds under each meter. */
+.you-ms-list,
+.you-records,
+.you-stamp-list,
+.you-stamp-hikes,
+.you-earned-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Grid lists keep their column to the screen's width, so a long name is fitted, never widened. */
+.you-ms-list,
+.you-records,
+.you-earned-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.you-ms-list > li,
+.you-records > li,
+.you-earned-list > li {
+  min-width: 0;
+}
+
+.you-ms-list {
+  gap: 20px;
+}
+
+.you-ms-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+/* The figure leads and the series name is quiet (design plan V8). */
+.you-ms-name {
+  color: var(--ink-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.you-ms-fig {
+  font-size: 17px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  white-space: nowrap;
+}
+
+/* Records: your three bests, each opening its hike. */
+.you-records {
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.you-record {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 14px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--tonal);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.you-record-top,
+.you-record-hike {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.you-record-kind {
+  color: var(--ink-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.you-record-value {
+  font-size: 20px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  white-space: nowrap;
+}
+
+/* The value is the loud part; the hike and its date are quiet (design plan D.3). */
+.you-record-title {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.you-record-when {
+  color: var(--ink-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* The stamp. */
+.you-stamp-art {
+  display: block;
+  flex: none;
+  color: var(--primary-line, var(--primary));
+}
+
+.you-stamp-art.is-empty {
+  color: var(--ink-2);
+}
+
+/* Park stamps on the You tab: the newest four, the way to all of them. */
+.you-stamp-strip,
+.you-stamp-none {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.you-stamp-none span {
+  color: var(--ink-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* The page of every stamp. */
+.you-stamps-count {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.you-stamp-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 14px 0 12px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.you-stamp-row > * {
+  max-width: 100%;
+}
+
+.you-stamp-body {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.you-stamp-name {
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 650;
+}
+
+.you-stamp-agency {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.you-stamp-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+}
+
+.you-stamp-meta span {
+  white-space: nowrap;
+}
+
+.you-stamp-open {
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+}
+
+.you-stamp-open svg {
+  transition: transform 0.15s;
+}
+
+.you-stamp-row[aria-expanded="true"] .you-stamp-open svg {
+  transform: rotate(180deg);
+}
+
+.you-stamp-hikes {
+  margin: -4px 0 10px 86px;
+}
+
+.you-stamp-hikes[hidden] {
+  display: none;
+}
+
+.you-stamp-hike {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.you-stamp-hike-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.you-stamp-hike-when {
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.you-stamps-empty .you-stamp-art {
+  margin: 8px 0 16px;
+}
+
+/* The hike summary after Stop and save. */
+.you-sum-title {
+  margin-top: 12px;
+}
+
+.you-sum-map {
+  position: relative;
+  height: 240px;
+  margin: 0 calc(-1 * var(--gutter)) 20px;
+  overflow: hidden;
+  background: var(--tonal);
+  color: var(--you-route);
+}
+
+.you-sum-map > div,
+.you-sum-map .you-sketch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.you-earned-list {
+  gap: 6px;
+}
+
+.you-earned-item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+}
+
+.you-earned-mark {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  color: var(--ink);
+}
+
+.you-earned-mark svg:not(.you-stamp-art) {
+  width: 28px;
+  height: 28px;
+}
+
+.you-earned-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.you-earned-title {
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 650;
+}
+
+.you-earned-detail {
+  color: var(--ink-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.you-earned-park.you-wrapped {
+  white-space: normal;
+}
+
+.you-earned-value {
+  font-size: 20px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  white-space: nowrap;
+}
+
+.you-sum-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 8px 0 24px;
+}
+
+.you-sum-actions .button {
+  min-height: 48px;
+}
+
+.you-sum-actions.has-share .button-primary {
+  grid-column: 1 / -1;
+}
+
+/* Wide rows press by a fill change, as the frame's own rows do. */
+.you-record:not(:disabled):active,
+.you-stamp-row:not(:disabled):active,
+.you-stamp-hike:not(:disabled):active,
+.you-stamp-strip:not(:disabled):active,
+.you-stamp-none:not(:disabled):active {
+  transform: none;
+  background-color: var(--field);
+}
+
+/* ---- Share (Phase 4, lane S): the hike page's Share and the share sheet (share-sheet.ts). ---- */
+.you-actions .you-share {
+  grid-column: 1 / -1;
+}
+
+.share-sheet .button {
+  gap: 8px;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.share-sheet .button svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.share-danger {
+  color: var(--problem);
+}
+
+/* The footer: one primary that takes the room left; a lone Cancel, or a confirm's pair, share it evenly. */
+.share-foot-one .button,
+.share-foot-two .button {
+  flex: 1;
+}
+
+.share-hike {
+  margin: 0 0 14px;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.share-head {
+  margin: 4px 0 6px;
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.share-text {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.share-quiet,
+.share-changed {
+  color: var(--ink-2);
+}
+
+.share-changed {
+  margin: 14px 0 0;
+}
+
+.share-skeleton span {
+  height: 56px;
+}
+
+.share-skeleton span + span {
+  margin-top: 8px;
+}
+
+/* Ready: what the link will hold, a row each. */
+.share-facts {
+  margin: 0 0 16px;
+  padding: 4px 16px;
+  border-radius: 14px;
+  background: var(--field);
+}
+
+.share-facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+}
+
+.share-facts dt {
+  color: var(--ink-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.share-facts dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  white-space: nowrap;
+}
+
+/* Making: one line per step, its mark, its name, its count. */
+.share-steps {
+  margin: 0 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.share-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.share-step-mark {
+  display: grid;
+  flex: none;
+}
+
+.share-step-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.share-step-count {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+  white-space: nowrap;
+}
+
+.share-step[data-state="waiting"] {
+  color: var(--ink-2);
+}
+
+.share-step[data-state="active"] {
+  font-weight: 650;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .share-spin {
+    animation: share-spin 0.9s linear infinite;
+  }
+  @keyframes share-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+/* The link as others get it: the preview card drawn on the phone, the address under it. */
+.share-card {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--field);
+}
+
+.share-og {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  background: var(--tonal);
+}
+
+.share-og[hidden] {
+  display: none;
+}
+
+.share-link {
+  margin: 0;
+  padding: 10px 14px 12px;
+}
+
+.share-host,
+.share-path {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.share-host {
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.share-path {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+}
+
+.share-when {
+  margin: 12px 0 0;
+  color: var(--ink-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.share-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 16px 0 4px;
+}
+
+.share-actions .share-wide {
+  grid-column: 1 / -1;
+}
+
+/* Big text (src/shared/text-zoom.ts): text wraps instead of clipping. */
+[data-big-text] .you :is(h1, h2, h3, p, span, li, dt, dd, button, a) {
+  white-space: normal;
+}
+
+[data-big-text] .you-row-stats > span:first-child {
+  min-width: 0;
+}
+
+/* A split's pace as a bar: longer is faster (D.6). */
+.you-splits .you-split-pace {
+  width: 38%;
+  padding: 7px 12px;
+  text-align: left;
+}
+
+.split-bar {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--ink);
+}
+
+.you-splits th:nth-child(2) {
+  padding-left: 12px;
+  text-align: left;
+}
+
+/* Twelve weekly bars (D.6): one bar a week, the tallest the busiest, this week last. */
+.you-weeks {
+  margin: -8px 0 28px;
+}
+
+.you-weeks-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  color: var(--ink-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.you-weeks-top {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+}
+
+.you-week-bars {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: end;
+  gap: 4px;
+  height: 72px;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.you-week {
+  display: block;
+  border-radius: 3px 3px 0 0;
+  background: var(--ink-2);
+}
+
+.you-week-now {
+  background: var(--ink);
+}
+
+.you-weeks-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+[data-big-text] .you-weeks-title,
+[data-big-text] .you-weeks-foot {
+  flex-wrap: wrap;
+  white-space: normal;
+}

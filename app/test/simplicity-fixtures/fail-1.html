@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- Simplicity scan fixture: a busy view. Two filled buttons of the same fill, seven top-level
+     groups, a key figure below the fold, a sentence shown twice, a body line over 80 characters,
+     an infinitely animating element, five font sizes, two accent hues. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simplicity fail 1</title>
+<style>
+  :root { --ink: #1a1a1a; --line: #8a8a8a; --accent: #1e40af; --second: #8a2e10; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 400 16px/1.4 system-ui, sans-serif; color: var(--ink); background: #ffffff; }
+  .bar { padding: 10px 12px; background: #f0f0f0; font-weight: 600; }
+  main { padding: 12px; display: grid; gap: 12px; }
+  .card { border: 1px solid var(--line); border-radius: 6px; padding: 10px; }
+  p { margin: 0; }
+  .t20 { margin: 0 0 8px; font-size: 20px; font-weight: 700; }
+  .t28 { margin: 0; font-size: 28px; font-weight: 800; color: var(--second); }
+  .t12 { font-size: 12px; }
+  .tiny { font-size: 7px; line-height: 1.3; }
+  .row { display: flex; gap: 8px; }
+  .go { padding: 10px 14px; border: 0; border-radius: 6px; background: var(--accent); color: #ffffff; font: 600 16px/1.4 system-ui, sans-serif; }
+  .pulse { display: inline-block; width: 14px; height: 14px; margin-top: 6px; border-radius: 50%; background: var(--second); animation: pulse 1.3s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.4); opacity: 0.2; } }
+  .spacer { height: 640px; }
+  .figure { font-size: 28px; font-weight: 800; }
+</style>
+</head>
+<body>
+<header class="bar">CalTrails</header>
+<main>
+  <section class="card">
+    <h2 class="t20">Pick a trail for today</h2>
+    <div class="row"><button class="go" type="button">Start the hike</button><button class="go" type="button">Save it for later</button></div>
+  </section>
+  <section class="card">
+    <p>Pack water before the long climb.</p>
+  </section>
+  <section class="card">
+    <p class="tiny">The ridge route leaves the lower lot, crosses the creek on the old footbridge, then climbs through mixed oak and bay laurel woodland before it meets the fire road that runs along the spine of the hill toward the lookout tower, where most people stop for lunch and turn back the way they came.</p>
+  </section>
+  <section class="card">
+    <p>Pack water before the long climb.</p>
+    <span class="pulse" aria-hidden="true"></span>
+  </section>
+  <section class="card">
+    <p class="t12">Trail notes from other hikers live here.</p>
+  </section>
+  <section class="card">
+    <h3 class="t28">Clear skies</h3>
+  </section>
+  <section class="card">
+    <p>Your distance so far today on this trail:</p>
+    <div class="spacer"></div>
+    <div class="figure" data-key-figure>12.4 mi</div>
+  </section>
+</main>
+</body>
+</html>

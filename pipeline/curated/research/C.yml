@@ -1,0 +1,1688 @@
+group: C
+read: 2026-11-28
+hikes:
+  # mount-tamalpais: Things to Do page, in the page's order; trailhead names from the park and accessibility pages
+  - name: "Steep Ravine Trail and Dipsea Trail to Stinson Beach"
+    park: mount-tamalpais
+    url: "https://www.parks.ca.gov/?page_id=28465"
+    distance: { value: 6, unit: mi, basis: round trip }
+    shape: lollipop
+    trailhead: { name: "Pantoll Station", point: null }
+    trails: ["Steep Ravine Trail", "Dipsea Trail"]
+    via: ["Webb Creek", "Steep Ravine Trail and Dipsea Trail junction", "Stinson Beach"]
+    dogs: no
+    facts:
+      - "Steep Ravine Trail drops 1.5 miles through redwood forest beside Webb Creek"
+      - "Dipsea Trail runs another 1.5 miles to Stinson Beach with ocean views and spring flowers"
+      - "Return climbs back to Pantoll on the Dipsea Trail"
+      - "Creeks and waterfalls run best in the rainy months, late November to March"
+    quote: null
+    notes: "Page suggests it as a full-day walk: down Steep Ravine Trail, Dipsea Trail to Stinson Beach, back up the Dipsea Trail to Pantoll. The brochure places the Steep Ravine Trail along Webb Creek, with a ladder beside the cascade. The West Marin Stagecoach bus can replace the climb back. Vague: the page does not say where the return leaves the Dipsea Trail for Pantoll."
+  - name: "Verna Dunshee Trail"
+    park: mount-tamalpais
+    url: "https://www.parks.ca.gov/?page_id=28465"
+    distance: { value: 0.75, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Verna Dunshee trailhead, East Peak summit", point: null }
+    trails: ["Verna Dunshee Trail"]
+    via: []
+    difficulty: "easy"
+    dogs: leashed
+    facts:
+      - "Flat, paved circle around the summit"
+      - "Panels on geology, ecology and cultural history"
+      - "Wheelchair accessible"
+    quote: null
+    notes: "The older park brochure calls it half a mile and the accessibility page 0.71 mile; the Things to Do page and current infosheet say 0.75 mile. Picnic tables and accessible restrooms by the trailhead at the East Peak summit parking. Vague: no page names places on the loop, so direction and via points are not stated."
+  - name: "Lower Old Mine Trail"
+    park: mount-tamalpais
+    url: "https://www.parks.ca.gov/?page_id=28465"
+    distance: { value: 0.5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Pantoll Parking Lot", point: null }
+    end: "Veteran Bench"
+    trails: ["Old Mine Trail"]
+    via: []
+    dogs: no
+    facts:
+      - "Short accessible trail from Pantoll"
+      - "Ends where it meets the Coast View Trail"
+      - "View over grassy hills to the coast from the bench"
+    quote: null
+    notes: "Page gives the trail's length from Pantoll to its end at the Coast View Trail junction, read as one way. The accessibility page gives 0.56 mile each way from the Pantoll Parking Lot, mostly downhill going out."
+  - name: "Plank Trail"
+    park: mount-tamalpais
+    url: "https://www.parks.ca.gov/?page_id=28465"
+    distance: { value: 0.25, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "East Peak summit", point: null }
+    end: "Gardner Lookout"
+    trails: ["Plank Trail"]
+    via: []
+    dogs: "no"
+    dogs_source: "https://www.parks.ca.gov/?page_id=471: Dogs (except for service animals) are ONLY allowed on paved roads, Old Stage Fire Rd, Verna Dunshee Trail, in developed areas, campgrounds, and picnic areas. (Park-wide rule; the Plank Trail is not among them.)"
+    facts:
+      - "Steep short climb from the summit area"
+      - "Ends at Gardner Lookout on the crown of East Peak"
+      - "Spectacular views from the top"
+    quote: null
+    notes: "Page gives the trail's length to Gardner Lookout, read as one way. Vague: the page says only that the trail is at the summit, not where it leaves the parking area."
+  # mount-tamalpais additions (second pass): Things to Do page, THEATER section
+  - name: "Bootjack parking lot to the Mountain Theater"
+    park: mount-tamalpais
+    url: "https://www.parks.ca.gov/?page_id=28465"
+    distance: { value: 0.75, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Bootjack parking lot", point: null }
+    end: "Mountain Theater"
+    via: []
+    dogs: no
+    facts:
+      - "Walk to the 3,750-seat stone Mountain Theater, built by the Civilian Conservation Corps in the 1930s"
+      - "Theater is officially the Cushing Memorial Amphitheater"
+      - "Plays in May and June; astronomy programs April to October"
+    quote: null
+    notes: "Page says the theater is about 3/4 mile by trail from the Bootjack parking lot, read as one way. Vague: no trail is named."
+  - name: "Rock Spring parking lot to the Mountain Theater"
+    park: mount-tamalpais
+    url: "https://www.parks.ca.gov/?page_id=28465"
+    distance: { value: 0.33, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Rock Spring parking lot", point: null }
+    end: "Mountain Theater"
+    via: []
+    dogs: no
+    facts:
+      - "Short walk to the stone Mountain Theater"
+      - "Star-gazing programs use Rock Spring after talks at the theater"
+    quote: null
+    notes: "Page says about 1/3 mile by trail from the Rock Spring parking lot, written here as 0.33, read as one way. Vague: no trail is named."
+  # angel-island: Visiting the Island page, "three of the island's most popular" trails, in order; start named on the accessibility page
+  - name: "Perimeter Road"
+    park: angel-island
+    url: "https://www.parks.ca.gov/?page_id=1313"
+    distance: { value: 5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Angel Island Ferry Terminal", point: null }
+    trails: ["Perimeter Road"]
+    via: ["U.S. Immigration Station", "Fort McDowell (East Garrison)", "Camp Reynolds (West Garrison)"]
+    time: "2.5-hour loop"
+    dogs: no
+    facts:
+      - "Mostly paved, hilly road circling the island"
+      - "Passes the island's historic sites"
+      - "Suits beginners, strollers and wagons"
+      - "Shared with cyclists; a few steep hills and blind corners"
+    quote: null
+    notes: "Accessibility page: from the Angel Island Ferry Terminal follow the paved road up the hill past the Ayala Cove Visitor Center to the Perimeter Road, which loops 5 miles. The via order is one direction the Historic Sites section implies (Immigration Station northwest of the landing, Fort McDowell a mile past it, Camp Reynolds a mile west of the landing); the page sets no direction."
+  - name: "North Ridge and Sunset Loop"
+    park: angel-island
+    url: "https://www.parks.ca.gov/?page_id=1313"
+    distance: { value: 5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Angel Island Ferry Terminal", point: null }
+    trails: ["Sunset Trail", "North Ridge Trail"]
+    via: ["Mount Livermore"]
+    difficulty: "intermediate"
+    dogs: "no"
+    dogs_source: "https://www.parks.ca.gov/?page_id=468: Dogs are NOT allowed on the island, except service animals. (Park-wide rule.)"
+    facts:
+      - "Dirt trails over Mount Livermore, the 788-foot island summit"
+      - "Views all around the bay from the top"
+      - "About 140 stair steps on the North Ridge Trail"
+      - "Hikers only; uneven tread, poison oak and ticks"
+    quote: null
+    notes: "Same page's itinerary list gives the summit via the Sunset-North Ridge loop as a 4-mile roundtrip, 2 to 2.5 hours; the trail section says 5-mile loop. The itineraries go up the Sunset Trail and down the Northridge Trail to the dock, and count from the dock at Ayala Cove. Vague: only Mount Livermore is named on the loop itself."
+  # angel-island additions (second pass): Visiting the Island page, Plan Your Day list, in order
+  - name: "Point Ione"
+    park: angel-island
+    url: "https://www.parks.ca.gov/?page_id=1313"
+    distance: { value: 0.5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Angel Island Ferry Terminal", point: null }
+    end: "Point Ione"
+    via: []
+    time: "15-minute walk from dock with stairs"
+    difficulty: "Moderate"
+    dogs: no
+    facts:
+      - "Uphill walk to views over Raccoon Strait"
+      - "Shorter route uses stairs; about 20 minutes without them"
+    quote: null
+    notes: "Page lists it under 1 Hour. Vague: no trail named, and the page does not say whether the 0.5 mile is the stair route or the stair-free one."
+  - name: "Ledyard Overlook"
+    park: angel-island
+    url: "https://www.parks.ca.gov/?page_id=1313"
+    distance: { value: 1, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Angel Island Ferry Terminal", point: null }
+    end: "Ledyard Overlook"
+    via: []
+    time: "25-minute walk from dock with stairs"
+    difficulty: "Difficult"
+    dogs: no
+    facts:
+      - "Views of the Golden Gate Bridge, San Francisco and the Bay Bridge when fog allows"
+      - "Some uphill, mostly flat"
+      - "About 30 minutes by the route without stairs"
+    quote: null
+    notes: "Page lists it under 1 Hour as a brisk hike. Vague: no trail named, and the page does not say whether the mile is the stair route or the stair-free one."
+  # china-camp: park page features the Turtle Back Trail (audio tour) and the Shoreline Trail; distances from the park's accessibility page
+  - name: "Turtle Back Nature Trail"
+    park: china-camp
+    url: "https://www.parks.ca.gov/AccessibleFeatures/Details/466"
+    distance: { value: 0.70, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Turtle Back Nature Trail trailhead", point: null }
+    trails: ["Turtle Back Nature Trail"]
+    via: []
+    dogs: no
+    facts:
+      - "Accessible loop on the San Pablo Bay shoreline"
+      - "Tidal marsh, bay and oak hillside views"
+      - "Compacted gravel, rock and boardwalk surface, mostly flat"
+      - "Downloadable audio tour with interpretive panels"
+    quote: null
+    notes: "Parking for the trailhead is across the road. One armored crossing can carry water after rain. Vague: no page names places on the loop, and the page does not name the road the trailhead is on."
+  # china-camp addition (second pass)
+  - name: "Shoreline Trail"
+    park: china-camp
+    url: "https://www.parks.ca.gov/AccessibleFeatures/Details/466"
+    distance: { value: 1.47, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Back Ranch Meadows Walk-in Campground", point: null }
+    end: "San Pedro Road, just north of the Shoreline Trail and Miwok Fire Trail junction"
+    trails: ["Shoreline Trail"]
+    via: []
+    dogs: no
+    facts:
+      - "Accessible oak woodland trail with creekside stretches"
+      - "Views over San Pablo Bay"
+      - "Mostly compacted gravel and nearly flat"
+      - "Several armored crossings that run with water in rain"
+    quote: null
+    notes: "Page gives the accessible section as 1.47 miles each way from the campground to San Pedro Road. Accessible parking across the road near the Turtle Back Nature Trail trailhead and near both ends. The trail is multi-use (brochure)."
+  # samuel-p-taylor: Plan Your Visit page, suggested hikes
+  - name: "South Creek Trail"
+    park: samuel-p-taylor
+    url: "https://www.parks.ca.gov/?page_id=28537"
+    distance: { value: 3, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Camp Taylor entrance", point: null }
+    end: "Samuel P. Taylor's paper mill site"
+    trails: ["Cross Marin Trail", "South Creek Trail"]
+    via: []
+    difficulty: "easy"
+    dogs: no
+    facts:
+      - "Follows shaded Lagunitas Creek under redwoods"
+      - "Turnaround at the rocky remains of Samuel P. Taylor's paper mill"
+      - "Spawning salmon after rains; wildflowers in winter and spring"
+      - "Wheelchair accessible, under 100 feet of elevation change"
+    quote: null
+    notes: "Cross the main park road bridge over the creek, turn right on the Cross Marin Trail; the South Creek Trail sign is about a quarter mile on, past the last campsite. The trail rejoins the Cross Marin Trail between its unpaved pieces. The mill remains are at 1.5 miles; a bridge over the river is a quarter mile farther on the Cross Marin Trail. The park accessibility page gives the accessible section as 0.82 mile each way."
+  # samuel-p-taylor addition (second pass): the page's half-day suggestion. The Cross Marin Trail (6 miles round trip) comes first in the list but names no turnaround.
+  - name: "Pioneer Trail"
+    park: samuel-p-taylor
+    url: "https://www.parks.ca.gov/?page_id=28537"
+    distance: { value: 2.7, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Camp Taylor entrance", point: null }
+    trails: ["Pioneer Trail", "Cross Marin Trail"]
+    via: ["old-growth redwood grove", "Pioneer Tree", "Pioneer Trail and Cross Marin Trail junction"]
+    difficulty: "Easy"
+    dogs: no
+    facts:
+      - "Single-track climb up a canyon through a stand of old-growth redwoods"
+      - "Passes the Pioneer Tree, standing apart from the main grove"
+      - "Abundant poison oak"
+      - "Ends with an easy half mile back on the Cross Marin Trail"
+    quote: null
+    notes: "Elevation change 300 feet. After the namesake tree the trail curves back to the Cross Marin Trail; turn left there for 0.5 mile back to the start. The intro calls it the 2.7-mile Pioneer Tree Trail loop."
+  # tomales-bay: park page names the Millerton Point loop; the Heart's Desire beach trails carry figures only in the brochure
+  - name: "Millerton Point Trail"
+    park: tomales-bay
+    url: "https://www.parks.ca.gov/AccessibleFeatures/Details/470"
+    distance: { value: 1.18, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Millerton Point Trailhead", point: null }
+    trails: ["Millerton Point Trail"]
+    via: []
+    dogs: leashed
+    facts:
+      - "Accessible loop over coastal bluffs on the east shore of Tomales Bay"
+      - "Views of the bay, Point Reyes and the coastal hills"
+      - "Compacted soil, nearly flat"
+      - "Alan Sieroty Beach is part of the Millerton Point area"
+    quote: null
+    notes: "Park page gives the address as 15475 Highway 1, north of Point Reyes Station; accessibility page says about five miles north of Point Reyes Station, with accessible parking and a vault restroom at the trailhead. The same paragraph also rounds the loop to 1 mile. Dogs on leash allowed on the loop trail but not the beach. Vague: no page names places on the loop."
+  # tomales-bay addition (second pass): park brochure, Interpretive feature
+  - name: "Nature trail, Heart's Desire Beach to Indian Beach"
+    park: tomales-bay
+    url: "https://www.parks.ca.gov/pages/470/files/TomalesBaySPFinalWebLayout050917.pdf"
+    distance: { value: 0.5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Heart's Desire Beach", point: null }
+    end: "Indian Beach"
+    via: []
+    dogs: no
+    facts:
+      - "Self-guided nature trail along the bay shore"
+      - "Indian Beach has two rebuilt Coast Miwok bark shelters, called kotchas"
+      - "Heart's Desire has the ranger station, beach and Vista Point picnic area"
+    quote: null
+    notes: "Brochure says the nature trail connects Indian Beach to Heart's Desire Beach, about one half-mile south, read as one way. Heart's Desire is at 1100 Pierce Point Road, Inverness (park page). Parking there fills early on weekends; the Jepson Trailhead on Pierce Point Road is the alternate lot, 1.5 miles away."
+  # mount-diablo: the park's pages give no featured hikes with distances; only the accessible summit trail is measured
+  - name: "Mary Bowerman Trail"
+    park: mount-diablo
+    url: "https://www.parks.ca.gov/AccessibleFeatures/Details/517"
+    distance: { value: 0.20, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Mary Bowerman Trail trailhead, summit area", point: null }
+    end: "Ransome Point overlook"
+    trails: ["Mary Bowerman Trail"]
+    via: []
+    dogs: no
+    facts:
+      - "Accessible concrete and wood path near the summit"
+      - "Stops on plants, animals, geology and weather"
+      - "Ends at an overlook with wide views"
+      - "Nearly flat"
+    quote: null
+    notes: "Only the accessible section to the overlook is measured; the brochure gives it as 0.22 mile paved. Restrooms and water at the lower summit parking lot. The brochure spells the overlook Ransom Point. Vague: the page places the trailhead, with accessible parking, only somewhere in the summit area."
+  # big-basin: Trails and Hiking page, Trail Recommendations, in order; "parking lot" is the lot at the Former Headquarters Area (accessibility page)
+  - name: "Redwood Loop Trail"
+    park: big-basin
+    url: "https://www.parks.ca.gov/?page_id=28975"
+    distance: { value: 0.6, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "parking lot, Former Headquarters Area", point: null }
+    trails: ["Redwood Loop Trail"]
+    via: ["Mother of the Forest", "Father of the Forest"]
+    time: "45 minutes to 1 hour"
+    difficulty: "Easy"
+    dogs: no
+    facts:
+      - "Passes some of the tallest trees in the park"
+      - "Level walk"
+      - "Guided walks sometimes offered on request at the temporary visitor center"
+    quote: null
+    notes: "Check at the entrance kiosk: trails are reopening after the 2020 fire and 2023 storms. The page does not give the order of the two named trees on the loop."
+  - name: "Opal Creek Loop"
+    park: big-basin
+    url: "https://www.parks.ca.gov/?page_id=28975"
+    distance: { value: 0.5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "parking lot, Former Headquarters Area", point: null }
+    trails: ["Skyline to the Sea Connector Trail", "Gazos Creek Road", "North Escape Road"]
+    via: ["Skyline to the Sea Connector Trail and Gazos Creek Road junction", "bridge to North Escape Road"]
+    time: "45 minutes to 1 hour"
+    difficulty: "Easy"
+    dogs: no
+    facts:
+      - "Follows Opal Creek among old-growth redwoods"
+      - "Crosses a bridge to North Escape Road"
+      - "Level walk"
+    quote: null
+    notes: "Page prints the length as ~0.5 mile (~1 km), so the figure is approximate and the two units disagree. Order as printed: Skyline to the Sea Connector Trail, Gazos Creek Road, bridge, North Escape Road, back to the lot."
+  - name: "Dool Trail Loop"
+    park: big-basin
+    url: "https://www.parks.ca.gov/?page_id=28975"
+    distance: { value: 1.75, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "parking lot, Former Headquarters Area", point: null }
+    trails: ["Skyline to the Sea Connector Trail", "Dool Trail", "Gazos Creek Road", "North Escape Road"]
+    via: ["Skyline to the Sea Connector Trail and Dool Trail junction", "Dool Trail and Gazos Creek Road junction", "Gazos Creek Road and North Escape Road junction"]
+    gain: { value: 140, unit: ft }
+    time: "1.5 hours"
+    difficulty: "Moderate"
+    dogs: no
+    facts:
+      - "Old-growth trees beside forest recovering from fire"
+      - "About 140 feet of climbing"
+    quote: null
+    notes: "Order as printed: Skyline to the Sea Connector Trail, Dool Trail, Gazos Creek Road, North Escape Road, back to the lot. Junction names are built from that order; the page names no junctions."
+  # big-basin additions (second pass): same page, next two recommendations, then the 2026 infosheet's half-day list
+  - name: "Ocean View Summit Loop"
+    park: big-basin
+    url: "https://www.parks.ca.gov/?page_id=28975"
+    distance: { value: 4.15, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "parking lot, Former Headquarters Area", point: null }
+    trails: ["Skyline to the Sea Connector Trail", "Dool Trail", "Middle Ridge Road", "Gazos Creek Road", "North Escape Road"]
+    via: ["Dool Trail and Middle Ridge Road junction", "Ocean View overlook", "Middle Ridge Road and Gazos Creek Road junction"]
+    gain: { value: 500, unit: ft }
+    time: "3-4 hours"
+    difficulty: "Moderate"
+    dogs: no
+    facts:
+      - "Old-growth trees and recovering forest"
+      - "Ridge-top walking on Middle Ridge Road"
+      - "Ocean view from the overlook at the top"
+    quote: null
+    notes: "Route as printed: Skyline to the Sea Connector Trail, Dool Trail, up Middle Ridge Road to Ocean View overlook, down Middle Ridge Road to Gazos Creek Road, North Escape Road, back to the lot. The 2026 infosheet rounds it to 4.2 miles. Location: mid-park."
+  - name: "Gazos Creek Road Loop"
+    park: big-basin
+    url: "https://www.parks.ca.gov/?page_id=28975"
+    distance: { value: 12.25, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "parking lot, Former Headquarters Area", point: null }
+    trails: ["Gazos Creek Road", "Johansen Road", "Middle Ridge Road", "Dool Trail", "Skyline to the Sea Connector Trail"]
+    via: ["Sandy Point", "Johansen Road and Middle Ridge Road junction", "Middle Ridge Road and Dool Trail junction"]
+    gain: { value: 700, unit: ft }
+    time: "6-8 hours"
+    difficulty: "Strenuous"
+    dogs: no
+    facts:
+      - "Long fire-road loop through old-growth and recovering forest"
+      - "Wide views from the ridges"
+      - "Enters the West Waddell Creek State Wilderness Area"
+    quote: null
+    notes: "Route as printed: Gazos Creek Road, Johansen Road, Middle Ridge Road, Dool Trail, Skyline to the Sea Connector Trail, back to the lot. The 2026 infosheet gives the same fire-road circuit via Sandy Point as 12 miles total. Open to bikes and horses."
+  - name: "Dool-Middle Ridge-Meteor Trail Loop"
+    park: big-basin
+    url: "https://www.parks.ca.gov/pages/540/files/BigBasinRedwoodsSP_Infosheet_8.5x14_050626_FINAL.pdf"
+    distance: { value: 5.5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "main day-use area", point: null }
+    trails: ["Dool Trail", "Middle Ridge Road", "Meteor Trail"]
+    via: ["Dool Trail and Middle Ridge Road junction", "Middle Ridge Road and Meteor Trail junction"]
+    dogs: no
+    facts:
+      - "Suggested as a half-day hike"
+      - "Picnic area in the main day-use area for afterwards"
+    quote: null
+    notes: "Infosheet gives 5.5 miles total. Vague: it names only the three trails, so the order and junctions are taken from the name, and the start is implied as the main day-use area."
+  # castle-rock: Hiking page, Easy Hikes, in order
+  - name: "Castle Rock Loop"
+    park: castle-rock
+    url: "https://www.parks.ca.gov/?page_id=28727"
+    distance: { value: 1, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "main parking lot", point: null }
+    via: ["Castle Rock"]
+    gain: { value: 300, unit: ft }
+    difficulty: "Easy"
+    dogs: no
+    facts:
+      - "Climbs through Douglas-fir, madrone and tanoak"
+      - "Reaches the base of Castle Rock, used for bouldering and roped climbing"
+      - "Smaller rocks nearby make a play area for children"
+    quote: null
+    notes: "Accessibility page calls the lot the Castle Rock parking lot. Vague: Castle Rock is the only place the page names on the loop, and no trail names or direction are given."
+  - name: "Castle Rock Falls"
+    park: castle-rock
+    url: "https://www.parks.ca.gov/?page_id=28727"
+    distance: { value: 1.3, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "main parking lot", point: null }
+    end: "Castle Rock Falls"
+    trails: ["Saratoga Gap Trail"]
+    via: []
+    gain: { value: 320, unit: ft }
+    time: "an hour"
+    difficulty: "Easy"
+    dogs: "no"
+    dogs_source: "https://www.parks.ca.gov/?page_id=538: DOGS are prohibited throughout the park (except for service animals). (Park-wide rule.)"
+    facts:
+      - "Downhill walk through forest to a 75-foot waterfall"
+      - "Falls run hard after rain and may trickle in drought"
+      - "Wide views west from the falls"
+    quote: null
+    notes: "The page's longer walks continue on the Saratoga Gap Trail past the falls, so the falls sit on that trail."
+  # castle-rock additions (second pass): same page, the half-day suggestion and the first Moderate Hike
+  - name: "Saratoga Gap Trail to the Interconnector and Ridge trails"
+    park: castle-rock
+    url: "https://www.parks.ca.gov/?page_id=28727"
+    distance: { value: 3, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "main parking lot", point: null }
+    end: "Saratoga Gap Trail, Interconnector Trail and Ridge Trail junction"
+    trails: ["Saratoga Gap Trail"]
+    via: ["Castle Rock Falls", "Goat Rock"]
+    time: "half a day"
+    dogs: "no"
+    dogs_source: "https://www.parks.ca.gov/?page_id=538: DOGS are prohibited throughout the park (except for service animals). (Park-wide rule.)"
+    facts:
+      - "Continues past Castle Rock Falls along a steep open hillside"
+      - "Bird's-eye views of the Santa Cruz Mountains and Monterey Bay"
+      - "Passes the sculpted sandstone of Goat Rock"
+    quote: null
+    notes: "Page's half-day suggestion: out the Saratoga Gap Trail past the falls to the junction with the Interconnector and Ridge trails, 3 miles roundtrip. It does not say whether Goat Rock comes before or after the junction."
+  - name: "Ridge/Trail Camp Loop"
+    park: castle-rock
+    url: "https://www.parks.ca.gov/?page_id=28727"
+    distance: { value: 5.15, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "main parking lot", point: null }
+    trails: ["Saratoga Gap Trail", "Ridge Trail"]
+    via: ["Castle Rock Falls", "Castle Rock Trail Camp", "Interpretive Shelter"]
+    gain: { value: 1190, unit: ft }
+    difficulty: "Moderate"
+    dogs: "no"
+    dogs_source: "https://www.parks.ca.gov/?page_id=538: DOGS are prohibited throughout the park (except for service animals). (Park-wide rule.)"
+    facts:
+      - "Forest walk past Castle Rock Falls and Goat Rock"
+      - "Views of the San Lorenzo River valley and glimpses of Monterey Bay"
+      - "Interpretive Shelter exhibits on history, wildlife and habitats"
+      - "Castle Rock Trail Camp has picnic tables, pit toilets, water and a rain shelter"
+    quote: null
+    notes: "Direction from the page's full-day suggestion: out the Saratoga Gap Trail to Castle Rock Trail Camp, back on the Ridge Trail past the Interpretive Shelter. The same page's intro calls a Saratoga Gap and Ridge Trail Loop to Goat Rock, the falls, Russell Point Overlook and the Trail Camp 5.6 miles; the trail camp is 2.6 miles from the main parking lot by the Saratoga Gap Trail."
+  # henry-cowell: Hiking page, Easy Hikes then Moderate Hikes, in order
+  - name: "Redwood Grove Loop Trail"
+    park: henry-cowell
+    url: "https://www.parks.ca.gov/?page_id=28574"
+    distance: { value: 0.8, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "visitor center", point: null }
+    trails: ["Redwood Grove Loop Trail"]
+    via: ["The Giant", "Jeter plaque"]
+    time: "an hour"
+    difficulty: "Easy"
+    dogs: no
+    facts:
+      - "Shady, flat loop through the park's ancient redwood grove"
+      - "Tallest tree about 277 feet; step inside the hollow Fremont Tree"
+      - "Wheelchair accessible, restrooms at the halfway point"
+      - "Printed and audio guides to the loop"
+    quote: null
+    notes: "Horses and bicycles also barred. Elevation change 30 feet. The accessibility page puts the trailhead adjacent to the visitor center, 350 feet from parking. Via order follows the park's trail guide PDF stops (The Giant at stop 7, the Jeter plaque before stop 15); the hiking page also names the Fremont Tree but no page says where on the loop it stands."
+  - name: "Meadow-River Loop"
+    park: henry-cowell
+    url: "https://www.parks.ca.gov/?page_id=28574"
+    distance: { value: 1, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "main entrance", point: null }
+    trails: ["Meadow Trail", "River Trail"]
+    via: ["San Lorenzo River crossing on the park entrance road", "Mountain Parks Foundation Nature Store"]
+    difficulty: "Easy"
+    facts:
+      - "Gentle loop past the meadow, sycamores and box elders"
+      - "Deer, coyotes and birds, best at dawn and dusk"
+      - "Return along the San Lorenzo River with streamside plants and steelhead"
+    quote: null
+    notes: "Page says approximately 1 mile. Meadow Trail starts just after the entrance road crosses the San Lorenzo River off Highway 9 and ends at the Mountain Parks Foundation Nature Store; return on the River Trail."
+  # henry-cowell additions (second pass): the last Easy Hike and the first Moderate Hike
+  - name: "Observation Deck from the campground"
+    park: henry-cowell
+    url: "https://www.parks.ca.gov/?page_id=28574"
+    distance: { value: 1, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "campground at Powdermill Fire Road", point: null }
+    end: "Observation Deck"
+    via: []
+    difficulty: "Easy"
+    facts:
+      - "Gentle walk through the Santa Cruz Sandhills, old marine deposits"
+      - "Ponderosa pines below 3,000 feet and silver-leaf manzanita"
+      - "Wide views of Monterey Bay and the Santa Cruz Mountains from the deck"
+      - "Passes areas of controlled burns"
+    quote: null
+    notes: "Page says approximately 1 mile roundtrip, elevation change 250 feet. Vague: no trail is named between the trailhead and the deck."
+  - name: "Observation Deck from the visitor center"
+    park: henry-cowell
+    url: "https://www.parks.ca.gov/?page_id=28574"
+    distance: { value: 5, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "visitor center", point: null }
+    end: "Observation Deck"
+    trails: ["Pipeline Road", "Eagle Creek Trail", "Pine Trail"]
+    via: ["Pipeline Road and Eagle Creek Trail junction", "Eagle Creek Trail and Pine Trail junction"]
+    difficulty: "Moderate"
+    facts:
+      - "Climbs to the park's highest point, 805 feet"
+      - "Second-growth redwoods on Pipeline Road, then a spring-fed hillside on Eagle Creek Trail"
+      - "Pine Trail crosses the sandhills past tall ponderosa pines"
+    quote: null
+    notes: "Page says approximately 5 mile roundtrip, elevation change 600 feet. Route as printed: a mile up Pipeline Road, left on Eagle Creek Trail for 0.8 mile, right on Pine Trail just before the campground for 0.7 mile to the deck."
+  # butano: Hiking Trails page, Easy Hikes, in order
+  - name: "Little Butano Creek"
+    park: butano
+    url: "https://www.parks.ca.gov/?page_id=27941"
+    distance: { value: 1.5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Main park road above Olmo Fire Road and below Ben Ries Campground", point: null }
+    end: "end of the Little Butano Creek Trail"
+    trails: ["Little Butano Creek Trail"]
+    via: []
+    difficulty: "Easy"
+    facts:
+      - "Easy creekside walk"
+      - "Some of the park's finest redwoods, ferns and redwood sorrel"
+      - "About 150 feet of elevation change"
+      - "First half mile runs through alder woodland"
+    quote: null
+    notes: "Park page says the trail extends 1.5 miles into the heart of the park's redwoods; the brochure's trail mileage list also gives 1.5 miles. Vague: no page names the turnaround; walk the trail to its end and return."
+  # butano addition (second pass): same page, second Easy Hike
+  - name: "Six Bridges Trail"
+    park: butano
+    url: "https://www.parks.ca.gov/?page_id=27941"
+    distance: { value: 2.2, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Visitor Center", point: null }
+    end: "Ben Ries Campground"
+    trails: ["Six Bridges Trail"]
+    via: []
+    difficulty: "Easy"
+    facts:
+      - "Starts in alder woodland and climbs into redwood forest"
+      - "Six small bridges over little streams"
+      - "Bench by an artificial bat house; bats show best at dusk"
+      - "About 200 feet of elevation change"
+    quote: null
+    notes: "Page: 2.2 miles out and back from the Visitor Center into the forest around Ben Ries Campground. The brochure's trail mileage list gives the trail as about 1.0 mile. The campground itself is closed after fire damage to the water system (park page)."
+  # portola-redwoods: Trails and Hiking page; Old Tree Trail skipped (two figures), Sequoia Nature Trail next
+  - name: "Sequoia Nature Trail"
+    park: portola-redwoods
+    url: "https://www.parks.ca.gov/?page_id=28557"
+    distance: { value: 0.75, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "behind visitor center", point: null }
+    trails: ["Sequoia Nature Trail"]
+    via: ["Pescadero Creek", "Shell Tree"]
+    difficulty: "Easy"
+    dogs: no
+    facts:
+      - "Self-guided nature walk with a brochure map from the visitor center"
+      - "Seasonal summer bridge over Pescadero Creek; rock-hop or wade in winter"
+      - "Passes Shell Tree, a huge redwood destroyed by a campfire in 1989"
+      - "Azaleas and leopard lilies in spring"
+    quote: null
+    notes: "Intro calls it a 0.75-mile loop; the hike list says 0.75 miles roundtrip, 67-foot elevation change. Do not cross if the creek is above the knees."
+  # portola-redwoods addition (second pass): same page, next Easy Hike
+  - name: "Tiptoe Falls"
+    park: portola-redwoods
+    url: "https://www.parks.ca.gov/?page_id=28557"
+    distance: { value: 1.44, unit: mi, basis: loop }
+    shape: lollipop
+    trailhead: { name: "behind visitor center", point: null }
+    trails: ["Sequoia Nature Trail", "Iverson Trail", "Trail to Tiptoe Falls"]
+    via: ["Tiptoe Falls", "Iverson Trail and Trail to Tiptoe Falls junction", "campfire center"]
+    difficulty: "Easy"
+    dogs: no
+    facts:
+      - "Leafy Iverson Trail through streamside habitat and tall redwoods, huckleberries at head height"
+      - "Short spur to Tiptoe Falls, a small cascade through a rocky notch"
+      - "Look for salamanders in the pool below the falls; yellow maple leaves in autumn"
+      - "Redwood rounds mark the path through a wetland of horsetails and ferns"
+    quote: null
+    notes: "Page gives 1.44 miles, elevation change 172 feet, and describes the whole walk back to the start, so read as a loop: Sequoia Nature Trail to the Iverson Trail, spur to the falls, back to the Iverson Trail and Trail to Tiptoe Falls junction, Tiptoe trail down to the campfire center, paved road back to the visitor center."
+  # nisene-marks: Hiking page, Easy Hikes then Moderate Hikes, in order (Waggoner Overlook Trail too short, Old Growth Loop has two figures)
+  - name: "Buggy Trail"
+    park: nisene-marks
+    url: "https://www.parks.ca.gov/?page_id=28703"
+    distance: { value: 1, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "George's Picnic Area", point: null }
+    end: "end of the Buggy Trail"
+    trails: ["Buggy Trail"]
+    via: []
+    gain: { value: 100, unit: ft }
+    difficulty: "Easy"
+    dogs: "no"
+    dogs_source: "https://www.parks.ca.gov/?page_id=666: DOGS are only allowed on Aptos Creek fire Road and the four single-track trails below the steel bridge (named above). (Park-wide rule; the four trails named are Aptos Rancho, Split Stuff, Terrace and Vienna Woods, not the Buggy Trail.)"
+    facts:
+      - "Second-growth redwood and oak forest"
+      - "Fetid adder's tongue, a foul-smelling lily, blooms January to March"
+    quote: null
+    notes: "George's Picnic Area has accessible pit restrooms and parking (accessibility page). Vague: no page names the turnaround or the far end of the trail."
+  - name: "Aptos Rancho Trail to George's Picnic Area"
+    park: nisene-marks
+    url: "https://www.parks.ca.gov/?page_id=28703"
+    distance: { value: 3, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "parking lot at entrance station", point: null }
+    end: "George's Picnic Area"
+    trails: ["Split Stuff Trail", "Aptos Rancho Trail"]
+    via: ["Split Stuff Trail and Aptos Rancho Trail junction"]
+    difficulty: "Easy"
+    dogs: "leashed"
+    dogs_source: "https://www.parks.ca.gov/?page_id=666: DOGS are only allowed on Aptos Creek fire Road and the four single-track trails below the steel bridge (named above). Dogs must be attended and on leashes no longer than six feet at all times. (Park-wide rule; the page's bicycle sentence names the four trails: Aptos Rancho Trail, Split Stuff Trail, Terrace Trail, and Vienna Woods Trail.)"
+    facts:
+      - "Mostly level walk along Aptos Creek, sun and shade"
+      - "Creekside redwoods, willows, red alders and maples"
+      - "Land was once the Aptos Ranch, an 1833 Mexican land grant"
+    quote: null
+    notes: "Split Stuff Trail runs 0.2 mile from the entrance to the Aptos Rancho Trail junction. Both trails are among the four below the steel bridge open to leashed dogs, bikes and horses (park page)."
+  # nisene-marks additions (second pass): Moderate Hikes after the Old Growth Loop
+  - name: "Loma Prieta Grade Trail"
+    park: nisene-marks
+    url: "https://www.parks.ca.gov/?page_id=28703"
+    distance: { value: 4.6, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Porter picnic area", point: null }
+    end: "Hoffman's historic site"
+    trails: ["Loma Prieta Grade Trail"]
+    via: []
+    gain: { value: 350, unit: ft }
+    difficulty: "Moderate"
+    dogs: "no"
+    dogs_source: "https://www.parks.ca.gov/?page_id=666: Except for service animals, dogs are prohibited beyond the gate at the Porter picnic area parking lot. (Park-wide rule.)"
+    facts:
+      - "Gentle uphill on an old steam railway bed through lush forest"
+      - "Old rail tracks still visible along the way"
+      - "Ends at Hoffman's historic site, a logging camp that housed 100 workers"
+    quote: null
+    notes: "The page's half-day suggestion gives the same walk as 2.3 miles to Hoffman's. Dogs are barred beyond the gate at the Porter picnic area parking lot."
+  - name: "Maple Falls"
+    park: nisene-marks
+    url: "https://www.parks.ca.gov/?page_id=28703"
+    distance: { value: 7, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Porter Picnic Area", point: null }
+    end: "Maple Falls"
+    trails: ["Loma Prieta Grade Trail", "Bridge Creek Trail"]
+    via: []
+    gain: { value: 300, unit: ft }
+    difficulty: "Moderate"
+    dogs: no
+    facts:
+      - "Follows the Loma Prieta Grade, then the Bridge Creek Trail"
+      - "Falls are at the end of the Bridge Creek Trail"
+      - "Best in drier months; heavy rain makes the way hard and dangerous"
+    quote: null
+    notes: "The brochure captions Maple Falls as at the end of the Bridge Creek Trail. Vague: the page does not name the junction where the Bridge Creek Trail leaves the Loma Prieta Grade."
+  # wilder-ranch: Hiking page, Easy Hike then Moderate Hike
+  - name: "Old Cove Landing Trail to Ohlone Bluff Trail"
+    park: wilder-ranch
+    url: "https://www.parks.ca.gov/?page_id=28568"
+    distance: { value: 2.5, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "main parking area", point: null }
+    trails: ["Old Cove Landing Trail", "Ohlone Bluff Trail"]
+    via: ["Old Cove Landing", "post 8", "Sand Plant Beach"]
+    difficulty: "Easy"
+    dogs: no
+    facts:
+      - "Mostly flat walk along the ocean bluffs"
+      - "Overlook above Wilder Beach, a snowy plover preserve"
+      - "Old Cove Landing, where schooners anchored in the 1800s"
+      - "Pelicans, harbor seals, sea otters, dolphins and migrating whales"
+    quote: null
+    notes: "Page gives 2.5 miles for the whole walk from the parking lot and describes the return: half a mile down Old Cove Landing Trail to the Wilder Beach overlook, Old Cove Landing, Ohlone Bluff Trail to post 8 (spur to Fern Grotto Beach), a quarter mile on to Sand Plant Beach, then downhill over the railroad track back to the parking lot. Read as a loop; the page does not use the word. The 2025 infosheet calls the lot the main parking area. Trails are shared with bicycles."
+  # wilder-ranch addition (second pass): same page, Moderate Hike
+  - name: "Wilder Ridge Loop"
+    park: wilder-ranch
+    url: "https://www.parks.ca.gov/?page_id=28568"
+    distance: { value: 6.3, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "cultural preserve", point: null }
+    trails: ["Wilder Ridge Loop"]
+    via: ["tunnel under Highway One", "Monterey Bay overlook"]
+    difficulty: "Moderate"
+    dogs: no
+    facts:
+      - "Rolling grassland and chaparral north of Highway 1"
+      - "Big coast live oaks, with small redwoods and Douglas-fir along the creeks"
+      - "Overlook with sweeping Monterey Bay views about two miles in"
+      - "Deer, bobcats, hawks and turkey vultures"
+    quote: null
+    notes: "Page heading gives 6.3 miles, elevation change 600 feet, hiked counterclockwise from the Wilder Dairy Cultural Preserve through the tunnel under Highway One. Vague: the text also offers a 4-mile walk (back from the overlook) and a 6-mile walk (via the Twin Oak Trail), and does not say which route the 6.3 miles is."
+  # ano-nuevo: Hiking Trails page, first trail; only the open section to the preserve boundary has one figure
+  - name: "Año Nuevo Point Trail"
+    park: ano-nuevo
+    url: "https://www.parks.ca.gov/?page_id=27619"
+    distance: { value: 0.8, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "main parking lot, by the Marine Education Center", point: null }
+    end: "staging area at the natural preserve boundary"
+    trails: ["Año Nuevo Point Trail"]
+    via: ["New Years Creek Trail junction", "pond"]
+    dogs: no
+    facts:
+      - "Crosses old Steele Ranch dairy pasture returning to native shrubs and pines"
+      - "Runs along an earthen dam pond, home to red-legged frogs and San Francisco garter snakes"
+      - "Crosses the Frijoles fault onto an old wave-cut terrace"
+      - "Coastal overlook and pit toilets at the preserve gate"
+    quote: null
+    notes: "Page gives 0.8 mile (1.2 km) from the start to the preserve boundary. Beyond the gate the preserve needs a guided tour (December 15 to March 31) or a free permit; the full walk to the seal viewing areas is 3 to 4 miles round trip. The accessibility page calls the accessible section 1.3 miles each way. The trail begins near the Marine Education Center and theater, by the main parking lot; the staging area sits in a stand of Monterey pines at the preserve gate."
+  # point-lobos: Point Lobos Hiking Trails page (?page_id=29389) lists trails by name only, in this order; figures from the reserve's accessibility page
+  - name: "Carmelo Meadow Trail"
+    park: point-lobos
+    url: "https://www.parks.ca.gov/AccessibleFeatures/Details/571"
+    distance: { value: 0.25, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "entry station", point: null }
+    end: "Whalers Cove"
+    trails: ["Carmelo Meadow Trail"]
+    via: []
+    dogs: "no"
+    dogs_source: "https://www.parks.ca.gov/?page_id=571: Dogs are not allowed anywhere within the reserve and cannot be left inside parked vehicles. (Park-wide rule.)"
+    facts:
+      - "Accessible path through native Monterey pine forest"
+      - "Ends at Whalers Cove, where it links to the Granite Point Trail"
+      - "Compacted soil, nearly flat"
+    quote: null
+    notes: "Accessible parking at the park entrance. No bikes on reserve trails. The hiking trails page lists it under Trails from Reserve Entrance."
+  - name: "Lace Lichen Trail"
+    park: point-lobos
+    url: "https://www.parks.ca.gov/AccessibleFeatures/Details/571"
+    distance: { value: 0.75, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "entry station", point: null }
+    end: "Cypress Grove parking area"
+    trails: ["Lace Lichen Trail"]
+    via: []
+    dogs: no
+    facts:
+      - "Accessible path through native Monterey pine forest"
+      - "Links the entry station to the Cypress Grove parking area"
+      - "Compacted soil, nearly flat"
+    quote: null
+    notes: "The hiking trails page lists it under Trails from Reserve Entrance."
+  - name: "Sand Hill Trail"
+    park: point-lobos
+    url: "https://www.parks.ca.gov/AccessibleFeatures/Details/571"
+    distance: { value: 0.4, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Sea Lion Point lot", point: null }
+    trails: ["Sand Hill Trail"]
+    via: []
+    dogs: no
+    facts:
+      - "Paved accessible loop"
+      - "Views over the cove"
+      - "Sea otters and sea lions sometimes in sight"
+    quote: null
+    notes: "Also called the Sea Lion Point Trail; the hiking page lists it as Sea Lion Point/ Sand Hill Trail. Page says about 0.4 mile. Trailhead is 200 feet past the parking lot along the road. Vague: no page names places on the loop beyond views of the cove."
+  # point-lobos addition (second pass): Bird Island Trail, next measured trail in the hiking page's order
+  - name: "Bird Island Trail"
+    park: point-lobos
+    url: "https://www.parks.ca.gov/AccessibleFeatures/Details/571"
+    distance: { value: 0.88, unit: mi, basis: round trip }
+    shape: lollipop
+    trailhead: { name: "Bird Island parking lot, the reserve's southernmost lot", point: null }
+    trails: ["Bird Island Trail"]
+    via: ["Bird Island", "China Cove"]
+    dogs: no
+    facts:
+      - "Accessible trail with views of Bird Island and China Cove"
+      - "Harbor seals nurse newborn pups in China Cove"
+      - "Rock-surfaced overlook may be hard for some users"
+      - "Restrooms and picnic areas near the trailhead"
+    quote: null
+    notes: "Accessibility page: 0.36 mile out and back plus a 0.16-mile loop, 0.88 mile total round trip; it also calls the trail 0.52 mile long. The hiking trails page lists it under Trails from Bird Island. Vague: the page does not say which of the two views comes first."
+  # garrapata: park page, the only open inland trail with a stated length
+  - name: "Soberanes Canyon Trail"
+    park: garrapata
+    url: "https://www.parks.ca.gov/?page_id=579"
+    distance: { value: 1.25, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "main, gated trailhead on the east side of Highway 1, across from Gate 8", point: null }
+    end: "back of the canyon"
+    trails: ["Soberanes Canyon Trail"]
+    via: []
+    dogs: "no"
+    dogs_source: "https://www.parks.ca.gov/?page_id=579: Dogs are NOT allowed in all other areas, including across Hwy 1 in the Soberanes Canyon Trail area."
+    facts:
+      - "Inland trail climbing from chaparral into redwood forest"
+      - "Walk the full length to the back of the canyon and return"
+      - "Rocky Ridge Trail beyond is closed as hazardous"
+    quote: null
+    notes: "Page gives the trail's 1.25-mile length to the back of the canyon and says plan on an out and back, since the Rocky Ridge loop is closed. Busy Highway 1 parking. Vague: the turnaround is only the back of the canyon, the trail's end; no place there is named."
+  # garrapata addition (second pass): park brochure, hiking
+  - name: "Soberanes Point Trail"
+    park: garrapata
+    url: "https://www.parks.ca.gov/pages/579/files/GarrapataSPWeb2012Rev.pdf"
+    distance: { value: 3, unit: mi, basis: round trip }
+    shape: loop
+    trailhead: { name: "numbered turnout on Highway 1", point: null }
+    trails: ["Soberanes Point Trail"]
+    via: ["Soberanes Point", "Whale Peak"]
+    dogs: no
+    facts:
+      - "Loops around Soberanes Point on the ocean side of Highway 1"
+      - "Spur trail climbs Whale Peak"
+      - "Sea lions, harbor seals and sea otters offshore; gray whales pass in season"
+    quote: null
+    notes: "Brochure calls it a three-mile round-trip trail that loops around the Point, with a spur to Whale Peak. Vague: it says only that parking and trails are reached from numbered turnouts on Highway 1, all on the ocean side, without saying which turnout serves this trail."
+  # andrew-molera: TRAILS page, in its order; the first three skipped (see skipped)
+  - name: "Creamery Meadow Trail"
+    park: andrew-molera
+    url: "https://www.parks.ca.gov/?page_id=29855"
+    distance: { value: 2, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "day use parking lot", point: null }
+    end: "beach at the Big Sur River mouth"
+    trails: ["Creamery Meadow Trail"]
+    via: ["Big Sur River"]
+    difficulty: "easy"
+    dogs: no
+    facts:
+      - "Easy trail across Creamery Meadow to the ocean beach"
+      - "Starts by crossing the Big Sur River"
+      - "Seasonal footbridge from about June 15 to October 31; wade with care otherwise"
+      - "Open to hikers and bikes"
+    quote: null
+    notes: "Trails page says the trail leads to the ocean beach; the Beach Hiking entry starts that beach at the mouth of the Big Sur River. Day Use page puts the seasonal footbridge near the parking area. The park page says the 2026 bridge came out on October 29, so expect a river ford in winter."
+  - name: "East Molera Trail"
+    park: andrew-molera
+    url: "https://www.parks.ca.gov/?page_id=29855"
+    distance: { value: 5, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "underpass near the large white barn", point: null }
+    end: "redwood and oak grove atop the ridge"
+    trails: ["East Molera Trail"]
+    via: []
+    difficulty: "strenuous"
+    dogs: no
+    facts:
+      - "Climbs through grassland and coastal scrub east of Highway 1"
+      - "Tops out at a small redwood and oak grove on a ridge"
+      - "Highway underpass by the large white barn gives safe access"
+    quote: null
+    notes: "Bikes allowed only to the first switchback. Vague: the turnaround grove on the ridge is not named."
+  # andrew-molera addition (second pass): TRAILS page, Headlands Trail (Panorama and Ridge trails come first but name no start or end)
+  - name: "Headlands Trail"
+    park: andrew-molera
+    url: "https://www.parks.ca.gov/?page_id=29855"
+    distance: { value: 2, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Surfer's Pullout", point: null }
+    end: "Big Sur River"
+    trails: ["Headlands Trail"]
+    via: ["Cooper Cabin"]
+    dogs: no
+    facts:
+      - "Passes the Cooper Cabin, the oldest building in Big Sur"
+      - "Dead-ends at the Big Sur River"
+      - "No beach access from this trail"
+    quote: null
+    notes: "Surfer's Pullout is a quarter mile north of the park entrance on Highway 1. The Cooper Cabin age is from the park page."
+  # pfeiffer-big-sur: TRAILS page, open trails in its order
+  - name: "Buzzard's Roost"
+    park: pfeiffer-big-sur
+    url: "https://www.parks.ca.gov/?page_id=29833"
+    distance: { value: 3, unit: mi, basis: round trip }
+    shape: loop
+    trailhead: { name: "across the river from the Redwood Deck", point: null }
+    via: ["Big Sur River"]
+    gain: { value: 750, unit: ft }
+    difficulty: "moderate to strenuous"
+    dogs: no
+    facts:
+      - "Follows the Big Sur River, then climbs through shady redwoods"
+      - "Ends on an open, sunny ridge"
+      - "Views of the ocean, Sycamore Canyon and the Santa Lucia Mountains"
+    quote: null
+    notes: "Page calls it a loop hike and gives 3 miles roundtrip, gain about 750 feet. Vague: beyond the Big Sur River no place on the loop is named, nor the direction."
+  - name: "River Path and Warden's Path"
+    park: pfeiffer-big-sur
+    url: "https://www.parks.ca.gov/?page_id=29833"
+    distance: { value: 0.6, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "day use lot #1", point: null }
+    trails: ["River Path", "Warden's Path"]
+    via: ["Redwood Deck", "Ernst Ewoldsen Nature Center"]
+    dogs: leashed
+    facts:
+      - "Wheelchair and stroller accessible loop"
+      - "Runs along the bank of the Big Sur River"
+      - "Several picnic areas on the way"
+      - "The one trail in the park open to dogs"
+    quote: null
+    notes: "Trails page names no start; the accessibility page reaches the River Trail from trails near the lodge or from day use lot #1. The loop passes through the Redwood Deck, and the Day Use page puts the Ernst Ewoldsen Nature Center on the Warden's Path, south of the river. Day Use page says dogs must be on a six-foot leash. Other trails on the page are marked closed."
+  # julia-pfeiffer-burns: TRAILS page; first open trail with an unambiguous figure
+  - name: "Tan Bark Trail"
+    park: julia-pfeiffer-burns
+    url: "https://www.parks.ca.gov/?page_id=29888"
+    distance: { value: 3.2, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Partington Cove turnout", point: null }
+    end: "Tan Bark Trail and Tin House Fire Road junction"
+    trails: ["Tan Bark Trail"]
+    via: ["Partington Creek"]
+    dogs: no
+    facts:
+      - "Heads inland up Partington Creek"
+      - "Switchbacks climb to the coastal ridge tops"
+      - "Ends where it meets Tin House Fire Road"
+    quote: null
+    notes: "Tin House Road (2.3 miles one way, starting near the Partington Vista Point turnout) also reaches the ridge, but the page gives no figure for a combined loop."
+  # julia-pfeiffer-burns addition (second pass): TRAILS page, next open entry
+  - name: "Tin House Road"
+    park: julia-pfeiffer-burns
+    url: "https://www.parks.ca.gov/?page_id=29888"
+    distance: { value: 2.3, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "east side of Highway 1 near the Partington Vista Point turnout", point: null }
+    end: "historic tin house remains"
+    trails: ["Tin House Road"]
+    via: ["Tin House Road and Tan Bark Trail junction"]
+    dogs: no
+    facts:
+      - "Dirt fire road closed to public vehicles, open to hikers"
+      - "Climbs to the top of the ridge"
+      - "Ends at the remains of a historic tin house"
+    quote: null
+    notes: "The Tan Bark Trail meets this road; the Waters Trail is closed at its junction with it. Vague: the page does not say where along the road the Tan Bark Trail joins."
+  # limekiln: park infosheet (2026), Hiking, first entry; the Falls Trail is closed per the park page
+  - name: "Limekiln Trail"
+    park: limekiln
+    url: "https://www.parks.ca.gov/pages/577/files/LimekilnSP_Infosheet_8.5x11_041226_FINAL.pdf"
+    distance: { value: 0.5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "day-use parking beyond the kiosk", point: null }
+    end: "lime kilns"
+    trails: ["Limekiln Trail"]
+    via: []
+    difficulty: "easy"
+    dogs: no
+    facts:
+      - "Crosses three scenic bridges"
+      - "Ends at huge old furnaces that made lime for San Francisco's brick buildings"
+    quote: null
+    notes: "Infosheet says an easy half-mile walk leads to the furnaces; read as one way. It names no trailhead; the day-use parking it describes is used here. Park page (read 2026-11-28): Limekiln Trail open to the Pitkins Curve Trail overlook; Hare Creek and Limekiln Falls trails closed."
+  # henry-coe: Hiking page, Popular Hikes from the Coe Ranch Entrance, in order (Top of the Ridge Hike skipped: no basis); entrance coordinates printed on the park page
+  - name: "Springs and Forest Trail Loop"
+    park: henry-coe
+    url: "https://www.parks.ca.gov/?page_id=25826"
+    distance: { value: 3.7, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Coe Ranch Entrance/Visitor Center", point: [-121.5141, 37.2110] }
+    via: []
+    gain: { value: 320, unit: ft }
+    dogs: no
+    facts:
+      - "One of the park's listed popular hikes from the Coe Ranch Entrance"
+      - "About 320 feet of climbing"
+      - "Rugged park: carry a map and more water than you expect to need"
+    quote: null
+    notes: "Page gives 3.7 miles (6 km). The park page calls it the Forest Springs trail loop and prints the Coe Ranch Entrance/Visitor Center at latitude 37.2110, longitude -121.5141 (9000 East Dunne Avenue, Morgan Hill). Vague: route detail lives in the OuterSpatial app; no page names the trails or places on the loop."
+  - name: "Frog Lake Loop"
+    park: henry-coe
+    url: "https://www.parks.ca.gov/?page_id=25826"
+    distance: { value: 4.5, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Coe Ranch Entrance/Visitor Center", point: [-121.5141, 37.2110] }
+    end: "Frog Lake"
+    via: []
+    gain: { value: 640, unit: ft }
+    dogs: "no"
+    dogs_source: "https://www.parks.ca.gov/?page_id=25826: Dogs are allowed in the main campground and on the paved road around the Visitor Center and one trail that connects the Visitor Center to the parking lot off E. Dunne Ave.  Dogs are NOT allowed anywhere else in the park. (Park-wide rule.)"
+    facts:
+      - "One of the park's listed popular hikes from the Coe Ranch Entrance"
+      - "Goes to Frog Lake"
+      - "About 640 feet of climbing"
+    quote: null
+    notes: "Hiking page calls it a loop (4.5 miles, 7.24 km); the park page describes it as a hike to Frog Lake and back, so shape is uncertain. The 4.5 miles is the whole outing either way. Vague: no trail is named."
+  # henry-coe additions (second pass): same list, next two from the Coe Ranch Entrance
+  - name: "Middle Ridge/Fish Trail Loop"
+    park: henry-coe
+    url: "https://www.parks.ca.gov/?page_id=25826"
+    distance: { value: 6.4, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Coe Ranch Entrance/Visitor Center", point: [-121.5141, 37.2110] }
+    trails: ["Middle Ridge Trail", "Fish Trail"]
+    via: []
+    gain: { value: 1600, unit: ft }
+    dogs: no
+    facts:
+      - "One of the park's listed popular hikes from the Coe Ranch Entrance"
+      - "About 1,600 feet of climbing"
+      - "Some park trails are very steep; allow extra time and water"
+    quote: null
+    notes: "Page gives 6.4 miles (10.2 km). Vague: only the two trail names are given; no places, connectors or direction."
+  - name: "China Hole Loop"
+    park: henry-coe
+    url: "https://www.parks.ca.gov/?page_id=25826"
+    distance: { value: 10, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Coe Ranch Entrance/Visitor Center", point: [-121.5141, 37.2110] }
+    via: ["China Hole"]
+    gain: { value: 1400, unit: ft }
+    dogs: no
+    facts:
+      - "One of the park's listed popular hikes from the Coe Ranch Entrance"
+      - "China Hole is one of the park's popular hiking and swimming spots"
+      - "About 1,400 feet of climbing"
+    quote: null
+    notes: "Page gives 10 miles (16 km). The park FAQ names China Hole among popular swimming destinations, 10 to 25 miles round trip over rugged terrain. Vague: no trails or other places on the loop are named."
+  # annadel: Things to Do page, "most popular routes", in order
+  - name: "Channel Trail to Warren Richardson Parking Lot"
+    park: annadel
+    url: "https://www.parks.ca.gov/?page_id=31891"
+    distance: { value: 2.2, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Visitor Center", point: null }
+    end: "Warren Richardson Parking Lot"
+    trails: ["Channel Trail"]
+    via: []
+    gain: { value: 53, unit: ft }
+    difficulty: "Easy"
+    dogs: no
+    facts:
+      - "Nearly flat trail beside paved Channel Drive"
+      - "Short stretch on Channel Drive itself about three quarters of the way"
+      - "Trail map kiosk at the Warren Richardson parking lot"
+    quote: null
+    notes: "Route as printed: Visitor Center, Channel Trail, Warren Richardson Parking Lot, Channel Trail, Visitor Center. The accessibility page calls it the Warren Richardson trailhead parking lot."
+  - name: "Canyon Trail to Spring Creek Trail Loop"
+    park: annadel
+    url: "https://www.parks.ca.gov/?page_id=31891"
+    distance: { value: 7.4, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Canyon trailhead", point: null }
+    trails: ["Canyon Trail", "Lake Trail", "Spring Creek Trail"]
+    via: ["Canyon Trail and Lake Trail junction", "Lake Ilsanjo", "Lake Trail and Spring Creek Trail junction"]
+    gain: { value: 629, unit: ft }
+    difficulty: "Moderate"
+    dogs: no
+    facts:
+      - "Circles Lake Ilsanjo on the Lake Trail"
+      - "Returns down the Spring Creek Trail to the Canyon Trail"
+      - "Spring wildflowers are best around Lake Ilsanjo"
+      - "Trails shared with bikes and horses; watch for poison oak, rattlesnakes and ticks"
+    quote: null
+    notes: "Route as printed: Canyon Trail, Lake Trail, Spring Creek, back to the start on Canyon. Junction names are built from that order."
+  # annadel additions (second pass): same list, next two routes
+  - name: "Central Annadel Loop Trail"
+    park: annadel
+    url: "https://www.parks.ca.gov/?page_id=31891"
+    distance: { value: 5.3, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "North Burma Trailhead", point: null }
+    trails: ["Live Oak Trail", "Rough Go Trail", "Canyon Trail", "Warren Richardson Trail", "Steve \"S\" Trail", "Channel Trail"]
+    via: ["Lake Ilsanjo", "Warren Richardson Trail and Steve \"S\" Trail junction", "Steve \"S\" Trail and Channel Trail junction"]
+    gain: { value: 757, unit: ft }
+    difficulty: "Moderate"
+    dogs: "no"
+    dogs_source: "https://www.parks.ca.gov/?page_id=480: Dogs are not allowed on any trails or in backcountry areas. (Park-wide rule.)"
+    facts:
+      - "Steep start, then down into a small valley with Lake Ilsanjo in view"
+      - "Loops around the lake on Live Oak, Rough Go and Canyon trails"
+      - "Returns down the Steve S Trail to the Channel Trail"
+    quote: null
+    notes: "Route as printed: North Burma Trailhead, Live Oak Trail, Rough Go Trail, Canyon Trail, Warren Richardson, Steve S Trail, Channel Trail, back to North Burma."
+  - name: "Orchard Trail and Cobblestone Trail"
+    park: annadel
+    url: "https://www.parks.ca.gov/?page_id=31891"
+    distance: { value: 4.6, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Cobblestone Trailhead", point: null }
+    trails: ["Cobblestone Trail", "Orchard Trail", "Rough Go Trail", "Cobblestone Trail"]
+    via: ["Cobblestone Trail and Orchard Trail junction", "Orchard Trail and Rough Go Trail junction", "Rough Go Trail and Cobblestone Trail junction"]
+    gain: { value: 705, unit: ft }
+    difficulty: "Moderate"
+    dogs: no
+    facts:
+      - "Starts at the Cobblestone Trailhead parking lot"
+      - "Follows the Orchard Trail down to the Rough Go Trail"
+      - "Climbs back on the Cobblestone Trail"
+    quote: null
+    notes: "Route as printed: Cobblestone Trail from the parking lot, Orchard Trail Loop, Rough Go Trail, Cobblestone Trail back to the lot. A shorter 3.7-mile option completes the Orchard Loop instead of going on to Rough Go; the 4.6 miles is the longer route."
+  # sugarloaf-ridge: park page features the self-guided nature trail along Sonoma Creek; figure from the accessibility page
+  - name: "Creekside Nature Trail"
+    park: sugarloaf-ridge
+    url: "https://www.parks.ca.gov/AccessibleFeatures/Details/481"
+    distance: { value: 0.44, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "main day-use area, just northeast of the visitor center/park entry kiosk", point: null }
+    end: "parking area by the equestrian staging area and the Robert Ferguson Observatory"
+    trails: ["Creekside Nature Trail"]
+    via: ["Sonoma Creek"]
+    dogs: no
+    facts:
+      - "Self-guided nature trail on the banks of Sonoma Creek"
+      - "Accessible compacted gravel, mostly flat"
+      - "One road crossing that floods in rain"
+      - "Parking at both ends"
+    quote: null
+    notes: "Page gives 0.44 mile end to end, from the main day-use area just northeast of the visitor center and entry kiosk to the parking by the equestrian staging area and observatory. Can be walked one way with a car at each end. The brochure names the observatory the Robert Ferguson Observatory."
+  # rl-stevenson: park page; the operator's site (napaoutdoors.org, Napa County Regional Park and Open Space District) answered 406 to a plain fetch
+  - name: "Mt. St. Helena"
+    park: rl-stevenson
+    url: "https://www.parks.ca.gov/?page_id=472"
+    distance: { value: 5, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "dirt lot on Highway 29", point: null }
+    end: "Mt. St. Helena summit"
+    via: ["Stevenson's cabin site"]
+    dogs: no
+    facts:
+      - "Climbs to the top of Mount St. Helena, highest peak in the wine country"
+      - "Passes the marked site of the cabin where Stevenson honeymooned in 1880"
+      - "Douglas fir, live oak, madrone, tanbark oak and manzanita on the way up"
+      - "Clear-day views over the Bay Area, sometimes to Mount Shasta"
+    quote: null
+    notes: "Park page says a five-mile hike to the top, read as one way. Parking is the signed dirt lot on Highway 29 (2024 infosheet), about 7 miles north of Calistoga. Bikes are allowed on the road to the peak, not on single-track. Infosheet says occasional winter snow. Vague: no page names the trail or road to the summit; the infosheet says only that the trails to the north climb to it, and that the Stevenson Monument Trail leads to the honeymoon site."
+  # bothe-napa: park brochure, Trails; Coyote Peak Trail comes first but has no start point
+  - name: "History Trail"
+    park: bothe-napa
+    url: "https://www.parks.ca.gov/pages/477/files/Bothe-NapaValleyFinalWebLayout111016.pdf"
+    distance: { value: 1.1, unit: mi, basis: one way }
+    shape: point-to-point
+    trailhead: { name: "picnic area, day-use area at the southeast end of the park", point: null }
+    end: "Bale Grist Mill State Historic Park"
+    trails: ["History Trail"]
+    via: ["Pioneer Cemetery"]
+    dogs: no
+    facts:
+      - "Short, easy walk to the historic Bale Grist Mill next door"
+      - "Passes the Pioneer Cemetery and the foundations of the White Church"
+      - "First stretch and the cemetery loop are wheelchair accessible"
+    quote: null
+    notes: "Brochure gives 1.1 miles from the picnic area past the Pioneer Cemetery to Bale Grist Mill State Historic Park; walk back the same way for a round trip. The 2025 infosheet says the trail starts at the Pioneer Cemetery; the accessibility page puts the trailhead at the day-use area at the southeast end of the park."
+  # armstrong-redwoods: Walks & Hikes page, suggestion 2 (suggestion 1 gives no figure)
+  - name: "Parking lot to Armstrong Tree and Picnic Area"
+    park: armstrong-redwoods
+    url: "https://www.parks.ca.gov/?page_id=23369"
+    distance: { value: 1.7, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Parking lot", point: null }
+    trails: ["Pioneer Trail"]
+    via: ["Armstrong Tree", "Picnic Area"]
+    dogs: no
+    facts:
+      - "Redwoods the whole way"
+      - "Visits the Armstrong Tree"
+      - "Out on the Pioneer Trail to the Picnic Area, back along the park road"
+    quote: null
+    notes: "Page lists it as suggestion 2, 'A Little longer', with no trail name; it gives 1.7 miles for parking lot to Armstrong Tree to Picnic Area on the Pioneer Trail, then back along the road. Read as a loop. Dogs only on the paved road and in picnic areas (park pages). The accessibility page runs the Pioneer Nature Trail 0.77 mile from the Visitor Center to the picnic area, past the Icicle and Parson Jones trees along Fife Creek. Vague: the walks page says only Parking lot; the accessibility page lists Visitor Center, Burbank Circle and Colonel Armstrong Tree parking areas."
+  # armstrong-redwoods addition (second pass): Walks & Hikes page, suggestion 3
+  - name: "Parking lot to Picnic Area by way of the East Ridge"
+    park: armstrong-redwoods
+    url: "https://www.parks.ca.gov/?page_id=23369"
+    distance: { value: 2.2, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Parking lot", point: null }
+    trails: ["East Ridge Trail", "Pioneer Trail"]
+    via: ["East Ridge Trail at Picnic Area Cutoff", "Picnic Area"]
+    gain: { value: 400, unit: ft }
+    difficulty: "moderate"
+    dogs: no
+    facts:
+      - "Climbs a ridge shaded by firs, oaks and madrones"
+      - "Strolls back through the redwoods"
+      - "About 400 feet of climbing"
+    quote: null
+    notes: "Page: a 2.2 mile loop, parking lot to Picnic Area by way of the East Ridge along East Ridge Trail, back along the road or Pioneer Trail. Its elevation table lists the parking lot at 120 feet, East Ridge Trail at Picnic Area Cutoff at 500 feet and the Picnic Area at 172 feet. Vague: return may be the road or the Pioneer Trail, and the start lot is not named."
+  # salt-point: 2025 park infosheet, Hiking, first named hike
+  - name: "Salt Point Trail to Stump Beach"
+    park: salt-point
+    url: "https://www.parks.ca.gov/pages/453/files/SaltPointSP_Infosheet_101425_FINAL.pdf"
+    distance: { value: 3.3, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "Gerstle Cove day-use parking area", point: null }
+    end: "Stump Beach"
+    trails: ["Salt Point Trail"]
+    via: []
+    difficulty: "moderate"
+    dogs: "no"
+    dogs_source: "https://www.parks.ca.gov/pages/453/files/SaltPointSP_Infosheet_101425_FINAL.pdf: Dogs are prohibited on hiking trails and beach areas. (Park-wide rule.)"
+    facts:
+      - "Coastal trail with sea views; first 750 feet paved"
+      - "Stump Beach is the park's only sandy beach"
+      - "Good birdwatching, especially March to October"
+    quote: null
+    notes: "Infosheet gives a 3.3-mile out-and-back but no start; the park accessibility page starts the Salt Point Trail at the Gerstle Cove day-use parking area. Where the pavement ends, keep on the coastal trail rather than dropping to the beach."
+  # sonoma-coast: 2026 park infosheet, "if you have one hour", first hike; loop shape from the accessibility page
+  - name: "Vista Trail"
+    park: sonoma-coast
+    url: "https://www.parks.ca.gov/pages/451/files/SonomaCoastSP_Infosheet_8.5x11_062526_FINAL.pdf"
+    distance: { value: 0.68, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Vista Trail, north boundary of the park", point: null }
+    trails: ["Vista Trail"]
+    via: []
+    facts:
+      - "Wide views of the rugged Sonoma coastline"
+      - "Paved, nearly flat accessible loop"
+      - "Parking, picnic tables and restrooms at the start"
+    quote: null
+    notes: "Park page puts the Vista Trail about 4 miles north of Jenner on the park's north boundary. The accessibility page also gives 0.68 mile and calls it a loop, with accessible parking, picnic tables and restrooms. Vague: no page names the parking area or places on the loop."
+  # sonoma-coast addition (second pass): 2026 infosheet, "if you have half a day", first hike; start and shape from the accessibility page
+  - name: "Bodega Head Trail"
+    park: sonoma-coast
+    url: "https://www.parks.ca.gov/pages/451/files/SonomaCoastSP_Infosheet_8.5x11_062526_FINAL.pdf"
+    distance: { value: 1.89, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "westernmost parking lot at the end of Westshore Road", point: null }
+    trails: ["Bodega Head Nature Trail"]
+    via: []
+    facts:
+      - "Bluff-top views of the Pacific, Tomales Bay and Bodega Bay on one walk"
+      - "Accessible compacted gravel loop, mostly flat"
+      - "Parking and restrooms at the trailhead"
+    quote: null
+    notes: "The accessibility page calls it the Bodega Head Nature Trail, a 1.89 mile loop from the westernmost parking lot at the end of Westshore Road. Vague: no page names places on the loop."
+  # van-damme: park page, HIKING; the Easy Hike (Pygmy Forest, 0.25 mile) is under the floor
+  - name: "Pygmy Forest and Fern Canyon Loop"
+    park: van-damme
+    url: "https://www.parks.ca.gov/?page_id=433"
+    distance: { value: 4.15, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Airport Road parking area", point: null }
+    trails: ["Pygmy Forest Trail", "Old Logging Road Trail", "Fern Canyon Trail"]
+    via: ["pygmy forest boardwalk loop", "Old Logging Road Trail and Fern Canyon Trail junction", "Little River"]
+    difficulty: "Moderate"
+    dogs: no
+    facts:
+      - "Boardwalk loop through a pygmy forest of stunted trees on poor, ancient soil"
+      - "Old Logging Road Trail drops 1.2 miles to the Fern Canyon Trail, with a picnic site at the junction"
+      - "Single-track Fern Canyon Trail follows the Little River through lush redwoods"
+      - "About 300 feet of elevation change"
+    quote: null
+    notes: "Route as printed: 0.25-mile boardwalk loop, fire road 0.2 mile to a fork, left on Old Logging Road Trail 1.2 miles, right and uphill on the single-track Fern Canyon Trail 2.3 miles, then 0.2 mile back on the fire road. The page's intro rounds it to a four-mile loop. The bicycle section names the 0.2-mile link from Old Logging Road to the Airport Road parking area."
+  # van-damme addition (second pass): park page, HIKING, next Moderate entry with a route
+  - name: "Fern Canyon from the Campground"
+    park: van-damme
+    url: "https://www.parks.ca.gov/?page_id=433"
+    distance: { value: 5, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "end of the main road, just east of the campground", point: null }
+    end: "Fern Canyon Trail and Old Logging Road Trail junction"
+    trails: ["Fern Canyon Scenic Trail"]
+    via: ["environmental campsites"]
+    dogs: no
+    facts:
+      - "Easy packed-earth trail along the Little River, fine for strollers and bikes"
+      - "Wooden bridges cross the river many times"
+      - "Second-growth redwoods with 9 primitive campsites at 1.75 miles"
+      - "Alders, thimbleberries, tall redwoods, Douglas-firs and sword-fern hillsides"
+    quote: null
+    notes: "Page: walk 2.5 miles to a picnic site at a trail junction, turn around and return the same way; elevation change 150 feet. The same page's loop puts a picnic site where the Old Logging Road Trail meets the Fern Canyon Trail, and its Lollapalooza hike climbs from the 2.5-mile junction to the pygmy forest, so the turnaround is read as that junction."
+  # russian-gulch: park page, HIKING, Easy Hike
+  - name: "Headlands Trail"
+    park: russian-gulch
+    url: "https://www.parks.ca.gov/?page_id=432"
+    distance: { value: 0.75, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "picnic area overlooking Panhorst Bridge", point: null }
+    end: "Devil's Punchbowl"
+    trails: ["Headlands Trail"]
+    via: []
+    difficulty: "Easy"
+    dogs: "leashed"
+    dogs_source: "https://www.parks.ca.gov/?page_id=432: Pets must be on a leash no longer than six feet. They are allowed at the picnic area, beach, in the campground, and on paved park roads and the Headlands Trail."
+    facts:
+      - "Bluff-edge walk past lichen-draped pines with big ocean views"
+      - "Ends at Devil's Punchbowl, a collapsed sea cave about 100 by 60 feet"
+      - "The punchbowl churns at high tide"
+      - "Spring wildflowers on the headlands"
+    quote: null
+    notes: "Page gives the trail as 0.75 miles long, walked southwest from the picnic area, around the south end, then north and 200 feet inland to the punchbowl; read as one way. Dogs allowed on trails west of Highway 1 (park page). Lower day use was closed by flooding on 2026-11-28; parking open at the Devil's Punchbowl area."
+  # humboldt-redwoods: 2026 park infosheet, EASY HIKES, in order
+  - name: "Gould Grove Loop Nature Trail"
+    park: humboldt-redwoods
+    url: "https://www.parks.ca.gov/pages/425/files/HumboldtRedwoodsSP_InfoSheet_8.5x14_051326_FINAL.pdf"
+    distance: { value: 0.6, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Gould Grove Nature Loop trailhead, by the Visitor Center", point: null }
+    trails: ["Gould Grove Loop Nature Trail"]
+    via: []
+    time: "30 minutes"
+    difficulty: "Easy"
+    dogs: no
+    facts:
+      - "Level, accessible interpretive loop"
+      - "Small old-growth grove with redwoods about 300 feet tall"
+      - "Next to the visitor center, park headquarters and Burlington Campground"
+    quote: null
+    notes: "Accessibility page gives 0.62 mile. The Fleishmann Grove Trail branches off it for 0.63 mile one way. Accessible parking and restrooms near the trailhead, by Burlington Campground, Park Headquarters and the Visitor Center. Vague: no page names places on the loop."
+  - name: "Drury-Chaney Loop Trail"
+    park: humboldt-redwoods
+    url: "https://www.parks.ca.gov/pages/425/files/HumboldtRedwoodsSP_InfoSheet_8.5x14_051326_FINAL.pdf"
+    distance: { value: 2.4, unit: mi, basis: round trip }
+    shape: lollipop
+    trailhead: { name: "pullout along Avenue of the Giants at mile marker 43.9", point: null }
+    trails: ["Drury-Chaney Loop Trail"]
+    via: []
+    time: "1.25 hours"
+    difficulty: "Easy"
+    dogs: no
+    facts:
+      - "Level walk through old-growth redwoods with lush understory"
+      - "At the north end of the park near Pepperwood"
+      - "Several creek crossings that can run over the trail in rain"
+    quote: null
+    notes: "Accessibility page: 0.8 mile in to a 0.9-mile loop, 1.7 miles of trail or 2.4 miles round trip. Trailhead pullout has no restrooms. Vague: no page names places on the stem or the loop."
+  # humboldt-redwoods additions (second pass): 2026 infosheet half-day suggestion (Founders Grove); start and loop from the accessibility page
+  - name: "Founders Grove Loop Trail"
+    park: humboldt-redwoods
+    url: "https://www.parks.ca.gov/AccessibleFeatures/Details/425"
+    distance: { value: 0.53, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Founders Grove trailhead, off Dyerville Loop Road", point: null }
+    trails: ["Founder's Grove Loop Trail"]
+    via: ["Founder's Tree", "Dyerville Giant"]
+    dogs: "no"
+    dogs_source: "https://www.parks.ca.gov/?page_id=425: Except for service animals, dogs not allowed on trails. (Park-wide rule, the park page's Are dogs allowed answer.)"
+    facts:
+      - "Self-guided nature trail among huge old-growth redwoods"
+      - "Features the Founder's Tree"
+      - "Walk along the fallen 370-foot Dyerville Giant"
+      - "Accessible, nearly flat"
+    quote: null
+    notes: "The 2026 infosheet calls it a 0.5-mile-long accessible trail through Founders Grove, off the Avenue of the Giants; the accessibility page gives 0.53 mile loop. Reaching the trailhead from the accessible parking crosses Dyerville Loop Road. The infosheet names the Dyerville Giant, the accessibility page the Founder's Tree; neither gives their order on the loop."
+  - name: "Rockefeller Loop Trail"
+    park: humboldt-redwoods
+    url: "https://www.parks.ca.gov/AccessibleFeatures/Details/425"
+    distance: { value: 0.62, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "Rockefeller Loop trailhead, near the California Federation of Women's Clubs Grove", point: null }
+    trails: ["Rockefeller Loop Trail"]
+    via: []
+    dogs: "no"
+    dogs_source: "https://www.parks.ca.gov/?page_id=425: Except for service animals, dogs not allowed on trails. (Park-wide rule, the park page's Are dogs allowed answer.)"
+    facts:
+      - "Accessible loop beside the South Fork Eel River"
+      - "Old-growth redwoods"
+      - "Wide views of Bull Creek and the Eel River"
+    quote: null
+    notes: "Accessible parking at the trailhead. The brochure lists it among the park's accessible trails. Vague: no page names places on the loop or the road to the trailhead."
+  # sue-meg: the featured Rim Trail has no basis or end points; its measured accessible section from the park accessibility page
+  - name: "Rim/Campfire Center Trail"
+    park: sue-meg
+    url: "https://www.parks.ca.gov/AccessibleFeatures/Details/417"
+    distance: { value: 0.89, unit: mi, basis: one way }
+    shape: point-to-point
+    trailhead: { name: "Wedding Rock parking lot", point: null }
+    end: "Campfire Center parking lot"
+    trails: ["Rim Trail"]
+    via: []
+    dogs: no
+    facts:
+      - "Accessible walk along the coastal bluff"
+      - "Ocean views along the way and from overlooks"
+      - "Bridges have rough decking for grip in wet weather"
+      - "Parking at both ends"
+    quote: null
+    notes: "Accessibility page gives 0.89 mile between the two parking lots; walk back the same way for a round trip. It is a section of the park's 2-mile Rim Trail."
+  # sue-meg addition (second pass): park accessibility page
+  - name: "Ceremonial Rock/Sumeg Village Trail"
+    park: sue-meg
+    url: "https://www.parks.ca.gov/AccessibleFeatures/Details/417"
+    distance: { value: 0.75, unit: mi, basis: one way }
+    shape: point-to-point
+    trailhead: { name: "park visitor center", point: null }
+    end: "Rim/Campfire Center Trail near the Wedding Rock parking lot"
+    trails: ["Ceremonial Rock/Sumeg Village Trail"]
+    via: ["Native Plant Garden", "Sumeg Village", "Ceremonial Rock"]
+    dogs: no
+    facts:
+      - "Accessible walk through spruce forest"
+      - "Passes near the Native Plant Garden, the reconstructed Yurok village of Sumeg and Ceremonial Rock"
+      - "Accessible parking and restrooms by the visitor center"
+    quote: null
+    notes: "Page gives 0.75 mile from the visitor center to the Rim/Campfire Center Trail near the Wedding Rock parking lot; walk back the same way for a round trip, or join the Rim/Campfire Center Trail. The via order is the page's listing order, which the page does not say is walking order."
+  # castle-crags: park page names Vista Point, then Root Creek, then the Crags Trail; figures from the 2026 infosheet
+  - name: "Vista Point Trail"
+    park: castle-crags
+    url: "https://www.parks.ca.gov/pages/454/files/CastleCragsSP_Infosheet_11x17_032926_FINAL.pdf"
+    distance: { value: 0.2, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Vista Point parking lot", point: null }
+    end: "Vista Point"
+    trails: ["Vista Point Trail"]
+    via: []
+    gain: { value: 60, unit: ft }
+    difficulty: "Easy"
+    dogs: leashed
+    facts:
+      - "Short, shaded, paved accessible trail"
+      - "Views of Castle Crags, Mount Shasta and Gray Rocks"
+      - "Picnic tables and vault toilet at Vista Point"
+    quote: null
+    notes: "Infosheet says 0.2 miles one way; the park page, the 2014 brochure and the accessibility page say a quarter mile. Parking lot is day use only, 8 a.m. to sunset."
+  - name: "Root Creek Trail"
+    park: castle-crags
+    url: "https://www.parks.ca.gov/pages/454/files/CastleCragsSP_Infosheet_11x17_032926_FINAL.pdf"
+    distance: { value: 1.1, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Vista Point parking lot", point: null }
+    end: "Root Creek"
+    trails: ["Root Creek Trail"]
+    via: []
+    gain: { value: 60, unit: ft }
+    difficulty: "Easy"
+    dogs: no
+    facts:
+      - "Easy, shaded accessible trail through conifer forest"
+      - "Ends at Root Creek, which flows year round"
+      - "Wild orchids in spring and early summer"
+      - "Short boardwalk over a spring, benches and panels along the way"
+    quote: null
+    notes: "Park page calls it mile long and the accessibility page 1.0 mile each way; the infosheet says 1.1 miles one way and that it leaves from the Vista Point area."
+  # castle-crags additions (second pass): 2026 infosheet; the River Trail (several access points) skipped
+  - name: "Indian Creek Nature Loop"
+    park: castle-crags
+    url: "https://www.parks.ca.gov/pages/454/files/CastleCragsSP_Infosheet_11x17_032926_FINAL.pdf"
+    distance: { value: 1.1, unit: mi, basis: loop }
+    shape: loop
+    trailhead: { name: "near the park's main entrance", point: null }
+    trails: ["Indian Creek Nature Trail"]
+    via: ["Indian Creek"]
+    gain: { value: 150, unit: ft }
+    difficulty: "Easy"
+    dogs: no
+    facts:
+      - "Shaded loop that crosses Indian Creek twice on wood and stone bridges"
+      - "Wildflowers in spring and early summer"
+      - "Interpretive guide available at the entrance station"
+      - "A spur of the loop becomes the Flume Trail"
+    quote: null
+    notes: "Vague: the infosheet places the loop only near the park's main entrance and names no parking area or points on the loop beyond the two Indian Creek crossings."
+  - name: "Crags Trail to Castle Dome"
+    park: castle-crags
+    url: "https://www.parks.ca.gov/pages/454/files/CastleCragsSP_Infosheet_11x17_032926_FINAL.pdf"
+    distance: { value: 2.7, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Crags Trail trailhead", point: null }
+    end: "Castle Dome"
+    trails: ["Crags Trail"]
+    via: ["Indian Springs spur"]
+    gain: { value: 2200, unit: ft }
+    difficulty: "Strenuous"
+    dogs: "no"
+    dogs_source: "https://www.parks.ca.gov/pages/454/files/CastleCragsSP_Infosheet_11x17_032926_FINAL.pdf: Pets: No dogs allowed. (In the Crags Trail to Castle Dome/Indian Springs entry.)"
+    facts:
+      - "The park's most popular and most challenging route (park page)"
+      - "First 1.5 miles in dense forest, then wide views"
+      - "Five-minute spur to Indian Springs, which flows year round from the granite"
+      - "Last stretch is steep, rocky and unshaded, inside the Castle Crags Wilderness"
+    quote: null
+    notes: "Past Indian Springs the trail enters the Castle Crags Wilderness, managed by the U.S. Forest Service. The Pacific Crest Trail crosses about a quarter mile in. Vague: no page names where the Crags Trail starts."
+  # burney-falls: brochure lists Burney Creek Trail (now partly closed) then Pioneer Cemetery Trail; figure from the accessibility page
+  - name: "Pioneer Cemetery Trail"
+    park: burney-falls
+    url: "https://www.parks.ca.gov/AccessibleFeatures/Details/455"
+    distance: { value: 1.6, unit: mi, basis: round trip }
+    shape: out-and-back
+    trailhead: { name: "near campsite #75 in the Pioneer Campground", point: null }
+    end: "Pioneer Cemetery"
+    trails: ["Pioneer Cemetery Trail"]
+    via: []
+    dogs: no
+    facts:
+      - "Follows a historic wagon road to an old pioneer cemetery"
+      - "Firm but rocky, sometimes rutted dirt; a fairly easy walk"
+      - "Shared with bikes"
+    quote: null
+    notes: "Limited parking at the trailhead."
+  # burney-falls addition (second pass): park accessibility page
+  - name: "Headwaters Trail"
+    park: burney-falls
+    url: "https://www.parks.ca.gov/AccessibleFeatures/Details/455"
+    distance: { value: 0.71, unit: mi, basis: one way }
+    shape: out-and-back
+    trailhead: { name: "Falls Overlook parking area", point: null }
+    end: "end of the accessible Headwaters Trail"
+    trails: ["Headwaters Trail"]
+    via: ["accessible fishing pier"]
+    dogs: no
+    facts:
+      - "Accessible trail upstream of Burney Falls along Burney Creek"
+      - "Fishing pier on the way; upper Burney Creek is popular with anglers"
+      - "Mostly flat, with one creek crossing that runs in rain"
+    quote: null
+    notes: "Page gives 0.71 mile each way from the Falls Overlook parking area; restroom near the General Store. Vague: the turnaround is not named."
+skipped:
+  - name: "Fire Road"
+    park: angel-island
+    url: "https://www.parks.ca.gov/?page_id=1313"
+    reason: "two figures: a 3-mile loop, or 5 miles including access trails the page does not name"
+  - name: "Mitchell Canyon trails"
+    park: mount-diablo
+    url: "https://www.parks.ca.gov/?page_id=517"
+    reason: "page names the staging area and says trails range from easy to difficult, but gives no hike or distance"
+  - name: "Trail Through Time"
+    park: mount-diablo
+    url: "https://www.parks.ca.gov/pages/517/files/MountDiabloFinalWebLayout2018.pdf"
+    reason: "no distance stated"
+  - name: "Old Tree Trail"
+    park: portola-redwoods
+    url: "https://www.parks.ca.gov/?page_id=28557"
+    reason: "same page gives two figures: 0.6-mile roundtrip and 1.2 miles roundtrip"
+  - name: "Waggoner Overlook Trail"
+    park: nisene-marks
+    url: "https://www.parks.ca.gov/?page_id=28703"
+    reason: "0.2 miles roundtrip, under the 0.5 km floor"
+  - name: "Año Nuevo Point Trail to the elephant seal viewing areas"
+    park: ano-nuevo
+    url: "https://www.parks.ca.gov/?page_id=27619"
+    reason: "only a range (3-4 miles round trip), and the preserve needs a guided tour or permit"
+  - name: "Perimeter Trail"
+    park: point-lobos
+    url: "https://www.parks.ca.gov/?page_id=29389"
+    reason: "no distance stated"
+  - name: "Cypress Grove Trail"
+    park: point-lobos
+    url: "https://www.parks.ca.gov/AccessibleFeatures/Details/571"
+    reason: "only the accessible first 0.25 mile is measured, not the trail"
+  - name: "Beach Hiking"
+    park: andrew-molera
+    url: "https://www.parks.ca.gov/?page_id=29855"
+    reason: "a shoreline walk from the river mouth to Cooper Point passable only at low tide, not a trail the router can follow"
+  - name: "Bluffs Trail"
+    park: andrew-molera
+    url: "https://www.parks.ca.gov/?page_id=29855"
+    reason: "page does not say where the 1.7 miles start"
+  - name: "Bobcat Trail and Coyote Flat Trail"
+    park: andrew-molera
+    url: "https://www.parks.ca.gov/?page_id=29855"
+    reason: "a network with several access points; the 5.5 miles is not tied to one route"
+  - name: "Nature Trail"
+    park: pfeiffer-big-sur
+    url: "https://www.parks.ca.gov/?page_id=29833"
+    reason: "marked closed on the page"
+  - name: "Waterfall Overlook Trail/McWay Falls"
+    park: julia-pfeiffer-burns
+    url: "https://www.parks.ca.gov/?page_id=29888"
+    reason: "marked closed on the page"
+  - name: "Ewoldsen Trail"
+    park: julia-pfeiffer-burns
+    url: "https://www.parks.ca.gov/?page_id=29888"
+    reason: "about 5 miles is for the full loop, but the east half is closed, so no figure fits the walk that is open"
+  - name: "Falls Trail"
+    park: limekiln
+    url: "https://www.parks.ca.gov/?page_id=577"
+    reason: "closed per the park page, and no distance stated"
+  - name: "Top of the Ridge Hike"
+    park: henry-coe
+    url: "https://www.parks.ca.gov/?page_id=25826"
+    reason: "2.25 miles with no basis (one way, round trip or loop) stated"
+  - name: "Meadow Trail"
+    park: sugarloaf-ridge
+    url: "https://www.parks.ca.gov/AccessibleFeatures/Details/481"
+    reason: "only the accessible first mile or so is described; no hike distance"
+  - name: "Canyon Trail waterfall"
+    park: sugarloaf-ridge
+    url: "https://www.parks.ca.gov/pages/481/files/SugarloafRidgeFinalWebPDF072809.pdf"
+    reason: "no distance stated; the park pages list no other hikes"
+  - name: "walk to London's dam, lake and bathhouse"
+    park: jack-london
+    url: "https://www.parks.ca.gov/?page_id=478"
+    reason: "page gives a one mile walk but names neither the trail nor where it starts; the park handout PDF is an archived stub"
+  - name: "trail to Jack London's grave and Wolf House"
+    park: jack-london
+    url: "https://www.parks.ca.gov/?page_id=478"
+    reason: "no distance stated"
+  - name: "Coyote Peak Trail"
+    park: bothe-napa
+    url: "https://www.parks.ca.gov/pages/477/files/Bothe-NapaValleyFinalWebLayout111016.pdf"
+    reason: "climbs 1.5 miles to the peak, but the page does not say where the climb starts"
+  - name: "Ritchey Canyon Trail"
+    park: bothe-napa
+    url: "https://www.parks.ca.gov/pages/477/files/BotheNapaValleySP_Infosheet_8.5x14_073025_FINAL.pdf"
+    reason: "8 miles out-and-back with no start point named"
+  - name: "Parking lot to Armstrong Tree and Forest Theater"
+    park: armstrong-redwoods
+    url: "https://www.parks.ca.gov/?page_id=23369"
+    reason: "only 'round trip under a mile', no figure"
+  - name: "Pygmy Forest"
+    park: van-damme
+    url: "https://www.parks.ca.gov/?page_id=433"
+    reason: "0.25 miles round trip, under the 0.5 km floor"
+  - name: "Fern Canyon to Falls Loop Trails"
+    park: russian-gulch
+    url: "https://www.parks.ca.gov/?page_id=432"
+    reason: "only a range (5.4 to 6.3 miles depending on route); part of the Fern Canyon Trail is also closed"
+  - name: "Headlands bluff trails"
+    park: mendocino-headlands
+    url: "https://www.parks.ca.gov/?page_id=442"
+    reason: "park page, accessibility page and shared brochure describe miles of bluff trails but give no hike or distance"
+  - name: "Big River Haul Road"
+    park: mendocino-headlands
+    url: "https://www.parks.ca.gov/?page_id=26836"
+    reason: "page mentions panels along the first two miles of the road, not a hike with a stated length and basis"
+  - name: "Rim Trail"
+    park: sue-meg
+    url: "https://www.parks.ca.gov/pages/417/files/Sue-meg_InfoSheet_85x11_030625_FINAL.pdf"
+    reason: "2 miles with no basis and no named start or end"
+  - name: "Lost Coast Trail"
+    park: sinkyone
+    url: "https://www.parks.ca.gov/pages/429/files/SinkyoneWilderness_InfoSheet_8.5x11_042424_FINAL.pdf"
+    reason: "22 miles one way in the park, a backpacking route rather than a day hike; the park pages give no day hike with a distance"
+  - name: "Falls Loop Trail"
+    park: burney-falls
+    url: "https://www.parks.ca.gov/pages/455/files/McArthurBurneyFallsMemorialSPFinalWebLayout120816.pdf"
+    reason: "named in the brochure but no distance stated on any park page"
+  - name: "Burney Creek Trail"
+    park: burney-falls
+    url: "https://www.parks.ca.gov/post/103"
+    reason: "section from Rainbow Bridge to the Rim Trail closed by storm erosion (notice dated 2026-01-01), which cuts the measured route to the falls overlook"
+  - name: "hike to the summit"
+    park: mount-diablo
+    url: "https://www.parks.ca.gov/?page_id=31294"
+    reason: "safety page says over 7 miles one way, a floor rather than a figure, and names no start"
+  - name: "Cross Marin Trail"
+    park: samuel-p-taylor
+    url: "https://www.parks.ca.gov/?page_id=28537"
+    reason: "6 miles round trip but no turnaround named"
+  - name: "Mount McAbee Overlook"
+    park: big-basin
+    url: "https://www.parks.ca.gov/pages/540/files/BigBasinRedwoodsSP_Infosheet_8.5x14_050626_FINAL.pdf"
+    reason: "5.7 miles total with no route or start named"
+  - name: "Old Growth Loop"
+    park: nisene-marks
+    url: "https://www.parks.ca.gov/?page_id=28703"
+    reason: "same page gives two figures: a 1.1-mile-long loop and 2.2 miles roundtrip"
+  - name: "Granite Point Trail"
+    park: point-lobos
+    url: "https://www.parks.ca.gov/AccessibleFeatures/Details/571"
+    reason: "accessible section 0.36 mile each way from Whalers Cove, but no end point named"
+  - name: "Panorama Trail"
+    park: andrew-molera
+    url: "https://www.parks.ca.gov/?page_id=29855"
+    reason: "1.3 miles one way, but no start or end named"
+  - name: "Ridge Trail"
+    park: andrew-molera
+    url: "https://www.parks.ca.gov/?page_id=29855"
+    reason: "3.2 miles one way, but no start or end named"
+  - name: "Salt Point and North Trail Loop"
+    park: salt-point
+    url: "https://www.parks.ca.gov/pages/453/files/SaltPointSP_Infosheet_101425_FINAL.pdf"
+    reason: "an 8-mile loop with no start, trail order or places named, so it cannot be routed"
+  - name: "Bull Creek Trail North"
+    park: humboldt-redwoods
+    url: "https://www.parks.ca.gov/pages/425/files/HumboldtRedwoodsSP_InfoSheet_8.5x14_051326_FINAL.pdf"
+    reason: "7.4 miles roundtrip, but no start or turnaround named"
+  - name: "Grasshopper Peak"
+    park: humboldt-redwoods
+    url: "https://www.parks.ca.gov/pages/425/files/HumboldtRedwoodsSP_InfoSheet_8.5x14_051326_FINAL.pdf"
+    reason: "13.4 miles roundtrip, but no start or route named"
+  - name: "River Trail"
+    park: castle-crags
+    url: "https://www.parks.ca.gov/pages/454/files/CastleCragsSP_Infosheet_11x17_032926_FINAL.pdf"
+    reason: "1.5 miles one way with several access points and no single start or end"

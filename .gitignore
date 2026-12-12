@@ -1,0 +1,21 @@
+# Map data never enters git (HANDOFF rule 2). Downloads and pipeline output live here.
+pipeline/.cache/
+pipeline/out/
+*.pmtiles
+*.osm.pbf
+*.tif
+*.tiff
+*.mbtiles
+tiles/
+
+# Secrets never enter git (HANDOFF rule 3).
+.env*
+*.jks
+*.keystore
+*.p12
+
+# Build output.
+node_modules/
+app/dist/
+
+.idea/

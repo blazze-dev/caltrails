@@ -1,0 +1,133 @@
+# Planetiler profile for a CalTrails trail pack (HANDOFF job 1.2).
+#   java -jar planetiler.jar generate-custom --schema=pipeline/trails.yml \
+#     --osm_path=<clipped .osm.pbf> --routes_path=<routes .geojsonl> \
+#     --trailways_path=<trail ways .geojsonl> --output=<id>-trails.pmtiles
+# build-region.mjs runs this in its "trails" step, after the hikes step. Route relations come in
+# as lines that lib/osm.mjs assembles, because the YAML schema cannot build lines from relations.
+# Trail ways come in as lines too (job 2.7), each carrying the difficulty of the hike that uses
+# it, because only 0.6% of ways carry sac_scale and a YAML profile cannot join the hike index.
+schema_name: caltrails trails
+schema_description: Trails, hiking routes and trail points from OpenStreetMap
+attribution: <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>
+version: 1.0.0
+is_overlay: true
+
+args:
+  osm_path:
+    description: Clipped OSM extract for the region
+    default: data/region.osm.pbf
+  routes_path:
+    description: Route relation lines, newline-delimited GeoJSON
+    default: data/routes.geojsonl
+  trailways_path:
+    description: Trail way lines with their hike difficulty, newline-delimited GeoJSON
+    default: data/trailways.geojsonl
+  minzoom: 9
+  maxzoom: 14
+  # Full detail from z12: keep lines down to a quarter pixel (about 7 m at z12) and simplify
+  # by a tenth of a pixel. Planetiler applies one value below z14, so z9 to z11 get the same
+  # pixel rule, which drops trail stubs under about 60 m at z9.
+  min_feature_size: 0.25
+  simplify_tolerance: 0.1
+  min_feature_size_at_max_zoom: 0
+  simplify_tolerance_at_max_zoom: 0.0625
+
+sources:
+  osm:
+    type: osm
+    local_path: '${ args.osm_path }'
+  routes:
+    type: geojson
+    local_path: '${ args.routes_path }'
+  trailways:
+    type: geojson
+    local_path: '${ args.trailways_path }'
+
+definitions:
+  trail_highways: &trail_highways [path, footway, track, bridleway, steps]
+
+layers:
+  - id: trail
+    features:
+      # Written by build-region from the trail ways (paths, footways that are not sidewalks or
+      # crossings, tracks, bridleways, steps), so the selection lives in lib/osm.mjs isTrailWay.
+      - source: trailways
+        geometry: line
+        min_zoom: 9
+        attributes:
+          - key: kind
+            tag_value: highway
+          - key: name
+            tag_value: name
+          - key: sac_scale
+            tag_value: sac_scale
+          # The difficulty of the hike that uses the way (easy, moderate or hard); from sac_scale
+          # where no hike uses it; absent when neither says.
+          - key: difficulty
+            tag_value: difficulty
+          - key: trail_visibility
+            tag_value: trail_visibility
+          - key: surface
+            tag_value: surface
+          - key: foot
+            tag_value: foot
+          - key: access
+            tag_value: access
+          - key: dog
+            tag_value: dog
+          - key: bicycle
+            tag_value: bicycle
+          - key: horse
+            tag_value: horse
+          - key: operator
+            tag_value: operator
+
+  - id: route
+    features:
+      - source: routes
+        geometry: line
+        min_zoom: 9
+        attributes:
+          - key: name
+            tag_value: name
+          - key: ref
+            tag_value: ref
+          - key: network
+            tag_value: network
+          - key: route
+            tag_value: route
+          - key: osm_id
+            tag_value: osm_id
+            type: long
+
+  - id: poi
+    features:
+      - &poi
+        source: osm
+        geometry: point
+        min_zoom:
+          default_value: 12
+          overrides:
+            10:
+              natural: peak
+            11:
+              highway: trailhead
+        include_when: &poi_tags
+          highway: trailhead
+          natural: [peak, spring]
+          amenity: drinking_water
+          tourism: [camp_site, viewpoint]
+          waterway: waterfall
+        attributes: &poi_attributes
+          - key: kind
+            type: match_value
+          - key: name
+            tag_value: name
+          - key: ele
+            include_when:
+              natural: peak
+            tag_value: ele
+            type: double
+      # Camp sites and viewpoints are often drawn as areas; they get one point inside the area.
+      - <<: *poi
+        geometry: polygon_point_on_surface
