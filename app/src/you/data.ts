@@ -75,6 +75,15 @@ function readCache(s: TrackSummary, terrain: boolean): HikeFacts | null {
   return null;
 }
 
+/** The facts last cached for a track, whatever changed since: its date, distance and time are all a caller outside You needs. */
+export function cachedFacts(hikeId: string): HikeFacts | null {
+  try {
+    return (JSON.parse(localStorage.getItem(cacheKey(hikeId)) ?? "null")?.facts as HikeFacts | undefined) ?? null;
+  } catch {
+    return null;
+  }
+}
+
 function writeCache(s: TrackSummary, terrain: boolean, facts: HikeFacts): void {
   try {
     localStorage.setItem(cacheKey(s.hikeId), JSON.stringify({ sig: cacheSig(s, terrain), facts }));

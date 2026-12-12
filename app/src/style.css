@@ -2162,6 +2162,58 @@ svg[stroke="currentColor"] :is(path, circle, rect, line, polyline, polygon, elli
   display: none;
 }
 
+/* Your past hikes on a trail (D.6): date, pace bar and time, one row each. */
+.past-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.past-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  font-size: 16px;
+}
+
+.past-date,
+.past-time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-kerning: none;
+}
+
+.past-time {
+  min-width: 6.5ch;
+  text-align: right;
+}
+
+.past-bar {
+  display: block;
+  flex: 1;
+  min-width: 24px;
+  height: 10px;
+}
+
+.past-fill {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--ink);
+}
+
+[data-big-text] .past-row {
+  flex-wrap: wrap;
+  row-gap: 4px;
+  padding: 6px 0;
+}
+
+[data-big-text] .past-bar {
+  order: 3;
+  flex-basis: 100%;
+}
+
 /* Labels on the elevation profile (D.6): the summit, the low point and named places. */
 .profile-mark-dot {
   fill: var(--ink);

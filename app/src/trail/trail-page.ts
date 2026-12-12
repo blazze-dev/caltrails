@@ -22,6 +22,7 @@ import { Sheet } from "../sheet";
 import { mountProfile, type ProfileData } from "./profile";
 import { sunTimes } from "./sun";
 import { backByHtml } from "./back-by";
+import { pastHikesHtml, pastHikesOn } from "./past-hikes";
 import { ageText, forecastFor, type ForecastResult } from "./weather";
 
 const log = (tag: string, data: unknown) => console.log(`SB_${tag} ${JSON.stringify(data)}`);
@@ -302,6 +303,7 @@ export async function openTrail(h: HikeSummary) {
       ${stats()}
       <p class="trail-backby">${backBy()}</p>
       <div class="trail-actions-wrap">${actions()}</div>
+      ${safe(() => pastHikesHtml(pastHikesOn(h.id)), "")}
       ${photosHtml(photos)}
       <section class="trail-section"><h2 class="trail-h2">Elevation</h2><div class="profile" aria-busy="${!profile}">${
         profile || detail ? "" : `<div class="skeleton skeleton-short"><span></span></div>`
