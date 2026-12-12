@@ -947,6 +947,46 @@
   background: var(--field);
 }
 
+/* D.6.6: Commons pictures near the matched hike, under the elevation profile. */
+.you-recap-photos:not(:empty) {
+  margin-top: 16px;
+}
+
+.you-photo-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.you-photo-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.you-thumb {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--field);
+}
+
+.you-credit {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
 .you-mark-when {
   margin: 12px 0 8px;
   color: var(--ink-2);

@@ -133,7 +133,7 @@ void (async () => {
     },
     // Lane D's job 2.7 files and the park outlines (Phase 4) from the region pack, read with
     // File.slice as on the phone.
-    file: async (kind) => (pack ? packFile({ search: "norcal-search.json", geometry: "norcal-geometry.jsonl", parks: "norcal-parks.json" }[kind]) : null),
+    file: async (kind) => (pack ? packFile({ search: "norcal-search.json", geometry: "norcal-geometry.jsonl", parks: "norcal-parks.json", photos: "norcal-photos.json" }[kind]) : null),
     showTab: (tab) => frame.show(tab),
   };
   await frame.mount("you", {

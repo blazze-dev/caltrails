@@ -57,12 +57,13 @@ import { YOU_ICONS } from "./icons";
 import { SHORT_HIKE_M } from "../shared/stats";
 import { leave } from "../shared/motion";
 import { createYouMap, type YouMap } from "./map";
+import { photosForHike } from "../shared/photos";
 import { hikesNear, matchTrack, type Match } from "./match";
 import { renderSettings } from "./settings";
 import { milestones, type HikeInput, type Milestones } from "./milestones";
 import { ParkIndex, collectStamps, type Stamp } from "./stamps";
 import { keepFitted, milestonesHtml, stampStripHtml, stampsPageHtml, type HikeLookup } from "./sections";
-import { fitAll } from "./html";
+import { fitAll, fitText } from "./html";
 import { SummaryView, setShareAction, type ShareAction } from "./summary";
 import { openShareSheet, type RecapMatch } from "./share-sheet";
 import { ACTIVITY_LABEL } from "../live/live-screen";
@@ -946,6 +947,7 @@ class HikePage {
   private profile: Profile | null = null;
   private match: Match | null = null;
   private closed = false;
+  private unfitPhotos: (() => void) | null = null;
 
   constructor(
     private el: HTMLElement,
@@ -1003,7 +1005,7 @@ class HikePage {
         <div><dt>High point</dt><dd>${s.highPointM == null ? unknown : num(elevationParts(s.highPointM))}</dd></div>
       </dl>
       <div class="you-did-slot"></div>
-      <section class="you-section you-profile-section"><h2>Elevation</h2><div class="you-profile"></div></section>
+      <section class="you-section you-profile-section"><h2>Elevation</h2><div class="you-profile"></div><div class="you-recap-photos"></div></section>
       ${
         splits.length
           ? `<section class="you-section"><h2>Splits</h2><table class="you-splits"><thead><tr><th scope="col">${units === "imperial" ? "Mile" : "Km"}</th><th scope="col">Pace</th><th scope="col">Time</th><th scope="col">Climb</th></tr></thead><tbody>${splits
@@ -1027,6 +1029,7 @@ class HikePage {
     this.el.querySelector(".you-delete")!.addEventListener("click", () => void this.remove());
     this.el.querySelector(".you-share")?.addEventListener("click", () => this.on.share?.());
     this.renderMatch();
+    void this.renderPhotos();
     void this.drawMap();
     const host = this.el.querySelector<HTMLElement>(".you-profile")!;
     this.profile = mountProfile(host, s.series, (p) => this.map?.setDot(p ? [p.lon, p.lat] : null));
@@ -1097,6 +1100,7 @@ class HikePage {
       this.match = matchTrack(s.series, candidates);
       log("MATCH", { hikeId: this.hike.hikeId, candidates: candidates.length, match: this.match });
       this.renderMatch();
+      void this.renderPhotos();
       // A matched track fills Completed (job 2.11), once per track.
       if (this.match && !this.closed) {
         const added = await markCompletedFromTrack(this.deps.library, { hikeId: this.match.id, name: this.match.name, trackId: this.hike.hikeId, startedAt: s.firstT ?? this.hike.startedAt });
@@ -1105,6 +1109,35 @@ class HikePage {
     } catch (err) {
       log("MATCH_ERROR", { error: String(err) });
     }
+  }
+
+  // Photos Commons holds near the matched hike, under the elevation profile (D.6.6): a thumbnail
+  // and one credit line per picture, each row a link to its Commons page. A picture that does not
+  // load removes its row.
+  private async renderPhotos() {
+    const slot = this.el.querySelector<HTMLElement>(".you-recap-photos");
+    if (!slot || !this.match) return;
+    const list = await photosForHike(await this.deps.file("photos"), this.match.id);
+    if (this.closed || !list.length || !this.el.contains(slot)) return;
+    slot.innerHTML = `<ul class="you-photo-rows">${list
+      .map(
+        (p) => `<li><a class="you-photo-row" href="${esc(p.page)}" target="_blank" rel="noopener"><img class="you-thumb" src="${esc(p.thumb)}" alt="" loading="lazy" decoding="async">${fitText("span", "you-credit", `${p.author}, ${p.license}`, 12)}</a></li>`,
+      )
+      .join("")}</ul>`;
+    slot.dataset.count = String(list.length);
+    slot.closest<HTMLElement>(".you-profile-section")!.hidden = false;
+    this.unfitPhotos?.();
+    this.unfitPhotos = keepFitted(slot);
+    for (const img of slot.querySelectorAll<HTMLImageElement>(".you-thumb"))
+      img.addEventListener("error", () => {
+        img.closest("li")?.remove();
+        const n = slot.querySelectorAll("li").length;
+        if (n) slot.dataset.count = String(n);
+        else {
+          slot.replaceChildren();
+          delete slot.dataset.count;
+        }
+      });
   }
 
   private renderMatch() {
@@ -1275,6 +1308,7 @@ class HikePage {
 
   close() {
     this.closed = true;
+    this.unfitPhotos?.();
     this.profile?.destroy();
     this.map?.remove();
     this.map = null;

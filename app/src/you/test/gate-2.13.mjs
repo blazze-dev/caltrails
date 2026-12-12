@@ -90,6 +90,9 @@ const { audit } = await import(join(APP, "app/test/audit.mjs"));
 const { chromium } = await import(join(PLAYWRIGHT, "index.mjs"));
 const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, timezoneId: "America/Los_Angeles" });
+// The Commons thumbnails need a connection; the gate answers them with a flat picture so the rows stay.
+await ctx.route("https://thumb.wikimedia.org/**", (route) =>
+  route.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="60"><rect width="80" height="60" fill="#7a8f86"/></svg>' }));
 const page = await ctx.newPage();
 const logs = [];
 page.on("console", (m) => m.text().startsWith("SB_") && logs.push(m.text()));
@@ -218,6 +221,25 @@ await page.waitForSelector(".you-did-name", { timeout: 20_000 }).catch(() => {})
 numbers.match = await page.evaluate(() => document.querySelector(".you-did-name")?.textContent ?? null);
 numbers.matchId = await page.evaluate(() => document.querySelector(".you-did")?.dataset.match ?? null);
 check(numbers.match === "You did: Tennessee Valley Trail", "against lane D's 2.7 files, a walk out and back on Tennessee Valley Trail reads You did", `${numbers.match ?? "nothing shown"} (${numbers.matchId})`);
+// D.6.6: the Commons photos for the matched hike sit under the profile, each with author and licence.
+{
+  const packed = JSON.parse(readFileSync(join(APP, "pipeline/out/marin/marin-photos.json"), "utf8")).hikes[numbers.matchId] ?? [];
+  await page.waitForSelector(".you-recap-photos[data-count]", { timeout: 10_000 }).catch(() => {});
+  numbers.recap = await page.evaluate(() => {
+    const slot = document.querySelector(".you-recap-photos");
+    return {
+      count: Number(slot?.dataset.count ?? 0),
+      tiles: slot?.querySelectorAll(".you-photo-row img").length ?? 0,
+      credits: [...(slot?.querySelectorAll(".you-credit") ?? [])].map((a) => a.dataset.fitText),
+      links: [...(slot?.querySelectorAll(".you-photo-row") ?? [])].every((a) => a.href.startsWith("https://commons.wikimedia.org/") && a.rel.includes("noopener")),
+      tall: [...(slot?.querySelectorAll(".you-photo-row") ?? [])].every((a) => a.getBoundingClientRect().height >= 48),
+      belowProfile: Boolean(document.querySelector(".you-profile")?.compareDocumentPosition(slot) & Node.DOCUMENT_POSITION_FOLLOWING),
+    };
+  });
+  const r = numbers.recap;
+  check(packed.length > 0 && r.count === packed.length && r.tiles === packed.length && r.credits.length === packed.length && r.credits.every((c) => /, /.test(c)) && r.links && r.tall && r.belowProfile,
+    "the matched hike's Commons photos show under the profile, each with author, licence and a Commons link", JSON.stringify({ packed: packed.length, ...r }));
+}
 await page.waitForFunction(() => (window.__harness.userData().data.completed ?? []).length > 0, null, { timeout: 10_000 }).catch(() => {});
 await back();
 await openHike("20261126-091012");
@@ -226,6 +248,7 @@ const done = numbers.userData.data.completed ?? [];
 check(done.length === 1 && done[0].name === "Tennessee Valley Trail" && done[0].trackId === "20261126-091012" && done[0].date === "2026-11-26" && numbers.userData.data.settings?.units === "imperial" && numbers.userData.data.lists?.[0]?.id === "saved",
   "You did fills Completed once per track and keeps every other key", JSON.stringify(done.map(({ hikeId, trackId, date }) => ({ hikeId, trackId, date }))));
 await capture("you-hike-match");
+await capture("you-hike-photos", () => page.evaluate(() => document.querySelector(".you-recap-photos")?.scrollIntoView({ block: "center" })));
 await page.click(".you-edit");
 await capture("you-edit");
 await page.click(".you-cancel");

@@ -29,8 +29,8 @@ export interface YouDeps {
   archives(): Promise<Archives | null>;
   /** Calls `fn` once the archives exist (now, if they already do). */
   whenArchives(fn: () => void): void;
-  /** A region pack file other than the map archives ("search", "geometry", "parks"), or null. */
-  file(kind: "search" | "geometry" | "parks"): Promise<Blob | null>;
+  /** A region pack file other than the map archives ("search", "geometry", "parks", "photos"), or null. */
+  file(kind: "search" | "geometry" | "parks" | "photos"): Promise<Blob | null>;
   /** Switches tab. */
   showTab(tab: "explore" | "map" | "record" | "you"): void;
 }

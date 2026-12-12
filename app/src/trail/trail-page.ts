@@ -15,6 +15,7 @@ import * as lists from "../lists/user-data";
 import { bindMap, packStyle } from "../map/map-style";
 import { addMarkImages, markLayer } from "../map/marks";
 import type { Packs } from "../packs/loader";
+import { dropBrokenPhotos, photosForHike, photoStripHtml, type Photo } from "../shared/photos";
 import { planHike } from "../live/nav";
 import { distanceDigits, TerrainSampler, effectiveFlavor, formatClock, formatDistance, formatDuration, formatElevation, formatTemperature, fahrenheitToCelsius, onUnitsChange } from "../shared";
 import { Sheet } from "../sheet";
@@ -136,27 +137,10 @@ async function profileFor(h: HikeSummary, detail: HikeDetail, packs: Packs): Pro
 // Google Maps directions URL: opens the Maps app on Android and iOS, the site on desktop.
 const geoLink = (p: LonLat, _label: string) => `https://www.google.com/maps/dir/?api=1&destination=${p[1]},${p[0]}`;
 
-// Trail photos: openly licensed Commons pictures the pipeline found near the hike
-// (pipeline/build-photos.mjs). The pack holds links and credits; the images need a connection,
-// and a picture that does not load removes itself.
-type Photo = { file: string; thumb: string; page: string; author: string; license: string };
-let photoIndex: { file: File; hikes: Promise<Record<string, Photo[]>> } | null = null;
-function photosFor(packs: Packs, id: string): Promise<Photo[]> {
-  const file = packs.file("photos");
-  if (!file) return Promise.resolve([]);
-  if (photoIndex?.file !== file)
-    photoIndex = { file, hikes: file.text().then((t) => JSON.parse(t).hikes ?? {}).catch(() => ({})) };
-  return photoIndex.hikes.then((all) => all[id] ?? []);
-}
-
+// Trail photos: see shared/photos.ts.
 function photosHtml(list: Photo[]): string {
   if (!list.length) return "";
-  return `<section class="trail-section"><h2 class="trail-h2">Photos</h2><ul class="photo-strip">${list
-    .map(
-      (p) => `<li><figure class="photo"><img src="${esc(p.thumb)}" alt="" loading="lazy" decoding="async">
-        <figcaption><a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.author)}, ${esc(p.license)}</a></figcaption></figure></li>`,
-    )
-    .join("")}</ul><p class="trail-meta">From Wikimedia Commons, taken near this hike</p></section>`;
+  return `<section class="trail-section"><h2 class="trail-h2">Photos</h2>${photoStripHtml(list)}<p class="trail-meta">From Wikimedia Commons, taken near this hike</p></section>`;
 }
 
 function forecastHtml(r: ForecastResult): string {
@@ -335,13 +319,7 @@ export async function openTrail(h: HikeSummary) {
       mountProfile(box, { ...profile, places }, (d) => moveDot(d));
     }
     else if (detail) box.innerHTML = `<p class="trail-msg">No terrain covers this hike, so there is no elevation profile for it.</p>`;
-    body.querySelectorAll<HTMLImageElement>(".photo img").forEach((img) =>
-      img.addEventListener("error", () => {
-        const section = img.closest("section");
-        img.closest("li")?.remove();
-        if (section && !section.querySelector("li")) section.remove();
-      }),
-    );
+    dropBrokenPhotos(body, () => body.querySelector(".photo-strip")?.closest("section")?.remove());
     fitNames(body);
   };
 
@@ -487,7 +465,7 @@ export async function openTrail(h: HikeSummary) {
       log("TRAIL_DETAIL_ERROR", { id: h.id, error: String(err) });
     }
   }
-  photos = await photosFor(packs, h.id);
+  photos = await photosForHike(packs.file("photos"), h.id);
   data = await exploreData;
   if (closed) return;
   render();
