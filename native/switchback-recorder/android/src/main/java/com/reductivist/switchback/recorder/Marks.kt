@@ -84,12 +84,7 @@ object Marks {
         val all = lines(file)
         val i = all.indexOfFirst { it.optString("kind") == "waypoint" && it.optLong("t", Long.MIN_VALUE) == t }
         if (i < 0) return false
-        val tmp = File(file.parentFile, "${file.name}.tmp")
-        tmp.writeText(all.filterIndexed { j, _ -> j != i }.joinToString("") { "$it\n" }, Charsets.UTF_8)
-        if (!tmp.renameTo(file)) {
-            tmp.delete()
-            throw java.io.IOException("could not replace ${file.name}")
-        }
+        AtomicFile.write(file, all.filterIndexed { j, _ -> j != i }.joinToString("") { "$it\n" })
         return true
     }
 

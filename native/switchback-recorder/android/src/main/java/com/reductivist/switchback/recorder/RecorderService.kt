@@ -419,6 +419,11 @@ class RecorderService : Service() {
         }
         val file = trackFile(this, id)
         try {
+            // A line torn by a dead battery or a kill would glue itself to the first new fix.
+            if (resuming) {
+                val cut = AtomicFile.trimToLastNewline(file)
+                if (cut > 0) Log.w(TAG, "cut $cut bytes of a torn last line from $id")
+            }
             out = FileOutputStream(file, true)
         } catch (e: IOException) {
             Log.e(TAG, "track file did not open", e)
@@ -930,15 +935,8 @@ class RecorderService : Service() {
 
     private fun writeRoute(id: String, route: NavRoute, setAt: Long) = writeAtomic(routeFile(this, id), routeText(route, setAt))
 
-    private fun writeRouteOrThrow(id: String, route: NavRoute, setAt: Long) {
-        val target = routeFile(this, id)
-        val temp = File(target.parentFile, "${target.name}.tmp")
-        temp.writeText(routeText(route, setAt))
-        if (!temp.renameTo(target)) {
-            temp.delete()
-            throw IOException("could not write the route file")
-        }
-    }
+    private fun writeRouteOrThrow(id: String, route: NavRoute, setAt: Long) =
+        AtomicFile.write(routeFile(this, id), routeText(route, setAt))
 
     private fun readRoute(id: String): Pair<NavRoute, Long>? =
         try {
@@ -951,14 +949,10 @@ class RecorderService : Service() {
             null
         }
 
+    /** A failed write is logged and the hike goes on; the old file stays whole. */
     private fun writeAtomic(target: File, text: String) {
-        val temp = File(target.parentFile, "${target.name}.tmp")
         try {
-            temp.writeText(text)
-            if (!temp.renameTo(target)) {
-                target.delete()
-                temp.renameTo(target)
-            }
+            AtomicFile.write(target, text)
         } catch (e: IOException) {
             Log.e(TAG, "${target.name} write failed", e)
         }

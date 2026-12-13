@@ -58,16 +58,7 @@ class TrackLibrary(private val context: Context) {
         }
 
     /** Writes through a temporary file and a rename, so a crash never leaves half a file. */
-    private fun writeAtomic(target: File, text: String) {
-        val temp = File(target.parentFile, "${target.name}.tmp")
-        temp.writeText(text)
-        // rename(2) replaces the target in one step; the target is never deleted first, so a
-        // failure leaves the old file whole.
-        if (!temp.renameTo(target)) {
-            temp.delete()
-            throw IOException("could not write ${target.name}")
-        }
-    }
+    private fun writeAtomic(target: File, text: String) = AtomicFile.write(target, text)
 
     private fun recordingId(): String? =
         RecorderService.snapshot?.hikeId ?: RecorderService.prefs(context).getString(RecorderService.PREF_ACTIVE, null)
