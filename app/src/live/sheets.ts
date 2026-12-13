@@ -85,7 +85,7 @@ export function chooseNearby(list: readonly NearbyHike[], following: string | nu
           .map(
             ({ h, awayM }, i) => `<li><button type="button" class="live-row" data-i="${i}">
             <span class="live-row-name" data-fit-text="${esc(h.name)}"></span>
-            <span class="live-row-meta"><span>${formatDistance(h.distanceM, undefined, { digits: hikeDigits })}</span><span>${h.climbM === null ? "" : formatElevation(h.climbM)}</span><span>${formatDistance(awayM, undefined, { small: true, digits: awayDigits })} away</span></span>
+            <span class="live-row-meta"><span>${formatDistance(h.distanceM, undefined, { digits: hikeDigits })}</span><span>${h.climbM === null ? "" : formatElevation(h.climbM)}</span><span${i === 0 ? " data-key-figure" : ""}>${formatDistance(awayM, undefined, { small: true, digits: awayDigits })} away</span></span>
           </button></li>`,
           )
           .join("")}</ul>`

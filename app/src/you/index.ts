@@ -997,7 +997,7 @@ class HikePage {
       <div class="you-hike-map"></div>
       <dl class="you-stats" data-hike="${esc(h.hikeId)}" data-distance-m="${s.distanceM.toFixed(1)}" data-distance-all-m="${s.distanceAllM.toFixed(1)}"
         data-fixes="${s.fixes}" data-moving-s="${Math.round(s.movingS)}" data-climb-m="${s.climbM.toFixed(1)}" data-source="${s.elevationSource}">
-        <div><dt>Distance</dt><dd>${num(distanceParts(s.distanceM))}</dd></div>
+        <div><dt>Distance</dt><dd data-key-figure>${num(distanceParts(s.distanceM))}</dd></div>
         <div><dt>Moving time</dt><dd>${dur(s.movingS)}</dd></div>
         <div><dt>Total time</dt><dd>${dur(s.totalS)}</dd></div>
         <div><dt>Pace</dt><dd>${pace ? num(pace) : unknown}</dd></div>

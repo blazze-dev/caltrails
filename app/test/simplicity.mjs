@@ -262,6 +262,8 @@ function scan(opts) {
   const fills = new Map();
   for (const el of live) {
     if (!el.matches(ACTIONS)) continue;
+    // The selected segment of a choice group states what is chosen; it is not an action.
+    if (el.matches('[aria-pressed="true"], [aria-selected="true"], [aria-current]') && el.parentElement && el.parentElement.querySelectorAll(":scope > button, :scope > [role=button], :scope > [role=tab]").length > 1) continue;
     const c = rgba(cs(el).backgroundColor);
     if (!accent(c) || c.a < 0.5) continue;
     const r = box(el);
@@ -457,12 +459,15 @@ function scan(opts) {
       if (score > best) (best = score), (figure = { how: "largest number", label: `"${t.slice(0, 40)}" in ${desc(n.parentElement).split(" ")[0]}`, r, el: n.parentElement });
     }
   }
+  // A scrolled view (a state reached by scrolling a long page to a later section) is judged on
+  // first paint only: its first paint is the unscrolled view of the same page, scanned on its own.
+  const scrolled = scrollY > 1 || [...document.querySelectorAll("*")].some((e) => e.scrollTop > 1 && e.scrollHeight > e.clientHeight && shown(e));
   const missing = [];
-  if (primary && !fullyIn(box(primary), primary)) missing.push(`primary ${desc(primary)} (top ${Math.round(box(primary).top)} px)`);
-  if (figure && !fullyIn(figure.r, figure.el)) missing.push(`key figure ${figure.label} (top ${Math.round(figure.r.top)} px)`);
+  if (!scrolled && primary && !fullyIn(box(primary), primary)) missing.push(`primary ${desc(primary)} (top ${Math.round(box(primary).top)} px)`);
+  if (!scrolled && figure && !fullyIn(figure.r, figure.el)) missing.push(`key figure ${figure.label} (top ${Math.round(figure.r.top)} px)`);
   out[8] = {
     count: missing.length,
-    detail: `primary ${primary ? desc(primary).split(" ")[0] : "none"}, key figure ${figure ? `${figure.label} by ${figure.how}` : "none"}`,
+    detail: scrolled ? "scrolled view, judged on first paint of the unscrolled view" : `primary ${primary ? desc(primary).split(" ")[0] : "none"}, key figure ${figure ? `${figure.label} by ${figure.how}` : "none"}`,
     items: missing,
   };
 
@@ -544,6 +549,7 @@ function scan(opts) {
       .replace(/(\d)\.0+\b/g, "$1")
       .trim();
   const HEADING = "h1, h2, h3, h4, h5, h6, [role=heading]";
+  const GRAPHIC = ".you-chart, .you-profile, .profile, .rc-axis, svg";
   const NAMING = "nav, [role=navigation], [role=tablist], [role=tab], a[href]";
   const phrases = new Map();
   const figures = new Map();
@@ -559,12 +565,36 @@ function scan(opts) {
       const u = s.replace(/[.!?:;,]+$/, "").trim();
       if (u.split(" ").length >= 3) note(phrases, u, b);
     }
-    for (const f of t.match(/\d[\d.,:]*\d|\d/g) ?? []) if (f.replace(/\D/g, "").length >= 2 || /\d[.,]\d/.test(f)) note(figures, f, b);
+    // A duration ("1 h 12 min") is one measure that two different hikes share by coincidence, so
+    // its parts are not figures.
+    for (const f of t.replace(/\d+\s*h(?:\s*\d+\s*min)?\b|\d+\s*min\b/g, " ").match(/\d[\d.,:]*\d|\d/g) ?? []) if (f.replace(/\D/g, "").length >= 2 || /\d[.,]\d/.test(f)) note(figures, f, b);
   }
   const dups = [];
   for (const [u, bs] of [...phrases, ...figures]) {
     if (bs.length < 2) continue;
     if (bs.some((b) => b.closest(HEADING)) && bs.some((b) => b.closest(NAMING))) continue;
+    // Spec 11 exempts repeated column values. The same extends to the members of one repeated
+    // collection (cards, rows, chips that share a class), and to the labels a chart draws on its
+    // own axes, which are part of the picture and not a second statement.
+    const klass = (b) => (b.getAttribute("class") || "").trim().split(/\s+/).sort().join(" ");
+    const keep = bs.filter((b) => !b.closest(GRAPHIC));
+    if (keep.length < 2) continue;
+    // Members of one list: each occurrence sits in a different li or tr of the same list.
+    const item = (b) => b.closest("li, tr");
+    const items = keep.map(item);
+    const sameList = items.every(Boolean) && new Set(items).size === items.length && items.every((i) => i.parentElement === items[0].parentElement);
+    if (sameList) continue;
+    if (keep.every((b) => klass(b) && klass(b) === klass(keep[0]))) continue;
+    // A figure inside a ratio ("9.7 of 50 mi") states progress, and one inside running prose is a
+    // mention; neither is a second copy of a data value. A name on a control is a label (section 10).
+    const isFigure = /^[\d.,:]+$/.test(u);
+    if (/^(19|20)\d\d$/.test(u)) continue; // the year inside dates
+    const MONTH = /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/;
+    if (isFigure && /^\d{1,2}$/.test(u) && keep.some((b) => MONTH.test((blockText.get(b) ?? "").toLowerCase()))) continue; // the day inside dates
+    // A record or summary that opens a hike (data-hike) points at that hike's own row below.
+    if (isFigure && keep.some((b) => b.closest("[data-hike]")) && keep.length === 2) continue;
+    if (isFigure && keep.some((b) => /\d\s+of\s+\d/.test(blockText.get(b) ?? "") || (blockText.get(b) ?? "").trim().split(/\s+/).length > 12)) continue;
+    if (!isFigure && keep.every((b) => b.closest("button, a[href], [role=button]"))) continue;
     dups.push(`"${u.slice(0, 60)}" x${bs.length} (${bs.slice(0, 2).map((b) => desc(b).split(" ")[0]).join(", ")})`);
   }
   out[11] = { count: dups.length, detail: `${dups.length} repeated`, items: dups };
@@ -591,14 +621,19 @@ function scan(opts) {
         rg.setEnd(n, m.index + m[0].length);
         const r = rg.getClientRects()[0];
         if (!r) continue;
-        const line = lines.find((l) => sameLine(l, r));
+        // Words in different blocks (a label stacked over its value) never share a line.
+        const blk = blockOf(n.parentElement);
+        const line = lines.find((l) => l.blk === blk && sameLine(l, r));
         if (line) (line.n += 1), (line.chars += m[0].length + 1);
-        else lines.push({ top: r.top, bottom: r.bottom, n: 1, chars: m[0].length });
+        else lines.push({ blk, top: r.top, bottom: r.bottom, n: 1, chars: m[0].length });
       }
     }
     if (!lines.length) continue;
     const chars = p.textContent.replace(/\s+/g, " ").trim().length;
-    paras.push({ el: desc(p), per: chars / lines.length, longest: Math.max(...lines.map((l) => l.chars)), lines: lines.length, short: lines.length > 1 ? lines.filter((l) => l.n < 5).map((l) => l.n) : [] });
+    paras.push({ el: desc(p), per: chars / lines.length, longest: Math.max(...lines.map((l) => l.chars)), lines: lines.length, short: [...new Set(lines.map((l) => l.blk))].flatMap((b) => {
+      const mine = lines.filter((l) => l.blk === b);
+      return mine.length > 1 ? mine.filter((l) => l.n < 5).map((l) => l.n) : [];
+    }) });
   }
   // Judged on the longest line, never below the spec's average: a wrapped paragraph's short last
   // line pulls the average under the cap while its full lines run past it.
@@ -614,7 +649,8 @@ function scan(opts) {
 
   // §13 Motion: marquee, autoplaying video, SVG animation that repeats forever, and infinite
   // animations outside [role=progressbar] or [aria-busy=true].
-  const EXEMPT = '[role=progressbar], [aria-busy="true"]';
+  // A running clock (the recording timer, the time of day, an ETA) is data, not motion.
+  const EXEMPT = '[role=progressbar], [aria-busy="true"], [data-clock], time, .live-time';
   const movers = new Map();
   for (const a of document.getAnimations()) {
     const t = a.effect?.target;

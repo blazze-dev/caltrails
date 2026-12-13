@@ -19,8 +19,8 @@ const BOOKMARK = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="t
  * A card opens the hike; its bookmark opens "Save to a list". `meta` adds one line under the
  * stats (a date on Completed); `saved` paints the bookmark filled.
  */
-export function cardHtml(h: HikeSummary, index: number, awayM: number | null, opts: { saved?: boolean; meta?: string; digits?: number; awayDigits?: number } = {}): string {
-  const park = h.park ?? h.agency;
+export function cardHtml(h: HikeSummary, index: number, awayM: number | null, opts: { saved?: boolean; meta?: string; digits?: number; awayDigits?: number; hidePark?: string | null } = {}): string {
+  const park = (h.park ?? h.agency) === opts.hidePark ? null : h.park ?? h.agency;
   return `<div class="card" data-i="${index}">
     <button type="button" class="card-open">
       <span class="card-name" data-min="10.5">${esc(h.name)}</span>

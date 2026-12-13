@@ -932,6 +932,26 @@ const gp = gate(["page", URL0, "--widths", "360,390,412"]);
 check(gp.code === 0, "gate page --widths 360,390,412", gp.out.trim().split("\n").slice(-6).join(" | "));
 const gr = gate(["responsive", URL0]);
 check(gr.code === 0, "gate responsive", gr.out.trim().split("\n").slice(-6).join(" | "));
+// D.8: the simplicity scan on the recap, view "recap", at 390 px. The blocking sections of the
+// `simplicity` block in rules.json must pass; its one named exception (the flyover that starts
+// itself once per device, section 13) is honoured by view name.
+{
+  const R = JSON.parse(readFileSync(join(REPO, ".github/gates/rules.json"), "utf8")).simplicity;
+  const simOut = join(gateOut, "simplicity");
+  mkdirSync(simOut, { recursive: true });
+  let ran = true;
+  try {
+    execFileSync(process.execPath, [join(APP, "app/test/simplicity.mjs"), "--views", `recap=${URL0}`, "--widths", "390", "--theme", "light", "--out", simOut, "--playwright", dirname(resolve(playwrightPath))], { stdio: ["ignore", "ignore", "pipe"] });
+  } catch (err) {
+    ran = false;
+    check(false, "simplicity scan of the recap ran", String(err.stderr ?? err).split("\n")[0]);
+  }
+  if (ran) {
+    const view = JSON.parse(readFileSync(join(simOut, "simplicity.json"), "utf8")).views[0];
+    const bad = R.blocking.filter((n) => view.rules?.[n]?.status === "fail" && !R.exceptions.some((e) => e.view === "recap" && e.section === n));
+    check(!view.error && !bad.length, `simplicity: recap passes sections ${R.blocking.join(", ")} (section 13 excepted by ruling)`, view.error ?? bad.map((n) => `section ${n}: ${view.rules[n].offenders.slice(0, 2).join("; ")}`).join(" | "));
+  }
+}
 
 // ---- DELETE removes everything ------------------------------------------------------------------
 

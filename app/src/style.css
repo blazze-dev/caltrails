@@ -1390,6 +1390,13 @@ svg[stroke="currentColor"] :is(path, circle, rect, line, polyline, polygon, elli
   background: var(--field);
 }
 
+/* A short phone: Start this hike must sit above the tab bar on the first screen (simplicity section 8). */
+@media (max-height: 700px) {
+  .trail-map {
+    height: 24vh;
+  }
+}
+
 .trail-map .map {
   position: absolute;
   inset: 0;

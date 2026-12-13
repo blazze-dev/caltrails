@@ -144,7 +144,7 @@ export class LiveScreen {
         </div>
         <section class="live-ahead" aria-label="What is left">
           <div class="live-figs">
-            <p class="live-fig"><span class="live-fig-v" data-v="fig1"></span></p>
+            <p class="live-fig"><span class="live-fig-v" data-v="fig1" data-key-figure></span></p>
             <p class="live-fig"><span class="live-fig-v" data-v="fig2"></span></p>
           </div>
           <p class="live-eta"><span class="live-eta-label" data-v="back-label">Back at the car</span><span class="live-eta-value" data-v="back"></span></p>
@@ -300,6 +300,7 @@ export class LiveScreen {
   render(view: LiveView) {
     this.last = view;
     const { stats, route, nav } = view;
+    this.el.dataset.route = route ? "yes" : "none";
     const offRoute = !!(route && nav?.offRoute);
     const progress = route && nav?.progressM != null ? nav.progressM : null;
     let climbLeft: number | null = null;
@@ -363,11 +364,14 @@ export class LiveScreen {
           const i = indexAt(prof.d, progress ?? 0);
           climbLeft = Math.max(0, prof.climbTo[prof.climbTo.length - 1] - (i >= 0 ? prof.climbTo[i] : 0));
         }
+        this.v("fig1").parentElement!.hidden = false;
         this.v("fig1").innerHTML = `${parts(distanceParts(remaining))}<span class="live-fig-l"> left</span>`;
         this.v("fig2").innerHTML = climbLeft === null ? `<span class="live-none">Climb ahead unknown</span>` : `${parts(elevationParts(climbLeft))}<span class="live-fig-l"> to climb</span>`;
       } else {
         // No route: what it takes to go back the way you came.
-        this.v("fig1").innerHTML = `${parts(distanceParts(stats.distanceM))}<span class="live-fig-l"> back</span>`;
+        // The way back is as long as the way so far, which Distance already shows (design plan D.8).
+        this.v("fig1").innerHTML = "";
+        this.v("fig1").parentElement!.hidden = true;
         this.v("fig2").innerHTML = `${parts(elevationParts(stats.descentM))}<span class="live-fig-l"> to climb back</span>`;
       }
 

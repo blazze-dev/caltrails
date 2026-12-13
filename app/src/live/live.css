@@ -218,6 +218,13 @@
   background: var(--field);
 }
 
+/* A short phone gives the figures and the dock room (simplicity section 8). */
+@media (max-height: 700px) {
+  .live-map-wrap {
+    height: 28vh;
+  }
+}
+
 .live-banner {
   position: absolute;
   z-index: 3;
@@ -264,7 +271,14 @@
 }
 
 .live-body {
+  display: flex;
+  flex-direction: column;
   padding: 16px var(--gutter) 40px;
+}
+
+/* Recording with no route to follow: the time so far is the key figure, so it comes first. */
+.live[data-route="none"] .live-done {
+  order: -1;
 }
 
 /* The next junction: the one block in the primary colour, its distance the loudest number. */

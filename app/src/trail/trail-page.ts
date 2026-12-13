@@ -224,7 +224,7 @@ export async function openTrail(h: HikeSummary) {
 
   const stats = () => `
     <dl class="trail-stats">
-      <div><dt>Distance</dt><dd>${formatDistance(h.distanceM)}</dd></div>
+      <div><dt>Distance</dt><dd data-key-figure>${formatDistance(h.distanceM)}</dd></div>
       <div><dt>Climb</dt><dd>${h.climbM === null ? "Unknown" : formatElevation(h.climbM)}</dd></div>
       <div><dt>Time</dt><dd>${h.hours === null ? "Unknown" : formatDuration(h.hours * 3600)}</dd></div>
       <div><dt>Difficulty</dt><dd>${DIFFICULTY_LABEL[h.difficulty]}</dd></div>
@@ -284,14 +284,14 @@ export async function openTrail(h: HikeSummary) {
   const nearby = () => {
     if (!data) return "";
     const idx = data.hikes
-      .map((x, i) => ({ i, m: x.id === h.id || x.longTrail ? Infinity : metresBetween(h.start, x.start) }))
+      .map((x, i) => ({ i, m: x.id === h.id || x.name === h.name || x.longTrail ? Infinity : metresBetween(h.start, x.start) }))
       .sort((a, b) => a.m - b.m)
       .slice(0, 4)
       .filter((x) => Number.isFinite(x.m));
     if (!idx.length) return "";
     const dg = { digits: distanceDigits(idx.map((x) => data!.hikes[x.i].distanceM)), awayDigits: distanceDigits(idx.map((x) => x.m)) };
     return `<section class="trail-section"><h2 class="trail-h2">Nearby hikes</h2>${idx
-      .map((x) => cardHtml(data!.hikes[x.i], x.i, x.m, { saved: safe(() => lists.isSaved(data!.hikes[x.i].id), false), ...dg }))
+      .map((x) => cardHtml(data!.hikes[x.i], x.i, x.m, { saved: safe(() => lists.isSaved(data!.hikes[x.i].id), false), hidePark: h.park ?? h.agency, ...dg }))
       .join("")}</section>`;
   };
 
@@ -390,7 +390,7 @@ export async function openTrail(h: HikeSummary) {
     sheet.body.innerHTML = `<label class="field"><span class="field-label">Date you did it</span><input type="date" class="field-input" value="${iso(today)}" max="${iso(today)}"></label>${
       done.length ? `<p class="trail-meta">Done before on ${done.map((c) => esc(c.date)).join(", ")}</p>` : ""
     }`;
-    sheet.footer.innerHTML = `<button type="button" class="button button-primary" data-act="mark">Mark as done</button>`;
+    sheet.footer.innerHTML = `<button type="button" class="button button-primary" data-act="mark">Mark done</button>`;
     sheet.footer.querySelector("button")!.addEventListener("click", async () => {
       const date = sheet.body.querySelector<HTMLInputElement>(".field-input")!.value || iso(today);
       try {
