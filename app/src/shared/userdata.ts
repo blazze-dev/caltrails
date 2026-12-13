@@ -28,6 +28,8 @@ type Store = Pick<TrackLibraryPlugin, "getUserData" | "setUserData">;
 export async function updateUserData(store: Store, change: (data: UserData) => boolean | void, tries = 5): Promise<UserDataDoc<UserData>> {
   for (let attempt = 1; ; attempt++) {
     const doc = await store.getUserData<UserData>();
+    // Saving an empty stand-in over a document that could not be read would erase every list.
+    if (doc.unreadable) throw Object.assign(new Error("Your saved lists could not be read; nothing was changed"), { code: "UNREADABLE" });
     const data = structuredClone(doc.data ?? {}) as UserData;
     if (change(data) === false) return doc;
     try {

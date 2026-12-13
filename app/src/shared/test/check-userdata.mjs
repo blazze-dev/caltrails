@@ -44,6 +44,15 @@ try {
   threw = true;
 }
 check(threw && calls === 5, "it gives up after five conflicts and says so", `${calls} tries`);
+let wrote = 0;
+const broken = { async getUserData() { return { data: {}, revision: 0, savedAt: null, unreadable: true }; }, async setUserData() { wrote++; return doc; } };
+let refused = "";
+try {
+  await updateUserData(broken, (d) => { d.settings = { units: "imperial" }; });
+} catch (e) {
+  refused = e.code;
+}
+check(refused === "UNREADABLE" && wrote === 0, "an unreadable saved document is never replaced by an empty one", `${refused}, ${wrote} writes`);
 check(localDate(new Date(2026, 0, 5, 23, 59).getTime()) === "2026-01-05", "local dates");
 console.log(failed ? `${failed} FAILED` : "all checks pass");
 process.exit(failed ? 1 : 0);

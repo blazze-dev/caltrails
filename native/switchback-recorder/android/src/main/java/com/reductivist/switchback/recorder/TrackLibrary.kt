@@ -585,25 +585,14 @@ class TrackLibrary(private val context: Context) {
 
     // ---- user data ---------------------------------------------------------------------------
 
-    /** Lists and settings: `{data, revision, savedAt}`; an empty document before the first save. */
-    fun getUserData(): JSONObject {
-        val doc = readJson(userData) ?: readJson(File(userData.parentFile, "userdata.json.bak"))
-        return doc ?: JSONObject().put("data", JSONObject()).put("revision", 0).put("savedAt", JSONObject.NULL)
-    }
+    /** Lists and settings: `{schema, data, revision, savedAt}`; empty before the first save, and `unreadable: true` when a file is there that cannot be read. */
+    fun getUserData(): JSONObject = UserDataFile.get(userData)
 
     /**
      * Replaces the whole document. With `expectRevision`, refuses when someone saved since that
-     * revision was read, so two screens never overwrite each other's lists.
+     * revision was read, so two screens never overwrite each other's lists. Refuses (UNREADABLE)
+     * rather than replace a document it cannot read.
      */
-    fun setUserData(data: JSONObject, expectRevision: Int?): JSONObject {
-        val current = getUserData()
-        val revision = current.optInt("revision", 0)
-        if (expectRevision != null && expectRevision != revision) throw Refusal("User data changed since revision $expectRevision (now $revision)", "CONFLICT")
-        val text = data.toString()
-        if (text.length > MAX_USERDATA_BYTES) throw Refusal("User data is larger than 4 MB", "TOO_LARGE")
-        val doc = JSONObject().put("data", data).put("revision", revision + 1).put("savedAt", System.currentTimeMillis())
-        if (userData.isFile) userData.copyTo(File(userData.parentFile, "userdata.json.bak"), overwrite = true)
-        writeAtomic(userData, doc.toString(2))
-        return doc
-    }
+    fun setUserData(data: JSONObject, expectRevision: Int?): JSONObject =
+        UserDataFile.set(userData, data, expectRevision, MAX_USERDATA_BYTES, System.currentTimeMillis())
 }

@@ -67,7 +67,8 @@ export type RouteFeature = {
   geometry: { type: "LineString"; coordinates: Array<[number, number] | [number, number, number]> };
 };
 
-export type UserDataDoc<T = Record<string, unknown>> = { data: T; revision: number; savedAt: number | null };
+/** `schema` is the document's format (1). `unreadable` is set when a saved document exists but cannot be read: saving is refused until it is dealt with. */
+export type UserDataDoc<T = Record<string, unknown>> = { data: T; revision: number; savedAt: number | null; schema?: number; unreadable?: boolean };
 
 export type TrackInfo = {
   title?: string | null;
