@@ -12,7 +12,9 @@
 // GPS heights, fixes worse than 30 m, a run without accuracy, a 40 s gap, a doubled and an out
 // of order fix. Fixes are stored at the recorder's own precision as integers, so both sides read
 // identical doubles. Files: stats-track.csv and stats-expected.txt in the plugin's test resources.
-// --check compares instead of writing (exit 1 on a difference).
+// --check compares instead of writing (exit 1 on a difference). Numbers match when they agree to
+// 1e-9 relative: the last digit of a double moves with the Node version's Math, and the Kotlin test
+// compares with tolerances too. Everything else must match exactly.
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -134,12 +136,22 @@ for (const s of SECONDS) {
   out += `units=duration|${s}|clock|false|${units.formatDuration(s, "clock")}|\n`;
 }
 
+const NUM = /-?\d+\.\d+(?:e[+-]?\d+)?/gi;
+function sameText(a, b) {
+  if (a === b) return true;
+  const strip = (t) => t.replace(NUM, "#");
+  if (strip(a) !== strip(b)) return false;
+  const na = a.match(NUM) ?? [];
+  const nb = b.match(NUM) ?? [];
+  return na.length === nb.length && na.every((x, i) => Math.abs(+x - +nb[i]) <= 1e-9 * Math.max(1, Math.abs(+x)));
+}
+
 const files = [["stats-track.csv", csv], ["stats-expected.txt", out]];
 let failed = 0;
 for (const [name, text] of files) {
   const path = join(RES, name);
   if (process.argv.includes("--check")) {
-    const same = readFileSync(path, "utf8") === text;
+    const same = sameText(readFileSync(path, "utf8"), text);
     if (!same) failed++;
     console.log(`${same ? "pass" : "FAIL"}  ${name} is what stats.ts and units.ts give today`);
   } else {

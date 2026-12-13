@@ -12,11 +12,12 @@ const CHECKS = [
   "app/src/live/test/check-live.mjs",
   "app/src/you/test/check-weekly.mjs",
   "app/src/you/test/check-pace-bar.mjs",
+  "app/src/shared/test/make-stats-fixture.mjs --check",
 ];
 
 let failed = 0;
 for (const file of CHECKS) {
-  const run = spawnSync(process.execPath, ["--experimental-strip-types", "--no-warnings", file], { encoding: "utf8" });
+  const run = spawnSync(process.execPath, ["--experimental-strip-types", "--no-warnings", ...file.split(" ")], { encoding: "utf8" });
   const ok = run.status === 0 && !/\bFAIL\b/.test(run.stdout);
   console.log(`${ok ? "ok  " : "FAIL"} ${file}`);
   if (!ok) {
