@@ -32,6 +32,8 @@ class PmtilesTest {
     fun tilesFromTheRealTerrainPackMatchTheReferenceReader() {
         val path = System.getProperty("switchback.terrain").orEmpty()
         assumeTrue("no terrain pack at $path", path.isNotEmpty() && File(path).isFile)
+        // build.gradle passes the canonical path, so a link to another region's pack shows its real name.
+        assumeTrue("$path is a stand-in, not the NorCal pack the fixture came from", File(path).name == "norcal-terrain.pmtiles")
         Pmtiles(File(path)).use { archive ->
             assertEquals("directories gzip", 2, archive.internalCompression)
             assertEquals("tiles stored plain", 1, archive.tileCompression)
