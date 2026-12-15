@@ -10,6 +10,8 @@ const CHECKS = [
   "app/src/shared/test/check-userdata.mjs",
   "app/src/shared/test/check-gpx.mjs",
   "app/src/live/test/check-live.mjs",
+  "app/src/ask/test/check-parse.mjs",
+  "app/src/ask/test/check-rank.mjs",
   "app/src/you/test/check-weekly.mjs",
   "app/src/you/test/check-pace-bar.mjs",
   "app/src/shared/test/make-stats-fixture.mjs --check",

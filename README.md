@@ -30,7 +30,7 @@ CalTrails is in active development. It targets Android first and has been tested
 
 The app is a web app in a Capacitor shell. Maps and data come from region packs, a set of files built by the pipeline in this repo and copied onto the phone.
 
-1. **Pipeline** (`pipeline/`). `build-region.mjs` turns an OpenStreetMap extract, a Protomaps basemap, Mapterhorn terrain and PAD-US park outlines into one pack: vector tiles as PMTiles, a search index, a trail graph and a park file.
+1. **Pipeline** (`pipeline/`). `build-region.mjs` turns an OpenStreetMap extract, a Protomaps basemap, Mapterhorn terrain, PAD-US park outlines and canopy heights into one pack: vector tiles as PMTiles, a search index, a trail graph and a park file.
 2. **App** (`app/`). TypeScript on MapLibre GL JS. It reads the pack with byte-range requests, so a 1.4 GB region never loads into memory.
 3. **Recorder** (`native/switchback-recorder/`). A Capacitor plugin in Kotlin: the recording service, navigation, voice cues and the track library.
 4. **Recap** (`recap/` and `worker/`). The recap page and the Worker that stores recaps in R2. The phone holds the share secret, and recaps live at unguessable addresses.
@@ -95,7 +95,8 @@ No map data is stored in this repository. The pipeline downloads it at build tim
 3. Terrain: [Mapterhorn](https://mapterhorn.com).
 4. Park outlines and managers: the USGS Protected Areas Database of the United States (PAD-US).
 5. Curated hike figures: written by hand from each agency's own trail pages. Every entry cites its page. Nothing is copied from hiking sites or review sites.
-6. Forecasts: the National Weather Service, fetched only when you open a trail page.
+6. Shade along each hike: the [High Resolution Canopy Height Maps](https://registry.opendata.aws/dataforgood-fb-forests/) by Meta and the World Resources Institute (2024), under CC BY 4.0. Source imagery © 2016 Maxar. Only one number per hike reaches the phone.
+7. Forecasts: the National Weather Service, fetched only when you open a trail page.
 
 If you build and distribute your own packs, you take on these licenses. The ODbL asks you to credit OpenStreetMap and to share alike any database you derive from it.
 

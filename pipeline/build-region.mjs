@@ -8,9 +8,11 @@
 //   --skip a,b          run every step except these
 //   --basemap-build D   Protomaps daily build to cut from (YYYYMMDD); default is the newest
 //   --max-age-days N    reuse a cached Geofabrik extract younger than N days (default 7)
+//   --keep-canopy       keep the canopy height tiles the shade step downloads (250 to 700 MB each)
 //
-// Steps, in order: source, clip, basemap, terrain, graph, hikes, parks, trails, places, style,
-// manifest.
+// Steps, in order: source, clip, basemap, terrain, graph, hikes, shade, parks, trails, places,
+// style, manifest. `--only hikes` runs shade after it, since the hikes step writes the search file
+// without shade.
 // Downloads are cached in pipeline/.cache/, outputs go to pipeline/out/<id>/. Neither is ever
 // committed (HANDOFF rule 2).
 import { closeSync, existsSync, openSync, readSync, statSync } from "node:fs";
@@ -33,6 +35,8 @@ import { buildIndex, writeSearch } from "./lib/hike-build.mjs";
 import { collectHikes } from "./lib/hikes.mjs";
 import { filterTrails, isTrailWay, mergeLines, readTrails, routeWays, toPositions, ROUTE_TYPES } from "./lib/osm.mjs";
 import { Terrain } from "./lib/terrain.mjs";
+import { CANOPY, shadeOf } from "./lib/canopy.mjs";
+import { resample } from "./lib/hikes.mjs";
 import { ageDays, download, fetchText, hashFile, log, mb, run, seconds } from "./lib/util.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -86,9 +90,13 @@ function parseArgs(argv) {
   if (box.length !== 4 || box.some((v) => !Number.isFinite(v)) || w >= e || s >= n || w < -180 || e > 180 || s < -85 || n > 85) {
     throw new Error(`bad box "${boxArg}": expected west,south,east,north in degrees`);
   }
-  const opts = { id, box, only: null, skip: [], basemapBuild: null, maxAgeDays: 7 };
+  const opts = { id, box, only: null, skip: [], basemapBuild: null, maxAgeDays: 7, keepCanopy: false };
   for (let i = 0; i < rest.length; i++) {
     const flag = rest[i];
+    if (flag === "--keep-canopy") {
+      opts.keepCanopy = true;
+      continue;
+    }
     const value = rest[++i];
     if (flag === "--only") opts.only = value.split(",");
     else if (flag === "--skip") opts.skip = value.split(",");
@@ -406,6 +414,38 @@ async function stepHikes(ctx) {
   log(`search: ${s.count} records (${s.hikes} hikes, ${s.parks} parks); ${basename(ctx.files.search)} ${statSync(ctx.files.search).size} bytes, ${basename(ctx.files.geometry)} ${statSync(ctx.files.geometry).size} bytes`);
 }
 
+// Step: shade. The share of each hike's walk under canopy 3 m or taller, from the Meta and WRI
+// canopy height maps (lib/canopy.mjs), written as `shade` on each search record (FORMAT.md). Reads
+// only the search and geometry files, so `--only shade,manifest` runs it against an existing pack.
+// The height tiles are a pipeline download, deleted after use unless --keep-canopy is given; one
+// number per hike is all that reaches the phone.
+async function stepShade(ctx) {
+  if (!existsSync(ctx.files.search) || !existsSync(ctx.files.geometry)) throw new Error("shade needs the hikes step first");
+  const t = performance.now();
+  const search = JSON.parse(await readFile(ctx.files.search, "utf8"));
+  const fd = openSync(ctx.files.geometry, "r");
+  const walks = search.hikes.map((h) => {
+    const [offset, length] = h.detail;
+    const buf = Buffer.alloc(length);
+    readSync(fd, buf, 0, length, offset);
+    const points = [];
+    for (const line of JSON.parse(buf.toString("utf8")).lines) {
+      const flat = decodePolyline(line).flat();
+      if (flat.length >= 4) points.push(...resample(flat, 10));
+    }
+    return points;
+  });
+  closeSync(fd);
+  await mkdir(join(CACHE, "canopy-height"), { recursive: true });
+  const { shares, tiles, missing } = await shadeOf(walks, join(CACHE, "canopy-height"), { keep: ctx.keepCanopy });
+  search.hikes.forEach((h, i) => (h.shade = shares[i]));
+  await writeAtomic(ctx.files.search, JSON.stringify(search));
+  ctx.canopy = { name: CANOPY.name, licence: CANOPY.licence, tiles: tiles.map((x) => x.url) };
+  const known = shares.filter((v) => v !== null);
+  const fifths = [0, 1, 2, 3, 4].map((f) => known.filter((v) => Math.min(4, Math.floor(v * 5)) === f).length);
+  log(`shade: ${known.length} of ${shares.length} hikes measured from ${tiles.length} canopy tiles${missing.length ? ` (${missing.length} not in the set)` : ""}, ${walks.reduce((a, p) => a + p.length / 2, 0)} points every 10 m; hikes by fifths of shade ${fifths.join(" / ")}, 60% or more: ${known.filter((v) => v >= 0.6).length}; ${seconds(t)}`);
+}
+
 // A file written whole beside its target and renamed over it, so a reader never sees half a file
 // and a pack folder made of hard links to another copy is never changed in place.
 async function writeAtomic(path, text) {
@@ -528,6 +568,7 @@ async function stepManifest(ctx) {
       ...(ctx.basemap && { basemap: ctx.basemap }),
       ...(ctx.planetiler && { planetiler: ctx.planetiler }),
       ...(ctx.terrain && { terrain: ctx.terrain }),
+      ...(ctx.canopy && { canopy: ctx.canopy }),
     },
     files,
     pipelineFiles,
@@ -544,6 +585,7 @@ const STEPS = [
   ["terrain", stepTerrain],
   ["graph", stepGraph],
   ["hikes", stepHikes],
+  ["shade", stepShade],
   ["parks", stepParks],
   ["trails", stepTrails],
   ["places", stepPlaces],
@@ -580,7 +622,8 @@ async function main() {
   const t0 = performance.now();
   const timings = [];
   for (const [name, fn] of STEPS) {
-    if ((opts.only && !opts.only.includes(name)) || opts.skip.includes(name)) continue;
+    const implied = name === "shade" && opts.only?.includes("hikes"); // hikes rewrites the search file without shade
+    if ((opts.only && !opts.only.includes(name) && !implied) || opts.skip.includes(name)) continue;
     if (name === "clip" && !ctx.extracts && opts.only) await stepSource(ctx); // clip needs the source paths
     const t = performance.now();
     log(`step ${name}`);

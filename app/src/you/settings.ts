@@ -6,6 +6,7 @@
 import { NAMED_THEMES, getSettings, saveSettings, type Settings, type TrackLibraryPlugin } from "../shared";
 import { TRAILHEAD_SWATCHES } from "../shared/themes.gen";
 import { YOU_ICONS } from "./icons";
+import { askCapabilities } from "../ask/capabilities";
 
 type Store = Pick<TrackLibraryPlugin, "getUserData" | "setUserData">;
 
@@ -50,6 +51,9 @@ export function renderSettings(el: HTMLElement, store: Store, on: { back(): void
         )
         .join("")}</div></section>
     <section class="you-section"><h2>Recording</h2><label class="you-option"><span>Voice cues</span><input type="checkbox" class="you-switch" role="switch" data-setting="voice"${s.voice ? " checked" : ""}></label></section>
+    <section class="you-section"><h2>Ask CalTrails</h2><label class="you-option"><span>Ask for hikes in words</span><input type="checkbox" class="you-switch" role="switch" data-ai="ask"${s.ai.ask ? " checked" : ""}></label>${
+      askCapabilities.voice ? `<label class="you-option"><span>Spoken requests</span><input type="checkbox" class="you-switch" role="switch" data-ai="voice"${s.ai.voice ? " checked" : ""}></label>` : ""
+    }${askCapabilities.nano ? `<label class="you-option"><span>Use the phone's built-in AI</span><input type="checkbox" class="you-switch" role="switch" data-ai="nano"${s.ai.nano ? " checked" : ""}></label>` : ""}<p class="you-credit-line">Shade data: Meta and WRI, CC BY 4.0</p></section>
     <section class="you-section"><h2>Map</h2>${toggle("contours", "Contour lines")}${toggle("hillshade", "Hill shading")}</section>
     ${radios("theme", "Theme")}`;
   el.querySelector(".you-back")!.addEventListener("click", () => on.back());
@@ -62,6 +66,7 @@ export function renderSettings(el: HTMLElement, store: Store, on: { back(): void
     for (const c of el.querySelectorAll<HTMLInputElement>(".you-switch[data-map]")) c.checked = now.map[c.dataset.map as "contours" | "hillshade"];
     const voice = el.querySelector<HTMLInputElement>('.you-switch[data-setting="voice"]');
     if (voice) voice.checked = now.voice;
+    for (const c of el.querySelectorAll<HTMLInputElement>(".you-switch[data-ai]")) c.checked = now.ai[c.dataset.ai as "ask" | "voice" | "nano"];
   };
   const save = async (patch: Parameters<typeof saveSettings>[1]) => {
     try {
@@ -80,6 +85,8 @@ export function renderSettings(el: HTMLElement, store: Store, on: { back(): void
     });
   for (const c of el.querySelectorAll<HTMLInputElement>(".you-switch[data-map]"))
     c.addEventListener("change", () => void save({ map: { [c.dataset.map as "contours" | "hillshade"]: c.checked } }));
+  for (const c of el.querySelectorAll<HTMLInputElement>(".you-switch[data-ai]"))
+    c.addEventListener("change", () => void save({ ai: { [c.dataset.ai as "ask" | "voice" | "nano"]: c.checked } }));
   const voice = el.querySelector<HTMLInputElement>('.you-switch[data-setting="voice"]')!;
   voice.addEventListener("change", () => void save({ voice: voice.checked }));
   return () => {};

@@ -4,6 +4,9 @@ import { formatNumber, getUnits } from "../shared";
 import { Sheet } from "../sheet";
 import { ATTRACTION_OPTIONS, DIFFICULTY_OPTIONS, SHAPE_OPTIONS, emptyFilters, ranges, type Filters } from "./filters";
 
+/** The on or off filters, each one chip. */
+type Toggle = "dogs" | "kids" | "stroller" | "wheelchair" | "shaded";
+
 export function openFilterSheet(current: Filters, countFor: (f: Filters) => number, apply: (f: Filters) => void, onClose: () => void = () => {}) {
   const draft: Filters = structuredClone(current);
   const r = ranges(getUnits());
@@ -20,6 +23,7 @@ export function openFilterSheet(current: Filters, countFor: (f: Filters) => numb
     group("Difficulty", "difficulty", DIFFICULTY_OPTIONS),
     group("Route type", "shape", SHAPE_OPTIONS),
     group("Sights along the way", "attractions", ATTRACTION_OPTIONS),
+    group("Shade", "suits", [{ id: "shaded", label: "Mostly shaded" }]),
     group("Suits", "suits", [
       { id: "dogs", label: "Dogs allowed" },
       { id: "kids", label: "Kids" },
@@ -34,7 +38,7 @@ export function openFilterSheet(current: Filters, countFor: (f: Filters) => numb
       const key = b.dataset.key!;
       const id = b.dataset.id!;
       const on =
-        key === "suits" ? Boolean(draft[id as "dogs" | "kids" | "stroller" | "wheelchair"]) : key === "within" ? draft.within === id : (draft[key as "length"] as string[]).includes(id);
+        key === "suits" ? Boolean(draft[id as Toggle]) : key === "within" ? draft.within === id : (draft[key as "length"] as string[]).includes(id);
       b.setAttribute("aria-pressed", String(on));
     }
     const n = countFor(draft);
@@ -47,7 +51,7 @@ export function openFilterSheet(current: Filters, countFor: (f: Filters) => numb
     const key = b.dataset.key!;
     const id = b.dataset.id!;
     if (key === "suits") {
-      const k = id as "dogs" | "kids" | "stroller" | "wheelchair";
+      const k = id as Toggle;
       draft[k] = !draft[k];
     } else if (key === "within") draft.within = draft.within === id ? null : id;
     else {

@@ -96,6 +96,7 @@ One summary record per hike, curated and indexed, with no geometry. The app load
     "dogs": "no",
     "wheelchair": null,
     "pavedShare": 0.0,
+    "shade": 0.13,
     "trailhead": { "name": "Tennessee Valley Trailhead", "point": [-122.5368, 37.8606] },
     "parking": { "name": null, "point": [-122.5372, 37.8609] },
     "detail": [0, 4821]
@@ -138,11 +139,14 @@ One summary record per hike, curated and indexed, with no geometry. The app load
 | `dogs` | `"yes"`, `"leashed"`, `"no"` | yes | curated: the agency page; otherwise OSM `dog` on the hike's ways, strictest wins (any `no` makes it no, then any `leashed`; `yes` needs half the length tagged yes); null when unknown |
 | `wheelchair` | `"yes"`, `"limited"`, `"no"` | yes | OSM `wheelchair` on the hike's ways, strictest wins (`yes` needs 80% of the length tagged yes); null when unknown |
 | `pavedShare` | number 0 to 1 | yes | share of the line's length with a paved OSM `surface` (asphalt, concrete, paving_stones, paved, sett, concrete:plates); null when under half the length carries a `surface` tag |
+| `shade` | number 0 to 1 | yes | share of the walk under canopy 3 m or taller, 2 decimals (Ask CalTrails, 2026-12-15): points every 10 m along `lines` (the way out only for out-and-back), each shaded when half or more of the 7 x 7 pixels around it (about 7 m square) reach 3 m in the Meta and WRI High Resolution Canopy Height Maps (2024, global v6, about 1 m, CC BY 4.0); null when the canopy set has no tile under the walk. Trees only, at no particular hour: terrain shadow is not counted. Packs built before this field have no `shade`, which the app reads as null |
 | `trailhead` | `{ name, point }` | yes | index hikes: OSM `highway=trailhead` within 500 m of the start; curated hikes: the agency's trailhead as the curation resolved it (the agency's printed point, the curator's pin or the OSM place); `name` may be null |
 | `parking` | `{ name, point }` | yes | OSM `amenity=parking` within 500 m of the start (point inside an area); `name` may be null |
 | `detail` | `[byteOffset, byteLength]` | no | where this hike's record sits in `norcal-geometry.jsonl` |
 
-The kids and stroller filters are rules the app applies to these fields (job 2.9). The pipeline gives the inputs (`km`, `climbM`, `pavedShare`) and no verdict.
+The kids and stroller filters are rules the app applies to these fields (job 2.9). The pipeline gives the inputs (`km`, `climbM`, `pavedShare`) and no verdict. The same holds for shade: the app's "Mostly shaded" filter and Ask CalTrails draw the line at 0.6.
+
+`shade` is additive, so the format stays 1. It is written by the build's `shade` step after `hikes`; `--only shade,manifest` adds it to an existing pack. ESA WorldCover 2021 was tried first and dropped: it files Marin's coastal scrub and chaparral as tree cover, so open trails such as Alta and Bobcat read 74 to 87% shaded against 4 to 12% from canopy height.
 
 Since job 2.5 every index hike carries `parkId`, `park`, `agency`, `attractions`, `dogs` and `wheelchair` where the data gives them, and `parks` lists every park that holds a hike's start. Curated hikes join in job 2.7, with dogs from their agency pages.
 

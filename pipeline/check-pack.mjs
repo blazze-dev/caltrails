@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Gate check for job 2.7: every app file is in manifest.json with the right size and SHA-256, and
 // hikes read from norcal-geometry.jsonl by the byte range in norcal-search.json match their
-// source (the hike index for index hikes, pipeline/curated/norcal.yml for curated ones).
+// source (the hike index for index hikes, pipeline/curated/norcal.yml for curated ones), and every
+// `shade` is null or 0 to 1.
 //   node pipeline/check-pack.mjs [region=norcal] [--sample 25]
 import { createHash } from "node:crypto";
 import { createReadStream, existsSync, openSync, readFileSync, readSync, statSync } from "node:fs";
@@ -90,7 +91,12 @@ for (const i of picks) {
   if (problems.length) ok = false;
   checks.push({ id: h.id, name: h.name, curated: !!h.curated, bytes: length, pass: !problems.length, ...(problems.length && { problems }) });
 }
+// Shade (Ask CalTrails): absent on older packs, else null or 0 to 1 with at most 2 decimals.
+const shadeBad = search.hikes.filter((h) => "shade" in h && h.shade !== null && !(typeof h.shade === "number" && h.shade >= 0 && h.shade <= 1 && Math.abs(h.shade * 100 - Math.round(h.shade * 100)) < 1e-9));
+const shadeKnown = search.hikes.filter((h) => typeof h.shade === "number").length;
+if (shadeBad.length) ok = false;
 console.log(JSON.stringify({ files }, null, 1));
+console.log(JSON.stringify({ shade: { measured: shadeKnown, unknown: search.hikes.length - shadeKnown, outOfRange: shadeBad.slice(0, 5).map((h) => ({ id: h.id, shade: h.shade })) } }));
 console.log(JSON.stringify({ hikesRead: checks.length, passed: checks.filter((c) => c.pass).length, curatedRead: checks.filter((c) => c.curated).length, failures: checks.filter((c) => !c.pass) }));
 console.log(JSON.stringify({ sample: checks.find((c) => c.name === "Tennessee Valley Trail") ?? checks[0] }));
 process.exit(ok ? 0 : 1);

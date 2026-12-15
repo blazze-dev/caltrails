@@ -82,6 +82,14 @@
   cursor: pointer;
 }
 
+/* The canopy height credit under Ask CalTrails (CC BY 4.0 asks for it where shade figures show). */
+.you-credit-line {
+  margin: 8px 0 0;
+  color: var(--ink-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
 .you-option > span {
   flex: 1;
 }

@@ -8,7 +8,7 @@ import { locationOnce } from "../shared/location-ask";
 import type { TabContext } from "../frame";
 import { bindMap, packStyle, savedCamera } from "../map/map-style";
 import { renderPackState } from "../packs/pack-view";
-import { effectiveFlavor, formatNumber, getUnits, onUnitsChange } from "../shared";
+import { effectiveFlavor, formatNumber, getSettings, getUnits, onSettingsChange, onUnitsChange } from "../shared";
 import { palette } from "../../style/style";
 import { Sheet } from "../sheet";
 import { openLists } from "../lists/lists-page";
@@ -42,6 +42,8 @@ export const ICON = {
   down: `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`,
   lists: `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1z"/></svg>`,
   park: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 5 13h4l-3 5h12l-3-5h4z"/><path d="M12 18v3"/></svg>`,
+  // Ask CalTrails: a four point spark.
+  ask: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3c.8 4.6 2.4 6.2 7 7-4.6.8-6.2 2.4-7 7-.8-4.6-2.4-6.2-7-7 4.6-.8 6.2-2.4 7-7z"/></svg>`,
   pin: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>`,
 };
 
@@ -174,6 +176,47 @@ export function mount(ctx: TabContext) {
   let shown = 0;
   let map: MapLibre | null = null;
   let focus: number | null = null;
+  // Ask CalTrails loads only while its setting is on (a dynamic import, so off costs nothing).
+  let askMod: typeof import("../ask/ask-sheet") | null = null;
+  let askLoading = false;
+  let askLine: { label: string; count: number } | null = null;
+  const askOn = () => getSettings().ai.ask;
+  const placeholder = () => (askOn() ? "Search or ask for a hike" : "Search hikes, parks or places");
+  const paintPlaceholder = () => {
+    input.placeholder = placeholder();
+    input.setAttribute("aria-label", placeholder());
+  };
+  const askEnv = (): import("../ask/ask-sheet").AskEnv => ({
+    hikes: data!.hikes,
+    index: data!.index,
+    origin: () => origin(),
+    openHike: (i) => openHike(i),
+    showFilters: (f) => {
+      input.value = "";
+      query = "";
+      sort = "closest";
+      scope = null;
+      area = null;
+      sharedFilters.set(f);
+    },
+  });
+  /** The Ask row's line for the typed query, once the ask code is in; starts loading it when it is not. */
+  const refreshAsk = () => {
+    askLine = null;
+    if (!askOn() || !query || !data) return;
+    if (!askMod) {
+      if (!askLoading) {
+        askLoading = true;
+        void import("../ask/ask-sheet").then((m) => {
+          askMod = m;
+          askLoading = false;
+          if (view === "list") update();
+        });
+      }
+      return;
+    }
+    askLine = askMod.askRow(query, askEnv());
+  };
 
   const origin = (): Origin => {
     if (area) return { kind: "area", point: area.getCenter().toArray() as LonLat };
@@ -254,6 +297,8 @@ export function mount(ctx: TabContext) {
           .map((p, k) => `<button type="button" class="place-row" data-park="${k}">${ICON.park}<span class="fit-line" data-min="13">Hikes in ${esc(p.name)}</span></button>`)
           .join("")}</div>`,
       );
+    if (askLine)
+      parts.push(`<div class="places"><button type="button" class="place-row ask-row" data-ask>${ICON.ask}<span class="fit-line" data-min="13">${esc(askLine.label)}</span></button></div>`);
     parts.push(`<div class="list-head"><p class="list-count fit-line" data-min="12" aria-live="polite">${esc(headline())}</p>${
       o.kind === "area"
         ? `<button type="button" class="text-button" data-act="clear-area">Clear area</button>`
@@ -426,6 +471,7 @@ export function mount(ctx: TabContext) {
   // --- state ---------------------------------------------------------------------------------
   const update = () => {
     compute();
+    refreshAsk();
     if (view === "list") renderList();
     else refreshMap();
     const sortLabel = SORTS.find((s) => s.id === sort)!.label;
@@ -501,7 +547,10 @@ export function mount(ctx: TabContext) {
     }, 120);
   });
   input.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") input.blur();
+    if (e.key !== "Enter") return;
+    // A request that parsed into something to ask for opens the answer; anything else is a name search.
+    if (askLine && data && askMod) askMod.openAskSheet(query, askEnv());
+    input.blur();
   });
   clearButton.addEventListener("click", () => {
     input.value = "";
@@ -533,6 +582,7 @@ export function mount(ctx: TabContext) {
     }
     const card = t.closest<HTMLElement>(".card");
     if (card) return openHike(Number(card.dataset.i));
+    if (t.closest("[data-ask]") && data && askMod) return askMod.openAskSheet(query, askEnv());
     const row = t.closest<HTMLElement>("[data-place], [data-park]");
     if (row && data) {
       const found = data.index.search(query);
@@ -554,6 +604,11 @@ export function mount(ctx: TabContext) {
       update();
     } else if (act === "lists") void openLists();
     else if (act === "clear-filters") sharedFilters.set(emptyFilters());
+  });
+  paintPlaceholder();
+  onSettingsChange(() => {
+    paintPlaceholder();
+    if (data) update();
   });
   onUnitsChange(() => {
     sharedFilters.set({ ...filters, within: null, length: [], climb: [] });

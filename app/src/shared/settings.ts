@@ -4,9 +4,13 @@
 //
 //   settings: { units: "imperial" | "metric", theme: "system" | "light" | "dark" | <theme id>,
 //               map: { base: "trail", contours: boolean, hillshade: boolean },
-//               voice: boolean }
+//               voice: boolean,
+//               ai: { ask: boolean, voice: boolean, nano: boolean } }
 //
 // `voice` (Phase 3) turns the recorder's spoken cues on or off; the off-route vibration stays.
+//
+// `ai` is Ask CalTrails (ask/): the master switch, spoken requests, and the phone's built-in
+// model. All default on; off for `ask` means the ask code is never loaded.
 //
 // Only "trail" exists as a base map today; satellite and USGS topo arrive in Phase 7.
 import { isTheme, setTheme, type Theme } from "./theme";
@@ -15,9 +19,10 @@ import { updateUserData, type UserData } from "./userdata";
 import type { TrackLibraryPlugin } from "./library";
 
 export type MapSettings = { base: "trail"; contours: boolean; hillshade: boolean };
-export type Settings = { units: Units; theme: Theme; map: MapSettings; voice: boolean };
+export type AiSettings = { ask: boolean; voice: boolean; nano: boolean };
+export type Settings = { units: Units; theme: Theme; map: MapSettings; voice: boolean; ai: AiSettings };
 
-export const DEFAULT_SETTINGS: Settings = { units: "imperial", theme: "system", map: { base: "trail", contours: true, hillshade: true }, voice: true };
+export const DEFAULT_SETTINGS: Settings = { units: "imperial", theme: "system", map: { base: "trail", contours: true, hillshade: true }, voice: true, ai: { ask: true, voice: true, nano: true } };
 export const MIRROR_KEY = "sb.settings.v1";
 
 type Store = Pick<TrackLibraryPlugin, "getUserData" | "setUserData">;
@@ -29,6 +34,7 @@ const listeners = new Set<(s: Settings) => void>();
 export function normalizeSettings(raw: unknown): Settings {
   const r = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   const m = (r.map && typeof r.map === "object" ? r.map : {}) as Record<string, unknown>;
+  const a = (r.ai && typeof r.ai === "object" ? r.ai : {}) as Record<string, unknown>;
   return {
     units: r.units === "metric" ? "metric" : "imperial",
     // A named theme's id from themes.json (job T); a value the app does not know reads as system.
@@ -39,6 +45,11 @@ export function normalizeSettings(raw: unknown): Settings {
       hillshade: typeof m.hillshade === "boolean" ? m.hillshade : true,
     },
     voice: typeof r.voice === "boolean" ? r.voice : true,
+    ai: {
+      ask: typeof a.ask === "boolean" ? a.ask : true,
+      voice: typeof a.voice === "boolean" ? a.voice : true,
+      nano: typeof a.nano === "boolean" ? a.nano : true,
+    },
   };
 }
 
@@ -115,9 +126,9 @@ export async function loadSettings(store: Store): Promise<Settings> {
  * retried if another screen saved first). On a failed save the change is undone and the error
  * thrown.
  */
-export async function saveSettings(store: Store, patch: Partial<Omit<Settings, "map">> & { map?: Partial<MapSettings> }): Promise<Settings> {
+export async function saveSettings(store: Store, patch: Partial<Omit<Settings, "map" | "ai">> & { map?: Partial<MapSettings>; ai?: Partial<AiSettings> }): Promise<Settings> {
   const before = getSettings();
-  const next = normalizeSettings({ ...before, ...patch, map: { ...before.map, ...(patch.map ?? {}) } });
+  const next = normalizeSettings({ ...before, ...patch, map: { ...before.map, ...(patch.map ?? {}) }, ai: { ...before.ai, ...(patch.ai ?? {}) } });
   applySettings(next);
   try {
     await updateUserData(store, (data) => {

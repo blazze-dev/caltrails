@@ -3,8 +3,9 @@
 // Kids and stroller are rules on our own numbers, not tags: a hike for kids is 5 km or less with
 // 150 m of climb or less and not hard; a stroller hike also has 80% or more of its length paved
 // and 100 m of climb or less. Dogs allowed means "yes" or "leashed"; wheelchairs means "yes".
+// Mostly shaded means 60% or more of the walk under canopy 3 m or taller (search record `shade`).
 import { M_PER_FT, M_PER_MI, formatNumber, joinParts, roundParts, type Units } from "../shared";
-import { ATTRACTIONS, type Attraction, type Difficulty, type HikeSummary, type LonLat, type Shape } from "./search-data";
+import { ATTRACTIONS, MOSTLY_SHADED, type Attraction, type Difficulty, type HikeSummary, type LonLat, type Shape } from "./search-data";
 export type { LonLat };
 
 export type SortId = "closest" | "match" | "shortest" | "climb";
@@ -29,6 +30,7 @@ export interface Filters {
   wheelchair: boolean;
   kids: boolean;
   stroller: boolean;
+  shaded: boolean;
 }
 
 export const emptyFilters = (): Filters => ({
@@ -43,6 +45,7 @@ export const emptyFilters = (): Filters => ({
   wheelchair: false,
   kids: false,
   stroller: false,
+  shaded: false,
 });
 
 export const activeCount = (f: Filters) =>
@@ -53,7 +56,7 @@ export const activeCount = (f: Filters) =>
   f.difficulty.length +
   f.shape.length +
   f.attractions.length +
-  [f.dogs, f.wheelchair, f.kids, f.stroller].filter(Boolean).length;
+  [f.dogs, f.wheelchair, f.kids, f.stroller, f.shaded].filter(Boolean).length;
 
 const mi = (n: number) => n * M_PER_MI;
 const km = (n: number) => n * 1000;
@@ -145,7 +148,8 @@ export function matcher(f: Filters, units: Units, away: (i: number) => number) {
     (!f.dogs || h.dogs === "yes" || h.dogs === "leashed") &&
     (!f.wheelchair || h.wheelchair === "yes") &&
     (!f.kids || forKids(h)) &&
-    (!f.stroller || forStroller(h));
+    (!f.stroller || forStroller(h)) &&
+    (!f.shaded || (h.shade !== null && h.shade >= MOSTLY_SHADED));
 }
 
 // One set of filters for the whole app: Explore and the Map tab read and set the same one, so a

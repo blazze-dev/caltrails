@@ -13,6 +13,9 @@ export type Bbox = [number, number, number, number];
 export const ATTRACTIONS = ["waterfall", "viewpoint", "peak", "lake", "river", "beach", "cave", "hot_spring"] as const;
 export type Attraction = (typeof ATTRACTIONS)[number];
 
+/** Shade share at or over which a hike counts as "mostly shaded" (filter sheet and Ask). */
+export const MOSTLY_SHADED = 0.6;
+
 export interface HikeSummary {
   id: string;
   name: string;
@@ -41,6 +44,8 @@ export interface HikeSummary {
   wheelchair: "yes" | "limited" | "no" | null;
   /** Share of the length paved, 0 to 1; null when too little of it carries a surface tag. */
   paved: number | null;
+  /** Share of the walk under canopy 3 m or taller, 0 to 1; null when unmeasured or an older pack. */
+  shade: number | null;
   trailhead: { name: string | null; point: LonLat } | null;
   parking: { name: string | null; point: LonLat } | null;
   /** [byteOffset, byteLength] of this hike's record in the geometry file. */
@@ -67,6 +72,7 @@ export class FormatError extends Error {}
 
 type Raw = Record<string, unknown>;
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
+const share = (v: unknown): number | null => (typeof v === "number" && v >= 0 && v <= 1 ? v : null);
 const str = (v: unknown): string | null => (typeof v === "string" && v ? v : null);
 const point = (v: unknown): LonLat | null =>
   Array.isArray(v) && v.length === 2 && num(v[0]) !== null && num(v[1]) !== null ? [v[0] as number, v[1] as number] : null;
@@ -118,6 +124,7 @@ export function readSearch(json: unknown): { hikes: HikeSummary[]; parks: Park[]
       dogs: oneOf(r.dogs, ["yes", "leashed", "no"] as const),
       wheelchair: oneOf(r.wheelchair, ["yes", "limited", "no"] as const),
       paved: num(r.pavedShare),
+      shade: share(r.shade),
       trailhead: named(r.trailhead),
       parking: named(r.parking),
       detail,
