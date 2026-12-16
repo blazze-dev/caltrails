@@ -3,6 +3,7 @@
 // ahead of the rest. Long trails (FORMAT.md kind "long-trail") are not listed with hikes: a
 // search by name finds them, last, under "Long trails", and any filter leaves them out. Search by hike, park or place; sort and filter in bottom sheets; a map view
 // of the same results with "Search this area". Until the pack is copied it shows the copy.
+import { nearestAt } from "../map/tap";
 import { Map as MapLibre, type GeoJSONSource, type LngLatBounds } from "maplibre-gl";
 import { locationOnce } from "../shared/location-ask";
 import type { TabContext } from "../frame";
@@ -411,7 +412,7 @@ export function mount(ctx: TabContext) {
         type: "circle",
         source: "results",
         paint: {
-          "circle-radius": ["case", ["get", "focus"], 9, ["get", "curated"], 6.5, 4.5],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, ["case", ["get", "focus"], 9, ["get", "curated"], 6.5, 4.5], 14, ["case", ["get", "focus"], 12, ["get", "curated"], 10, 9]],
           "circle-color": color as never,
           "circle-stroke-color": outline,
           "circle-stroke-width": ["case", ["get", "focus"], 3, 1.5],
@@ -452,12 +453,9 @@ export function mount(ctx: TabContext) {
     liveMap = map;
     map.on("style.load", addResultLayers);
     bindMap(map, style); // Explore's map lives as long as the app
-    map.on("click", "results", (e) => {
-      const i = Number(e.features?.[0]?.properties?.i);
-      if (Number.isFinite(i)) showMapCard(i);
-    });
     map.on("click", (e) => {
-      if (!map!.queryRenderedFeatures(e.point, { layers: ["results"] }).length) showMapCard(null);
+      const i = Number(nearestAt(map!, e.point, "results")?.properties?.i);
+      showMapCard(Number.isFinite(i) ? i : null);
     });
     map.on("moveend", (e) => {
       if ((e as { originalEvent?: Event }).originalEvent) areaButton.hidden = false;

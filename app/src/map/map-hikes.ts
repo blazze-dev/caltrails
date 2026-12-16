@@ -2,6 +2,7 @@
 // With any filter on, the hikes that match are pinned on the map in their difficulty colour;
 // tapping a pin fits the map to that hike. With none on, the map stays as it was: trails only.
 // "Distance from you" counts from the map's centre, as Explore does before it knows where you are.
+import { nearestAt } from "./tap";
 import type { GeoJSONSource, Map } from "maplibre-gl";
 import { palette } from "../../style/style";
 import { exploreData } from "../explore/explore-tab";
@@ -69,7 +70,7 @@ export function mountMapHikes(box: HTMLElement, map: () => Map | null) {
         type: "circle",
         source: SOURCE,
         paint: {
-          "circle-radius": ["case", ["get", "curated"], 8, 6.5],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, ["case", ["get", "curated"], 7, 5.5], 14, ["case", ["get", "curated"], 10, 9]],
           "circle-color": color as never,
           "circle-stroke-color": outline,
           "circle-stroke-width": 2,
@@ -82,8 +83,8 @@ export function mountMapHikes(box: HTMLElement, map: () => Map | null) {
   const attach = (m: Map) => {
     m.on("style.load", addLayers);
     if (m.isStyleLoaded()) addLayers();
-    m.on("click", SOURCE, (e) => {
-      const i = Number(e.features?.[0]?.properties?.i);
+    m.on("click", (e) => {
+      const i = Number(nearestAt(m, e.point, SOURCE)?.properties?.i);
       const h = hikes[i];
       if (h) m.fitBounds([h.bbox[0], h.bbox[1], h.bbox[2], h.bbox[3]], { padding: 64, maxZoom: 15 });
     });

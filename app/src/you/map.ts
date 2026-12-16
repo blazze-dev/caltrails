@@ -2,6 +2,7 @@
 // region pack as the Map tab (app/style/style.ts), without contours, plus your own lines in the
 // route colour from you.css. Each map is made when its view opens and removed when it closes,
 // so the WebView never holds more GL contexts than it shows.
+import { nearestAt } from "../map/tap";
 import { AttributionControl, LngLatBounds, Map, addProtocol, setWorkerUrl, type GeoJSONSource } from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { Protocol } from "pmtiles";
@@ -147,8 +148,7 @@ export function createYouMap(container: HTMLElement, archives: Archives, opts: {
   if (opts.onPick) {
     const pick = opts.onPick;
     map.on("click", (e) => {
-      const box: [[number, number], [number, number]] = [[e.point.x - 12, e.point.y - 12], [e.point.x + 12, e.point.y + 12]];
-      const hit = map.queryRenderedFeatures(box, { layers: ["you-line"] })[0];
+      const hit = nearestAt(map, e.point, "you-line");
       const id = hit?.properties?.id;
       if (typeof id === "string") pick(id);
     });
@@ -157,8 +157,7 @@ export function createYouMap(container: HTMLElement, archives: Archives, opts: {
   if (opts.onMark) {
     const tapped = opts.onMark;
     map.on("click", (e) => {
-      const box: [[number, number], [number, number]] = [[e.point.x - 16, e.point.y - 16], [e.point.x + 16, e.point.y + 16]];
-      const hit = map.getLayer("you-marks") ? map.queryRenderedFeatures(box, { layers: ["you-marks"] })[0] : undefined;
+      const hit = nearestAt(map, e.point, "you-marks");
       const i = hit?.properties?.i;
       if (typeof i === "number") tapped(i);
     });
