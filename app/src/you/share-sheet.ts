@@ -12,6 +12,7 @@
 // cancelled once it had begun; an id leaves that list only once its delete succeeded, and the list
 // is retried whenever the sheet opens online.
 import { Capacitor } from "@capacitor/core";
+import { dropShare, restoreShare } from "./share-links";
 import type { PMTiles } from "pmtiles";
 import type { Mark } from "../recorder";
 import { TooLargeError, buildRecap, deleteRecap, newRecapId, uploadRecap, type ShareConfig, type ShareProgress, type ShareRecord, type ShareStep } from "../share";
@@ -111,6 +112,81 @@ function pendingOf(data: UserData): string[] {
   return Array.isArray(p) ? p.filter((x): x is string => typeof x === "string") : [];
 }
 
+/** Ids a deleted hike queued that Undo can still take back; a flush leaves them for now. */
+const held = new Set<string>();
+
+/** Deletes every link in pendingDeletes; each leaves the list only once its delete succeeded. */
+async function flushLinks(store: ShareSubject["store"], config: ShareConfig): Promise<void> {
+  let ids: string[];
+  try {
+    ids = pendingOf((await store.getUserData<UserData>()).data ?? {});
+  } catch {
+    return;
+  }
+  const gone: string[] = [];
+  for (const id of ids) {
+    if (held.has(id)) continue;
+    try {
+      await deleteRecap(id, config);
+      gone.push(id);
+      log("DELETED", { id, why: "pending" });
+    } catch (err) {
+      log("DELETE_SKIPPED", { id, why: "pending", error: String(err) });
+    }
+  }
+  if (!gone.length) return;
+  await updateUserData(store, (data) => {
+    const all = pendingOf(data);
+    const left = all.filter((x) => !gone.includes(x));
+    if (left.length === all.length) return false;
+    if (left.length) data.pendingDeletes = left;
+    else delete data.pendingDeletes;
+  }).catch((err) => log("PENDING_SAVE_SKIPPED", { error: String(err) }));
+}
+
+/** Takes down whatever is waiting, when the phone is online and sharing is set up. */
+export async function flushPendingDeletes(store: ShareSubject["store"]): Promise<void> {
+  if (!navigator.onLine) return;
+  let data: UserData;
+  try {
+    data = (await store.getUserData<UserData>()).data ?? {};
+  } catch {
+    return;
+  }
+  const config = configOf(data);
+  if (config && pendingOf(data).length) await flushLinks(store, config);
+}
+
+/**
+ * A hike was deleted: its link stops being listed now and comes down after `wait` ms, the time
+ * Undo is on screen. Returns the Undo, or null when the hike had no link.
+ */
+export async function unshareHike(store: ShareSubject["store"], hikeId: string, wait: number): Promise<(() => Promise<void>) | null> {
+  let record: ShareRecord | null = null;
+  try {
+    await updateUserData(store, (data) => {
+      record = dropShare(data, hikeId);
+      if (record) held.add(record.id);
+      return !!record;
+    });
+  } catch (err) {
+    log("UNSHARE_ERROR", { hikeId, error: String(err) });
+    return null;
+  }
+  const dropped = record as ShareRecord | null;
+  if (!dropped) return null;
+  const takeDown = () => {
+    held.delete(dropped.id);
+    void flushPendingDeletes(store);
+  };
+  const timer = window.setTimeout(takeDown, wait);
+  return async () => {
+    window.clearTimeout(timer);
+    await updateUserData(store, (data) => restoreShare(data, hikeId, dropped));
+    held.delete(dropped.id);
+  };
+}
+
 const trimMoved = (r: ShareRecord, h: TrackSummary) => (r.trimStart ?? null) !== (h.trimStart ?? null) || (r.trimEnd ?? null) !== (h.trimEnd ?? null);
 
 /** What went wrong, in words, from the share module's errors. */
@@ -193,6 +269,8 @@ export class ShareSheet {
     current?.close();
     current = this;
     this.sheet = new Sheet(TITLE.loading, () => this.closedBySheet());
+    // A stray tap or Back would stop an upload part way; only Cancel and Close do that.
+    this.sheet.guard = () => this.view.kind === "making";
     this.layer = this.sheet.body.closest<HTMLElement>(".sheet-layer")!;
     this.layer.classList.add("share-layer");
     this.sheet.body.closest(".sheet")!.classList.add("share-sheet");
@@ -422,32 +500,8 @@ export class ShareSheet {
     }
   }
 
-  /** Deletes every link in pendingDeletes; each leaves the list only once its delete succeeded. */
-  private async flushPending(config: ShareConfig): Promise<void> {
-    let ids: string[];
-    try {
-      ids = pendingOf(await this.read());
-    } catch {
-      return;
-    }
-    const gone: string[] = [];
-    for (const id of ids) {
-      try {
-        await deleteRecap(id, config);
-        gone.push(id);
-        log("DELETED", { id, why: "pending" });
-      } catch (err) {
-        log("DELETE_SKIPPED", { id, why: "pending", error: String(err) });
-      }
-    }
-    if (!gone.length) return;
-    await updateUserData(this.s.store, (data) => {
-      const all = pendingOf(data);
-      const left = all.filter((x) => !gone.includes(x));
-      if (left.length === all.length) return false;
-      if (left.length) data.pendingDeletes = left;
-      else delete data.pendingDeletes;
-    }).catch((err) => log("PENDING_SAVE_SKIPPED", { error: String(err) }));
+  private flushPending(config: ShareConfig): Promise<void> {
+    return flushLinks(this.s.store, config);
   }
 
   /** Lists a recap id in pendingDeletes, then deletes what is listed while the phone is online. */
@@ -699,10 +753,7 @@ export class ShareSheet {
       );
     on(".share-check", () => this.run(this.start()));
     on(".share-retry", () => (view.kind === "failed" || view.kind === "offline" ? view.retry() : undefined));
-    on(".share-trim", () => {
-      this.close();
-      this.s.trim();
-    });
+    on(".share-trim", () => this.sheet.closeThen(() => this.s.trim()));
     on(".share-make", () => this.run(this.make(null)));
     on(".share-back", () => this.close());
     on(".share-cancel", () => this.abort?.abort(new DOMException("Share stopped.", "AbortError")));

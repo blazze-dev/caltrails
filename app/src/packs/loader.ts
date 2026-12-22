@@ -3,21 +3,26 @@
 // hands out File objects the map reads with PMTiles FileSource. Capacitor's file server cannot
 // answer range requests (job 0.3), so nothing is read from the packs folder after the copy.
 //
-// OPFS layout: packs/<region id>/<file name>, plus manifest.json (the copy that was verified) and
-// verified.json (name -> sha256, size and lastModified of the OPFS file that passed the check).
+// OPFS layout: packs/<region id>/<stored name>, plus manifest.json (the copy that was verified) and
+// verified.json (stored name -> sha256, size and lastModified of the file that passed the check).
 // A cold start reads only those two small files and the sizes, so it costs no hashing.
+//
+// An update never writes over the pack in use. A changed file is stored beside the old one as
+// <sha256 start>-<file name>, writing manifest.json switches to the new set in one step, and the
+// next start removes what neither set needs. The old map stays open until that start.
 import { Capacitor } from "@capacitor/core";
 
 export type PackFile = { kind: string; name: string; bytes: number; sha256: string };
 export type Manifest = { id: string; name: string; box: number[]; built: string; files: PackFile[] };
 export type FileStatus = "waiting" | "copying" | "checking" | "ready" | "failed";
-export type FileProgress = PackFile & { done: number; status: FileStatus };
+export type FileProgress = PackFile & { at: string; done: number; status: FileStatus };
 export type Usage = { usage: number; quota: number };
 
 export type PackState =
   | { phase: "checking" }
   | { phase: "copying"; manifest: Manifest; files: FileProgress[]; done: number; total: number }
-  | { phase: "ready"; manifest: Manifest; files: FileProgress[]; usage: Usage | null; copiedBytes: number; ms: number }
+  /** `problem` is why an update did not go through; this pack is the old one and still works. */
+  | { phase: "ready"; manifest: Manifest; files: FileProgress[]; usage: Usage | null; copiedBytes: number; ms: number; problem?: PackState }
   | { phase: "missing" }
   | { phase: "space"; manifest: Manifest | null; need: number; free: number | null }
   | { phase: "failed"; manifest: Manifest | null; file: PackFile | null; reason: "checksum" | "read" | "storage"; message: string };
@@ -75,6 +80,42 @@ async function fileIn(dir: FileSystemDirectoryHandle, name: string): Promise<Fil
 
 function validManifest(m: Manifest | null): m is Manifest {
   return Boolean(m && typeof m.id === "string" && Array.isArray(m.files) && m.files.every((f) => f.name && f.sha256 && f.bytes >= 0));
+}
+
+/** The verified copy on the phone: this region's when there is one, else any other. */
+async function keptPack(packsDir: FileSystemDirectoryHandle, id?: string) {
+  let found: { manifest: Manifest; dir: FileSystemDirectoryHandle } | null = null;
+  for await (const [name, handle] of entries(packsDir)) {
+    if (handle.kind !== "directory") continue;
+    const dir = handle as FileSystemDirectoryHandle;
+    const manifest = await readJson<Manifest>(async () => (await fileIn(dir, "manifest.json")) ?? new Response(null, { status: 404 }));
+    if (!validManifest(manifest)) continue;
+    if (name === id) return { manifest, dir };
+    found ??= { manifest, dir };
+  }
+  return found;
+}
+
+const readVerified = async (dir: FileSystemDirectoryHandle) =>
+  (await readJson<Verified>(async () => (await fileIn(dir, "verified.json")) ?? new Response(null, { status: 404 }))) ?? {};
+
+/**
+ * Where a manifest's file is, or goes. `ok` is a copy that already passed its check; `have` alone
+ * is a copy of the right size to check again. The plain name is left alone while the pack in
+ * `kept` holds other contents under it.
+ */
+async function locate(dir: FileSystemDirectoryHandle, f: PackFile, kept: Manifest | null, verified: Verified) {
+  const beside = `${f.sha256.slice(0, 16)}-${f.name}`;
+  const taken = Boolean(kept?.files.some((k) => k.name === f.name && k.sha256 !== f.sha256));
+  let unchecked: { at: string; have: File; ok: boolean } | null = null;
+  for (const at of taken ? [beside] : [beside, f.name]) {
+    const have = await fileIn(dir, at);
+    if (!have || have.size !== f.bytes) continue;
+    const record = verified[at];
+    if (record && record.sha256 === f.sha256 && record.lastModified === have.lastModified) return { at, have, ok: true };
+    unchecked ??= { at, have, ok: false };
+  }
+  return unchecked ?? { at: taken ? beside : f.name, have: null, ok: false };
 }
 
 class Hasher {
@@ -164,7 +205,13 @@ export class Packs {
     return this.running;
   }
 
-  private set(state: PackState) {
+  private set(next: PackState) {
+    this.last = next;
+    let state = next;
+    if (this.held) {
+      if (next.phase === "checking" || next.phase === "copying") return;
+      if (next.phase !== "ready") state = { ...this.held, problem: next };
+    }
     this.state = state;
     for (const fn of this.listeners) fn(state);
     if (state.phase === "ready") for (const resolve of this.readyWaiters.splice(0)) resolve();
@@ -172,9 +219,13 @@ export class Packs {
 
   private lastManifest: Manifest | null = null;
   private remaining = 0;
+  /** The old pack while an update runs: it stays on screen, whatever the update does. */
+  private held: Extract<PackState, { phase: "ready" }> | null = null;
+  private last: PackState = { phase: "checking" };
 
   /** Never leaves the screen on "checking" or "copying": any error becomes a state with a way out. */
   private async run() {
+    this.held = this.state.phase === "ready" ? { ...this.state, problem: undefined } : null;
     try {
       await this.runInner();
     } catch (err) {
@@ -198,54 +249,50 @@ export class Packs {
     this.lastManifest = validManifest(source) ? source : null;
     const root = await navigator.storage.getDirectory();
     const packsDir = await root.getDirectoryHandle("packs", { create: true });
-    let manifest: Manifest | null = validManifest(source) ? source : null;
-    let dir: FileSystemDirectoryHandle | null = null;
+    const kept = await keptPack(packsDir, this.lastManifest?.id);
+    // No source folder (deleted after a copy, or never pushed): use the verified copy if one exists.
+    const manifest = this.lastManifest ?? kept?.manifest ?? null;
     if (!manifest) {
-      // No source folder (deleted after a copy, or never pushed): use a verified copy if one exists.
-      for await (const [name, handle] of entries(packsDir)) {
-        if (handle.kind !== "directory") continue;
-        const sub = handle as FileSystemDirectoryHandle;
-        const copy = await readJson<Manifest>(async () => (await fileIn(sub, "manifest.json")) ?? new Response(null, { status: 404 }));
-        if (validManifest(copy)) {
-          manifest = copy;
-          dir = sub;
-          log("PACKS_SOURCE", { source: "opfs", region: name });
-          break;
-        }
-      }
-      if (!manifest) {
-        log("PACKS", { phase: "missing", base });
-        this.set({ phase: "missing" });
-        return;
-      }
+      log("PACKS", { phase: "missing", base });
+      this.set({ phase: "missing" });
+      return;
     }
-    dir ??= await packsDir.getDirectoryHandle(manifest.id, { create: true });
-    const verified = (await readJson<Verified>(async () => (await fileIn(dir!, "verified.json")) ?? new Response(null, { status: 404 }))) ?? {};
+    const dir = !source && kept ? kept.dir : await packsDir.getDirectoryHandle(manifest.id, { create: true });
+    if (!source) log("PACKS_SOURCE", { source: "opfs", region: manifest.id });
+    const verified = await readVerified(dir);
+    const before = kept?.manifest.id === manifest.id ? kept.manifest : null;
+    // Leftovers go before the space is counted, unless this session already has a pack open.
+    if (!this.held) await this.tidy(dir, [before, manifest], before, verified);
 
-    const progress: FileProgress[] = manifest.files.map((f) => ({ ...f, done: 0, status: "waiting" }));
+    const found = new Map<string, File>();
+    const progress: FileProgress[] = [];
     const todo: FileProgress[] = [];
     const recheck: FileProgress[] = [];
     let replaced = 0;
-    for (const f of progress) {
-      const have = await fileIn(dir, f.name);
-      const record = verified[f.name];
-      if (have && have.size === f.bytes && record && record.sha256 === f.sha256 && record.lastModified === have.lastModified) {
+    for (const entry of manifest.files) {
+      const { at, have, ok } = await locate(dir, entry, before, verified);
+      const f: FileProgress = { ...entry, at, done: 0, status: "waiting" };
+      progress.push(f);
+      if (ok) {
         f.status = "ready";
         f.done = f.bytes;
-        this.files.set(f.name, have);
-      } else if (have && have.size === f.bytes) {
+        found.set(f.name, have!);
+      } else if (have) {
         recheck.push(f);
       } else {
-        if (have) replaced += have.size;
+        replaced += (await fileIn(dir, at))?.size ?? 0;
         todo.push(f);
       }
     }
+
+    // An update: the pack that works now stays in use while the new files are copied beside it.
+    if (!this.held && (todo.length || recheck.length) && kept && JSON.stringify(kept.manifest) !== JSON.stringify(manifest)) await this.hold(kept, t0);
 
     this.lastManifest = manifest;
     // A file whose recheck fails moves to the copy list; it counts once in the progress.
     const active = new Set([...todo, ...recheck]);
     const total = [...active].reduce((n, f) => n + f.bytes, 0);
-    const emit = () => this.set({ phase: "copying", manifest: manifest!, files: progress, done: [...active].reduce((n, f) => n + f.done, 0), total });
+    const emit = () => this.set({ phase: "copying", manifest, files: progress, done: [...active].reduce((n, f) => n + f.done, 0), total });
 
     if (todo.length || recheck.length) {
       const need = todo.reduce((n, f) => n + f.bytes, 0);
@@ -269,14 +316,14 @@ export class Packs {
         for (const f of recheck) {
           f.status = "checking";
           emit();
-          const sha = await hasher.file(["packs", manifest.id, f.name], (n) => {
+          const sha = await hasher.file(["packs", manifest.id, f.at], (n) => {
             f.done = n;
             emit();
           });
           if (sha === f.sha256) {
-            const have = (await fileIn(dir, f.name))!;
-            verified[f.name] = { sha256: sha, bytes: have.size, lastModified: have.lastModified };
-            this.files.set(f.name, have);
+            const have = (await fileIn(dir, f.at))!;
+            verified[f.at] = { sha256: sha, bytes: have.size, lastModified: have.lastModified };
+            found.set(f.name, have);
             f.status = "ready";
           } else {
             f.done = 0;
@@ -286,8 +333,8 @@ export class Packs {
         }
         for (const [k, f] of todo.entries()) {
           this.remaining = todo.slice(k).reduce((n, x) => n + x.bytes, 0);
-          // Room for this file, counted after its old copy is gone, before a byte is written.
-          await dir.removeEntry(f.name).catch(() => {});
+          // Room for this file, counted after a broken copy of it is gone, before a byte is written.
+          await dir.removeEntry(f.at).catch(() => {});
           const free = await freeSpace();
           if (free !== null && free < f.bytes) {
             log("PACKS", { phase: "space", file: f.name, need: this.remaining, free });
@@ -298,12 +345,12 @@ export class Packs {
           let ok = false;
           for (let attempt = 0; attempt < 3 && !ok; attempt++) {
             ok = await this.copy(base, dir, f, hasher, emit, manifest, attempt < 2);
-            if (!ok && (this.state.phase === "space" || (this.state.phase === "failed" && this.state.reason === "checksum"))) break;
+            if (!ok && (this.last.phase === "space" || (this.last.phase === "failed" && this.last.reason === "checksum"))) break;
           }
           if (!ok) return;
-          const have = (await fileIn(dir, f.name))!;
-          verified[f.name] = { sha256: f.sha256, bytes: have.size, lastModified: have.lastModified };
-          this.files.set(f.name, have);
+          const have = (await fileIn(dir, f.at))!;
+          verified[f.at] = { sha256: f.sha256, bytes: have.size, lastModified: have.lastModified };
+          found.set(f.name, have);
           await this.keep(dir, "verified.json", verified);
         }
         await this.keep(dir, "verified.json", verified);
@@ -313,14 +360,53 @@ export class Packs {
     }
 
     // The manifest copy is written only when it changed, so a full phone with verified packs still opens.
-    const kept = await readJson<Manifest>(async () => (await fileIn(dir!, "manifest.json")) ?? new Response(null, { status: 404 }));
-    if (JSON.stringify(kept) !== JSON.stringify(manifest)) await this.keep(dir, "manifest.json", manifest);
-    await this.tidy(root, packsDir, dir, manifest);
+    const written = await readJson<Manifest>(async () => (await fileIn(dir, "manifest.json")) ?? new Response(null, { status: 404 }));
+    const changed = JSON.stringify(written) !== JSON.stringify(manifest);
+    if (this.held) {
+      // The one write that switches packs. It takes effect at the next start.
+      if (changed) await writeJson(dir, "manifest.json", manifest);
+      log("PACKS", { phase: "updated", region: manifest.id, copiedBytes: total });
+      this.set(this.held);
+      return;
+    }
+    if (changed) await this.keep(dir, "manifest.json", manifest);
+    this.files = found;
+    await this.tidy(dir, [manifest], manifest, verified);
+    await this.tidyRoot(root);
     const estimate = await navigator.storage.estimate().catch(() => null);
     const usage = estimate ? { usage: estimate.usage ?? 0, quota: estimate.quota ?? 0 } : null;
     const ms = Math.round(performance.now() - t0);
     log("PACKS", { phase: "ready", region: manifest.id, copiedBytes: total, ms, usage, files: manifest.files.length });
     this.set({ phase: "ready", manifest, files: progress, usage, copiedBytes: total, ms });
+  }
+
+  /**
+   * Puts the pack already on the phone on screen, when every file of it passes its check. A file
+   * with no record of passing (the record was never written) is checked now.
+   */
+  private async hold(kept: { manifest: Manifest; dir: FileSystemDirectoryHandle }, t0: number) {
+    const verified = await readVerified(kept.dir);
+    const files = new Map<string, File>();
+    const progress: FileProgress[] = [];
+    for (const f of kept.manifest.files) {
+      const { at, have, ok } = await locate(kept.dir, f, kept.manifest, verified);
+      if (!have || (!ok && (await this.hashStored(["packs", kept.manifest.id, at])) !== f.sha256)) return;
+      files.set(f.name, have);
+      progress.push({ ...f, at, done: f.bytes, status: "ready" });
+    }
+    this.files = files;
+    const state = { phase: "ready" as const, manifest: kept.manifest, files: progress, usage: null, copiedBytes: 0, ms: Math.round(performance.now() - t0) };
+    this.set(state);
+    this.held = state;
+  }
+
+  private async hashStored(path: string[]) {
+    const hasher = new Hasher();
+    try {
+      return await hasher.file(path, () => {});
+    } finally {
+      hasher.close();
+    }
   }
 
   /**
@@ -346,7 +432,7 @@ export class Packs {
     retryReads = false,
   ): Promise<boolean> {
     const fail = async (reason: "checksum" | "read", message: string) => {
-      await dir.removeEntry(f.name).catch(() => {});
+      await dir.removeEntry(f.at).catch(() => {});
       if (reason === "read" && retryReads) {
         log("PACK_RETRY", { file: f.name, message });
         return false;
@@ -362,10 +448,10 @@ export class Packs {
     emit();
     let writable: FileSystemWritableFileStream | null = null;
     try {
-      await dir.removeEntry(f.name).catch(() => {});
+      await dir.removeEntry(f.at).catch(() => {});
       const res = await fetch(base + encodeURIComponent(f.name), { cache: "no-store" });
       if (!res.ok || !res.body) return fail("read", `status ${res.status}`);
-      writable = await (await dir.getFileHandle(f.name, { create: true })).createWritable();
+      writable = await (await dir.getFileHandle(f.at, { create: true })).createWritable();
       const hash = hasher.stream();
       const reader = res.body.getReader();
       let buf = new Uint8Array(BATCH);
@@ -413,7 +499,7 @@ export class Packs {
       await writable?.abort().catch(() => {});
       if (isQuota(err)) {
         // Full storage is never a read error and is never retried: say so, with what is needed.
-        await dir.removeEntry(f.name).catch(() => {});
+        await dir.removeEntry(f.at).catch(() => {});
         f.status = "failed";
         log("PACKS", { phase: "space", file: f.name, need: this.remaining, error: String(err) });
         this.set({ phase: "space", manifest, need: this.remaining || f.bytes, free: await freeSpace() });
@@ -423,20 +509,30 @@ export class Packs {
     }
   }
 
-  /** Removes files the manifest no longer lists, and day one's single basemap copy at the OPFS root. */
-  private async tidy(root: FileSystemDirectoryHandle, packsDir: FileSystemDirectoryHandle, dir: FileSystemDirectoryHandle, manifest: Manifest) {
-    const keep = new Set([...manifest.files.map((f) => f.name), "manifest.json", "verified.json"]);
+  /**
+   * Removes what none of these manifests needs: a copy that passed its check is needed under its
+   * own name, one that did not under either name it may have.
+   */
+  private async tidy(dir: FileSystemDirectoryHandle, manifests: Array<Manifest | null>, before: Manifest | null, verified: Verified) {
+    const keep = new Set(["manifest.json", "verified.json"]);
+    for (const m of manifests) {
+      for (const f of m?.files ?? []) {
+        const { at, ok } = await locate(dir, f, before, verified);
+        keep.add(at);
+        if (!ok) keep.add(f.name).add(`${f.sha256.slice(0, 16)}-${f.name}`);
+      }
+    }
     const drop: string[] = [];
     for await (const [name] of entries(dir)) if (!keep.has(name)) drop.push(name);
     for (const name of drop) await dir.removeEntry(name, { recursive: true }).catch(() => {});
-    for await (const [name, handle] of entries(root)) {
-      if (handle.kind === "file" && name.endsWith(".pmtiles")) {
-        await root.removeEntry(name).catch(() => {});
-        drop.push(`/${name}`);
-      }
-    }
-    void packsDir;
     if (drop.length) log("PACKS_TIDY", { removed: drop });
+  }
+
+  /** Day one's single basemap copy at the OPFS root. */
+  private async tidyRoot(root: FileSystemDirectoryHandle) {
+    for await (const [name, handle] of entries(root)) {
+      if (handle.kind === "file" && name.endsWith(".pmtiles")) await root.removeEntry(name).catch(() => {});
+    }
   }
 }
 

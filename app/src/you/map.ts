@@ -9,6 +9,7 @@ import { Protocol } from "pmtiles";
 import { flavorScheme, trailStyle, type FlavorName } from "../../style/style";
 import { applyMapLayers, effectiveFlavor, onSettingsChange, onThemeChange } from "../shared";
 import { addMarkImages, markLayer } from "../map/marks";
+import { foldCredit } from "../shared/credit";
 import type { Archives } from "./data";
 
 setWorkerUrl(workerUrl);
@@ -92,7 +93,8 @@ export function createYouMap(container: HTMLElement, archives: Archives, opts: {
     bounds: [[-122.65, 37.85], [-122.5, 37.95]],
     fitBoundsOptions: { padding },
   });
-  map.addControl(new AttributionControl({ compact: false }), "bottom-right");
+  map.addControl(new AttributionControl({ compact: true }), "bottom-right");
+  foldCredit(map);
 
   const data = () => ({
     type: "FeatureCollection" as const,

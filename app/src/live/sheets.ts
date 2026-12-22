@@ -143,6 +143,9 @@ export function chooseRoute(routes: readonly RouteSummary[], error: string | nul
  * Before a recording stops. The large button at the bottom, under the thumb, keeps recording;
  * Stop and save sits above it, so a slip never ends a hike.
  */
+/** Footer taps this soon after the confirm opens are the second tap on Stop, not a choice. */
+const CONFIRM_SETTLE_MS = 500;
+
 /** Under this distance a recording is offered as a discard instead of a save (design plan B3). */
 import { SHORT_HIKE_M } from "../shared/stats";
 export { SHORT_HIKE_M };
@@ -166,11 +169,14 @@ export function confirmStop(distanceM = Infinity): { done: Promise<"save" | "dis
     : `<p class="live-confirm-text">The hike is saved to the You tab.</p>`;
   sheet.footer.classList.add("live-confirm");
   sheet.footer.innerHTML = short
-    ? `<button type="button" class="button button-stop live-confirm-discard">Discard it</button>
+    ? `<button type="button" class="button button-primary live-confirm-keep">Keep recording</button>
     <button type="button" class="button button-quiet live-confirm-stop">Save anyway</button>
-    <button type="button" class="button button-primary live-confirm-keep">Keep recording</button>`
+    <button type="button" class="button button-stop live-confirm-discard">Discard it</button>`
     : `<button type="button" class="button button-stop live-confirm-stop">Stop and save</button>
     <button type="button" class="button button-primary live-confirm-keep">Keep recording</button>`;
+  const openedAt = performance.now();
+  // A keyboard press (no detail count) is never held back.
+  sheet.footer.addEventListener("click", (e) => e.detail > 0 && performance.now() - openedAt < CONFIRM_SETTLE_MS && e.stopPropagation(), true);
   const press = (a: "save" | "discard" | null) => {
     answer = a;
     sheet.close();

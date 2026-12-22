@@ -59,12 +59,28 @@ export async function openLists(start: View = { kind: "index" }) {
   let shown = 0;
   let pending: number[] = [];
   let toastTimer = 0;
+  /** Where each level was scrolled to when a list was opened from it. */
+  const tops: number[] = [];
+  /** One write at a time from each control, so a double tap makes one. */
+  let creating = false;
+  let undoing = false;
 
-  const say = (text: string) => {
+  const say = (text: string, undo?: () => void) => {
     toast.hidden = false;
     toast.textContent = text;
     clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => (toast.hidden = true), 3500);
+    if (undo) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "toast-action";
+      b.textContent = "Undo";
+      b.addEventListener("click", () => {
+        toast.hidden = true;
+        undo();
+      });
+      toast.append(b);
+    }
+    toastTimer = window.setTimeout(() => (toast.hidden = true), undo ? 8000 : 3500);
   };
 
   const view = () => stack[stack.length - 1];
@@ -80,18 +96,22 @@ export async function openLists(start: View = { kind: "index" }) {
   };
   // Back steps out of a list to the index, then out of Lists. A sheet over this layer has its own entry.
   const onPop = () => {
-    const state = history.state as { lists?: number; sheet?: string } | null;
-    if (state?.sheet) return;
+    const state = history.state as { lists?: number; sheet?: string; trail?: string } | null;
+    // A sheet or a trail page over this layer has its own entry.
+    if (state?.sheet || state?.trail) return;
     const depth = state?.lists ?? 0;
     if (depth <= 0) return close(true);
+    // Back from a trail page lands on the view already shown: leave it where it is.
+    if (stack.length <= depth) return;
     while (stack.length > depth) stack.pop();
-    render();
+    render(tops[stack.length - 1]);
   };
   history.pushState({ lists: 1 }, "");
   window.addEventListener("popstate", onPop);
   open = { close };
 
   const push = (v: View) => {
+    tops[stack.length - 1] = scroller.scrollTop;
     stack.push(v);
     history.pushState({ lists: stack.length }, "");
     render();
@@ -113,6 +133,8 @@ export async function openLists(start: View = { kind: "index" }) {
   };
 
   const renderIndex = () => {
+    // A name being typed survives a redraw (a change saved elsewhere, the app coming back).
+    const typed = body.querySelector<HTMLInputElement>(".new-list .field-input")?.value ?? "";
     const all = lists.allLists();
     const done = lists.allCompleted();
     const recent = lists.allRecent();
@@ -122,6 +144,7 @@ export async function openLists(start: View = { kind: "index" }) {
       <div class="list-rows">${all.map((l) => row(`data-open="${esc(l.id)}"`, l.name, l.hikes.length)).join("")}${row('data-open="completed"', "Completed", done.length)}${row('data-open="recent"', "Recently viewed", recent.length)}</div>
       <form class="new-list" autocomplete="off"><label class="field"><span class="field-label">New list</span>
         <span class="new-list-row"><input class="field-input" name="name" maxlength="${lists.MAX_LIST_NAME}" placeholder="Name your new list" enterkeyhint="done" autocapitalize="words" autocorrect="on" autocomplete="off"><button type="submit" class="button button-quiet">Create</button></span></label></form>`;
+    body.querySelector<HTMLInputElement>(".new-list .field-input")!.value = typed;
   };
 
   const more = () => {
@@ -166,7 +189,7 @@ export async function openLists(start: View = { kind: "index" }) {
     const list = lists.listById(id);
     if (!list) {
       stack.pop();
-      return render();
+      return render(tops[stack.length - 1]);
     }
     const own = !lists.isBuiltIn(id);
     body.innerHTML = `${header(list.name, `<div class="lists-sub"><p class="list-count">${count(list.hikes.length)}</p>${
@@ -210,15 +233,19 @@ export async function openLists(start: View = { kind: "index" }) {
     more();
   };
 
-  const render = () => {
+  const render = (top = 0) => {
     if (closed) return;
     const v = view();
+    pending = [];
+    shown = 0;
     if (v.kind === "index") renderIndex();
     else if (v.kind === "list") renderList(v.id);
     else if (v.kind === "recent") renderRecent();
     else renderCompleted();
     fitNames(body);
-    scroller.scrollTop = 0;
+    // Cards come a page at a time: draw enough of them to reach the old place.
+    while (shown < pending.length && scroller.scrollHeight < top + scroller.clientHeight) more();
+    scroller.scrollTop = top;
   };
 
   const rename = (id: string) => {
@@ -227,35 +254,47 @@ export async function openLists(start: View = { kind: "index" }) {
     const sheet = new Sheet("Rename list");
     sheet.body.innerHTML = `<label class="field"><span class="field-label">List name</span><input class="field-input" maxlength="${lists.MAX_LIST_NAME}" value="${esc(list.name)}" enterkeyhint="done" autocapitalize="words" autocorrect="on" autocomplete="off"></label>`;
     sheet.footer.innerHTML = `<button type="button" class="button button-primary" data-act="save">Save name</button>`;
-    sheet.footer.querySelector("button")!.addEventListener("click", async () => {
-      const input = sheet.body.querySelector<HTMLInputElement>("input")!;
-      const name = input.value;
-      if (!name.trim()) return needName(input);
+    const input = sheet.body.querySelector<HTMLInputElement>("input")!;
+    let saving = false;
+    sheet.guard = () => saving || input.value !== input.defaultValue;
+    const save = async () => {
+      if (saving) return;
+      if (!input.value.trim()) return needName(input);
+      saving = true;
       try {
-        await lists.renameList(id, name);
+        await lists.renameList(id, input.value);
         sheet.close();
       } catch {
+        saving = false;
         say("That name did not save. Try again.");
       }
+    };
+    input.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" || e.isComposing) return;
+      e.preventDefault();
+      void save();
     });
+    sheet.footer.querySelector("button")!.addEventListener("click", () => void save());
   };
 
   const remove = (id: string) => {
     const list = lists.listById(id);
     if (!list) return;
     const sheet = new Sheet(`Delete ${list.name}?`);
-    sheet.body.innerHTML = `<p class="trail-msg">The list goes, and its hikes stay in Saved and any other list you put them in.</p>`;
+    sheet.body.innerHTML = `<p class="trail-msg">The list goes. Hikes saved in your other lists stay there.</p>`;
     sheet.footer.innerHTML = `<button type="button" class="button button-quiet" data-act="keep">Keep it</button><button type="button" class="button button-stop" data-act="delete">Delete list</button>`;
+    let deleting = false;
     sheet.footer.addEventListener("click", async (e) => {
       const act = (e.target as HTMLElement).closest<HTMLElement>("[data-act]")?.dataset.act;
       if (act === "keep") return sheet.close();
-      if (act !== "delete") return;
+      if (act !== "delete" || deleting) return;
+      deleting = true;
       try {
         await lists.deleteList(id);
-        sheet.close();
         say("List deleted");
-        history.back(); // out of the deleted list
+        sheet.closeThen(() => history.back()); // then out of the deleted list
       } catch {
+        deleting = false;
         say("That did not save. Try again.");
       }
     });
@@ -285,12 +324,15 @@ export async function openLists(start: View = { kind: "index" }) {
     }
     if (act.dataset.l === "undone") {
       const c = lists.allCompleted()[Number(act.dataset.k)];
-      if (!c) return;
+      if (!c || undoing) return;
+      undoing = true;
       try {
-        await lists.unmarkDone(c.hikeId, c.date);
-        say("Removed from Completed");
+        const removed = await lists.unmarkDone(c.hikeId, c.date);
+        say("Removed from Completed", () => void lists.restoreDone(removed).catch(() => say("That did not save. Try again.")));
       } catch {
         say("That did not save. Try again.");
+      } finally {
+        undoing = false;
       }
     }
   });
@@ -298,12 +340,20 @@ export async function openLists(start: View = { kind: "index" }) {
     e.preventDefault();
     const input = layer.querySelector<HTMLInputElement>(".new-list .field-input");
     if (!input) return;
-    if (!input.value.trim()) return needName(input);
+    if (creating) return;
+    const name = input.value;
+    if (!name.trim()) return needName(input);
+    creating = true;
+    // Emptied first: the redraw that follows the write keeps whatever the field holds.
+    input.value = "";
     try {
-      await lists.createList(input.value);
+      await lists.createList(name);
       say("List created");
     } catch {
+      input.value = name;
       say("That list did not save. Try again.");
+    } finally {
+      creating = false;
     }
   });
   scroller.addEventListener("scroll", () => {
@@ -318,9 +368,7 @@ export async function openLists(start: View = { kind: "index" }) {
   resize.observe(body);
   // Any change to the lists (here, on a trail page, in a sheet) redraws the open view.
   const stopWatch = lists.onChange(() => {
-    const top = scroller.scrollTop;
-    render();
-    scroller.scrollTop = top;
+    render(scroller.scrollTop);
     paintBookmarks();
   });
 

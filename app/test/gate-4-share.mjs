@@ -181,6 +181,7 @@ await ctx.addInitScript(() => {
   const listeners = { fix: [], nav: [] };
   const fail = (code, message) => Object.assign(new Error(message ?? code), { code });
   const lib = new Map();
+  const trashed = new Map();
   let userData = { data: {}, revision: 0, savedAt: null };
   const shared = [];
   // Switches for the review checks: the next setUserData fails, reads of a track fail, shareText fails.
@@ -250,7 +251,12 @@ await ctx.addInitScript(() => {
       t.summary.editedAt = Date.now();
       return { ...t.summary };
     },
+    async restoreTrack({ hikeId }) {
+      if (trashed.has(hikeId)) lib.set(hikeId, trashed.get(hikeId));
+      return { ...lib.get(hikeId).summary };
+    },
     async deleteTrack({ hikeId }) {
+      trashed.set(hikeId, lib.get(hikeId));
       lib.delete(hikeId);
       return { hikeId, deletedAt: Date.now(), purgeAt: Date.now() + 30 * 864e5 };
     },
@@ -753,6 +759,27 @@ try {
     const recs = await page.evaluate(() => [...document.querySelectorAll('.you-summary:not([hidden]) .you-earned-item[data-kind="record"]')].map((e) => e.textContent.trim()));
     const facts = await page.evaluate((id) => window.__sbYou.state().hikes.find((h) => h.hikeId === id)?.facts ?? null, BROKEN);
     check(sum3.open && facts === null && recs.length === 0, "review 10: an earlier hike whose facts cannot be read sets no record, so nothing reads up from 0", JSON.stringify(recs));
+  }
+
+  // ---- deleting a hike takes its link down; Undo keeps it ---------------------------------------------
+  {
+    await page.evaluate(() => (window.__sb.frame.show("explore"), window.__sb.frame.show("you")));
+    await live("openHikePage", TEST_ID);
+    await openShareFromPage();
+    if ((await share()).view === "ready") await page.click(".share-make");
+    await page.waitForFunction(() => ["done", "shared"].includes(window.__sbShare.state().view), null, { timeout: 300_000 });
+    const link = (await userData()).shares?.[TEST_ID];
+    const served = async () => (await get(new URL(link.url).pathname)).status;
+    await closeSheet();
+    await page.click(".you-delete");
+    await page.getByRole("button", { name: "Undo" }).click();
+    await page.waitForTimeout(12_000);
+    check((await served()) === 200 && (await userData()).shares?.[TEST_ID]?.id === link.id && !(await userData()).pendingDeletes?.includes(link.id), "delete then Undo: the link stays listed and served");
+    await live("openHikePage", TEST_ID);
+    await page.click(".you-delete");
+    await page.waitForTimeout(13_000);
+    const after = await userData();
+    check((await served()) === 404 && !after.shares?.[TEST_ID] && !after.pendingDeletes?.includes(link.id), "delete a shared hike: its link is 404 and off the list", `${await served()}`);
   }
 } catch (err) {
   check(false, "the gate ran to the end", String(err?.stack ?? err).split("\n").slice(0, 4).join(" | "));

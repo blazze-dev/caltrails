@@ -18,6 +18,7 @@ import * as userLists from "./lists/user-data";
 import { effectiveScheme, onSchemeChange, type Scheme } from "./shared/theme";
 import { locationOnce } from "./shared/location-ask";
 import { paintBigText } from "./shared/text-zoom";
+import { Recorder } from "./recorder";
 import { refitNames } from "./explore/card";
 import { Capacitor, SystemBars, SystemBarsStyle } from "@capacitor/core";
 
@@ -49,7 +50,7 @@ frame.mount("explore", explore);
 frame.mount("map", mapTab);
 frame.mount("record", record);
 initTrailPage({ root: frame.context("explore").root, packs, show: (tab) => frame.show(tab) });
-setHikeOpener((h) => openTrail(h));
+setHikeOpener((h, back) => openTrail(h, back));
 initListsPage(frame.context("explore").root);
 watchBookmarks();
 void userLists
@@ -76,6 +77,12 @@ else frame.context("you").root.innerHTML =
 
 frame.show("explore");
 void packs.load();
+// Opened or reloaded in the middle of a recording: the Record tab comes up.
+void Recorder.status()
+  .then((s) => {
+    if (s.recording && frame.current === "explore") frame.show("record");
+  })
+  .catch(() => {});
 
 /** Frame counter for the phone gate: counts animation frames and map redraws for `ms`. */
 async function measurePan(ms = 30_000) {

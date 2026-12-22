@@ -6,8 +6,8 @@ import java.io.IOException
 import java.io.RandomAccessFile
 
 /**
- * The one way the recorder replaces a file and the one way it resumes a track. No Android classes,
- * so the JVM tests run it.
+ * The one way the recorder replaces a file, adds a line beside a track and resumes a track. No
+ * Android classes, so the JVM tests run it.
  */
 object AtomicFile {
 
@@ -28,6 +28,18 @@ object AtomicFile {
         } catch (e: IOException) {
             temp.delete()
             throw e
+        }
+    }
+
+    /**
+     * Adds one line and flushes it to disk. A line left torn by a kill or a full disk is cut
+     * first, so the new one is not glued to it and lost with it.
+     */
+    fun appendLine(file: File, text: String) {
+        trimToLastNewline(file)
+        FileOutputStream(file, true).use {
+            it.write((text + "\n").toByteArray(Charsets.UTF_8))
+            it.fd.sync()
         }
     }
 

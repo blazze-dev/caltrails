@@ -74,4 +74,4 @@ Every response under `/r/` carries `X-Robots-Tag: noindex`. A wrong or missing b
 
 The share endpoint and secret live in the user data document as `share: { endpoint, secret }`, written once over the debug bridge (never in git, never in the APK). Links made are kept as `shares: { <hikeId>: { id, url, sharedAt, trimStart, trimEnd } }`, so the hike page shows its link and can delete it.
 
-`pendingDeletes: [<id>, ...]` holds recap ids whose delete has not succeeded yet (a link a new trim replaced, moved there in the same write; a link the phone could not keep); each leaves the list only after its delete succeeds, retried whenever the share sheet opens online.
+`pendingDeletes: [<id>, ...]` holds recap ids whose delete has not succeeded yet (a link a new trim replaced, moved there in the same write; a link the phone could not keep, and the link of a deleted hike once its Undo has gone); each leaves the list only after its delete succeeds, retried whenever the share sheet opens online, when the app starts and when the phone reconnects.

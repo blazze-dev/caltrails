@@ -15,6 +15,7 @@ import * as lists from "../lists/user-data";
 import { bindMap, packStyle } from "../map/map-style";
 import { addMarkImages, markLayer } from "../map/marks";
 import type { Packs } from "../packs/loader";
+import { foldCredit } from "../shared/credit";
 import { dropBrokenPhotos, photosForHike, photoStripHtml, type Photo } from "../shared/photos";
 import { planHike } from "../live/nav";
 import { distanceDigits, TerrainSampler, effectiveFlavor, formatClock, formatDistance, formatDuration, formatElevation, formatTemperature, fahrenheitToCelsius, onUnitsChange } from "../shared";
@@ -23,7 +24,7 @@ import { mountProfile, type ProfileData } from "./profile";
 import { sunTimes } from "./sun";
 import { backByHtml } from "./back-by";
 import { pastHikesHtml, pastHikesOn } from "./past-hikes";
-import { ageText, forecastFor, type ForecastResult } from "./weather";
+import { ageText, forecastFor, recentPeriods, type ForecastResult } from "./weather";
 
 const log = (tag: string, data: unknown) => console.log(`SB_${tag} ${JSON.stringify(data)}`);
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
@@ -65,7 +66,12 @@ interface Host {
   show(tab: TabId): void;
 }
 let host: Host | null = null;
-let current: { close(fromHistory?: boolean): void } | null = null;
+let current: {
+  close(fromHistory?: boolean, replaced?: boolean): void;
+  /** What had focus before the page opened, and what to do once Back closes it. */
+  opener: HTMLElement | null;
+  back?: () => void;
+} | null = null;
 let probe: (() => Record<string, unknown>) | null = null;
 
 /** What the open trail page holds, for the gate scripts: route drawn, profile points, lines. */
@@ -161,11 +167,13 @@ function forecastHtml(r: ForecastResult): string {
   return `<ul class="wx-list">${rows}</ul><p class="trail-meta trail-meta-lines"><span data-age="${f.fetchedAt}">${ageText(f.fetchedAt)}</span><span>From the National Weather Service</span></p>`;
 }
 
-export async function openTrail(h: HikeSummary) {
+export async function openTrail(h: HikeSummary, back?: () => void) {
   if (!host) return;
   // Opening a nearby hike replaces this page rather than stacking another history entry.
   const replacing = Boolean(current);
-  current?.close(true);
+  const opener = current ? current.opener : (document.activeElement as HTMLElement | null);
+  const after = back ?? current?.back;
+  current?.close(true, true);
   const { root, packs } = host;
   const layer = document.createElement("div");
   layer.className = "trail-layer";
@@ -176,7 +184,11 @@ export async function openTrail(h: HikeSummary) {
         <button type="button" class="map-button trail-back" data-trail="back" aria-label="Back">${ICON.back}</button></div>
       <div class="trail-body"></div>
     </div><div class="toast" role="status" hidden></div>`;
+  // Everything under the page is out of reach while it is open.
+  const covered = [...root.children].filter((el): el is HTMLElement => el instanceof HTMLElement && !el.inert);
+  for (const el of covered) el.inert = true;
   root.append(layer);
+  layer.querySelector<HTMLElement>(".trail-back")!.focus({ preventScroll: true });
   const body = layer.querySelector<HTMLElement>(".trail-body")!;
   const toast = layer.querySelector<HTMLElement>(".toast")!;
   let map: MapLibre | null = null;
@@ -198,11 +210,13 @@ export async function openTrail(h: HikeSummary) {
     toastTimer = window.setTimeout(() => (toast.hidden = true), 3500);
   };
 
-  const close = (fromHistory = false) => {
+  const close = (fromHistory = false, replaced = false) => {
     if (closed) return;
     closed = true;
     window.removeEventListener("popstate", onPop);
-    if (!fromHistory && history.state?.trail) history.back();
+    window.removeEventListener("online", onOnline);
+    const leaving = !fromHistory && Boolean(history.state?.trail);
+    if (leaving) history.back();
     unbind?.();
     map?.remove();
     map = null;
@@ -210,16 +224,42 @@ export async function openTrail(h: HikeSummary) {
     stopLists();
     layer.remove();
     stopUnits();
+    for (const el of covered) el.inert = false;
     if (current?.close === close) current = null;
+    if (replaced) return;
+    // Not a text field: that would bring the keyboard up.
+    if (opener?.isConnected && opener.tagName !== "INPUT") opener.focus({ preventScroll: true });
+    if (!after) return;
+    if (leaving) window.addEventListener("popstate", () => after(), { once: true });
+    else after();
   };
   // Back from a sheet over this page lands on this page's own entry: stay open.
   const onPop = () => {
-    if (history.state?.trail !== h.id) close(true);
+    const state = history.state as { trail?: string; you?: unknown; sheet?: string } | null;
+    if (state?.trail === h.id) return;
+    // Back on another tab never closes the hidden page: it returns to it.
+    if (root.hidden) {
+      if (state && ("you" in state || "sheet" in state)) return;
+      history.pushState({ trail: h.id }, "");
+      host!.show("explore");
+      return;
+    }
+    close(true);
   };
+  // A forecast that could not be fetched, or an old one, is asked for again once back online.
+  const onOnline = () => {
+    if (!weather || weather.state === "fresh") return;
+    void forecastFor(h.start[1], h.start[0]).then((r) => {
+      if (closed) return;
+      weather = r;
+      updateWeather();
+    });
+  };
+  window.addEventListener("online", onOnline);
   if (replacing) history.replaceState({ trail: h.id }, "");
   else history.pushState({ trail: h.id }, "");
   window.addEventListener("popstate", onPop);
-  current = { close };
+  current = { close, opener, back: after };
   void lists.markViewed(h).catch(() => {}); // Recently viewed in Lists; a failed write is not worth a message
 
   const stats = () => `
@@ -231,8 +271,8 @@ export async function openTrail(h: HikeSummary) {
       <div><dt>Route type</dt><dd>${SHAPE_LABEL[h.shape]}</dd></div>
     </dl>`;
 
-  /** The first forecast period's chance of rain, when a forecast is on the phone. */
-  const rainNow = () => (weather && (weather.state === "fresh" || weather.state === "cached") ? weather.forecast.periods[0]?.rainChance : null);
+  /** The first forecast period's chance of rain, when a recent forecast is on the phone. */
+  const rainNow = () => recentPeriods(weather)[0]?.rainChance ?? null;
   const backBy = () => backByHtml({ hours: h.hours, lat: h.start[1], lon: h.start[0], rainChance: rainNow() }, esc);
 
   const actions = () => {
@@ -430,9 +470,10 @@ export async function openTrail(h: HikeSummary) {
       // Clear of the back button above and the attribution line below.
       fitBoundsOptions: { padding: { top: 76, bottom: 44, left: 32, right: 32 } },
       interactive: false,
-      attributionControl: { compact: false },
+      attributionControl: { compact: true },
       style: style(effectiveFlavor()),
     });
+    foldCredit(map);
     // Route colours come from the look's tokens, read on every style load (a theme change restyles).
     const addLayers = () => {
       if (!map) return;

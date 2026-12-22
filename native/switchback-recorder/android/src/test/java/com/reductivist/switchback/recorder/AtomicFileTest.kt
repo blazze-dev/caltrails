@@ -81,4 +81,19 @@ class AtomicFileTest {
         e.writeText("")
         assertEquals(0L, AtomicFile.trimToLastNewline(e))
     }
+
+    @Test
+    fun anAppendAfterATornLineDoesNotGlueToIt() {
+        val f = File(dir(), "h.marks.jsonl")
+        f.writeText("{\"name\":\"Waypoint 1\"}\n{\"name\":\"Way")
+        AtomicFile.appendLine(f, "{\"name\":\"Waypoint 2\"}")
+        assertEquals("{\"name\":\"Waypoint 1\"}\n{\"name\":\"Waypoint 2\"}\n", f.readText())
+    }
+
+    @Test
+    fun anAppendCreatesAMissingFile() {
+        val f = File(dir(), "h.events.jsonl")
+        AtomicFile.appendLine(f, "{}")
+        assertEquals("{}\n", f.readText())
+    }
 }

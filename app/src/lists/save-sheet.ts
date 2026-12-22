@@ -29,6 +29,10 @@ export async function openSaveSheet(hike: { id: string; name: string }, onError:
     width = rows.clientWidth;
     refitNames(rows);
   }).observe(rows);
+  const input = sheet.body.querySelector<HTMLInputElement>(".new-list .field-input")!;
+  let adding = false;
+  // A typed name is not lost to a stray tap or Back; Done and Close still close.
+  sheet.guard = () => adding || input.value.trim() !== "";
   const paint = () => {
     rows.innerHTML = lists
       .allLists()
@@ -56,8 +60,9 @@ export async function openSaveSheet(hike: { id: string; name: string }, onError:
   });
   sheet.body.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const input = sheet.body.querySelector<HTMLInputElement>(".new-list .field-input")!;
+    if (adding) return;
     if (!input.value.trim()) return needName(input);
+    adding = true;
     try {
       const id = await lists.createList(input.value);
       await lists.setInList(id, hike, true);
@@ -65,6 +70,8 @@ export async function openSaveSheet(hike: { id: string; name: string }, onError:
       paint();
     } catch {
       onError("That list did not save. Try again.");
+    } finally {
+      adding = false;
     }
   });
   paint();

@@ -1,6 +1,7 @@
 // Map tab (job 2.8): basemap, trails in trailStyle, hillshade, contour lines from maplibre-contour,
 // and your position. Every layer reads the region pack from OPFS; nothing needs the network.
 import { AttributionControl, Map } from "maplibre-gl";
+import { foldCredit } from "../shared/credit";
 import type { TabContext } from "../frame";
 import { ICONS } from "../icons";
 import { renderPackState } from "../packs/pack-view";
@@ -57,7 +58,8 @@ export function mount(ctx: TabContext) {
       style: style(effectiveFlavor()),
     });
     map = m;
-    m.addControl(new AttributionControl({ compact: false }), "bottom-right");
+    m.addControl(new AttributionControl({ compact: true }), "bottom-right");
+    foldCredit(m);
     let errors = 0;
     m.on("error", (e) => {
       errors++;

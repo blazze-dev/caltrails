@@ -7,7 +7,7 @@ import { Sheet } from "../sheet";
 import { openSaveSheet } from "../lists/save-sheet";
 import * as userLists from "../lists/user-data";
 import { backByParts } from "../trail/back-by";
-import { forecastFor } from "../trail/weather";
+import { forecastFor, recentPeriods } from "../trail/weather";
 import { cardHtml, fitNames } from "../explore/card";
 import { TIER, type SearchIndex } from "../explore/search-index";
 import { emptyFilters, forKids, forStroller, metresBetween, ranges, type Filters } from "../explore/filters";
@@ -26,7 +26,8 @@ export interface AskEnv {
   index: SearchIndex;
   /** Where distances are measured from: you, a named place, or the map centre. */
   origin: () => { point: LonLat; kind: "you" | "centre" | "place" | "park" | "area" };
-  openHike: (i: number) => void;
+  /** Opens the hike's trail page; `back` runs when Back closes it. */
+  openHike: (i: number, back?: () => void) => void;
   /** Hands the filters an answer maps to over to Explore, which shows them on both tabs. */
   showFilters: (f: Filters) => void;
 }
@@ -108,10 +109,14 @@ export function toFilters(intent: AskIntent, now: Date = new Date()): Filters {
   return f;
 }
 
-export function openAskSheet(query: string, env: AskEnv) {
-  let intent = understand(query, env) ?? parseAsk(query);
-  let offset = 0;
+/** An answer as it stands, so it comes back after Save or after Back from a trail. */
+type Kept = { intent: AskIntent; offset: number };
+
+export function openAskSheet(query: string, env: AskEnv, kept?: Kept) {
+  let intent = kept?.intent ?? understand(query, env) ?? parseAsk(query);
+  let offset = kept?.offset ?? 0;
   let weather: { rainChance: number | null; tempC: number | null } | null = null;
+  const reopen = () => openAskSheet(query, env, { intent, offset });
   const sheet = new Sheet("Ask CalTrails");
 
   const paint = () => {
@@ -172,14 +177,23 @@ export function openAskSheet(query: string, env: AskEnv) {
     const save = t.closest<HTMLElement>(".card-save");
     if (save) {
       const i = Number(save.closest<HTMLElement>(".card")?.dataset.i);
-      if (Number.isFinite(i)) void openSaveSheet(env.hikes[i], () => {});
+      if (!Number.isFinite(i)) return;
+      // The save sheet takes this sheet's place; the answer comes back when it closes.
+      void openSaveSheet(env.hikes[i], () => {}).then(() => {
+        const back = () => {
+          if (history.state?.sheet) return;
+          window.removeEventListener("popstate", back);
+          reopen();
+        };
+        window.addEventListener("popstate", back);
+      });
       return;
     }
     const card = t.closest<HTMLElement>(".card");
     if (card) {
       const i = Number(card.dataset.i);
-      sheet.close();
-      env.openHike(i);
+      // The trail page pushes its own history entry, so it waits for this sheet's to be gone.
+      sheet.closeThen(() => env.openHike(i, reopen));
     }
   });
   sheet.footer.addEventListener("click", (e) => {
@@ -211,8 +225,8 @@ export function openAskSheet(query: string, env: AskEnv) {
   if (intent.noRain || intent.notHot) {
     const o = originFor(intent, env).point;
     void forecastFor(o[1], o[0]).then((r) => {
-      if (r.state !== "fresh" && r.state !== "cached") return;
-      const p = r.forecast.periods.find((x) => x.isDaytime) ?? r.forecast.periods[0];
+      const periods = recentPeriods(r);
+      const p = periods.find((x) => x.isDaytime) ?? periods[0];
       if (!p) return;
       weather = { rainChance: p.rainChance, tempC: p.tempF === null ? null : ((p.tempF - 32) * 5) / 9 };
       paint();

@@ -19,6 +19,7 @@ import { addMarkImages, markLayer } from "../map/marks";
 import { effectiveFlavor } from "../shared";
 import { cumulative, nearestOn, pointAt, type LL } from "./geo";
 import { moveCamera } from "../shared/motion";
+import { foldCredit } from "../shared/credit";
 
 type Fix = { lon: number; lat: number; acc: number | null; brg: number | null; spd: number | null };
 type Geometry = { type: "LineString"; coordinates: LL[] } | { type: "Point"; coordinates: LL } | { type: "Polygon"; coordinates: LL[][] };
@@ -92,7 +93,8 @@ export class LiveMap {
       attributionControl: false,
     });
     this.map = map;
-    map.addControl(new AttributionControl({ compact: false }), "bottom-right");
+    map.addControl(new AttributionControl({ compact: true }), "bottom-right");
+    foldCredit(map);
     this.unbind = bindMap(map, style);
     map.on("style.load", () => this.addLayers());
     map.on("resize", () => this.pad());

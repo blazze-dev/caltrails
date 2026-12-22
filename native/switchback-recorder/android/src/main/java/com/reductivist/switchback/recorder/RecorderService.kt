@@ -258,6 +258,8 @@ class RecorderService : Service() {
     private var fixes = 0
     private var bytes = 0L
     private var writeErrors = 0
+    /** The last fix did not reach the track file; cleared by the next one that does. */
+    private var writeFailing = false
     private var lastFix: Fix? = null
     private var lastGood: Fix? = null
     /** Wall time the last fix was written, for [trackNow]. */
@@ -438,6 +440,7 @@ class RecorderService : Service() {
         lastFixWall = null
         meta = existing ?: JSONObject()
         writeErrors = meta.optInt("writeErrors")
+        writeFailing = false
         replay = run
         if (!meta.has("startedAt")) {
             meta.put("hikeId", id)
@@ -613,9 +616,12 @@ class RecorderService : Service() {
                 Log.e(TAG, "truncate failed", t)
             }
             bytes = fix.start
+            writeFailing = true
             publish()
+            notifyNow(force = false)
             return
         }
+        writeFailing = false
         fixes++
         val nav = try {
             follow(fix)
@@ -706,10 +712,7 @@ class RecorderService : Service() {
 
     private fun appendLine(file: File, text: String) {
         try {
-            FileOutputStream(file, true).use {
-                it.write((text + "\n").toByteArray(Charsets.UTF_8))
-                it.fd.sync()
-            }
+            AtomicFile.appendLine(file, text)
         } catch (e: IOException) {
             Log.e(TAG, "could not append to ${file.name}", e)
         }
@@ -965,7 +968,7 @@ class RecorderService : Service() {
         if (hikeId == null) return
         val now = SystemClock.elapsedRealtime()
         val n = navigator
-        val key = "${n?.route?.name}|${n?.offRoute}|$activity|$units"
+        val key = "${n?.route?.name}|${n?.offRoute}|$activity|$units|$writeFailing"
         if (!force && key == lastNotifyKey && now - lastNotifyAt < NOTIFY_EVERY_MS) return
         lastNotifyAt = now
         lastNotifyKey = key
@@ -989,7 +992,7 @@ class RecorderService : Service() {
                 "Following ${n.route.name}, ${Units.distanceParts(left, units)} left"
             }
         }
-        return title to text
+        return title to Alerts.recordingText(writeFailing, text)
     }
 
     private fun notification(): Notification {

@@ -3,6 +3,7 @@
 import type { TabContext } from "../frame";
 import { exploreData } from "../explore/explore-tab";
 import { planHike, planImported } from "../live/nav";
+import { titleOf } from "../you/data";
 import { Library, distanceDigits, formatDistance, formatDuration, type TrackSummary } from "../shared";
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
@@ -21,7 +22,7 @@ export function mountRecent(box: HTMLElement, ctx: TabContext, say: (text: strin
       box.innerHTML = "";
       return;
     }
-    const title = last.title || `Hike on ${DAY.format(last.startedAt)}`;
+    const title = titleOf(last);
     const took = last.stoppedAt ? formatDuration(Math.max(0, (last.stoppedAt - last.startedAt) / 1000)) : null;
     const meta = [DAY.format(last.startedAt), took].filter(Boolean).join(", ");
     box.hidden = false;

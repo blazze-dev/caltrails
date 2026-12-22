@@ -76,6 +76,8 @@ export type LiveView = {
   /** The recording's first fix: where the car is. */
   car: LL | null;
   status: string;
+  /** The status says something is wrong, not only that it is waiting. */
+  problem: boolean;
 };
 
 export type LiveActions = {
@@ -85,7 +87,11 @@ export type LiveActions = {
   photo(): void;
   wayBack(): void;
   nearby(): void;
+  unfollow(): void;
 };
+
+/** Dock taps this soon after the screen appears are the second half of a double tap on Start. */
+const DOCK_SETTLE_MS = 700;
 
 const TURN_WORDS: Record<Junction["turn"], string> = {
   straight: "Straight on",
@@ -122,6 +128,7 @@ export class LiveScreen {
   private resize: ResizeObserver;
   private last: LiveView | null = null;
   private undo: (() => void) | null = null;
+  private readonly mountedAt = performance.now();
 
   constructor(host: HTMLElement, packs: Packs, private act: LiveActions) {
     this.el = document.createElement("div");
@@ -135,6 +142,7 @@ export class LiveScreen {
         <button type="button" class="map-button live-follow" aria-label="Follow my position" hidden>${LIVE_ICONS.follow}</button>
       </div>
       <div class="live-body">
+        <p class="rec-status" aria-live="polite" hidden></p>
         <div class="live-next" hidden>
           <span class="live-next-icon"></span>
           <span class="live-next-text">
@@ -154,6 +162,7 @@ export class LiveScreen {
         <section class="live-strip" aria-label="Elevation">
           <h2 class="live-strip-title" data-min="13"></h2>
           <svg class="live-strip-svg" aria-hidden="true"></svg>
+          <button type="button" class="text-button live-unfollow" hidden>Stop following</button>
         </section>
         <section class="live-done" aria-label="So far">
           <div class="live-done-head">
@@ -166,7 +175,6 @@ export class LiveScreen {
             <div><dt data-v="pace-label">Pace</dt><dd class="rec-value" data-v="pace"></dd></div>
           </dl>
         </section>
-        <p class="rec-status" aria-live="polite" hidden></p>
       </div>
       <div class="live-dock">
         <button type="button" class="button button-stop rec-button live-stop" data-state="stop">Stop recording</button>
@@ -174,8 +182,8 @@ export class LiveScreen {
         ${control("photo", LIVE_ICONS.photo, "Photo")}
         ${control("wayback", LIVE_ICONS.wayBack, "Way back", ' aria-pressed="false"')}
         ${control("nearby", LIVE_ICONS.nearby, "Nearby")}
-      </div>
-      <div class="toast live-toast" role="status" hidden><span class="live-toast-text"></span><button type="button" class="live-toast-undo" hidden>Undo</button></div>`;
+        <div class="toast live-toast" role="status" hidden><span class="live-toast-text"></span><button type="button" class="live-toast-undo" hidden>Undo</button></div>
+      </div>`;
     host.append(this.el);
     this.map = new LiveMap(this.el.querySelector(".live-map")!, packs, this.el.querySelector(".live-follow")!);
     this.el.addEventListener("click", (e) => {
@@ -187,6 +195,9 @@ export class LiveScreen {
         return;
       }
       if (t.closest(".live-activity")) return this.act.activity();
+      if (t.closest(".live-unfollow")) return this.act.unfollow();
+      // A real tap has a detail count; a keyboard press does not and is never held back.
+      if (e.detail > 0 && t.closest("[data-live], .rec-button") && performance.now() - this.mountedAt < DOCK_SETTLE_MS) return;
       const b = t.closest<HTMLElement>("[data-live]");
       if (b) {
         const k = b.dataset.live;
@@ -223,7 +234,7 @@ export class LiveScreen {
   }
 
   /** A failure, or a switch that can be undone. Never covers the controls; only Undo takes taps. */
-  toast(text: string, undo?: () => void, ms = toastMs()) {
+  toast(text: string, undo?: () => void, ms = undo ? Math.max(8000, toastMs()) : toastMs()) {
     const t = this.q(".live-toast");
     this.q(".live-toast-text").textContent = text;
     const u = this.q<HTMLButtonElement>(".live-toast-undo");
@@ -419,6 +430,7 @@ export class LiveScreen {
     this.block("profile", () => {
       // The profile.
       const svg = this.q<SVGSVGElement>(".live-strip-svg");
+      this.q(".live-unfollow").hidden = !route;
       if (route) {
         this.fit(this.q(".live-strip-title"), route.name);
         drawStrip(svg, view.profile, progress ?? 0, this.stripMarks);
@@ -449,6 +461,7 @@ export class LiveScreen {
       const status = this.q(".rec-status");
       status.textContent = view.status;
       status.hidden = !view.status;
+      status.dataset.tone = view.problem ? "problem" : "";
     });
   }
 

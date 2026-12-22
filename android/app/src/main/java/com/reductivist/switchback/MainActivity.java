@@ -1,10 +1,12 @@
 package com.reductivist.switchback;
 
 import android.content.Context;
+import android.content.res.Configuration;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.os.Bundle;
 import android.webkit.WebView;
+import androidx.activity.OnBackPressedCallback;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
@@ -37,9 +39,34 @@ public class MainActivity extends BridgeActivity {
         // A folder made by adb instead is owned by the shell user, and the app cannot read it.
         getExternalFilesDir("packs");
         super.onCreate(savedInstanceState);
+        // System Back walks the page's history, where each sheet and layer has an entry. At the
+        // root it sends the app to the background and keeps the activity, so a hike keeps drawing.
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                WebView web = getBridge() == null ? null : getBridge().getWebView();
+                if (web == null) moveTaskToBack(true);
+                // Asked of the page, not canGoBack(): Chromium skips entries pushed without a tap
+                // (a guarded sheet, a reopened answer). Every layer's entry has a state.
+                else web.evaluateJavascript("history.state !== null && (history.back(), true)", done -> {
+                    if (!"true".equals(done)) moveTaskToBack(true);
+                });
+            }
+        });
         connectivity = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
         setOnline(connectivity.getActiveNetwork() != null);
         connectivity.registerDefaultNetworkCallback(networkCallback);
+    }
+
+    // The manifest keeps the activity through a font size change, so the WebView has to be told,
+    // or the new size waits for a cold start. The resize makes the page check its big-text layout.
+    @Override
+    public void onConfigurationChanged(Configuration config) {
+        super.onConfigurationChanged(config);
+        WebView web = getBridge() == null ? null : getBridge().getWebView();
+        if (web == null) return;
+        web.getSettings().setTextZoom(Math.round(config.fontScale * 100));
+        web.evaluateJavascript("dispatchEvent(new Event('resize'))", null);
     }
 
     @Override

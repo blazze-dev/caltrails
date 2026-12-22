@@ -34,3 +34,16 @@ export function locationOnce(): Promise<GeolocationPosition | null> {
   })();
   return pending;
 }
+
+/** A later look, for a return to the app: a position only if permission is now granted. Never asks. */
+export async function locationAgain(): Promise<GeolocationPosition | null> {
+  if (!navigator.geolocation) return null;
+  const state = await navigator.permissions
+    ?.query({ name: "geolocation" as PermissionName })
+    .then((p) => p.state)
+    .catch(() => "prompt");
+  if (state !== "granted") return null;
+  return new Promise<GeolocationPosition | null>((resolve) =>
+    navigator.geolocation.getCurrentPosition(resolve, () => resolve(null), { enableHighAccuracy: false, maximumAge: 120_000, timeout: 20_000 }),
+  );
+}

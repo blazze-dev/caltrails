@@ -1,5 +1,7 @@
 // A bottom sheet: title, close button, scrolling body and an optional footer. Android's back
-// button closes it (the sheet pushes a history entry), as do the backdrop and Escape.
+// button closes it (the sheet pushes a history entry), as do the backdrop and Escape. While
+// `guard` returns true (unsaved text, an upload in flight) those three leave it open, and only
+// the close button or the caller's own buttons close it. Closing puts focus back on the opener.
 //
 // A tap that began before the sheet opened never lands in it (Phase 3 board): the finger that
 // opened the sheet can lift over one of its rows, and that click is dropped. A click counts only
@@ -14,12 +16,17 @@ export class Sheet {
   private root: HTMLElement;
   private closed = false;
   private downInside = false;
+  private readonly opener: HTMLElement | null;
+  /** True while a stray tap, Back or Escape would lose something. */
+  guard: (() => boolean) | null = null;
   private readonly id = `sheet-${Math.random().toString(36).slice(2, 8)}`;
 
   constructor(title: string, private onClose?: () => void) {
     // A sheet that replaces an open one takes over its history entry. Closing the old one with
     // history.back() and pushing a new entry would let that late back close this sheet (B12).
     const replacing = !!open && history.state?.sheet;
+    // A replacement sheet returns focus to whatever opened the first one.
+    this.opener = open ? open.opener : (document.activeElement as HTMLElement | null);
     open?.close(!!replacing);
     open = this;
     this.root = document.createElement("div");
@@ -45,7 +52,7 @@ export class Sheet {
       },
       true,
     );
-    this.root.querySelector(".sheet-backdrop")!.addEventListener("click", () => this.close());
+    this.root.querySelector(".sheet-backdrop")!.addEventListener("click", () => this.dismiss());
     this.root.querySelector(".sheet-close")!.addEventListener("click", () => this.close());
     document.addEventListener("keydown", this.onKey);
     window.addEventListener("popstate", this.onPop);
@@ -57,11 +64,26 @@ export class Sheet {
   }
 
   private onKey = (e: KeyboardEvent) => {
-    if (e.key === "Escape") this.close();
+    if (e.key === "Escape") this.dismiss();
   };
 
   // Back from a sheet over this one (a You sheet) lands on this entry: stay open.
-  private onPop = () => history.state?.sheet !== this.id && this.close(true);
+  private onPop = () => {
+    if (history.state?.sheet === this.id) return;
+    if (this.guard?.()) history.pushState({ sheet: this.id }, "");
+    else this.close(true);
+  };
+
+  private dismiss() {
+    if (!this.guard?.()) this.close();
+  }
+
+  /** Closes, then runs `fn` once the history entry is gone, so `fn` can safely push its own. */
+  closeThen(fn: () => void) {
+    if (!this.closed && history.state?.sheet) window.addEventListener("popstate", () => fn(), { once: true });
+    else queueMicrotask(fn);
+    this.close();
+  }
 
   close(fromHistory = false) {
     if (this.closed) return;
@@ -71,6 +93,7 @@ export class Sheet {
     window.removeEventListener("popstate", this.onPop);
     if (!fromHistory && history.state?.sheet) history.back();
     leave(this.root);
+    if (!open && this.opener?.isConnected) this.opener.focus({ preventScroll: true });
     this.onClose?.();
   }
 }

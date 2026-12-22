@@ -41,7 +41,8 @@ function builtDate(iso: string): string {
   return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" });
 }
 
-export function renderPackState(el: HTMLElement, state: PackState, packs: Packs, actions: { openMap?: () => void } = {}) {
+/** `update`: the problem is with a newer map, and the one already on the phone still works. */
+export function renderPackState(el: HTMLElement, state: PackState, packs: Packs, actions: { openMap?: () => void; update?: boolean } = {}) {
   el.dataset.phase = state.phase;
   const retry = (label: string) => `<button type="button" class="button button-primary" data-act="retry">${label}</button>`;
   const problem = (title: string, body: string, button: string) =>
@@ -72,22 +73,46 @@ export function renderPackState(el: HTMLElement, state: PackState, packs: Packs,
   } else if (state.phase === "missing") {
     el.innerHTML = problem("No maps on this phone", "Put the region files in the app's packs folder, then check again.", "Check again");
   } else if (state.phase === "space") {
-    el.innerHTML = problem(
-      "Not enough space",
-      state.free === null
-        ? "The phone ran out of space while copying the maps. Free some space on it, then check again."
-        : `The maps need ${formatBytes(state.need)} more and this phone has ${formatBytes(Math.max(0, state.free))} free.`,
-      "Check again",
-    );
+    el.innerHTML = actions.update
+      ? problem(
+          "The map update needs space",
+          // A write refused while the estimate still shows room: figures would contradict the title.
+          state.free === null || state.free >= state.need
+            ? "The old map still works. Free some space on this phone, then check again."
+            : `The old map still works. The update needs ${formatBytes(state.need)} and this phone has ${formatBytes(Math.max(0, state.free))} free.`,
+          "Check again",
+        )
+      : problem(
+          "Not enough space",
+          state.free === null
+            ? "The phone ran out of space while copying the maps. Free some space on it, then check again."
+            : `The maps need ${formatBytes(state.need)} more and this phone has ${formatBytes(Math.max(0, state.free))} free.`,
+          "Check again",
+        );
   } else if (state.phase === "failed") {
     const name = state.file ? kindLabel(state.file) : "A map file";
     el.innerHTML =
       state.reason === "checksum"
         ? problem(`${name} did not copy cleanly`, "The copy did not match the region file, so it was deleted.", "Copy again")
-        : state.reason === "storage"
-          ? problem("The maps could not be opened", "The phone's storage gave an error. Check again, and restart the phone if it keeps happening.", "Check again")
-          : problem(`Copying ${name.toLowerCase()} stopped`, "The region file could not be read from the packs folder.", "Try again");
+        : state.reason === "storage" && actions.update
+          ? problem("The map update stopped", "The phone's storage gave an error. The old map still works.", "Check again")
+          : state.reason === "storage"
+            ? problem("The maps could not be opened", "The phone's storage gave an error. Check again, and restart the phone if it keeps happening.", "Check again")
+            : problem(`Copying ${name.toLowerCase()} stopped`, "The region file could not be read from the packs folder.", "Try again");
   }
-  el.querySelector<HTMLButtonElement>('[data-act="retry"]')?.addEventListener("click", () => void packs.load());
+  const again = el.querySelector<HTMLButtonElement>('[data-act="retry"]');
+  again?.addEventListener("click", () => {
+    if (again.getAttribute("aria-busy") === "true") return;
+    const label = again.textContent;
+    again.setAttribute("aria-busy", "true");
+    again.textContent = "Checking";
+    // A check can answer the same within a frame: hold the word long enough to be seen.
+    window.setTimeout(() => {
+      void packs.load().finally(() => {
+        again.removeAttribute("aria-busy");
+        again.textContent = label;
+      });
+    }, 600);
+  });
   el.querySelector<HTMLButtonElement>('[data-act="map"]')?.addEventListener("click", () => actions.openMap?.());
 }

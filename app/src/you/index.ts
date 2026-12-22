@@ -65,7 +65,7 @@ import { ParkIndex, collectStamps, type Stamp } from "./stamps";
 import { keepFitted, milestonesHtml, stampStripHtml, stampsPageHtml, type HikeLookup } from "./sections";
 import { fitAll, fitText } from "./html";
 import { SummaryView, setShareAction, type ShareAction } from "./summary";
-import { openShareSheet, type RecapMatch } from "./share-sheet";
+import { flushPendingDeletes, openShareSheet, unshareHike, type RecapMatch } from "./share-sheet";
 import { ACTIVITY_LABEL } from "../live/live-screen";
 import { Sheet } from "../sheet";
 import { Capacitor } from "@capacitor/core";
@@ -235,7 +235,10 @@ export function mountYou(root: HTMLElement, deps: YouDeps, opts: { share?: boole
       errorText = (err as Error)?.message ?? String(err);
       log("LIST_ERROR", { error: errorText });
     }
+    // Redrawing the list measures it half built, which would pull the scroll place up.
+    const top = root.scrollTop;
     renderList();
+    if (!listEl.hidden) root.scrollTop = top;
     computing = computeAll();
     await computing;
   }
@@ -368,6 +371,7 @@ export function mountYou(root: HTMLElement, deps: YouDeps, opts: { share?: boole
     closeHike();
     closeSummary(false);
     closeStamps(false);
+    if (!listEl.hidden) listScroll = root.scrollTop;
     listEl.hidden = true;
     settingsEl.hidden = false;
     root.scrollTop = 0;
@@ -378,6 +382,7 @@ export function mountYou(root: HTMLElement, deps: YouDeps, opts: { share?: boole
     settingsEl.hidden = true;
     settingsEl.innerHTML = "";
     listEl.hidden = false;
+    root.scrollTop = listScroll;
     void updatePreview();
   }
 
@@ -438,6 +443,7 @@ export function mountYou(root: HTMLElement, deps: YouDeps, opts: { share?: boole
   function openStamps() {
     closeHike(false);
     closeSummary(false);
+    if (!listEl.hidden) listScroll = root.scrollTop;
     listEl.hidden = true;
     stampsEl.hidden = false;
     root.scrollTop = 0;
@@ -471,6 +477,7 @@ export function mountYou(root: HTMLElement, deps: YouDeps, opts: { share?: boole
     stampsEl.innerHTML = "";
     if (showList) {
       listEl.hidden = false;
+      root.scrollTop = listScroll;
       void updatePreview();
     }
   }
@@ -632,7 +639,8 @@ export function mountYou(root: HTMLElement, deps: YouDeps, opts: { share?: boole
   let backHeld = false;
   let backPending = false;
   const onSub = () => visible && (listEl.hidden || !fullEl.hidden);
-  const foreign = (s: Record<string, unknown> | null) => !!(s && (s.sheet || s.trail || s.lists));
+  // Seen from You, a trail or Lists entry underneath means You's own entry was the one popped.
+  const foreign = (s: Record<string, unknown> | null) => !!(s && (s.sheet || (!visible && (s.trail || s.lists))));
   function syncBack() {
     if (backPending) return;
     if (onSub() && !backHeld) {
@@ -693,25 +701,32 @@ export function mountYou(root: HTMLElement, deps: YouDeps, opts: { share?: boole
   let hikeFrom: "list" | "stamps" = "list";
 
   async function openHike(hikeId: string) {
+    // The same page drawn again (after Save or Trim) keeps its place and where Back goes.
+    const reopen = !hikeEl.hidden && page?.hikeId === hikeId;
     page?.close();
     const h = hikes.find((x) => x.hikeId === hikeId);
     if (!h) return;
-    hikeFrom = stampsEl.hidden ? "list" : "stamps";
     const scrolled = root.scrollTop;
+    if (!reopen) {
+      hikeFrom = stampsEl.hidden ? "list" : "stamps";
+      if (hikeFrom === "stamps") stampsScroll = scrolled;
+      else listScroll = listEl.hidden ? 0 : scrolled;
+    }
     closeSummary(false);
     stampsEl.hidden = true;
-    stampsScroll = hikeFrom === "stamps" ? scrolled : 0;
+    // Held at its old height while it loads, so the scroll place is not clamped away.
+    hikeEl.style.minHeight = reopen ? `${hikeEl.offsetHeight}px` : "";
     listEl.hidden = true;
     hikeEl.hidden = false;
-    root.scrollTop = 0;
-    page = new HikePage(hikeEl, h, deps, await makeSampler(), {
+    root.scrollTop = reopen ? scrolled : 0;
+    const next = (page = new HikePage(hikeEl, h, deps, await makeSampler(), {
       back: () => closeHike(),
       changed: async (next) => {
         forgetCache(hikeId);
         const i = hikes.findIndex((x) => x.hikeId === hikeId);
         if (i >= 0) hikes[i] = { ...hikes[i], ...next, facts: null };
         await load();
-        void openHike(hikeId);
+        if (page?.hikeId === hikeId) void openHike(hikeId);
       },
       deleted: async () => {
         closeHike();
@@ -728,12 +743,15 @@ export function mountYou(root: HTMLElement, deps: YouDeps, opts: { share?: boole
         } catch (err) {
           log("COMPLETED_ERROR", { error: String(err) });
         }
+        // The snack's Undo stays 10 s; the public link comes down when it has gone.
+        const relink = await unshareHike(deps.library, hikeId, 10_500);
         await load();
-        snack("Hike deleted", {
+        snack(relink ? "Hike and link deleted" : "Hike deleted", {
           label: "Undo",
           run: async () => {
             try {
               await deps.library.restoreTrack({ hikeId });
+              await relink?.();
               if (removed.length)
                 await updateUserData(deps.library, (data) => {
                   const all = data.completed ?? [];
@@ -752,17 +770,22 @@ export function mountYou(root: HTMLElement, deps: YouDeps, opts: { share?: boole
       },
       snack,
       share: opts.share ? () => void openShare(hikeId) : undefined,
-    });
-    await page.ready;
+    }));
+    await next.ready;
+    if (!reopen) return;
+    await next.settled();
+    if (page === next) hikeEl.style.minHeight = "";
   }
 
   let stampsScroll = 0;
+  let listScroll = 0;
 
   function closeHike(showBehind = true) {
     page?.close();
     page = null;
     hikeEl.hidden = true;
     hikeEl.innerHTML = "";
+    hikeEl.style.minHeight = "";
     if (!showBehind) return;
     if (hikeFrom === "stamps" && stampsEl.innerHTML) {
       hikeFrom = "list";
@@ -771,6 +794,7 @@ export function mountYou(root: HTMLElement, deps: YouDeps, opts: { share?: boole
       return;
     }
     listEl.hidden = false;
+    root.scrollTop = listScroll;
     void updatePreview();
   }
 
@@ -817,7 +841,12 @@ export function mountYou(root: HTMLElement, deps: YouDeps, opts: { share?: boole
       },
     });
   }
-  if (opts.share) setShareAction((id) => void openShare(id));
+  if (opts.share) {
+    setShareAction((id) => void openShare(id));
+    // A hike deleted offline, or just before the app closed, still has its link up.
+    void flushPendingDeletes(deps.library);
+    window.addEventListener("online", () => void flushPendingDeletes(deps.library));
+  }
 
   // ---- lifecycle -------------------------------------------------------------------------
 
@@ -947,6 +976,8 @@ class HikePage {
   private profile: Profile | null = null;
   private match: Match | null = null;
   private closed = false;
+  private closeSheet: (() => void) | null = null;
+  private deleting = false;
   private unfitPhotos: (() => void) | null = null;
 
   constructor(
@@ -1074,7 +1105,10 @@ class HikePage {
     // A waypoint dropped by a mistap comes off here once the live Undo has gone (B4).
     if (m.kind !== "waypoint") return;
     sheet.footer.innerHTML = `<button type="button" class="button button-stop you-mark-remove">Remove waypoint</button>`;
+    let removing = false;
     sheet.footer.querySelector(".you-mark-remove")!.addEventListener("click", async () => {
+      if (removing) return;
+      removing = true;
       try {
         const r = await this.deps.library.removeWaypoint({ hikeId: this.hike.hikeId, t: m.t });
         sheet.close();
@@ -1083,6 +1117,7 @@ class HikePage {
         this.map?.setMarks(this.marks);
         this.on.snack(`${m.name} removed`);
       } catch (err) {
+        removing = false;
         this.on.snack("The waypoint was not removed. Try again.");
         log("WAYPOINT_ERROR", { error: String(err) });
       }
@@ -1151,7 +1186,13 @@ class HikePage {
       : "";
   }
 
-  private sheet(title: string, body: string, actions: string): { el: HTMLElement; close(): void } {
+  /**
+   * The edit and trim sheets, behaving as sheet.ts does: while `guard` returns true (unsaved
+   * work, a save under way) the backdrop, Back and Escape leave it open, and closing puts focus
+   * back on the button that opened it.
+   */
+  private sheet(title: string, body: string, actions: string): { el: HTMLElement; close(): void; guard: (() => boolean) | null } {
+    const opener = document.activeElement as HTMLElement | null;
     const scrim = document.createElement("div");
     scrim.className = "you-scrim";
     scrim.innerHTML = `<div class="you-sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><h2>${esc(title)}</h2>${body}<div class="you-sheet-actions">${actions}</div></div>`;
@@ -1166,37 +1207,62 @@ class HikePage {
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("popstate", onPop);
       if (!fromHistory && history.state?.sheet === id) history.back();
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
-    const onPop = () => history.state?.sheet !== id && close(true);
+    const sheet = { el: scrim, close: () => close(), guard: null as (() => boolean) | null };
+    this.closeSheet = sheet.close;
+    // A sheet no longer on screen (the page redrew or the tab changed) guards nothing.
+    const guarded = () => scrim.getClientRects().length > 0 && !!sheet.guard?.();
+    const dismiss = () => {
+      if (!guarded()) close();
+    };
+    const onPop = () => {
+      if (history.state?.sheet === id) return;
+      if (guarded()) history.pushState({ sheet: id }, "");
+      else close(true);
+    };
     history.pushState({ sheet: id }, "");
     window.addEventListener("popstate", onPop);
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && dismiss();
     document.addEventListener("keydown", onKey);
-    scrim.addEventListener("click", (e) => e.target === scrim && close());
+    scrim.addEventListener("click", (e) => e.target === scrim && dismiss());
     scrim.querySelector(".you-cancel")?.addEventListener("click", () => close());
-    return { el: scrim, close: () => close() };
+    scrim.querySelector<HTMLElement>(".you-cancel")?.focus({ preventScroll: true });
+    return sheet;
   }
 
   private editSheet() {
     const h = this.hike;
-    const { el, close } = this.sheet(
+    const sheet = this.sheet(
       "Edit details",
-      `<label class="you-field"><span>Title (optional)</span><input type="text" class="you-in-title" maxlength="200" autocapitalize="sentences" autocorrect="on" autocomplete="off" enterkeyhint="next" value="${esc(h.title ?? "")}" placeholder="${esc(titleOf({ ...h, title: null }))}"></label>
+      `<label class="you-field"><span>Title (optional)</span><input type="text" class="you-in-title" maxlength="200" autocapitalize="sentences" autocorrect="on" autocomplete="off" enterkeyhint="done" value="${esc(h.title ?? "")}" placeholder="${esc(titleOf({ ...h, title: null }))}"></label>
        <label class="you-field"><span>Notes (optional)</span><textarea class="you-in-notes" maxlength="10000" autocapitalize="sentences" autocorrect="on" spellcheck="true">${esc(h.notes ?? "")}</textarea></label>`,
       `<button type="button" class="you-button you-tonal you-cancel">Cancel</button><button type="button" class="button button-primary you-save">Save</button>`,
     );
-    el.querySelector<HTMLInputElement>(".you-in-title")!.focus();
-    el.querySelector(".you-save")!.addEventListener("click", async () => {
-      const title = el.querySelector<HTMLInputElement>(".you-in-title")!.value.trim();
-      const notes = el.querySelector<HTMLTextAreaElement>(".you-in-notes")!.value.trim();
+    const { el, close } = sheet;
+    const titleIn = el.querySelector<HTMLInputElement>(".you-in-title")!;
+    const notesIn = el.querySelector<HTMLTextAreaElement>(".you-in-notes")!;
+    let saving = false;
+    sheet.guard = () => saving || titleIn.value !== titleIn.defaultValue || notesIn.value !== notesIn.defaultValue;
+    titleIn.focus();
+    const save = async () => {
+      if (saving) return;
+      saving = true;
       try {
-        const next = await this.deps.library.setTrackInfo({ hikeId: h.hikeId, title: title || null, notes: notes || null });
+        const next = await this.deps.library.setTrackInfo({ hikeId: h.hikeId, title: titleIn.value.trim() || null, notes: notesIn.value.trim() || null });
         close();
         await this.on.changed(next);
       } catch (err) {
+        saving = false;
         this.on.snack(errorMessage(err, "The details could not be saved"));
       }
+    };
+    titleIn.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" || e.isComposing) return;
+      e.preventDefault();
+      void save();
     });
+    el.querySelector(".you-save")!.addEventListener("click", () => void save());
   }
 
   get hikeId(): string {
@@ -1227,7 +1293,7 @@ class HikePage {
     let b = last;
     if (h.trimEnd != null) while (b > 0 && fixes[b].t > h.trimEnd) b--;
     const trimmed = h.trimStart != null || h.trimEnd != null;
-    const { el, close } = this.sheet(
+    const sheet = this.sheet(
       "Trim",
       `<dl class="you-trim-stats" aria-live="polite"><div><dt>Distance</dt><dd class="you-t-dist"></dd></div>
          <div><dt>Moving time</dt><dd class="you-t-time"></dd></div></dl>
@@ -1242,6 +1308,10 @@ class HikePage {
        }).join("")}`,
       `${trimmed ? `<button type="button" class="you-button you-tonal you-reset">Reset</button><span class="you-spacer"></span>` : ""}<button type="button" class="you-button you-tonal you-cancel">Cancel</button><button type="button" class="button button-primary you-save">Save</button>`,
     );
+    const { el, close } = sheet;
+    const [a0, b0] = [a, b];
+    let saving = false;
+    sheet.guard = () => saving || a !== a0 || b !== b0;
     const start = el.querySelector<HTMLInputElement>(".you-r-start")!;
     const end = el.querySelector<HTMLInputElement>(".you-r-end")!;
     let frame = 0;
@@ -1285,11 +1355,14 @@ class HikePage {
     }
     update();
     const save = async (trimStart: number | null, trimEnd: number | null) => {
+      if (saving) return;
+      saving = true;
       try {
         const next = await this.deps.library.setTrackInfo({ hikeId: h.hikeId, trimStart, trimEnd });
         close();
         await this.on.changed(next);
       } catch (err) {
+        saving = false;
         this.on.snack(errorMessage(err, "The trim could not be saved"));
       }
     };
@@ -1298,16 +1371,25 @@ class HikePage {
   }
 
   private async remove() {
+    if (this.deleting) return;
+    this.deleting = true;
     try {
       await this.deps.library.deleteTrack({ hikeId: this.hike.hikeId });
       await this.on.deleted();
     } catch (err) {
+      this.deleting = false;
       this.on.snack(errorMessage(err, "The hike could not be deleted"));
     }
   }
 
+  /** Resolves once the match that adds lines above the fold has been looked for. */
+  async settled(): Promise<void> {
+    await this.matched;
+  }
+
   close() {
     this.closed = true;
+    this.closeSheet?.();
     this.unfitPhotos?.();
     this.profile?.destroy();
     this.map?.remove();

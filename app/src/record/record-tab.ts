@@ -11,7 +11,7 @@ import "../live/live.css";
 import type { TabContext } from "../frame";
 import { exploreData } from "../explore/explore-tab";
 import { backByHtml } from "../trail/back-by";
-import { forecastFor } from "../trail/weather";
+import { forecastFor, recentPeriods } from "../trail/weather";
 import {
   Recorder,
   errorText,
@@ -31,6 +31,7 @@ import {
   MAX_ACCURACY_M,
   TrackStatsAccumulator,
   formatDistance,
+  formatDuration,
   getSettings,
   onSettingsChange,
   onUnitsChange,
@@ -52,6 +53,8 @@ import { mountRecent } from "./recent";
 const log = (tag: string, data: unknown) => console.log(`SB_${tag} ${JSON.stringify(data)}`);
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 const ACTIVITY_KEY = "sb.record.activity";
+/** A last fix older than this is called old on the live screen. */
+const STALE_FIX_S = 60;
 
 /** The route drawn to fit a box, north up, as an inline SVG. */
 function routeSvg(line: ReadonlyArray<readonly [number, number]>, w = 320, h = 120): string {
@@ -112,10 +115,10 @@ export function mount(ctx: TabContext) {
       ).join("")}</div>
       <section class="rec-recent" aria-label="Your recent hikes" hidden></section>
       <div class="rec-foot">
+        <div class="toast rec-toast" role="status" hidden><span class="rec-toast-text"></span><button type="button" class="live-toast-undo" hidden>Undo</button></div>
         <p class="rec-status" aria-live="polite" hidden></p>
         <button type="button" class="button button-primary rec-button" data-state="start">Start recording</button>
       </div>
-      <div class="toast rec-toast" role="status" hidden><span class="rec-toast-text"></span><button type="button" class="live-toast-undo" hidden>Undo</button></div>
     </div>`;
   const idle = root.querySelector<HTMLElement>(".rec-idle")!;
   const status = idle.querySelector<HTMLElement>(".rec-status")!;
@@ -128,6 +131,7 @@ export function mount(ctx: TabContext) {
   let recording = false;
   let busy = false;
   let note = "";
+  let noteCode = ""; // why Start failed, when the phone gave a reason
   let doneNote = "";
   let hikeId: string | null = null;
   let startedAt: number | null = null;
@@ -157,6 +161,12 @@ export function mount(ctx: TabContext) {
   let nav: NavFix | null = null;
   let marks: Mark[] = [];
   let lastFix: Fix | null = null;
+  // The hike whose track has been read through once: until then its distance is not known.
+  let readDone: string | null = null;
+  // The service's count of failed writes, and whether it rose since the last fix that arrived.
+  let writeErrors: number | null = null;
+  let unsaved = false;
+  let beats = 0;
   let live: LiveScreen | null = null;
   let idleToastTimer = 0;
 
@@ -173,7 +183,7 @@ export function mount(ctx: TabContext) {
     idleToastTimer = window.setTimeout(() => {
       idleToast.hidden = true;
       idleUndo = null;
-    }, undo ? 8000 : toastMs());
+    }, undo ? Math.max(8000, toastMs()) : toastMs());
   };
   idleToast.querySelector(".live-toast-undo")!.addEventListener("click", () => {
     const undo = idleUndo;
@@ -191,7 +201,7 @@ export function mount(ctx: TabContext) {
     const hike = (await exploreData)?.hikes.find((x) => x.id === ref);
     if (!hike || lon === undefined) return;
     const forecast = await forecastFor(lat, lon).catch(() => null);
-    const rain = forecast && (forecast.state === "fresh" || forecast.state === "cached") ? forecast.forecast.periods[0]?.rainChance : null;
+    const rain = recentPeriods(forecast)[0]?.rainChance ?? null;
     const line = routeBox.querySelector<HTMLElement>(".rec-backby");
     if (line && getPlanned() === p) line.innerHTML = backByHtml({ hours: hike.hours, lat, lon, rainChance: rain }, (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!));
   };
@@ -230,7 +240,7 @@ export function mount(ctx: TabContext) {
     if (t.closest('[data-rec="clear-route"]')) {
       const was = getPlanned();
       setPlanned(null);
-      if (was) say(`Stopped following ${was.route.name}`, () => setPlanned(was));
+      if (was) say("Stopped following the route", () => setPlanned(was));
     }
     else if (t.closest('[data-rec="change-route"]')) void openRoutes();
   });
@@ -321,6 +331,8 @@ export function mount(ctx: TabContext) {
     if (!live) return renderIdle();
     live.setBusy(busy ? "Stopping" : null);
     const st = current();
+    const fixAgeS = lastFix ? (Date.now() - lastFix.t) / 1000 : 0;
+    const problem = note || (unsaved ? "New points are not being saved" : fixAgeS > STALE_FIX_S ? `Last GPS fix was ${formatDuration(fixAgeS)} ago` : "");
     if (lastFix !== fixFor) {
       fixFor = lastFix;
       fixView = lastFix && { lat: lastFix.lat, lon: lastFix.lon, acc: lastFix.acc, brg: lastFix.brg, spd: lastFix.spd };
@@ -336,7 +348,8 @@ export function mount(ctx: TabContext) {
       marks,
       fix: fixView,
       car: st.series.length ? [st.series[0].lon, st.series[0].lat] : null,
-      status: note || (lastFix === null ? "Waiting for the first GPS fix" : ""),
+      status: problem || (lastFix === null ? "Waiting for the first GPS fix" : ""),
+      problem: !!problem,
     });
   };
 
@@ -352,6 +365,7 @@ export function mount(ctx: TabContext) {
       photo: () => void photo(),
       wayBack: () => void wayBack(),
       nearby: () => void nearby(),
+      unfollow: () => void unfollow(),
     });
   };
 
@@ -391,6 +405,17 @@ export function mount(ctx: TabContext) {
     queue = Promise.resolve();
     offset = 0;
     lastFix = null;
+    readDone = null;
+    writeErrors = null;
+    unsaved = false;
+  };
+
+  const noteWrites = (count: number) => {
+    if (writeErrors !== null && count > writeErrors) {
+      unsaved = true;
+      scheduleRender();
+    }
+    writeErrors = count;
   };
 
   /** The route the service follows, drawn here; its profile from the terrain pack. */
@@ -454,6 +479,7 @@ export function mount(ctx: TabContext) {
       resetStats(s.startedAt);
       void readMarks();
     }
+    noteWrites(s.writeErrors);
     let lines = 0;
     for (;;) {
       const read = await Recorder.readSince({ byteOffset: offset, hikeId: s.hikeId });
@@ -472,6 +498,7 @@ export function mount(ctx: TabContext) {
       if (!read.more) break;
     }
     await queue;
+    if (hikeId === s.hikeId) readDone = s.hikeId;
     try {
       await applyState(await Recorder.navState());
     } catch {
@@ -509,6 +536,7 @@ export function mount(ctx: TabContext) {
       void catchUp(recording ? "new hike" : "fix while idle");
       return;
     }
+    unsaved = false;
     if (fix.start === offset) {
       offset = fix.bytes;
       lastFix = fix;
@@ -526,7 +554,12 @@ export function mount(ctx: TabContext) {
 
   const tick = () => {
     const on = recording && visible;
-    if (on && ticker === null) ticker = window.setInterval(scheduleRender, 1000);
+    if (on && ticker === null)
+      ticker = window.setInterval(() => {
+        scheduleRender();
+        // A failed write sends no fix, so the count is asked for.
+        if (++beats % 5 === 0) void Recorder.status().then((s) => s.hikeId === hikeId && noteWrites(s.writeErrors)).catch(() => {});
+      }, 1000);
     if (!on && ticker !== null) {
       clearInterval(ticker);
       ticker = null;
@@ -561,6 +594,7 @@ export function mount(ctx: TabContext) {
     if (busy || !available || recording) return null;
     busy = true;
     note = "";
+    noteCode = "";
     doneNote = "";
     renderIdle();
     try {
@@ -568,6 +602,7 @@ export function mount(ctx: TabContext) {
       const id = await run(plan?.route ?? null);
       hikeId = id.hikeId;
       resetStats(Date.now());
+      writeErrors = 0;
       startedAt = Date.now();
       recording = true;
       marks = [];
@@ -596,6 +631,7 @@ export function mount(ctx: TabContext) {
       return id;
     } catch (err) {
       note = errorText(err);
+      noteCode = String((err as { code?: string })?.code ?? "");
       log("REC_ERROR", { error: String(err) });
       throw err;
     } finally {
@@ -650,6 +686,7 @@ export function mount(ctx: TabContext) {
       if (!discard && !replayIds.delete(done.hikeId)) window.dispatchEvent(new CustomEvent("sb-hike-saved", { detail: { hikeId: done.hikeId } }));
     } catch (err) {
       note = "The recording did not stop. Try again.";
+      noteCode = "";
       log("REC_ERROR", { error: String(err) });
     } finally {
       busy = false;
@@ -660,9 +697,26 @@ export function mount(ctx: TabContext) {
 
   /** Stop opens a confirm first; only Stop and save in it ends the recording. */
   let confirming: ReturnType<typeof confirmStop> | null = null;
+  let asking = false;
+  /** A discard is offered only when the whole track was read and it and the service both call it short. */
+  const knownDistance = async (): Promise<number> => {
+    const hid = hikeId;
+    if (!hid || readDone !== hid) return Infinity;
+    let native = 0;
+    try {
+      native = (await Recorder.navState()).stats?.distanceM ?? 0;
+    } catch {
+      /* a stand-in without navigation */
+    }
+    return Math.max(native, current().distanceM);
+  };
   const askStop = async () => {
-    if (busy || !recording || confirming) return;
-    confirming = confirmStop(current().distanceM);
+    if (busy || !recording || confirming || asking) return;
+    asking = true;
+    const distance = await knownDistance();
+    asking = false;
+    if (busy || !recording) return;
+    confirming = confirmStop(distance);
     const answer = await confirming.done;
     confirming = null;
     if (answer) await stop(answer === "discard");
@@ -739,13 +793,9 @@ export function mount(ctx: TabContext) {
       live?.setControl("wayback", { busy: true, pressed: !leaving });
       try {
         if (leaving) {
-          // Back to the route the way back replaced; with none known, the way back stays.
+          // Back to the route the way back replaced; with none known, following simply stops.
           const back = findPrevious(hid);
-          if (!back) {
-            live?.setControl("wayback", { pressed: true });
-            say("There is no route from before to go back to, so the way back stays.");
-            return;
-          }
+          if (!back) return await unfollow();
           const st = await Recorder.setRoute({ route: navOf(back) });
           if (hikeId !== hid) return;
           keepPrevious(hid, null);
@@ -774,6 +824,39 @@ export function mount(ctx: TabContext) {
       } finally {
         live?.setControl("wayback", { busy: false });
         scheduleRender();
+      }
+    });
+
+  /** Ends following mid-hike; the recording goes on, and Undo brings the route back. */
+  const unfollow = () =>
+    once("unfollow", async () => {
+      const hid = hikeId;
+      const was = route;
+      if (!hid || !was) return;
+      const before = was.kind === "wayback" ? findPrevious(hid) : null;
+      try {
+        const st = await Recorder.setRoute({ route: null });
+        if (hikeId !== hid) return;
+        keepPrevious(hid, null);
+        useRoute(null, "");
+        await applyState(st);
+        live?.toast(
+          was.kind === "wayback" ? "Way back is off" : "Stopped following the route",
+          () => {
+            if (hikeId !== hid) return;
+            void Recorder.setRoute({ route: navOf(was) })
+              .then((s) => {
+                if (hikeId !== hid) return;
+                keepPrevious(hid, before);
+                useRoute(was, keyOf(was));
+                return applyState(s);
+              })
+              .catch(() => say("The route before did not come back. Try again."));
+          },
+        );
+      } catch (err) {
+        log("UNFOLLOW_ERROR", { error: String(err) });
+        say("The route did not stop. Try again.");
       }
     });
 
@@ -869,6 +952,18 @@ export function mount(ctx: TabContext) {
     });
 
   // ---- lifecycle ------------------------------------------------------------------------------
+
+  /** Back from Android's settings: a location note that no longer holds goes. */
+  const recheckLocation = async () => {
+    const code = noteCode;
+    if (code !== "DENIED" && code !== "LOCATION_OFF") return;
+    const s = await Recorder.status().catch(() => null);
+    // The status cannot read the phone's location switch, so that note goes on any return; Start says it again.
+    if (noteCode !== code || (code === "DENIED" && s?.location !== "precise")) return;
+    note = "";
+    noteCode = "";
+    renderIdle();
+  };
 
   onUnitsChange(() => {
     renderIdle();
@@ -988,7 +1083,9 @@ export function mount(ctx: TabContext) {
     tick();
   });
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") void catchUp("visible");
+    if (document.visibilityState !== "visible") return;
+    void recheckLocation();
+    void catchUp("visible");
   });
   void Recorder.addListener("fix", onFix);
   void Promise.resolve()

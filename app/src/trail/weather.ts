@@ -99,6 +99,19 @@ export async function forecastFor(lat: number, lon: number): Promise<ForecastRes
   }
 }
 
+/** The age past which a kept forecast no longer answers a line that does not show its age. */
+const UNDATED_MS = 12 * 3_600_000;
+
+/**
+ * The periods for the "Back by" line and Ask CalTrails, which show no age: none when there is no
+ * forecast or it was fetched more than 12 hours ago. The trail page's forecast block shows the
+ * age, so it reads the forecast itself.
+ */
+export function recentPeriods(r: ForecastResult | null, now = Date.now()): Period[] {
+  if (!r || (r.state !== "fresh" && r.state !== "cached")) return [];
+  return now - r.forecast.fetchedAt <= UNDATED_MS ? r.forecast.periods : [];
+}
+
 /** Five words always, so the line never ends short: "Forecast updated a moment ago", "Forecast updated 12 minutes ago", "Forecast updated 2 days ago". */
 export function ageText(fetchedAt: number, now = Date.now()): string {
   const min = Math.max(0, Math.round((now - fetchedAt) / 60_000));

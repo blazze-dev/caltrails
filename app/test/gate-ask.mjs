@@ -133,6 +133,19 @@ check(
   picks.map((p) => ({ name: p.name, shade: shadeOf(p), why: p.why })),
 );
 
+// A pick opens its trail, which stays open; Back brings the same answer back, and so does Save.
+await page.click(".sheet .ask-pick .card-open");
+await page.waitForTimeout(1000);
+check((await page.$(".trail-layer")) !== null && (await page.$(".sheet-layer:not(.is-leaving)")) === null, "a tapped pick opens its trail and it is still open 1 s later");
+await page.click(".trail-back");
+await page.waitForSelector(".sheet .ask-pick", { timeout: 5000 }).catch(() => {});
+check((await names()).join() === first.join(), "Back from that trail brings the same picks back", await names());
+await page.click(".sheet .ask-pick .card-save");
+await page.waitForSelector(".sheet .save-row");
+await page.click('.sheet [data-act="done"]');
+await page.waitForSelector(".sheet .ask-pick", { timeout: 5000 }).catch(() => {});
+check((await names()).join() === first.join(), "Done after saving a pick brings the same picks back", await names());
+
 // Chips remove and re-rank.
 await page.click('.sheet [data-chip="soft-shade"]');
 await page.waitForTimeout(200);

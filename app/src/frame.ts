@@ -68,6 +68,21 @@ export class Frame {
     }
     app.append(main, bar);
     document.body.append(app);
+    this.showRecording();
+    hideBarWhileTyping(app);
+  }
+
+  /** A dot on the Record tab while a hike records, seen from every tab. */
+  private showRecording() {
+    const panel = this.panels.get("record")!;
+    const button = this.buttons.get("record")!;
+    // The Record tab marks its panel is-live for as long as it records.
+    new MutationObserver(() => {
+      const on = panel.classList.contains("is-live");
+      button.classList.toggle("is-recording", on);
+      if (on) button.setAttribute("aria-label", "Record, recording now");
+      else button.removeAttribute("aria-label");
+    }).observe(panel, { attributes: true, attributeFilter: ["class"] });
   }
 
   context(id: TabId): TabContext {
@@ -107,6 +122,51 @@ export class Frame {
     if (previous) for (const fn of this.hides.get(previous) ?? []) fn();
     for (const fn of this.shows.get(id) ?? []) fn();
   }
+}
+
+/** Input types that raise no keyboard. */
+const NO_KEYBOARD = ["button", "checkbox", "color", "date", "file", "radio", "range", "reset", "submit", "time"];
+const takesText = (el: EventTarget | null): el is HTMLElement =>
+  el instanceof HTMLTextAreaElement || (el instanceof HTMLInputElement && !NO_KEYBOARD.includes(el.type));
+
+/** The tab bar would ride above the keyboard and hide the field, so it goes while you type. */
+function hideBarWhileTyping(app: HTMLElement) {
+  const reveal = () => {
+    const el = document.activeElement;
+    if (takesText(el)) el.scrollIntoView({ block: "nearest" });
+  };
+  document.addEventListener("focusin", (e) => {
+    if (!takesText(e.target)) return;
+    app.classList.add("is-typing");
+    setTimeout(reveal, 300); // once the keyboard is up
+  });
+  // The bar comes back late and never under a finger: a map resized mid-drag drops the drag.
+  let held = false;
+  const restore = () =>
+    setTimeout(() => {
+      if (!held && !takesText(document.activeElement)) app.classList.remove("is-typing");
+    }, 200);
+  document.addEventListener("pointerdown", () => (held = true), true);
+  for (const type of ["pointerup", "pointercancel"])
+    document.addEventListener(
+      type,
+      () => {
+        held = false;
+        restore();
+      },
+      true,
+    );
+  document.addEventListener("focusout", restore);
+  let width = window.innerWidth;
+  let height = window.innerHeight;
+  window.addEventListener("resize", () => {
+    // Back puts the keyboard away but leaves the field focused: let go, so the bar returns.
+    const closed = window.innerWidth === width && window.innerHeight > height + 120;
+    width = window.innerWidth;
+    height = window.innerHeight;
+    if (closed && takesText(document.activeElement)) document.activeElement.blur();
+    else reveal();
+  });
 }
 
 /** Every element in a panel scrolled away from its top, with its offset. */

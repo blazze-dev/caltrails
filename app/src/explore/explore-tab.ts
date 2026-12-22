@@ -5,7 +5,7 @@
 // of the same results with "Search this area". Until the pack is copied it shows the copy.
 import { nearestAt } from "../map/tap";
 import { Map as MapLibre, type GeoJSONSource, type LngLatBounds } from "maplibre-gl";
-import { locationOnce } from "../shared/location-ask";
+import { locationAgain, locationOnce } from "../shared/location-ask";
 import type { TabContext } from "../frame";
 import { bindMap, packStyle, savedCamera } from "../map/map-style";
 import { renderPackState } from "../packs/pack-view";
@@ -31,6 +31,7 @@ import {
 import { FormatError, readPlaces, readSearch, type HikeSummary, type LonLat, type Park, type Place } from "./search-data";
 import { SearchIndex } from "./search-index";
 import { moveCamera } from "../shared/motion";
+import { foldCredit } from "../shared/credit";
 
 const log = (tag: string, data: unknown) => console.log(`SB_${tag} ${JSON.stringify(data)}`);
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
@@ -59,12 +60,12 @@ export interface ExploreData {
   timing: { bytes: number; readMs: number; parseMs: number; adaptMs: number; indexMs: number; placesBytes: number };
 }
 
-let opener: ((h: HikeSummary) => void) | null = null;
+let opener: ((h: HikeSummary, back?: () => void) => void) | null = null;
 let liveMap: MapLibre | null = null;
 /** Explore's map view, once built (for the gate scripts). */
 export const exploreMap = () => liveMap;
 /** Job 2.10 hands in the trail page here; until then a tapped hike opens on Explore's map. */
-export function setHikeOpener(fn: (h: HikeSummary) => void) {
+export function setHikeOpener(fn: (h: HikeSummary, back?: () => void) => void) {
   opener = fn;
 }
 
@@ -136,11 +137,17 @@ export function mount(ctx: TabContext) {
         </div>
       </div>
     </header>
+    <div class="pack-update" hidden></div>
     <div class="explore-body">
       <div class="pack-state"></div>
       <div class="explore-list" hidden></div>
       <div class="explore-map" hidden><div class="map"></div>
-        <button type="button" class="area-button" hidden>Search this area</button>
+        <div class="map-top">
+          <button type="button" class="area-button area-search" hidden>Search this area</button>
+          <p class="map-note" role="status" hidden></p>
+          <button type="button" class="area-button area-filters" data-act="clear-filters" hidden>Clear filters</button>
+          <button type="button" class="area-button area-clear" data-act="clear-area" hidden>Clear area</button>
+        </div>
         <div class="map-card" hidden></div>
       </div>
     </div>`;
@@ -152,9 +159,13 @@ export function mount(ctx: TabContext) {
   const sortChip = $<HTMLButtonElement>('[data-act="sort"]');
   const filterChip = $<HTMLButtonElement>('[data-act="filters"]');
   const stateEl = $(".pack-state");
+  const updateEl = $(".pack-update");
   const listEl = $(".explore-list");
   const mapEl = $(".explore-map");
-  const areaButton = $<HTMLButtonElement>(".area-button");
+  const areaButton = $<HTMLButtonElement>(".area-search");
+  const mapNote = $(".map-note");
+  const clearArea = $<HTMLButtonElement>(".area-clear");
+  const clearFilters = $<HTMLButtonElement>(".area-filters");
   const mapCard = $(".map-card");
 
   let data: ExploreData | null = null;
@@ -177,6 +188,10 @@ export function mount(ctx: TabContext) {
   let shown = 0;
   let map: MapLibre | null = null;
   let focus: number | null = null;
+  let cardHike: number | null = null;
+  // What the list was last drawn for: a new search, sort, filter or scope starts at the top.
+  let listKey = "";
+  let listTop = 0;
   // Ask CalTrails loads only while its setting is on (a dynamic import, so off costs nothing).
   let askMod: typeof import("../ask/ask-sheet") | null = null;
   let askLoading = false;
@@ -191,7 +206,7 @@ export function mount(ctx: TabContext) {
     hikes: data!.hikes,
     index: data!.index,
     origin: () => origin(),
-    openHike: (i) => openHike(i),
+    openHike: (i, back) => openHike(i, back),
     showFilters: (f) => {
       input.value = "";
       query = "";
@@ -284,6 +299,13 @@ export function mount(ctx: TabContext) {
 
   const renderList = () => {
     if (!data) return;
+    const key = JSON.stringify([query, sort, filters, scope?.kind === "place" ? scope.place.name : scope?.kind === "park" ? scope.park.id : null, area?.toArray() ?? null]);
+    const same = key === listKey;
+    listKey = key;
+    // A list hidden behind the map view or another tab reads 0, so its place was noted before.
+    const top = same ? (listEl.scrollTop || listTop) : 0;
+    const keep = same ? shown : 0;
+    if (!same) listTop = 0;
     const recent = !query && !activeCount(filters) && !area && !scope ? readRecent() : [];
     const byId = recent.length ? new Map(data.hikes.map((h, i) => [h.id, i])) : null;
     const recentIdx = recent.map((id) => byId!.get(id)).filter((i): i is number => i !== undefined).slice(0, 3);
@@ -300,7 +322,9 @@ export function mount(ctx: TabContext) {
       );
     if (askLine)
       parts.push(`<div class="places"><button type="button" class="place-row ask-row" data-ask>${ICON.ask}<span class="fit-line" data-min="13">${esc(askLine.label)}</span></button></div>`);
-    parts.push(`<div class="list-head"><p class="list-count fit-line" data-min="12" aria-live="polite">${esc(headline())}</p>${
+    // An Ask answer with no name matches stands alone: no "0 hikes" and no empty block under it.
+    const askOnly = Boolean(askLine) && !results.length && !activeCount(filters) && !area && !scope;
+    if (!askOnly) parts.push(`<div class="list-head"><p class="list-count fit-line" data-min="12" aria-live="polite">${esc(headline())}</p>${
       o.kind === "area"
         ? `<button type="button" class="text-button" data-act="clear-area">Clear area</button>`
         : o.kind === "place" || o.kind === "park"
@@ -315,21 +339,23 @@ export function mount(ctx: TabContext) {
             : "Your location is not available yet. Hikes are sorted from the map centre for now."
         }</p>`,
       );
-    if (!results.length) {
+    if (!results.length && !askOnly) {
       parts.push(`<div class="empty"><h2 class="empty-title">${activeCount(filters) || area ? "No hikes match these filters" : "No hikes match this search"}</h2>
         <p class="empty-body">${
           activeCount(filters) || area
             ? "Clear a filter or two, or search a wider area, to see more hikes."
             : "Check the spelling, or search for a park or a nearby town instead."
         }</p>${activeCount(filters) ? `<button type="button" class="button button-primary" data-act="clear-filters">Clear filters</button>` : ""}</div>`);
-    } else {
+    } else if (results.length) {
       if (recentIdx.length) parts.push(`<h2 class="list-section">Last viewed</h2>${recentIdx.map((i) => cardHtml(data!.hikes[i], i, awayFor(i), { saved: userLists.isSaved(data!.hikes[i].id), ...digitsFor(recentIdx) })).join("")}`);
       parts.push(`<div class="list-results"></div>`);
     }
     listEl.innerHTML = parts.join("");
     shown = 0;
     more();
+    while (shown < Math.min(keep, results.length)) more();
     fitNames(listEl);
+    listEl.scrollTop = top;
   };
 
   /** One decimal count for the distances, and one for the "away" figures, across the whole list. */
@@ -338,7 +364,8 @@ export function mount(ctx: TabContext) {
     awayDigits: distanceDigits(idx.map((i) => awayFor(i)).filter((m): m is number => m !== null)),
   });
 
-  const awayFor = (i: number) => (origin().kind === "you" || origin().kind === "place" || origin().kind === "centre" ? away[i] : null);
+  // "Away" is from you or a named place, never from the map centre.
+  const awayFor = (i: number) => (origin().kind === "you" || origin().kind === "place" ? away[i] : null);
 
   const more = () => {
     const box = listEl.querySelector<HTMLElement>(".list-results");
@@ -367,11 +394,12 @@ export function mount(ctx: TabContext) {
   let lastWidth = 0;
   let lastCardWidth = 0;
   const refit = new ResizeObserver(() => {
-    if (listEl.clientWidth !== lastWidth) {
+    // Hidden reads 0: refitting on the way back to the same width would shift the list's place.
+    if (listEl.clientWidth && listEl.clientWidth !== lastWidth) {
       lastWidth = listEl.clientWidth;
       refitNames(listEl);
       refitNames(mapCard);
-    }
+    } else if (listEl.clientWidth) fitNames(listEl);
     if (mapCard.clientWidth !== lastCardWidth) {
       lastCardWidth = mapCard.clientWidth;
       refitNames(mapCard);
@@ -381,6 +409,7 @@ export function mount(ctx: TabContext) {
   refit.observe(mapCard);
   // More cards as the list nears its end.
   listEl.addEventListener("scroll", () => {
+    if (listEl.clientHeight) listTop = listEl.scrollTop;
     if (listEl.scrollTop + listEl.clientHeight > listEl.scrollHeight - 800 && shown < results.length) more();
   });
 
@@ -431,6 +460,7 @@ export function mount(ctx: TabContext) {
   };
 
   const showMapCard = (i: number | null) => {
+    cardHike = i;
     mapCard.hidden = i === null;
     mapCard.innerHTML = i === null ? "" : cardHtml(data!.hikes[i], i, awayFor(i), { saved: userLists.isSaved(data!.hikes[i].id) });
     if (i !== null) fitNames(mapCard);
@@ -447,10 +477,11 @@ export function mount(ctx: TabContext) {
       center: o.kind === "centre" ? camera.center : o.point,
       zoom: o.kind === "centre" ? Math.min(camera.zoom, 11) : 11,
       maxZoom: 17,
-      attributionControl: { compact: false },
+      attributionControl: { compact: true },
       style: style(effectiveFlavor()),
     });
     liveMap = map;
+    foldCredit(map);
     map.on("style.load", addResultLayers);
     bindMap(map, style); // Explore's map lives as long as the app
     map.on("click", (e) => {
@@ -460,6 +491,17 @@ export function mount(ctx: TabContext) {
     map.on("moveend", (e) => {
       if ((e as { originalEvent?: Event }).originalEvent) areaButton.hidden = false;
     });
+  };
+
+  /** Over the map: say when nothing matches, offer to clear the area, drop a filtered-out card. */
+  const paintMapNotes = () => {
+    if (!data) return;
+    const none = !results.length;
+    mapNote.hidden = !none;
+    mapNote.textContent = activeCount(filters) ? "No hikes match these filters" : area ? "No hikes in this area" : "No hikes match this search";
+    clearArea.hidden = !area;
+    clearFilters.hidden = !(none && activeCount(filters));
+    if (cardHike !== null && !results.includes(cardHike)) showMapCard(null);
   };
 
   const refreshMap = () => {
@@ -472,6 +514,7 @@ export function mount(ctx: TabContext) {
     refreshAsk();
     if (view === "list") renderList();
     else refreshMap();
+    paintMapNotes();
     const sortLabel = SORTS.find((s) => s.id === sort)!.label;
     sortChip.querySelector(".chip-label")!.textContent = sortLabel;
     sortChip.setAttribute("aria-label", `Sort: ${sortLabel}`);
@@ -489,6 +532,7 @@ export function mount(ctx: TabContext) {
     listEl.hidden = v !== "list";
     mapEl.hidden = v !== "map";
     if (v === "map") {
+      paintMapNotes();
       void startMap().then(() => {
         map?.resize();
         refreshMap();
@@ -496,11 +540,11 @@ export function mount(ctx: TabContext) {
     } else renderList();
   };
 
-  const openHike = (i: number) => {
+  const openHike = (i: number, back?: () => void) => {
     const h = data!.hikes[i];
     pushRecent(h.id);
     if (opener) {
-      opener(h);
+      opener(h, back);
       return;
     }
     focus = i;
@@ -612,6 +656,21 @@ export function mount(ctx: TabContext) {
     sharedFilters.set({ ...filters, within: null, length: [], climb: [] });
   });
 
+  // Filters can change on the Map tab while this list is hidden and cannot scroll.
+  ctx.onShow(() => {
+    if (view === "list") listEl.scrollTop = listTop;
+  });
+  // Location allowed in the phone's settings while the app was away: pick it up on return.
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible" || you || !data) return;
+    void locationAgain().then((pos) => {
+      if (!pos) return;
+      you = [pos.coords.longitude, pos.coords.latitude];
+      locationProblem = null;
+      update();
+    });
+  });
+
   // --- loading -------------------------------------------------------------------------------
   const showLoading = () => {
     tools.hidden = false;
@@ -631,6 +690,10 @@ export function mount(ctx: TabContext) {
   const showEmpty = () => showProblem("No hikes in this region yet", "The maps are on the phone, but this region was built without its hike list.");
 
   packs.subscribe((state) => {
+    // A map update that did not go through says so above the hikes; the old map stays in use.
+    const problem = state.phase === "ready" ? state.problem : undefined;
+    updateEl.hidden = !problem;
+    if (problem) renderPackState(updateEl, problem, packs, { update: true });
     if (state.phase !== "ready") {
       tools.hidden = true;
     seg.hidden = true;

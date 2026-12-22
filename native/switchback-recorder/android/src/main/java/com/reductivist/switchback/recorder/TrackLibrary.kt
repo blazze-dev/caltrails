@@ -370,7 +370,7 @@ class TrackLibrary(private val context: Context) {
         val fix = Marks.nearestFix(File(tracks, "$id.jsonl"), takenAt) ?: return null
         val speed = readJson(File(tracks, "$id.meta.json"))?.optJSONObject("replay")?.optDouble("speed", 1.0) ?: 1.0
         val mark = Marks.make(marks, "photo", null, fix.lat, fix.lon, fix.acc, fix.alt, Marks.trackTime(fix, takenAt, speed), fileName)
-        java.io.FileOutputStream(marks, true).use { it.write((mark.toString() + "\n").toByteArray(Charsets.UTF_8)) }
+        AtomicFile.appendLine(marks, mark.toString())
         return Marks.resolve(mark, photos(tracks, id))
     }
 
@@ -408,14 +408,13 @@ class TrackLibrary(private val context: Context) {
     private fun sha256(bytes: ByteArray): String =
         MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
 
-    /** Live track or route already made from this piece of this file, if any. */
-    private fun existingImport(key: String): String? {
-        for (id in ids(tracks)) if (readJson(File(tracks, "$id.meta.json"))?.optString("importKey") == key) return id
-        for (f in routes.listFiles() ?: emptyArray()) {
-            if (!f.name.endsWith(".geojson")) continue
-            if (readJson(f)?.optJSONObject("properties")?.optString("importKey") == key) return f.name.removeSuffix(".geojson")
-        }
-        return null
+    /** The live track, or route, already made from this piece of this file, if any. */
+    private fun existingImport(key: String, asTrack: Boolean): String? {
+        val hikes = ids(tracks).asSequence().map { ImportIndex.Entry(it, readJson(File(tracks, "$it.meta.json"))?.optString("importKey"), track = true) }
+        val followed = (routes.listFiles() ?: emptyArray()).asSequence()
+            .filter { it.name.endsWith(".geojson") }
+            .map { ImportIndex.Entry(it.name.removeSuffix(".geojson"), readJson(it)?.optJSONObject("properties")?.optString("importKey"), track = false) }
+        return ImportIndex.find(if (asTrack) hikes else followed, key, asTrack)
     }
 
     /**
@@ -465,13 +464,14 @@ class TrackLibrary(private val context: Context) {
                 val key = "$hash:$index"
                 val title = (piece.name ?: parsed.name ?: name.substringBeforeLast('.')).trim().take(MAX_TITLE).ifEmpty { "Imported hike" }
                 val result = JSONObject().put("file", name).put("format", parsed.format).put("name", title).put("points", piece.points.size)
-                val already = existingImport(key)
+                val asTrack = !asRoute && piece.timed
+                val already = existingImport(key, asTrack)
                 if (already != null) {
-                    results.put(result.put("status", "duplicate").put("id", already))
+                    results.put(result.put("status", "duplicate").put("kind", if (asTrack) "track" else "route").put("id", already))
                     return@forEachIndexed
                 }
                 // A copy of this piece in the trash comes back instead of a second copy.
-                val trashed = trashedImport(key)
+                val trashed = if (asTrack) trashedImport(key) else null
                 if (trashed != null) {
                     try {
                         restore(trashed)
@@ -482,7 +482,7 @@ class TrackLibrary(private val context: Context) {
                     return@forEachIndexed
                 }
                 try {
-                    if (!asRoute && piece.timed) {
+                    if (asTrack) {
                         val id = writeImportedTrack(piece, title, name, parsed.format, key)
                         results.put(result.put("status", "imported").put("kind", "track").put("id", id).put("hikeId", id))
                     } else {

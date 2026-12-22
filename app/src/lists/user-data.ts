@@ -146,9 +146,21 @@ export function markDone(hike: { id: string; name: string }, date: string) {
   });
 }
 
-export function unmarkDone(hikeId: string, date: string) {
+/** Takes a hand-marked entry off Completed; resolves what went, for Undo. */
+export async function unmarkDone(hikeId: string, date: string): Promise<Completed[]> {
+  const gone = (c: Completed) => c.hikeId === hikeId && c.date === date && c.trackId === null;
+  let removed: Completed[] = [];
+  await change((d) => {
+    removed = d.completed.filter(gone);
+    d.completed = d.completed.filter((c) => !gone(c));
+  });
+  return removed;
+}
+
+export function restoreDone(entries: Completed[]) {
   return change((d) => {
-    d.completed = d.completed.filter((c) => !(c.hikeId === hikeId && c.date === date && c.trackId === null));
+    const missing = entries.filter((e) => !d.completed.some((c) => c.hikeId === e.hikeId && c.date === e.date && c.addedAt === e.addedAt));
+    d.completed.unshift(...missing);
   });
 }
 

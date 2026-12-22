@@ -48,8 +48,9 @@ export class SummaryView {
   ) {
     this.hikeId = hike.hikeId;
     el.dataset.ready = "false";
-    el.innerHTML = `${fitText("h1", "you-title you-sum-title", titleOf(hike), 18)}<p class="you-when">${esc(longWhen(hike.facts?.startedAt ?? hike.startedAt))}</p>
+    el.innerHTML = `${this.top()}${fitText("h1", "you-title you-sum-title", titleOf(hike), 18)}<p class="you-when">${esc(longWhen(hike.facts?.startedAt ?? hike.startedAt))}</p>
       <div class="skeleton" aria-busy="true" aria-label="Loading the hike"><span></span><span></span></div>`;
+    this.bind();
     this.unfit = keepFitted(el);
     shareWatchers.add(this.watch);
   }
@@ -64,7 +65,7 @@ export class SummaryView {
     this.map = null;
     this.unfit?.();
     if (!f) {
-      this.el.innerHTML = `${fitText("h1", "you-title you-sum-title", titleOf(hike), 18)}<div class="you-state"><p>This hike could not be read from the phone.</p></div>${this.actions()}`;
+      this.el.innerHTML = `${this.top()}${fitText("h1", "you-title you-sum-title", titleOf(hike), 18)}<div class="you-state"><p>This hike could not be read from the phone.</p></div>${this.actions()}`;
       this.bind();
       this.el.dataset.ready = "true";
       return;
@@ -92,6 +93,7 @@ export class SummaryView {
     }
     const unknown = `<span class="you-unknown">Unknown</span>`;
     this.el.innerHTML = `
+      ${this.top()}
       ${fitText("h1", "you-title you-sum-title", titleOf(hike), 18)}
       <p class="you-when">${esc(longWhen(f.startedAt))}</p>
       <div class="you-sum-map"></div>
@@ -108,6 +110,11 @@ export class SummaryView {
     void this.drawMap(hike);
   }
 
+  /** A way out above the fold; Done is below the map and the numbers. */
+  private top(): string {
+    return `<div class="you-bar"><button type="button" class="you-text-button you-sum-back">${YOU_ICONS.back}You</button></div>`;
+  }
+
   private actions(): string {
     const share = shareAction ? `<button type="button" class="you-button you-tonal you-sum-share">${YOU_ICONS.shareLink}Share</button>` : "";
     return `<div class="you-sum-actions${share ? " has-share" : ""}">${share}
@@ -116,6 +123,7 @@ export class SummaryView {
   }
 
   private bind() {
+    this.el.querySelector(".you-sum-back")?.addEventListener("click", () => this.on.done());
     this.el.querySelector(".you-sum-details")?.addEventListener("click", () => this.on.details(this.hikeId));
     this.el.querySelector(".you-sum-done")?.addEventListener("click", () => this.on.done());
     this.el.querySelector(".you-sum-share")?.addEventListener("click", () => void shareAction?.(this.hikeId));

@@ -67,7 +67,19 @@ export class LocationLayer {
         }
       })
       .catch(() => {});
+    document.addEventListener("visibilitychange", () => void this.recheck());
     this.resume();
+  }
+
+  /** Back from Android settings with location now allowed: drop the banner and start. */
+  private async recheck() {
+    if (document.visibilityState !== "visible" || this.banner.dataset.kind !== "denied") return;
+    const state = await navigator.permissions?.query({ name: "geolocation" as PermissionName }).then((p) => p.state).catch(() => null);
+    if (state !== "granted") return;
+    this.showBanner(null);
+    this.setButton("on");
+    this.wanted = true;
+    if (!this.paused) this.startWatch();
   }
 
   /** The Map tab came into view. */
