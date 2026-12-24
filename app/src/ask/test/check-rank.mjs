@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const { parseAsk } = await import(join(HERE, "../parse.ts"));
-const { resolve, resolveStart, hoursBeforeSunset, driveMinutes, awayForDrive } = await import(join(HERE, "../resolve.ts"));
+const { resolve, resolveStart, hoursBeforeSunset, driveMinutes, awayForDrive, SUNSET_MARGIN_MIN } = await import(join(HERE, "../resolve.ts"));
 const { runAsk } = await import(join(HERE, "../rank.ts"));
 const { chipsFor, whyParts, emptyText } = await import(join(HERE, "../answer.ts"));
 
@@ -59,9 +59,10 @@ check(resolveStart({ kind: "clock", dayOffset: null, hour: 5, minute: 0 }, late)
 check(driveMinutes(awayForDrive(30)) === 30, "drive estimate round trips");
 check(driveMinutes(10_000) === 15, "10 km straight is about 15 min by 1.4 x at 55 km/h");
 {
-  // Marin, June 15: sunset 8:34 PM (checked against a second NOAA calculation). Start 5:30 PM, 20 min drive, 15 min margin.
+  // Marin, June 15: sunset 8:34 PM (checked against a second NOAA calculation). Start 5:30 PM, 20 min drive, then the shared margin.
   const room = hoursBeforeSunset(new Date(2026, 5, 15, 17, 30), 37.9, -122.58, 20);
-  check(near(room, 2.49, 0.05), `June window from 5:30 PM with a 20 min drive is about 2.5 h (${room?.toFixed(2)})`);
+  const want = (184 - 20 - SUNSET_MARGIN_MIN) / 60; // 184 minutes from 5:30 PM to sunset
+  check(near(room, want, 0.05), `June window from 5:30 PM with a 20 min drive and the margin is about ${want.toFixed(1)} h (${room?.toFixed(2)})`);
   const dark = hoursBeforeSunset(new Date(2026, 11, 15, 17, 30), 37.9, -122.58, 0);
   check(dark < 0, `December 5:30 PM is already past sunset (${dark?.toFixed(2)} h)`);
   const midnight = hoursBeforeSunset(new Date(2026, 5, 15, 23, 59), 37.9, -122.58, 0);

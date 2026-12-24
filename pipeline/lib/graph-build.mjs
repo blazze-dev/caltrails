@@ -4,13 +4,15 @@
 import { writeFile } from "node:fs/promises";
 import { climb, resample, simplify } from "./hikes.mjs";
 import { roadConnectors } from "./connectors.mjs";
-import { haversine, isTrailWay, ROUTE_TYPES, routeWays } from "./osm.mjs";
+import { haversine, isTrailWay, ROUTE_TYPES, routeWays, joinNames } from "./osm.mjs";
 
 export const KINDS = ["other", "path", "footway", "track", "bridleway", "steps", "road", "connector"];
 // A walkable cycleway (a paved multi-use path) shares the footway code.
 const KIND_CODE = { path: 1, footway: 2, track: 3, bridleway: 4, steps: 5, cycleway: 2, service: 3, unclassified: 3, residential: 3, living_street: 3 };
 const SAC = ["", "hiking", "mountain_hiking", "demanding_mountain_hiking", "alpine_hiking", "demanding_alpine_hiking", "difficult_alpine_hiking"];
-const NO = new Set(["no", "private"]);
+// Who may pass, when it is not the public. Permit and destination stay walkable: trails that need
+// a permit are real hikes.
+const NO = new Set(["no", "private", "restricted", "police", "employees", "staff", "military", "delivery", "agricultural"]);
 // foot=* overrides access=* (OSM access rules): access=no with foot=yes is open to walkers.
 const FOOT_OPEN = new Set(["yes", "designated", "permissive", "official", "destination"]);
 // Ways of a hiking route that are roads join the graph so the route stays connected, except
@@ -21,7 +23,7 @@ const SIMPLIFY_M = 2;
 export function walkable(tags) {
   if (NO.has(tags.foot)) return false;
   if (FOOT_OPEN.has(tags.foot)) return true;
-  return !NO.has(tags.access);
+  return !NO.has(tags.access) && tags.access !== "official"; // foot=official, above, is a marked footpath
 }
 
 function zigzag(n) {
@@ -118,7 +120,8 @@ export async function buildGraph({ ways, relations }, terrain, { region, box, ro
 
   const names = [""];
   const nameIndex = new Map([["", 0]]);
-  const nameOf = (s = "") => {
+  const nameOf = (raw = "") => {
+    const s = raw.includes(";") ? joinNames(raw) : raw; // connector roads come in unsplit
     let i = nameIndex.get(s);
     if (i === undefined) {
       i = names.length;

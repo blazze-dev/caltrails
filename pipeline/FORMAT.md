@@ -23,6 +23,8 @@ Conventions for every file below:
 | geometry | `norcal-geometry.jsonl` | one record at a time, `File.slice` with the byte range from `norcal-search.json` | 2.7 |
 | graph | `norcal-graph.bin` | whole, as an `ArrayBuffer`, read with `pipeline/lib/graph.mjs` | 2.2 |
 | parks | `norcal-parks.json` | whole, when the app works out park stamps from a track | 4 (park stamps) |
+| photos | `norcal-photos.json` | whole, on first use; optional | photos |
+| covers | `norcal-covers.bin` | `File.slice` with a photo's `cover` range; optional | photos |
 | hikes | `norcal-hikes.json` | not read by the app: the pipeline's own index, kept for checks; listed under `pipelineFiles`, never in `files` | 1.4 |
 
 ## manifest.json
@@ -54,11 +56,12 @@ Conventions for every file below:
 
 - **base:** Protomaps basemap, `@protomaps/basemaps` 5.7.2 layer schema, MVT, z0 to z14.
 - **terrain:** Mapterhorn, 512 px WebP tiles, Terrarium encoding (`metres = R * 256 + G + B / 256 - 32768`), z0 to z12.
-- **trails:** own MVT, z9 to z14, three layers, drawn by `app/style/style.ts`:
+- **trails:** own MVT, z6 to z14, four layers, drawn by `app/style/style.ts`. Zooms 6 to 8 hold the `park` layer alone; packs built before 2026-12-23 start at z9 and have no `park` layer, `hike_id` or `hike_name`:
 
 | Layer | Geometry | Attributes |
 |---|---|---|
-| `trail` | line | `kind` (OSM highway: path, footway, track, bridleway, steps, cycleway where walkers are allowed, or service, unclassified, residential or living_street when closed to cars), `name`, `sac_scale`, `difficulty` (easy, moderate or hard; absent when unrated), `trail_visibility`, `surface`, `foot`, `access`, `dog`, `bicycle`, `horse`, `operator` |
+| `trail` | line | `kind` (OSM highway: path, footway, track, bridleway, steps, cycleway where walkers are allowed, or service, unclassified, residential or living_street when closed to cars), `name`, `sac_scale`, `difficulty` (easy, moderate or hard; absent when unrated, and always on a way with no name and no `hike_id`, whatever its `sac_scale`, so the map never draws it), `trail_visibility`, `surface`, `foot`, `access`, `dog`, `bicycle`, `horse`, `operator`, `hike_id` (the search record's `id`), `hike_name`. The last two sit on every way a hike of kind `hike` uses, unnamed links included; several hikes on one way: the one whose difficulty colours it (curated, then named like the way, then shortest) |
+| `park` | polygon | `park_id` (`parks[].id`), `name`; from `<region>-parks.json`, z6 to z14 |
 | `route` | line | `name`, `ref`, `network`, `route`, `osm_id` (hiking and foot route relations) |
 | `poi` | point | `kind` (trailhead, peak, spring, drinking_water, camp_site, viewpoint, waterfall), `name`, `ele` (peaks, metres) |
 
@@ -74,7 +77,7 @@ One summary record per hike, curated and indexed, with no geometry. The app load
   "region": "norcal",
   "built": "2026-11-28T23:10:00.000Z",
   "count": 21000,
-  "parks": [{ "id": "p12", "name": "Mount Tamalpais State Park", "agency": "California State Parks", "url": "https://www.parks.ca.gov/?page_id=471", "centre": [-122.596, 37.906], "hikes": 41 }],
+  "parks": [{ "id": "p12", "name": "Mount Tamalpais State Park", "agency": "California State Parks", "url": "https://www.parks.ca.gov/?page_id=471", "centre": [-122.596, 37.906], "hikes": 41, "bbox": [-122.6596, 37.8672, -122.5538, 37.9391], "label": [-122.601, 37.904], "type": "State park" }],
   "hikes": [{
     "id": "c-tennessee-valley",
     "name": "Tennessee Valley Trail",
@@ -98,7 +101,8 @@ One summary record per hike, curated and indexed, with no geometry. The app load
     "pavedShare": 0.0,
     "shade": 0.13,
     "trailhead": { "name": "Tennessee Valley Trailhead", "point": [-122.5368, 37.8606] },
-    "parking": { "name": null, "point": [-122.5372, 37.8609] },
+    "parking": { "name": null, "point": [-122.5372, 37.8609], "distM": 40, "via": "near" },
+    "nearestLot": null,
     "detail": [0, 4821]
   }]
 }
@@ -114,6 +118,9 @@ One summary record per hike, curated and indexed, with no geometry. The app load
 | `url` | string | yes | the agency's hike list for the park, from `pipeline/curated/parks.yml` when the park is listed there |
 | `centre` | `[lon, lat]` | no | the start of the park's first hike: a point in or at the edge of the park (not inside it when that hike's park came from its walk or from parks.yml), for the map and for "distance from you" on a park result |
 | `hikes` | integer | no | hikes (not long trails) whose start lies in the park |
+| `bbox` | `[west, south, east, north]` | yes | around the park's outline; added by the `parks` step, as are `label` and `type`; null when the park has no outline; absent in older packs |
+| `label` | `[lon, lat]` | yes | a point inside the park's largest polygon, for its name on the map |
+| `type` | string | yes | "State park", "National recreation area", "Open space preserve" and the like, from the unit's name, else its PAD-US designation code; null when neither says |
 
 `hikes[]`:
 
@@ -141,12 +148,19 @@ One summary record per hike, curated and indexed, with no geometry. The app load
 | `pavedShare` | number 0 to 1 | yes | share of the line's length with a paved OSM `surface` (asphalt, concrete, paving_stones, paved, sett, concrete:plates); null when under half the length carries a `surface` tag |
 | `shade` | number 0 to 1 | yes | share of the walk under canopy 3 m or taller, 2 decimals (Ask CalTrails, 2026-12-15): points every 10 m along `lines` (the way out only for out-and-back), each shaded when half or more of the 7 x 7 pixels around it (about 7 m square) reach 3 m in the Meta and WRI High Resolution Canopy Height Maps (2024, global v6, about 1 m, CC BY 4.0); null when the canopy set has no tile under the walk. Trees only, at no particular hour: terrain shadow is not counted. Packs built before this field have no `shade`, which the app reads as null |
 | `trailhead` | `{ name, point }` | yes | index hikes: OSM `highway=trailhead` within 500 m of the start; curated hikes: the agency's trailhead as the curation resolved it (the agency's printed point, the curator's pin or the OSM place); `name` may be null |
-| `parking` | `{ name, point }` | yes | OSM `amenity=parking` within 500 m of the start (point inside an area); `name` may be null |
+| `parking` | `{ name, point, distM, via }` | yes | public OSM `amenity=parking`: not private, permit, restricted or staff lots and the like, and an `access=destination` lot only when its name says trailhead. `via` `"near"`: within 500 m of the start (point inside an area), `distM` in a straight line. `via` `"trail"`: up to 3 km away as walked along the trail graph, the shortest such walk, `distM` that walk; it is not at the trailhead, and the app says how far it is. `name` may be null. Packs built before 2026-12-23 have `name` and `point` alone |
+| `nearestLot` | `{ name, point, distM }` | yes | only when `parking` is null: the nearest mapped public lot in a straight line, up to 10 km, with no known walk from it |
+| `closedKm` | number | absent | km of the hike's ways closed to walkers (`walkable` in `pipeline/lib/graph-build.mjs`: `foot` or `access` of no, private, restricted, police, employees, staff, military, delivery or agricultural, and `access=official`; `foot` overrides `access`). A route relation with half or more of its length closed is not offered at all; the build log lists those. Closed ways are written to the trail tiles with `foot=no`, so the map draws them closed |
+| `mergedIds` | string array | absent | ids of the records merged into this one (below); saved lists and completed hikes that hold one resolve to this record |
 | `detail` | `[byteOffset, byteLength]` | no | where this hike's record sits in `norcal-geometry.jsonl` |
 
 The kids and stroller filters are rules the app applies to these fields (job 2.9). The pipeline gives the inputs (`km`, `climbM`, `pavedShare`) and no verdict. The same holds for shade: the app's "Mostly shaded" filter and Ask CalTrails draw the line at 0.6.
 
 `shade` is additive, so the format stays 1. It is written by the build's `shade` step after `hikes`; `--only shade,manifest` adds it to an existing pack. ESA WorldCover 2021 was tried first and dropped: it files Marin's coastal scrub and chaparral as tree cover, so open trails such as Alta and Bobcat read 74 to 87% shaded against 4 to 12% from canopy height.
+
+A semicolon in an OSM `name` means the way has several names, and no hike or label carries one. Such a way is part of each of those trails that other ways carry alone; when none does, it is a trail under the names joined with " / ". Tiles, the graph and route names show the joined form.
+
+Records in one park whose names differ only by "Trail" or "Loop" (or not at all) and whose lines touch (a shared node, or a way end within 15 m) are one hike (`pipeline/lib/merge.mjs`): shape, distance, climb and time are worked out from all their ways. A route relation keeps its id and name; otherwise the id is the lowest way id and the name that of the longest. Long trails and curated hikes are never merged. The build lists every merge in `work/<region>-merged.json`; `node pipeline/check-merge.mjs` is the unit check for this and for parking.
 
 Since job 2.5 every index hike carries `parkId`, `park`, `agency`, `attractions`, `dogs` and `wheelchair` where the data gives them, and `parks` lists every park that holds a hike's start. Curated hikes join in job 2.7, with dogs from their agency pages.
 
@@ -177,6 +191,28 @@ What a park's outline holds:
 - Other parks are not cut out: a state park inside a national forest's proclamation boundary is inside both outlines, so one point of a track can stamp several parks. A hike still has one `parkId`, the unit at its start.
 
 `pipeline/lib/parks.mjs` `parksAt(parks, lon, lat)` is the test as the app should run it (park bbox, then each polygon's own box, then the polygon); it is a plain ES module the app can copy. In Node on the Mac it takes 64 us a point for NorCal (3,000 hike starts in 191 ms).
+
+## norcal-photos.json and norcal-covers.bin
+
+Openly licensed photos from Wikimedia Commons (CC0, public domain, CC BY, CC BY-SA). `node pipeline/build-photos.mjs norcal` writes both after `build-region` and lists them in the manifest; `build-region` keeps them listed when it rewrites the manifest. A pack without them is complete, and the app shows no picture. `--box west,south,east,north` limits a run to the hikes starting there. Answers and thumbnails are cached in `pipeline/.cache/commons`, so a stopped run resumes; requests go one a second.
+
+```json
+{ "format": 1, "region": "norcal", "built": "2026-12-23T23:10:00.000Z", "source": "Wikimedia Commons", "radiusM": 250,
+  "hikes": { "w8919915": [{ "file": "Ridge view.jpg", "thumb": "https://upload.wikimedia.org/...", "page": "https://commons.wikimedia.org/wiki/File:Ridge_view.jpg", "author": "A. Hiker", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "distM": 40, "cover": [0, 9712] }] },
+  "parks": { "p-long-ridge-open-space-preserve": [{ "...": "as above, without distM" }] } }
+```
+
+| Field | Type | Null | Notes |
+|---|---|---|---|
+| `hikes` | object | no | hike id to up to 3 photos taken within 250 m of the walk, best first; a hike with none has no entry |
+| `parks` | object | absent in older packs | park id to up to 3 photos taken inside the outline, for a hike with none of its own, shown as "Elsewhere in <park>" |
+| `file`, `thumb`, `page` | string | no | Commons file name, a 960 px copy (needs a connection) and the file's page |
+| `author`, `license` | string | no | shown with every picture |
+| `licenseUrl` | string | yes | |
+| `distM` | integer | absent on park photos | metres from the walk |
+| `cover` | `[offset, length]` | absent but on the first photo of each list | its small image in `norcal-covers.bin`: WebP, 300 x 200, cropped from the middle; images sit end to end and one may serve many hikes |
+
+Which pictures qualify is `pipeline/lib/scenery.mjs` (scenery from the title, categories and description; species close-ups, scans, maps, signs, buildings and documents out), with grey pictures dropped. `pipeline/curated/photo-block.txt` lists files the filters let through that are not pictures of a hike. `swift pipeline/check-covers.swift norcal` (macOS; Apple's Vision labels the cached thumbnails on the machine) prints covers that are not an outdoor scene, to add to that list before running `build-photos` again from its cache.
 
 ## norcal-places.json
 

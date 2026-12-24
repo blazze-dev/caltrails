@@ -13,6 +13,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
+import android.util.Base64
 import android.util.Log
 import android.view.ViewGroup
 import android.webkit.RenderProcessGoneDetail
@@ -22,6 +23,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.location.LocationManagerCompat
 import com.getcapacitor.JSObject
+import com.getcapacitor.PermissionState
 import com.getcapacitor.Plugin
 import com.getcapacitor.PluginCall
 import com.getcapacitor.PluginMethod
@@ -30,6 +32,7 @@ import com.getcapacitor.annotation.ActivityCallback
 import com.getcapacitor.annotation.CapacitorPlugin
 import com.getcapacitor.annotation.Permission
 import com.getcapacitor.annotation.PermissionCallback
+import java.io.File
 import java.io.RandomAccessFile
 import kotlin.math.min
 import org.json.JSONObject
@@ -51,6 +54,11 @@ import org.json.JSONObject
  * `takePhoto`, `readMarks`, `readEvents`, `trackStats`; fix events carry `nav`, and a `nav` event
  * reports off route, back on route and route changes. Debug builds only: `replay`, `terrainAt`,
  * and `takePhoto({ debugJpegBase64 })`.
+ *
+ * Your position outside a recording ([PositionStream]): `positionStart`, `positionStop`,
+ * `positionAsk` and a `position` event.
+ *
+ * `shareImage(name, base64, title)` sends a share card through the share sheet.
  */
 @CapacitorPlugin(
     name = "Recorder",
@@ -68,9 +76,11 @@ class RecorderPlugin : Plugin() {
         const val PREF_PENDING_PHOTO = "pendingPhoto"
         /** One readSince call returns at most this much; the page calls again while `more`. */
         const val MAX_READ = 1L shl 20
+        const val MAX_IMAGE_BASE64 = 15 * 1024 * 1024
     }
 
     private val library by lazy { TrackLibrary(context) }
+    private val positions by lazy { PositionStream(context) { notifyListeners("position", JSObject.fromJSONObject(it)) } }
 
     @Volatile
     private var pageOnScreen = true
@@ -108,7 +118,12 @@ class RecorderPlugin : Plugin() {
         RecorderService.pageOnScreen = false
     }
 
+    override fun handleOnPause() {
+        positions.pause()
+    }
+
     override fun handleOnResume() {
+        positions.resume()
         settlePendingPhoto(force = false)
         if (resumeChecked) return
         resumeChecked = true
@@ -127,9 +142,41 @@ class RecorderPlugin : Plugin() {
     }
 
     override fun handleOnDestroy() {
+        positions.stop()
         if (RecorderService.listener === forward) RecorderService.listener = null
         if (RecorderService.navListener === forwardNav) RecorderService.navListener = null
         RecorderService.pageOnScreen = false
+    }
+
+    /** Starts the position stream. Never prompts. */
+    @PluginMethod
+    fun positionStart(call: PluginCall) {
+        val manager = context.getSystemService(LocationManager::class.java)
+        val state = when {
+            // Never asked is not a refusal: the page says nothing until the user has answered.
+            !hasLocation() -> if (getPermissionState("location") == PermissionState.PROMPT) "off" else "denied"
+            manager == null || !LocationManagerCompat.isLocationEnabled(manager) -> "off"
+            else -> "ok"
+        }
+        if (state != "ok") return call.resolve(JSObject().put("state", state).put("last", JSONObject.NULL))
+        positions.start { last -> call.resolve(JSObject().put("state", state).put("last", last ?: JSONObject.NULL)) }
+    }
+
+    @PluginMethod
+    fun positionStop(call: PluginCall) {
+        positions.stop()
+        call.resolve()
+    }
+
+    @PluginMethod
+    fun positionAsk(call: PluginCall) {
+        if (hasLocation()) return call.resolve(JSObject().put("granted", true))
+        requestPermissionForAlias("location", call, "afterPositionAsk")
+    }
+
+    @PermissionCallback
+    private fun afterPositionAsk(call: PluginCall) {
+        call.resolve(JSObject().put("granted", hasLocation()))
     }
 
     @PluginMethod
@@ -436,6 +483,47 @@ class RecorderPlugin : Plugin() {
                 Log.e(RecorderService.TAG, "share sheet did not open", e)
                 call.reject("The share sheet did not open", "UNAVAILABLE", e)
             }
+        }
+    }
+
+    /** The share card: `base64` PNG bytes, written to the cache and handed to the share sheet. */
+    @PluginMethod
+    fun shareImage(call: PluginCall) = guarded(call) {
+        val data = call.getString("base64")
+        if (data.isNullOrEmpty()) throw TrackLibrary.Refusal("base64 is needed", "INVALID")
+        if (data.length > MAX_IMAGE_BASE64) throw TrackLibrary.Refusal("the image is too large", "TOO_LARGE")
+        val stem = (call.getString("name") ?: "").lowercase().removeSuffix(".png")
+            .replace(Regex("[^a-z0-9-]+"), "-").trim('-').take(80).ifEmpty { "hike" }
+        val bytes = try {
+            Base64.decode(data, Base64.DEFAULT)
+        } catch (e: IllegalArgumentException) {
+            throw TrackLibrary.Refusal("base64 does not decode", "INVALID")
+        }
+        val host = activity ?: throw TrackLibrary.Refusal("The app is not on screen", "UNAVAILABLE")
+        val title = call.getString("title")?.trim()?.takeIf { it.isNotEmpty() }
+        try {
+            val file = File(File(context.cacheDir, "exports").apply { mkdirs() }, "$stem.png")
+            file.writeBytes(bytes)
+            // Earlier cards go; this one stays, as the receiving app reads it after we return.
+            file.parentFile?.listFiles()?.forEach { if (it.name != file.name) it.delete() }
+            val uri = FileProvider.getUriForFile(context, "${context.packageName}.switchback.share", file)
+            val send = Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, uri)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            send.clipData = ClipData.newRawUri(title, uri)
+            if (title != null) send.putExtra(Intent.EXTRA_TITLE, title)
+            val chooser = Intent.createChooser(send, title)
+            host.runOnUiThread {
+                try {
+                    host.startActivity(chooser)
+                    call.resolve(JSObject().put("shared", true))
+                } catch (e: Exception) {
+                    Log.e(RecorderService.TAG, "share sheet did not open", e)
+                    call.reject("The share sheet did not open", "UNAVAILABLE", e)
+                }
+            }
+        } catch (e: Exception) {
+            Log.e(RecorderService.TAG, "share image not written", e)
+            call.reject("The share sheet did not open", "UNAVAILABLE", e)
         }
     }
 

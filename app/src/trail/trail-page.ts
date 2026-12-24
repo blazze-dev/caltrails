@@ -1,6 +1,6 @@
 // Trail page (job 2.10): one hike. The route on a map, its numbers (exactly the search record's),
 // an elevation profile that moves a dot along the route, what is along the way, how to get to
-// the start, today's sunrise and sunset, the forecast, and nearby hikes. Save, Mark done,
+// the start, today's sunrise and sunset, the forecast, and nearby hikes. Save, Share, Mark done,
 // Directions and Start this hike. Unknown stays unknown: a field the pack does not
 // have yet (park, description, attractions until jobs 2.4 and 2.5) is left out, never guessed.
 import { Map as MapLibre, type GeoJSONSource } from "maplibre-gl";
@@ -8,13 +8,19 @@ import { FileSource, PMTiles } from "pmtiles";
 import { cardHtml, fitNames, refitNames } from "../explore/card";
 import { exploreData, type ExploreData } from "../explore/explore-tab";
 import { metresBetween } from "../explore/filters";
-import { readDetail, type HikeDetail, type HikeSummary, type LonLat } from "../explore/search-data";
-import type { TabId } from "../frame";
+import { currentId, readDetail, type HikeDetail, type HikeSummary, type LonLat } from "../explore/search-data";
 import { openSaveSheet } from "../lists/save-sheet";
 import * as lists from "../lists/user-data";
 import { bindMap, packStyle } from "../map/map-style";
 import { addMarkImages, markLayer } from "../map/marks";
+import { ICONS } from "../icons";
 import type { Packs } from "../packs/loader";
+import { coverOf, showPageCover } from "../park/covers";
+import { openParkPage } from "../shared/open";
+import { shareCard } from "../you/share-image";
+import { coordinates, directionsUrl, gettingThere } from "./getting-there";
+import "./getting-there.css";
+import { onPageClose, openPage, type PageHost } from "./page";
 import { foldCredit } from "../shared/credit";
 import { dropBrokenPhotos, photosForHike, photoStripHtml, type Photo } from "../shared/photos";
 import { planHike } from "../live/nav";
@@ -36,12 +42,11 @@ const ICON = {
   save: svg('<path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1z"/>'),
   saved: `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
   done: svg('<circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/>'),
-  directions: svg('<path d="M12 2.5 21.5 12 12 21.5 2.5 12z"/><path d="M9 14v-2.5a1 1 0 0 1 1-1h4"/><path d="m12.5 8.5 2 2-2 2"/>'),
 };
 
 const SHAPE_LABEL: Record<HikeSummary["shape"], string> = {
   loop: "Loop",
-  lollipop: "Lollipop",
+  lollipop: "Loop with a stem",
   "out-and-back": "Out and back",
   "point-to-point": "Point to point",
   unknown: "Unknown",
@@ -60,18 +65,8 @@ const ATTRACTION_LABEL: Record<string, string> = {
 // The route's colours are the shared map tokens (style.css --map-route), 7:1 on every map fill.
 const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
-interface Host {
-  root: HTMLElement;
-  packs: Packs;
-  show(tab: TabId): void;
-}
+type Host = PageHost & { packs: Packs };
 let host: Host | null = null;
-let current: {
-  close(fromHistory?: boolean, replaced?: boolean): void;
-  /** What had focus before the page opened, and what to do once Back closes it. */
-  opener: HTMLElement | null;
-  back?: () => void;
-} | null = null;
 let probe: (() => Record<string, unknown>) | null = null;
 
 /** What the open trail page holds, for the gate scripts: route drawn, profile points, lines. */
@@ -141,9 +136,6 @@ async function profileFor(h: HikeSummary, detail: HikeDetail, packs: Packs): Pro
   return { d, e };
 }
 
-// Google Maps directions URL: opens the Maps app on Android and iOS, the site on desktop.
-const geoLink = (p: LonLat, _label: string) => `https://www.google.com/maps/dir/?api=1&destination=${p[1]},${p[0]}`;
-
 // Trail photos: see shared/photos.ts.
 function photosHtml(list: Photo[]): string {
   if (!list.length) return "";
@@ -167,30 +159,27 @@ function forecastHtml(r: ForecastResult): string {
   return `<ul class="wx-list">${rows}</ul><p class="trail-meta trail-meta-lines"><span data-age="${f.fetchedAt}">${ageText(f.fetchedAt)}</span><span>From the National Weather Service</span></p>`;
 }
 
+// A few steps read in feet: "0.01 mi" says nothing.
+const reachText = (m: number) => (m < 160 ? formatElevation(m) : formatDistance(m));
+
 export async function openTrail(h: HikeSummary, back?: () => void) {
   if (!host) return;
-  // Opening a nearby hike replaces this page rather than stacking another history entry.
-  const replacing = Boolean(current);
-  const opener = current ? current.opener : (document.activeElement as HTMLElement | null);
-  const after = back ?? current?.back;
-  current?.close(true, true);
-  const { root, packs } = host;
-  const layer = document.createElement("div");
-  layer.className = "trail-layer";
-  layer.setAttribute("role", "dialog");
-  layer.setAttribute("aria-label", h.name);
-  layer.innerHTML = `<div class="trail-scroll">
-      <div class="trail-map"><div class="map"></div>
-        <button type="button" class="map-button trail-back" data-trail="back" aria-label="Back">${ICON.back}</button></div>
+  const { packs } = host;
+  const page = openPage(host, {
+    key: `hike:${h.id}`,
+    kind: "hike",
+    label: h.name,
+    back,
+    html: `<div class="trail-scroll">
+      <div class="page-top"><button type="button" class="map-button trail-back" data-trail="back" aria-label="Back">${ICON.back}</button>
+        <div class="trail-cover"></div>
+        <div class="trail-map"><div class="map"></div></div></div>
       <div class="trail-body"></div>
-    </div><div class="toast" role="status" hidden></div>`;
-  // Everything under the page is out of reach while it is open.
-  const covered = [...root.children].filter((el): el is HTMLElement => el instanceof HTMLElement && !el.inert);
-  for (const el of covered) el.inert = true;
-  root.append(layer);
+    </div>`,
+  });
+  if (!page) return;
+  const { layer, body, say } = page;
   layer.querySelector<HTMLElement>(".trail-back")!.focus({ preventScroll: true });
-  const body = layer.querySelector<HTMLElement>(".trail-body")!;
-  const toast = layer.querySelector<HTMLElement>(".toast")!;
   let map: MapLibre | null = null;
   let detail: HikeDetail | null = null;
   let profile: ProfileData | null = null;
@@ -198,68 +187,19 @@ export async function openTrail(h: HikeSummary, back?: () => void) {
   let weather: ForecastResult | null = null;
   let photos: Photo[] = [];
   let data: ExploreData | null = null;
-  let closed = false;
-  let toastTimer = 0;
   let resize: ResizeObserver | null = null;
   let unbind: (() => void) | null = null;
 
-  const say = (text: string) => {
-    toast.hidden = false;
-    toast.textContent = text;
-    clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => (toast.hidden = true), 3500);
-  };
-
-  const close = (fromHistory = false, replaced = false) => {
-    if (closed) return;
-    closed = true;
-    window.removeEventListener("popstate", onPop);
-    window.removeEventListener("online", onOnline);
-    const leaving = !fromHistory && Boolean(history.state?.trail);
-    if (leaving) history.back();
-    unbind?.();
-    map?.remove();
-    map = null;
-    resize?.disconnect();
-    stopLists();
-    layer.remove();
-    stopUnits();
-    for (const el of covered) el.inert = false;
-    if (current?.close === close) current = null;
-    if (replaced) return;
-    // Not a text field: that would bring the keyboard up.
-    if (opener?.isConnected && opener.tagName !== "INPUT") opener.focus({ preventScroll: true });
-    if (!after) return;
-    if (leaving) window.addEventListener("popstate", () => after(), { once: true });
-    else after();
-  };
-  // Back from a sheet over this page lands on this page's own entry: stay open.
-  const onPop = () => {
-    const state = history.state as { trail?: string; you?: unknown; sheet?: string } | null;
-    if (state?.trail === h.id) return;
-    // Back on another tab never closes the hidden page: it returns to it.
-    if (root.hidden) {
-      if (state && ("you" in state || "sheet" in state)) return;
-      history.pushState({ trail: h.id }, "");
-      host!.show("explore");
-      return;
-    }
-    close(true);
-  };
   // A forecast that could not be fetched, or an old one, is asked for again once back online.
   const onOnline = () => {
     if (!weather || weather.state === "fresh") return;
     void forecastFor(h.start[1], h.start[0]).then((r) => {
-      if (closed) return;
+      if (page.closed) return;
       weather = r;
       updateWeather();
     });
   };
   window.addEventListener("online", onOnline);
-  if (replacing) history.replaceState({ trail: h.id }, "");
-  else history.pushState({ trail: h.id }, "");
-  window.addEventListener("popstate", onPop);
-  current = { close, opener, back: after };
   void lists.markViewed(h).catch(() => {}); // Recently viewed in Lists; a failed write is not worth a message
 
   const stats = () => `
@@ -268,21 +208,27 @@ export async function openTrail(h: HikeSummary, back?: () => void) {
       <div><dt>Climb</dt><dd>${h.climbM === null ? "Unknown" : formatElevation(h.climbM)}</dd></div>
       <div><dt>Time</dt><dd>${h.hours === null ? "Unknown" : formatDuration(h.hours * 3600)}</dd></div>
       <div><dt>Difficulty</dt><dd>${DIFFICULTY_LABEL[h.difficulty]}</dd></div>
-      <div><dt>Route type</dt><dd>${SHAPE_LABEL[h.shape]}</dd></div>
+      <div class="stat-shape"><dt>Route type</dt><dd>${SHAPE_LABEL[h.shape]}</dd></div>
     </dl>`;
 
   /** The first forecast period's chance of rain, when a recent forecast is on the phone. */
   const rainNow = () => recentPeriods(weather)[0]?.rainChance ?? null;
   const backBy = () => backByHtml({ hours: h.hours, lat: h.start[1], lon: h.start[0], rainChance: rainNow() }, esc);
 
+  // Said before Start: part of the way may not be open to walkers.
+  const closed = () =>
+    h.closedKm === null
+      ? ""
+      : `<div class="trail-closed-note">${ICONS.alert}<div><p>Part of this route, about ${reachText(h.closedKm * 1000)}, is mapped closed.</p><p class="fit-line" data-min="12">Check with the park before you go.</p></div></div>`;
+
   const actions = () => {
     const saved = safe(() => lists.isSaved(h.id), false);
     const done = safe(() => lists.completedFor(h.id), []);
-    return `<button type="button" class="button button-primary trail-start" data-trail="start">Start this hike</button>
+    return `${closed()}<button type="button" class="button button-primary trail-start" data-trail="start">Start this hike</button>
     <div class="trail-actions">
       <button type="button" class="action" data-trail="save" aria-pressed="${saved}">${saved ? ICON.saved : ICON.save}<span>${saved ? "Saved" : "Save"}</span></button>
+      <button type="button" class="action" data-trail="share">${ICONS.share}<span>Share</span></button>
       <button type="button" class="action" data-trail="done" aria-pressed="${done.length > 0}">${ICON.done}<span>${done.length ? "Done" : "Mark done"}</span></button>
-      <a class="action" href="${geoLink(h.parking?.point ?? h.trailhead?.point ?? h.start, h.parking?.name ?? h.trailhead?.name ?? h.name)}" data-trail="directions" target="_blank" rel="noopener">${ICON.directions}<span>Directions</span></a>
     </div>`;
   };
 
@@ -305,14 +251,26 @@ export async function openTrail(h: HikeSummary, back?: () => void) {
     }${detail.agencyUrl ? `<a class="text-button trail-link" href="${esc(detail.agencyUrl)}">${esc(h.agency ? `${h.agency} page` : "Agency page")}</a>` : ""}</section>`;
   };
 
-  const gettingThere = () => {
-    const rows: string[] = [];
-    const row = (label: string, name: string | null) =>
-      name ? `<li class="place"><span class="place-text"><span class="place-label">${label}</span><span class="place-name fit-line">${esc(name)}</span></span></li>` : "";
-    if (h.parking) rows.push(row("Parking", h.parking.name));
-    if (h.trailhead) rows.push(row("Trailhead", h.trailhead.name));
-    if (!rows.join("")) return "";
-    return `<section class="trail-section"><h2 class="trail-h2">Getting there</h2><ul class="place-list">${rows.join("")}</ul></section>`;
+  const way = () => gettingThere(h, reachText, metresBetween);
+  const reach = () => {
+    const w = way();
+    return `<section class="getting"><h2 class="trail-h2">${ICONS.parking}<span>Getting there</span></h2>
+      ${w.missing ? `<p class="getting-missing">${w.missing}</p>` : ""}
+      ${w.name ? `<p class="getting-name fit-line" data-min="13">${esc(w.name)}</p>` : ""}
+      <p class="getting-detail">${esc(w.detail)}</p>
+      ${h.trailhead?.name ? `<p class="getting-trailhead">Trailhead: ${esc(h.trailhead.name)}</p>` : ""}
+      <div class="getting-buttons">
+        <a class="button button-quiet getting-directions" href="${directionsUrl(w.target)}" data-trail="directions" target="_blank" rel="noopener">${ICONS.directions}<span>${w.directions}</span></a>
+        <button type="button" class="button button-quiet" data-trail="copy" aria-label="Copy coordinates ${coordinates(w.target)}">${ICONS.copy}<span class="coords">${coordinates(w.target).split(" ").map((c) => `<span>${c}</span>`).join(" ")}</span></button>
+      </div></section>`;
+  };
+
+  const parkLine = () => {
+    if (!h.park) return "";
+    const park = data?.parks.find((p) => p.id === h.parkId);
+    return park
+      ? `<button type="button" class="trail-park-link fit-line" data-min="13" data-trail="park">${esc(h.park)}</button>`
+      : `<p class="trail-park-link fit-line" data-min="13">${esc(h.park)}</p>`;
   };
 
   const sun = () => {
@@ -324,7 +282,7 @@ export async function openTrail(h: HikeSummary, back?: () => void) {
   const nearby = () => {
     if (!data) return "";
     const idx = data.hikes
-      .map((x, i) => ({ i, m: x.id === h.id || x.name === h.name || x.longTrail ? Infinity : metresBetween(h.start, x.start) }))
+      .map((x, i) => ({ i, m: x.id === currentId(h.id) || x.name === h.name || x.longTrail ? Infinity : metresBetween(h.start, x.start) }))
       .sort((a, b) => a.m - b.m)
       .slice(0, 4)
       .filter((x) => Number.isFinite(x.m));
@@ -338,11 +296,12 @@ export async function openTrail(h: HikeSummary, back?: () => void) {
   const render = () => {
     body.innerHTML = `
       <h1 class="trail-name fit-line" data-min="17">${esc(h.name)}</h1>
-      ${h.park ? `<p class="trail-park fit-line" data-min="13">${esc(h.park)}</p>` : ""}
+      ${parkLine()}
       ${h.agency && h.agency !== h.park ? `<p class="trail-agency fit-line" data-min="13">${esc(h.agency)}</p>` : ""}
       ${stats()}
       <p class="trail-backby">${backBy()}</p>
       <div class="trail-actions-wrap">${actions()}</div>
+      ${reach()}
       ${safe(() => pastHikesHtml(pastHikesOn(h.id)), "")}
       ${photosHtml(photos)}
       <section class="trail-section"><h2 class="trail-h2">Elevation</h2><div class="profile" aria-busy="${!profile}">${
@@ -350,7 +309,6 @@ export async function openTrail(h: HikeSummary, back?: () => void) {
       }</div></section>
       ${about()}
       ${along()}
-      ${gettingThere()}
       <section class="trail-section"><h2 class="trail-h2">Today</h2><div class="wx">${
         weather ? forecastHtml(weather) : `<div class="skeleton skeleton-short" aria-busy="true"><span></span></div>`
       }</div>${sun()}</section>
@@ -386,7 +344,7 @@ export async function openTrail(h: HikeSummary, back?: () => void) {
   };
 
   const stopUnits = onUnitsChange(() => render());
-  const stopLists = lists.onChange(() => !closed && updateActions());
+  const stopLists = lists.onChange(() => !page.closed && updateActions());
   let width = 0;
   resize = new ResizeObserver(() => {
     if (body.clientWidth === width) return;
@@ -394,16 +352,31 @@ export async function openTrail(h: HikeSummary, back?: () => void) {
     refitNames(body);
   });
   resize.observe(body);
+  onPageClose(page, () => {
+    window.removeEventListener("online", onOnline);
+    unbind?.();
+    map?.remove();
+    map = null;
+    resize?.disconnect();
+    stopLists();
+    stopUnits();
+  });
 
   layer.addEventListener("click", async (e) => {
     const t = (e.target as HTMLElement).closest<HTMLElement>("[data-trail]");
     if (!t) return;
     const act = t.dataset.trail;
-    if (act === "back") return close();
+    if (act === "back") return page.close();
     if (act === "directions") return; // the link hands the point to the phone's maps app
     e.preventDefault();
     try {
       if (act === "save") await openSaveSheet(h, say);
+      else if (act === "share") await share();
+      else if (act === "copy") await copy(coordinates(way().target));
+      else if (act === "park") {
+        const park = data?.parks.find((p) => p.id === h.parkId);
+        if (park) openParkPage(park);
+      }
       else if (act === "done") openDone();
       else if (act === "start") {
         if (!detail?.lines.length) return say("This hike's route is not loaded yet");
@@ -421,6 +394,25 @@ export async function openTrail(h: HikeSummary, back?: () => void) {
       say("That did not save. Try again.");
     }
   });
+
+  const share = async () => {
+    if (!detail?.lines.length) return say("This hike's route is not loaded yet");
+    try {
+      await shareCard({ title: h.name, place: h.park ?? h.agency, lines: detail.lines, km: h.distanceM / 1000, climbM: h.climbM, timeS: h.hours === null ? null : h.hours * 3600, dateMs: null });
+    } catch (err) {
+      // Closing Android's share sheet is not a failure.
+      if (!/cancel|abort/i.test(String(err))) say("Sharing did not work. Try again.");
+    }
+  };
+
+  const copy = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      say("Coordinates copied");
+    } catch {
+      say("The phone did not allow copying");
+    }
+  };
 
   const openDone = () => {
     const sheet = new Sheet("Mark as done");
@@ -447,7 +439,7 @@ export async function openTrail(h: HikeSummary, back?: () => void) {
 
   probe = () => ({
     id: h.id,
-    closed,
+    closed: page.closed,
     lines: detail?.lines.map((l) => l.length) ?? null,
     profilePoints: profile?.d.length ?? 0,
     routeRendered: map && map.getLayer("route") ? map.queryRenderedFeatures({ layers: ["route"] }).length : 0,
@@ -457,12 +449,21 @@ export async function openTrail(h: HikeSummary, back?: () => void) {
   render();
   void lists
     .load()
-    .then(() => !closed && updateActions())
+    .then(() => !page.closed && updateActions())
     .catch(() => {});
 
-  // The map, the detail record, the profile and the forecast arrive on their own.
+  // The photo, the map, the detail record, the profile and the forecast arrive on their own.
+  void coverOf(h, true).then((c) => {
+    if (!page.closed) showPageCover(layer.querySelector<HTMLElement>(".trail-cover")!, c, h);
+  });
+  // The park's name is a way to its page once the hike list is in.
+  void exploreData.then((d) => {
+    if (page.closed || !d) return;
+    data = d;
+    render();
+  });
   const style = await packStyle(packs);
-  if (closed) return;
+  if (page.closed) return;
   if (style) {
     map = new MapLibre({
       container: layer.querySelector<HTMLElement>(".map")!,
@@ -502,18 +503,17 @@ export async function openTrail(h: HikeSummary, back?: () => void) {
       measured = measure(detail.lines);
       profile = await profileFor(h, detail, packs);
       log("TRAIL_DETAIL", { id: h.id, ms: Math.round(performance.now() - t0), lines: detail.lines.length, profile: profile?.d.length ?? 0 });
-      if (closed) return;
+      if (page.closed) return;
       (map?.getSource("route") as GeoJSONSource | undefined)?.setData({ type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: detail.lines } });
     } catch (err) {
       log("TRAIL_DETAIL_ERROR", { id: h.id, error: String(err) });
     }
   }
   photos = await photosForHike(packs.file("photos"), h.id);
-  data = await exploreData;
-  if (closed) return;
+  if (page.closed) return;
   render();
   weather = await forecastFor(h.start[1], h.start[0]);
-  if (!closed) updateWeather();
+  if (!page.closed) updateWeather();
 }
 
 function safe<T>(fn: () => T, fallback: T): T {

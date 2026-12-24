@@ -56,7 +56,7 @@ else {
   while (picks.length < 5) take(() => true);
 }
 
-const SHAPE = { loop: "Loop", lollipop: "Lollipop", "out-and-back": "Out and back", "point-to-point": "Point to point" };
+const SHAPE = { loop: "Loop", lollipop: "Loop with a stem", "out-and-back": "Out and back", "point-to-point": "Point to point" };
 const DIFF = { easy: "Easy", moderate: "Moderate", hard: "Hard" };
 const expected = (h) => [
   formatDistance(h.km * 1000),
@@ -66,8 +66,11 @@ const expected = (h) => [
   SHAPE[h.shape] ?? "Unknown",
 ];
 
+// Its own port when another run holds the usual one.
+const PORT = Number(process.env.GATE_PORT ?? 4621);
+
 // --- browser ---------------------------------------------------------------------------------
-const server = spawn(process.execPath, [join(HERE, "serve.mjs"), resolve(webRoot), "4621", packs], { stdio: "ignore" });
+const server = spawn(process.execPath, [join(HERE, "serve.mjs"), resolve(webRoot), String(PORT), packs], { stdio: "ignore" });
 process.on("exit", () => server.kill()); // never leave a server holding a port
 await new Promise((r) => setTimeout(r, 600));
 
@@ -127,6 +130,9 @@ async function capture(state, prepare) {
       await applyLook(page, scheme);
       if (prepare) await prepare();
       await page.waitForTimeout(500);
+      // The names are refitted on the next frame after a new width, and headless may not draw one
+      // until asked: draw two before anything is measured.
+      await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
       const a = await lookAudit(page, scheme);
       const shot = `${state}-${scheme}-${w}.png`;
       await page.screenshot({ path: join(SHOTS, shot) });
@@ -135,7 +141,7 @@ async function capture(state, prepare) {
   }
 }
 const start = async () => {
-  await page.goto("http://127.0.0.1:4621/");
+  await page.goto(`http://127.0.0.1:${PORT}/`);
   await page.waitForFunction(() => window.__sb?.packs.state.phase === "ready", null, { timeout: 600_000 });
   await page.waitForFunction(() => window.__sb.exploreData.then((d) => Boolean(d)), null, { timeout: 60_000 });
 };

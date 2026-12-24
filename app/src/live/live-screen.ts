@@ -1,4 +1,5 @@
-// The live screen (Phase 3): the Record tab while a hike records. It holds exactly the six items
+// The live screen (Phase 3): the Record tab while a hike records. Above everything, the name of
+// the trail you are on, when the pack is sure of it. Then it holds exactly the six items
 // of PLAN.md's "see myself hiking" (the dot with heading, accuracy and breadcrumb; the elevation
 // strip with climb left and distance left; time back at the car and the turn-around time against
 // sunset; the next junction and its turn; the off-route alert; the lock-screen stats, which the
@@ -14,15 +15,18 @@
 // render() with everything; the service decides off route and progress (recorder.ts contract).
 import type { Packs } from "../packs/loader";
 import type { Activity, Junction, Mark, NavFix } from "../recorder";
+import { textZoom } from "../shared/text-zoom";
 import { distanceParts, elevationParts, formatClock, formatDistance, formatDuration, paceParts, speedParts, type Parts, type TrackStats } from "../shared";
 import { sunTimes } from "../trail/sun";
-import { eta, isDark, positionAfter } from "./eta";
+import { HeadingTracker, carLines, eta, isDark, pathFacts, positionAfter, routeAhead, type Heading } from "./eta";
 import { fitLine } from "./fit";
 import { dist, type LL } from "./geo";
 import { LIVE_ICONS, turnIcon } from "./icons";
 import { LiveMap } from "./live-map";
 import type { RouteProfile } from "./nav";
-import { indexAt } from "./route";
+import { climbToEach, indexAt } from "./route";
+import { sunsetText } from "./sunset-text";
+import { linesWithFix, startedAway } from "./car-place";
 import { drawStrip, type StripMarks } from "./strip";
 
 export const ACTIVITY_LABEL: Record<Activity, string> = { hike: "Hike", walk: "Walk", run: "Run", bike: "Bike", ride: "Ride" };
@@ -50,8 +54,6 @@ const clock = (ms: number) => (Number.isFinite(ms) ? formatClock(ms) : "");
 /** How long a toast or a control's confirmation stays; a headless gate holds them longer to shoot them at every width. */
 export const toastMs = () => (globalThis as { __sbToastMs?: number }).__sbToastMs ?? 3500;
 const feedbackMs = () => (globalThis as { __sbFeedbackMs?: number }).__sbFeedbackMs ?? 1500;
-/** The car is where the recording began: the route ends "at the car" within this. */
-const CAR_M = 200;
 
 /** The route being followed, as the screen needs it. */
 export type LiveRoute = {
@@ -75,6 +77,8 @@ export type LiveView = {
   fix: { lat: number; lon: number; acc: number | null; brg: number | null; spd: number | null } | null;
   /** The recording's first fix: where the car is. */
   car: LL | null;
+  /** The trail you are on, or null when the pack is not sure. */
+  trail: string | null;
   status: string;
   /** The status says something is wrong, not only that it is waiting. */
   problem: boolean;
@@ -114,9 +118,24 @@ export function junctionText(j: Junction): { turn: string; onto: string | null }
 }
 
 /** "3 h 41 min before sunset", "25 min after sunset". */
-function sunsetText(backAtMs: number, sunsetMs: number): string {
-  const gap = (sunsetMs - backAtMs) / 1000;
-  return `${formatDuration(Math.abs(gap))} ${gap >= 0 ? "before" : "after"} sunset`;
+const PLACE_KEY = "switchback.startedAway";
+// Storage can be refused; the car's place is then worked out from the route alone.
+function readPlace(): string | null {
+  try {
+    return localStorage.getItem(PLACE_KEY);
+  } catch {
+    return null;
+  }
+}
+let kept = "";
+function keepPlace(value: string): void {
+  if (value === kept) return;
+  try {
+    localStorage.setItem(PLACE_KEY, value);
+    kept = value;
+  } catch {
+    /* asked again at the next reading */
+  }
 }
 
 export class LiveScreen {
@@ -127,6 +146,8 @@ export class LiveScreen {
   private feedbackTimers = new Map<string, number>();
   private resize: ResizeObserver;
   private last: LiveView | null = null;
+  private zoom = 1;
+  private along: { route: LiveRoute | null; tracker: HeadingTracker; advised: boolean } = { route: null, tracker: new HeadingTracker(), advised: false };
   private undo: (() => void) | null = null;
   private readonly mountedAt = performance.now();
 
@@ -140,6 +161,7 @@ export class LiveScreen {
         <div class="map live-map"></div>
         <div class="live-banner" role="alert" hidden>${LIVE_ICONS.alert}<span class="live-banner-text" data-min="14"></span></div>
         <button type="button" class="map-button live-follow" aria-label="Follow my position" hidden>${LIVE_ICONS.follow}</button>
+        <p class="live-on" hidden><span class="live-on-pill"><span class="live-on-text" data-min="13"></span></span></p>
       </div>
       <div class="live-body">
         <p class="rec-status" aria-live="polite" hidden></p>
@@ -155,9 +177,14 @@ export class LiveScreen {
             <p class="live-fig"><span class="live-fig-v" data-v="fig1" data-key-figure></span></p>
             <p class="live-fig"><span class="live-fig-v" data-v="fig2"></span></p>
           </div>
-          <p class="live-eta"><span class="live-eta-label" data-v="back-label">Back at the car</span><span class="live-eta-value" data-v="back"></span></p>
-          <p class="live-eta-sub" data-v="sunset-gap"></p>
-          <p class="live-eta" data-row="turn"><span class="live-eta-label">Turn around by</span><span class="live-eta-value" data-v="turn"></span></p>
+          <p class="live-turn-passed" data-row="passed" hidden>Turnaround time has passed</p>
+          <p class="live-eta" data-row="back"><span class="live-eta-label" data-v="back-label">Back at the car</span><span class="live-eta-value" data-v="back"></span></p>
+          <p class="live-eta-sub" data-row="gap" data-v="sunset-gap"></p>
+          <p class="live-eta" data-row="start" hidden><span class="live-eta-label" data-v="start-label">Back at the car</span><span class="live-eta-value" data-v="start-at"></span></p>
+          <p class="live-eta-sub" data-row="start-gap" data-v="start-gap" hidden></p>
+          <p class="live-eta" data-row="back-now" hidden><span class="live-eta-label">Turn back now: at the car</span><span class="live-eta-value" data-v="back-now"></span></p>
+          <p class="live-eta" data-row="turn"><span class="live-eta-label">Recommended turnaround</span><span class="live-eta-value" data-v="turn"></span></p>
+          <p class="live-eta" data-row="car-by"><span class="live-eta-label">At the car by</span><span class="live-eta-value" data-v="car-by"></span></p>
         </section>
         <section class="live-strip" aria-label="Elevation">
           <h2 class="live-strip-title" data-min="13"></h2>
@@ -316,6 +343,10 @@ export class LiveScreen {
     const progress = route && nav?.progressM != null ? nav.progressM : null;
     let climbLeft: number | null = null;
     let remaining: number | null = null;
+    // Which way along the route, and what was last advised; both start over with a new route.
+    if (route !== this.along.route) this.along = { route, tracker: new HeadingTracker(), advised: false };
+    const path = pathFacts(stats.series, stats.distanceM);
+    const heading: Heading = this.along.tracker.push(path.distanceM, progress);
 
     this.block("map", () => {
       // Map.
@@ -364,16 +395,35 @@ export class LiveScreen {
         if (words.onto) this.fit(onto, words.onto);
       }
     });
+    this.block("trail", () => {
+      const on = this.q(".live-on");
+      on.hidden = !view.trail;
+      if (on.hidden) return;
+      // A changed text size alters the text but not the screen's width, so it is fitted again.
+      const zoom = textZoom();
+      const name = this.q(".live-on-text");
+      // Also when the font arrived after the fit and the text no longer fits.
+      if (zoom !== this.zoom || name.scrollWidth > name.clientWidth) this.shown.texts.delete(name);
+      this.zoom = zoom;
+      this.fit(name, `On ${view.trail}`);
+    });
     this.block("left", () => {
+      // What is left.
       // What is left.
       let climbLeft: number | null = null;
       let remaining: number | null = null;
+      let climbToStart = 0;
+      let climbToEnd = 0;
       if (route) {
-        remaining = Math.max(0, route.lengthM - (progress ?? 0));
+        const toEnd = Math.max(0, route.lengthM - (progress ?? 0));
+        remaining = heading === -1 ? Math.max(0, progress ?? 0) : toEnd;
         const prof = view.profile;
         if (prof) {
-          const i = indexAt(prof.d, progress ?? 0);
-          climbLeft = Math.max(0, prof.climbTo[prof.climbTo.length - 1] - (i >= 0 ? prof.climbTo[i] : 0));
+          const i = Math.max(0, indexAt(prof.d, progress ?? 0));
+          climbToEnd = Math.max(0, prof.climbTo[prof.climbTo.length - 1] - prof.climbTo[i]);
+          const back = climbToEach([...prof.e].reverse());
+          climbToStart = Math.max(0, back[back.length - 1] - back[back.length - 1 - i]);
+          climbLeft = heading === -1 ? climbToStart : climbToEnd;
         }
         this.v("fig1").parentElement!.hidden = false;
         this.v("fig1").innerHTML = `${parts(distanceParts(remaining))}<span class="live-fig-l"> left</span>`;
@@ -393,39 +443,60 @@ export class LiveScreen {
       // coming evening, so there is nothing to turn round for; the line says it is after sunset.
       const dark = isDark(view.nowMs, sun.sunrise?.getTime() ?? null, sun.sunset?.getTime() ?? null);
       const sunsetMs = sun.sunset && !dark ? sun.sunset.getTime() : null;
+      // A way back ends where the recording began; the route followed before it says whether that
+      // was its trailhead, and it is kept for a reloaded page.
+      const followed = route && route.kind !== "wayback" ? routeAhead(route.line, view.car, { lengthM: route.lengthM, progressM: 0, climbToEndM: 0, climbToStartM: 0, offM: 0, heading: 0 }) : null;
+      const place = startedAway(view.car, followed, readPlace());
+      if (place.save) keepPlace(place.save);
       const e = eta({
         nowMs: view.nowMs,
         activity: view.activity,
-        distanceM: stats.distanceM,
+        distanceM: path.distanceM,
+        retraceM: path.backM,
         movingS: stats.movingS,
         climbM: stats.climbM,
         descentM: stats.descentM,
-        route: route && remaining !== null ? { remainingM: remaining, climbLeftM: climbLeft ?? 0 } : null,
+        route: route
+          ? routeAhead(route.line, view.car, { lengthM: route.lengthM, progressM: progress ?? 0, climbToEndM: climbToEnd, climbToStartM: climbToStart, offM: nav?.offM ?? 0, heading, lastHeading: this.along.tracker.last, turned: this.along.tracker.turned, wayBack: route.kind === "wayback", startedAway: place.away })
+          : null,
         sunsetMs,
+        dark,
+        was: this.along.advised,
       });
-      const end = route?.line[route.line.length - 1] ?? null;
-      const atCar = !route || (view.car !== null && end !== null && dist(end, view.car) <= CAR_M);
-      this.v("back-label").textContent = atCar ? "Back at the car" : "End of route";
-      this.v("back").textContent = clock(e.backAtMs);
-      const gap = this.v("sunset-gap");
-      gap.hidden = sunsetMs === null && !dark;
-      gap.textContent = dark ? "After sunset" : sunsetMs === null ? "" : sunsetText(e.backAtMs, sunsetMs);
-      gap.dataset.tone = dark || (sunsetMs !== null && e.backAtMs > sunsetMs) ? "problem" : "";
-      // Turn around by: without a route, or when the route ends after sunset; never on the way back.
-      const showTurn = !dark && e.turn !== null && route?.kind !== "wayback" && (!route || (sunsetMs !== null && e.backAtMs > sunsetMs));
-      this.q('[data-row="turn"]').hidden = !showTurn;
+      this.along.advised = !!route && e.advise;
+      const lines = linesWithFix(view.car, () => carLines(e, { nowMs: view.nowMs, route: !!route, sunsetMs, dark, clock, gap: (at, set) => sunsetText(at, set, formatDuration) }));
+      const box = this.q(".live-ahead");
+      const rows = [...box.querySelectorAll<HTMLElement>(":scope > [data-row]")];
+      for (const row of rows) {
+        const l = lines.find((x) => x.row === row.dataset.row);
+        row.hidden = !l;
+        if (!l) continue;
+        const value = row.querySelector<HTMLElement>(".live-eta-value");
+        const label = row.querySelector<HTMLElement>(".live-eta-label") ?? row;
+        label.textContent = l.label;
+        if (value) value.textContent = l.value;
+        // The warning paragraph is always in the problem colour (live.css).
+        if (row.dataset.row !== "passed") (value ?? row).dataset.tone = l.problem ? "problem" : "";
+      }
+      // Moved in the page itself, so a screen reader hears the same order.
+      const order = lines.map((l) => l.row);
+      if (rows.filter((r) => !r.hidden).map((r) => r.dataset.row).join() !== order.join()) for (const k of order) box.append(this.q(`[data-row="${k}"]`));
+      // Also with a turnaround or both places a car may be listed: more lines to clear the dock.
+      const press = e.urgent || e.turn !== null || e.startS !== null;
+      if (this.el.hasAttribute("data-urgent") !== press) {
+        this.el.toggleAttribute("data-urgent", press);
+        this.map.resize();
+      }
       // The same two facts on the elevation strip, where they fall on the route.
       this.stripMarks = null;
       const prof = view.profile;
-      if (route && prof && !dark && sunsetMs !== null && route.kind !== "wayback") {
+      // The strip reads forwards, so it is marked only while walking that way.
+      if (route && prof && !dark && sunsetMs !== null && route.kind !== "wayback" && heading !== -1 && e.startS === null) {
         const at = progress ?? 0;
         const sunsetM = positionAfter(prof.d, prof.e, at, (sunsetMs - view.nowMs) / 1000, e.factor);
-        const turnM = showTurn && e.turn?.kind === "by" ? positionAfter(prof.d, prof.e, at, (e.turn.atMs - view.nowMs) / 1000, e.factor) : null;
+        const turnM = e.turn?.kind === "by" ? positionAfter(prof.d, prof.e, at, (e.turn.atMs - view.nowMs) / 1000, e.factor) : null;
         this.stripMarks = { sunsetM, turnM, turnLabel: e.turn?.kind === "by" ? `Turn by ${clock(e.turn.atMs)}` : "" };
       }
-      const turn = this.v("turn");
-      turn.textContent = e.turn?.kind === "by" ? clock(e.turn.atMs) : "Now";
-      turn.dataset.tone = e.turn?.kind === "now" ? "problem" : "";
     });
     this.block("profile", () => {
       // The profile.
@@ -478,6 +549,7 @@ export class LiveScreen {
     const onto = this.q(".live-next-onto");
     return {
       banner: banner.hidden ? null : this.q(".live-banner-text").getAttribute("aria-label") ?? this.q(".live-banner-text").textContent,
+      trail: this.q(".live-on").hidden ? null : this.q(".live-on-text").getAttribute("aria-label") ?? this.q(".live-on-text").textContent,
       next: next.hidden ? null : `${this.q(".live-next-dist").textContent} ${this.q(".live-next-turn").textContent}${onto.hidden ? "" : ` ${onto.getAttribute("aria-label") ?? onto.textContent}`}`,
       toast: this.toastText(),
       feedback: this.feedback(),

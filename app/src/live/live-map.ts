@@ -1,7 +1,8 @@
 // The live screen's map (Phase 3): the region pack's trail map with the route to follow, your
 // track so far, the next junction, the marks (where the car is, the route's end, your waypoints
 // and photos, map/marks.ts) and your dot with its heading and accuracy ring. The dot is fed by
-// the recorder's own fixes (one source for the map and the numbers), and by the compass for
+// the recorder's own fixes (one source for the map and the numbers; before the first, the last
+// known position, grey with its age), and by the compass for
 // heading while you stand still. Off route, a dashed line runs from you to the nearest point of
 // the route. The camera follows you with the dot low on the map, so more ground ahead shows,
 // until you move the map; the follow button brings it back. Made when a recording starts,
@@ -20,6 +21,8 @@ import { effectiveFlavor } from "../shared";
 import { cumulative, nearestOn, pointAt, type LL } from "./geo";
 import { moveCamera } from "../shared/motion";
 import { foldCredit } from "../shared/credit";
+import { fitAge, markAge, meElement } from "../map/location";
+import { watchPosition, type Position, type PositionState } from "../shared/position";
 
 type Fix = { lon: number; lat: number; acc: number | null; brg: number | null; spd: number | null };
 type Geometry = { type: "LineString"; coordinates: LL[] } | { type: "Point"; coordinates: LL } | { type: "Polygon"; coordinates: LL[][] };
@@ -61,15 +64,17 @@ export class LiveMap {
   private following = true;
   private fitted = false;
   private removed = false;
+  private shared: Position | null = null;
+  private sharedState: PositionState = "off";
+  private fixAt = 0;
+  private stopWatching: () => void;
 
   constructor(
     private container: HTMLElement,
     packs: Packs,
     private followButton: HTMLButtonElement,
   ) {
-    this.dot = document.createElement("div");
-    this.dot.className = "me";
-    this.dot.innerHTML = `<div class="me-cone" hidden></div><div class="me-dot"></div>`;
+    this.dot = meElement();
     this.marker = new Marker({ element: this.dot, rotationAlignment: "map", pitchAlignment: "map" });
     followButton.addEventListener("click", () => {
       this.following = true;
@@ -78,6 +83,31 @@ export class LiveMap {
       if (this.fix && this.map) moveCamera(this.map, { center: [this.fix.lon, this.fix.lat], zoom: Math.max(this.map.getZoom(), 15), duration: 400 });
     });
     this.ready = this.start(packs);
+    this.stopWatching = watchPosition((p, state) => {
+      this.shared = p;
+      this.sharedState = state;
+      this.paintShared();
+    });
+  }
+
+  /** Before the first recorder fix the dot is the last known position; later, only its age. */
+  private paintShared() {
+    const map = this.map;
+    const p = this.shared;
+    if (!map || !p) return;
+    // A recorder fix just handed to setFix beats the copy kept from an earlier run.
+    const current = this.sharedState === "live" || (p.source === "last-known" && Date.now() - this.fixAt < 15_000);
+    markAge(this.dot, current ? null : p.at);
+    if (!current) {
+      this.dot.querySelector<HTMLElement>(".me-cone")!.hidden = true;
+      this.marker.setRotation(map.getBearing());
+    }
+    fitAge(this.dot);
+    if (this.fix) return;
+    this.marker.setLngLat([p.lon, p.lat]);
+    if (!this.dot.isConnected) this.marker.addTo(map);
+    this.set("live-ring", current ? ring(p.lon, p.lat, p.accuracyM ?? 0) : empty());
+    if (!this.fitted && this.route.length < 2 && this.track.length < 2) map.jumpTo({ center: [p.lon, p.lat], zoom: 15 });
   }
 
   private async start(packs: Packs): Promise<boolean> {
@@ -96,6 +126,7 @@ export class LiveMap {
     map.addControl(new AttributionControl({ compact: true }), "bottom-right");
     foldCredit(map);
     this.unbind = bindMap(map, style);
+    map.on("render", () => fitAge(this.dot));
     map.on("style.load", () => this.addLayers());
     map.on("resize", () => this.pad());
     map.on("dragstart", (e) => {
@@ -107,6 +138,7 @@ export class LiveMap {
     await new Promise<void>((r) => map.once("load", () => r()));
     this.pad();
     this.fit();
+    this.paintShared();
     return true;
   }
 
@@ -255,6 +287,7 @@ export class LiveMap {
 
   setFix(f: Fix) {
     this.fix = f;
+    this.fixAt = Date.now();
     const map = this.map;
     if (!map) return;
     this.marker.setLngLat([f.lon, f.lat]);
@@ -262,6 +295,7 @@ export class LiveMap {
     this.set("live-ring", ring(f.lon, f.lat, f.acc ?? 0));
     this.set("live-gap", this.gapData());
     this.drawHeading();
+    this.paintShared();
     if (!this.fitted) this.fit();
     else if (this.following && !map.isMoving()) moveCamera(map, { center: [f.lon, f.lat], duration: 500 });
   }
@@ -289,6 +323,7 @@ export class LiveMap {
 
   remove() {
     this.removed = true;
+    this.stopWatching();
     clearTimeout(this.trackTimer);
     window.removeEventListener("deviceorientationabsolute", this.onOrientation);
     this.unbind?.();

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The photos folder, so the camera app can write the one photo it is handed a URI for.
-     Tracks, routes and user data never leave through here. -->
+<!-- The photos folder, so the camera app can write the one photo it is handed a URI for, and
+     the share card pictures in the cache. Tracks, routes and user data never leave through here. -->
 <paths>
     <external-files-path name="photos" path="tracks/photos/" />
+    <cache-path name="exports" path="exports/" />
 </paths>

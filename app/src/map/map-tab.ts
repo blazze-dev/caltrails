@@ -8,6 +8,9 @@ import { renderPackState } from "../packs/pack-view";
 import { LocationLayer } from "./location";
 import { mountMapSearch } from "./map-search";
 import { mountMapHikes } from "./map-hikes";
+import { mountMapCard, type MapCard } from "./map-card";
+import { setOpeners } from "../shared/open";
+import type { Park } from "../explore/search-data";
 import { effectiveFlavor } from "../shared";
 import { CAMERA_KEY, bindMap, packStyle, savedCamera } from "./map-style";
 
@@ -31,7 +34,24 @@ export function mount(ctx: TabContext) {
   let map: Map | null = null;
   let visible = false;
   let location: LocationLayer | null = null;
-  const hikes = mountMapHikes(mountMapSearch(wrap, () => map), () => map);
+  /** A park asked for before the map was built. */
+  let pending: Park | null = null;
+  let opened = false;
+  const card: MapCard = mountMapCard(wrap, () => ctx.show("map"));
+  const hikes = mountMapHikes(wrap, mountMapSearch(wrap, () => map, () => card), () => map);
+  setOpeners({
+    parkOnMap: (p) => {
+      pending = p;
+      ctx.show("map");
+      showPending();
+    },
+  });
+  const showPending = () => {
+    if (!map || !pending) return;
+    map.resize();
+    card.showPark(pending);
+    pending = null;
+  };
 
   packs.subscribe((state) => {
     wrap.hidden = state.phase !== "ready";
@@ -58,7 +78,7 @@ export function mount(ctx: TabContext) {
       style: style(effectiveFlavor()),
     });
     map = m;
-    m.addControl(new AttributionControl({ compact: true }), "bottom-right");
+    m.addControl(new AttributionControl({ compact: true }), "bottom-right"); // style.css puts it bottom left
     foldCredit(m);
     let errors = 0;
     m.on("error", (e) => {
@@ -75,11 +95,22 @@ export function mount(ctx: TabContext) {
     bindMap(m, style); // the Map tab lives as long as the app
     location = new LocationLayer(m, locateButton, banner);
     hikes.attach(m);
+    card.attach(m);
+    openOnYou();
+    // A park needs the style and its layers before it can be highlighted.
+    m.once("load", showPending);
     m.once("idle", () => {
       const counts = handle.rendered();
       log("MAP_IDLE", { msSinceStart: Math.round(performance.now()), msSinceMap: Math.round(performance.now() - t), zoom: +m.getZoom().toFixed(2), ...counts, errors });
     });
     handleReady(handle);
+  };
+
+  /** The first time the tab is in view, the map opens on you, unless a park was asked for. */
+  const openOnYou = () => {
+    if (opened || !visible || !location) return;
+    opened = true;
+    if (!pending) location.opened();
   };
 
   const handle: MapHandle = {
@@ -101,6 +132,7 @@ export function mount(ctx: TabContext) {
     if (packs.state.phase === "ready" && !map) void start();
     map?.resize();
     location?.resume();
+    openOnYou();
   });
   ctx.onHide(() => {
     visible = false;

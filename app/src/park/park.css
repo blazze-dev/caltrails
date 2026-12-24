@@ -1,0 +1,186 @@
+/* Cover photos, the park page, and the bits of the shared page frame they add. */
+
+.card-cover {
+  position: relative;
+  display: block;
+  height: 128px;
+  margin: -14px -16px 12px;
+  overflow: hidden;
+  border-radius: 14px 14px 0 0;
+  background: var(--field);
+}
+
+.card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* On the photo, the credit sits on a solid strip of the card's own colour. */
+.cover-credit {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 2px 10px 2px 16px;
+  border-radius: 0 8px 0 0;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.cover-credit > span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* The bookmark keeps its own ground over a photo. */
+.card:has(.card-cover) .card-save {
+  top: 4px;
+  right: 4px;
+  background: var(--card);
+}
+
+.card:has(.card-cover) .card-name,
+.card:has(.card-cover) .card-park {
+  margin-right: 0;
+}
+
+.map-card .card-cover {
+  height: 92px;
+}
+
+/* Several hikes under one tap: names only, no pictures. */
+.map-card:has(.card ~ .card) .card-cover {
+  display: none;
+}
+
+.page-top {
+  position: relative;
+}
+
+.page-cover {
+  margin: 0;
+}
+
+.page-cover img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.page-cover figcaption {
+  padding: 4px var(--gutter);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.page-cover figcaption > * {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.page-cover figcaption a {
+  color: inherit;
+}
+
+.park-type {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.park-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.park-buttons .button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  text-decoration: none;
+}
+
+.park-note {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  text-wrap: balance;
+}
+
+/* A park row in Explore's search: the name over its type and count. */
+.place-row .park-row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 6px 0;
+}
+
+.park-row-type {
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.card-closed {
+  margin-right: auto;
+  padding-left: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+[data-big-text] .card-closed {
+  padding-left: 0;
+}
+
+/* The author gives way first: the licence always shows. */
+.cover-credit > .credit-line,
+.page-cover figcaption > .credit-line {
+  display: flex;
+  min-width: 0;
+}
+
+.credit-author {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.credit-license {
+  flex: none;
+  white-space: pre;
+}
+
+/* A 48 px touch area around a one line link, taking no more room than the line itself. */
+.page-cover figcaption > a.credit-line {
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  min-height: 48px;
+  margin-block: -15px;
+  text-decoration: underline;
+}
+
+.park-note.fit-line {
+  white-space: nowrap;
+}
+
+.park-note.fit-line.card-line-long {
+  white-space: normal;
+}

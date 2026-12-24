@@ -3,6 +3,7 @@
 // app/src/you/index.ts when that file exists.
 import { ICONS } from "./icons";
 import type { Packs } from "./packs/loader";
+import { watchConnection } from "./park/offline";
 
 export type TabId = "explore" | "map" | "record" | "you";
 
@@ -68,6 +69,7 @@ export class Frame {
     }
     app.append(main, bar);
     document.body.append(app);
+    watchConnection(bar);
     this.showRecording();
     hideBarWhileTyping(app);
   }

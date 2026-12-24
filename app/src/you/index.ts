@@ -6,6 +6,11 @@
 // The frame mounts this module by itself (app/src/main.ts) through `mount(ctx)`. `mountYou`
 // takes its dependencies explicitly, so the headless harness can run the tab in a browser.
 import "./you.css";
+import "./share-image.css";
+import { CARD_BUTTON, cardOf } from "./card-of";
+import { shareCard } from "./share-image";
+import { forgetOwnPhotos } from "./own-photo";
+import { currentId } from "../explore/search-data";
 import { FileSource, PMTiles } from "pmtiles";
 import type { TabContext } from "../frame";
 import {
@@ -41,6 +46,7 @@ import {
   hikeFacts,
   longWhen,
   monthOf,
+  rememberMatch,
   shortWhen,
   titleOf,
   totals,
@@ -268,6 +274,8 @@ export function mountYou(root: HTMLElement, deps: YouDeps, opts: { share?: boole
       try {
         const t0 = performance.now();
         h.facts = await hikeFacts(h, deps, s, p);
+        // Without a typed title the recording is called after the hike it did.
+        if (!h.title?.trim()) await rememberMatch(h, async () => (await trackStats(h, deps, null)).stats.series, (k) => deps.file(k)).catch((err) => log("MATCH_ERROR", { error: String(err) }));
         log("FACTS", { hikeId: h.hikeId, ms: Math.round(performance.now() - t0), distanceM: Math.round(h.facts.distanceM), fixes: h.facts.fixes, terrain: !!s });
       } catch (err) {
         log("FACTS_ERROR", { hikeId: h.hikeId, error: String(err) });
@@ -521,6 +529,7 @@ export function mountYou(root: HTMLElement, deps: YouDeps, opts: { share?: boole
           void openHike(id);
         },
         done: () => closeSummary(),
+        failed: (text) => snack(text),
       });
       refreshSummary();
       log("SUMMARY", { hikeId, earned: summarize(ms?.earned.get(hikeId)) });
@@ -731,6 +740,7 @@ export function mountYou(root: HTMLElement, deps: YouDeps, opts: { share?: boole
       deleted: async () => {
         closeHike();
         forgetCache(hikeId);
+        forgetOwnPhotos();
         // A deleted track no longer counts as done; Undo puts its Completed entries back as they were.
         let removed: CompletedHike[] = [];
         try {
@@ -755,10 +765,11 @@ export function mountYou(root: HTMLElement, deps: YouDeps, opts: { share?: boole
               if (removed.length)
                 await updateUserData(deps.library, (data) => {
                   const all = data.completed ?? [];
-                  const back = removed.filter((r) => !all.some((c) => c.trackId === r.trackId && c.hikeId === r.hikeId));
+                  const back = removed.filter((r) => !all.some((c) => c.trackId === r.trackId && currentId(c.hikeId) === currentId(r.hikeId)));
                   data.completed = [...all, ...back];
                   return back.length > 0;
                 });
+              forgetOwnPhotos();
               await load();
               snack("Hike restored");
             } catch (err) {
@@ -1021,7 +1032,7 @@ class HikePage {
     const splits = splitsFor(s, units);
     const unknown = `<span class="you-unknown">Unknown</span>`;
     this.el.innerHTML = `
-      <div class="you-bar"><button type="button" class="you-text-button you-back">${YOU_ICONS.back}You</button></div>
+      <div class="you-bar"><button type="button" class="you-text-button you-back">${YOU_ICONS.back}You</button>${s.series.length > 1 ? CARD_BUTTON : ""}</div>
       <h1 class="you-title">${esc(titleOf(h))}</h1>
       <p class="you-when">${esc(longWhen(s.firstT ?? h.startedAt))}</p>
       ${hikeMeta(h)}
@@ -1049,7 +1060,7 @@ class HikePage {
       }
       ${h.notes ? `<section class="you-section you-notes"><h2>Notes</h2><p>${esc(h.notes)}</p></section>` : ""}
       <div class="you-actions">
-        ${this.on.share ? `<button type="button" class="you-button you-tonal you-share">${YOU_ICONS.shareLink}Share</button>` : ""}
+        ${this.on.share ? `<button type="button" class="you-button you-tonal you-share">${YOU_ICONS.shareLink}Share link</button>` : ""}
         <button type="button" class="you-button you-tonal you-edit">${YOU_ICONS.edit}Edit details</button>
         <button type="button" class="you-button you-tonal you-trim">${YOU_ICONS.trim}Trim</button>
         <button type="button" class="you-button you-tonal you-danger you-delete">${YOU_ICONS.delete}Delete</button>
@@ -1059,12 +1070,27 @@ class HikePage {
     this.el.querySelector(".you-trim")!.addEventListener("click", () => this.trimSheet());
     this.el.querySelector(".you-delete")!.addEventListener("click", () => void this.remove());
     this.el.querySelector(".you-share")?.addEventListener("click", () => this.on.share?.());
+    this.el.querySelector(".you-card-share")?.addEventListener("click", () => void this.shareImage());
     this.renderMatch();
     void this.renderPhotos();
     void this.drawMap();
     const host = this.el.querySelector<HTMLElement>(".you-profile")!;
     this.profile = mountProfile(host, s.series, (p) => this.map?.setDot(p ? [p.lon, p.lat] : null));
     this.el.querySelector<HTMLElement>(".you-profile-section")!.hidden = host.hidden;
+  }
+
+  /** The picture card: the track inside its trim, and the numbers on this page. */
+  private async shareImage() {
+    const s = this.stats;
+    if (!s) return;
+    await this.matched;
+    try {
+      const facts = { ...factsFrom(this.hike, s), parks: this.hike.facts?.parks };
+      await shareCard(cardOf(this.hike, [s.series.map((p) => [p.lon, p.lat] as [number, number])], facts));
+    } catch (err) {
+      log("CARD_ERROR", { error: String(err) });
+      this.on.snack("The picture was not shared. Try again.");
+    }
   }
 
   private async drawMap() {
@@ -1133,6 +1159,10 @@ class HikePage {
       if (!search || !geometry) return;
       const candidates = await hikesNear(search, geometry, s.bounds);
       this.match = matchTrack(s.series, candidates);
+      if (await rememberMatch(this.hike, s.series, (k) => this.deps.file(k))) {
+        const h1 = this.el.querySelector<HTMLElement>(".you-title");
+        if (h1) h1.textContent = titleOf(this.hike);
+      }
       log("MATCH", { hikeId: this.hike.hikeId, candidates: candidates.length, match: this.match });
       this.renderMatch();
       void this.renderPhotos();

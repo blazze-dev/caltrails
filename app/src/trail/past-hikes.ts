@@ -2,6 +2,7 @@
 // times or more with a recorded track, a strip of the latest five, each a date, a pace bar (a
 // longer bar is a faster walk, as in the splits) and the moving time. Nothing is shown before
 // that, so a first or second visit stays as short as it was.
+import { currentId } from "../explore/search-data";
 import { cachedFacts } from "../you/data";
 import { allCompleted } from "../lists/user-data";
 import { formatDuration, joinParts, paceParts } from "../shared";
@@ -18,7 +19,7 @@ export function pastHikesOn(hikeId: string): PastHike[] {
   const seen = new Set<string>();
   const out: PastHike[] = [];
   for (const c of allCompleted()) {
-    if (c.hikeId !== hikeId || !c.trackId || seen.has(c.trackId)) continue;
+    if (currentId(c.hikeId) !== currentId(hikeId) || !c.trackId || seen.has(c.trackId)) continue;
     seen.add(c.trackId);
     const f = cachedFacts(c.trackId);
     if (f && f.distanceM > 0 && f.movingS > 0) out.push({ startedAt: f.startedAt, movingS: f.movingS, distanceM: f.distanceM });

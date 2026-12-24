@@ -173,6 +173,13 @@ class RecorderService : Service() {
 
         fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
+        /** The stored "Spoken updates" choice. One stored before voice was off by default is dropped, once. */
+        fun storedVoice(context: Context): Boolean? {
+            val p = prefs(context)
+            if (!p.getBoolean("voiceOffReset", false)) p.edit().remove("navVoice").putBoolean("voiceOffReset", true).apply()
+            return if (p.contains("navVoice")) p.getBoolean("navVoice", false) else null
+        }
+
         /** App-specific external storage, so `adb pull` can read a track on any build. */
         fun tracksDir(context: Context): File {
             val dir = context.getExternalFilesDir("tracks") ?: File(context.filesDir, "tracks")
@@ -212,7 +219,7 @@ class RecorderService : Service() {
                 .put("recording", false).put("hikeId", JSONObject.NULL).put("route", JSONObject.NULL)
                 .put("progressM", JSONObject.NULL).put("offM", JSONObject.NULL).put("offRoute", false).put("next", JSONObject.NULL)
                 .put("stats", JSONObject.NULL)
-                .put("activity", p.getString("navActivity", "hike")).put("voice", p.getBoolean("navVoice", true))
+                .put("activity", p.getString("navActivity", "hike")).put("voice", storedVoice(context) ?: false)
                 .put("units", p.getString("navUnits", "imperial"))
         }
 
@@ -273,7 +280,7 @@ class RecorderService : Service() {
     private var navigator: Navigator? = null
     private var splits = SplitCues("imperial")
     private var activity = "hike"
-    private var voiceOn = true
+    private var voiceOn = false
     private var units = "imperial"
     private var voice: Voice? = null
     private var terrain: TerrainSampler? = null
@@ -497,7 +504,7 @@ class RecorderService : Service() {
     private fun setUpLiveHike(id: String, file: File, options: StartOptions?, run: ReplayRun?, resuming: Boolean) {
         val p = prefs(this)
         activity = options?.activity?.takeIf { it in ACTIVITIES } ?: meta.optString("activity").takeIf { it in ACTIVITIES } ?: "hike"
-        voiceOn = options?.voice ?: (if (meta.has("voice")) meta.optBoolean("voice") else p.getBoolean("navVoice", true))
+        voiceOn = VoiceRule.resolve(options?.voice, if (meta.has("voice")) meta.optBoolean("voice") else null, meta.optInt("voiceRev"), storedVoice(this))
         units = options?.units?.takeIf { it == "metric" || it == "imperial" } ?: meta.optString("units").takeIf { it == "metric" || it == "imperial" } ?: (p.getString("navUnits", null) ?: "imperial")
         var route: NavRoute? = options?.route
         var fresh = route != null
@@ -513,7 +520,7 @@ class RecorderService : Service() {
             route = r
             setAt = at
         }
-        meta.put("activity", activity).put("voice", voiceOn).put("units", units)
+        meta.put("activity", activity).put("voice", voiceOn).put("voiceRev", VoiceRule.REV).put("units", units)
         val r = route
         if (r != null) {
             meta.put("route", r.info())
@@ -751,14 +758,14 @@ class RecorderService : Service() {
         hikeId ?: throw TrackLibrary.Refusal("Not recording", "NOT_RECORDING")
         if (voiceIn != null) {
             voiceOn = voiceIn
-            if (voiceOn) voice().start()
+            if (voiceOn) voice().start() else voice?.hush()
         }
         if (unitsIn != null) {
             units = unitsIn
             navigator?.units = unitsIn
             splits.units = unitsIn
         }
-        meta.put("voice", voiceOn).put("units", units)
+        meta.put("voice", voiceOn).put("voiceRev", VoiceRule.REV).put("units", units)
         writeMeta()
         rememberForNextStart()
         publishNav()

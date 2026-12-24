@@ -73,12 +73,12 @@ export function totalText(series: Series, value: number, units: Units): string {
   return formatNumber(value);
 }
 
-/** What a crossed threshold is called: Your first hike, 50 mi hiked, 5 park stamps. */
+/** What a lifetime threshold is called: Your first hike, 50 mi in total, 5 park stamps in total. */
 export function crossingTitle(c: Pick<Crossing, "series" | "n">, units: Units): string {
   const t = thresholdText(c.series, c.n, units);
-  if (c.series === "hikes") return c.n === 1 ? "Your first hike" : `${t} hikes`;
-  if (c.series === "parks") return c.n === 1 ? "Your first park stamp" : `${t} park stamps`;
-  return c.series === "distance" ? `${t} hiked` : `${t} climbed`;
+  if (c.series === "hikes") return c.n === 1 ? "Your first hike" : `${t} hikes in total`;
+  if (c.series === "parks") return c.n === 1 ? "Your first park stamp" : `${t} park stamps in total`;
+  return c.series === "distance" ? `${t} in total` : `${t} climbed in total`;
 }
 
 /** The one line under a crossing, when it has one worth saying. */

@@ -77,13 +77,13 @@ const check = (ok, label, detail = "") => {
 // ---- 2. build the real app, fixtures, serve ---------------------------------------------------
 execFileSync(process.execPath, [join(APP, "node_modules/vite/bin/vite.js"), "build", "--config", join(APP, "vite.config.ts"), "--outDir", SITE, "--emptyOutDir", "--logLevel", "warn"], { cwd: APP, stdio: ["ignore", "ignore", "inherit"] });
 const { Terrain } = await import(join(APP, "pipeline/lib/terrain.mjs"));
-const terrain = new Terrain(join(APP, "pipeline/out/norcal/norcal-terrain.pmtiles"), 12);
+const terrain = new Terrain(join(APP, "pipeline/out/marin/marin-terrain.pmtiles"), 12);
 const { tracks } = await makeFixtures(join(SITE, "fixture"), terrain);
 await terrain.close();
-const server = spawn(process.execPath, [join(APP, "app/test/serve.mjs"), SITE, String(PORT)], { stdio: "ignore" });
+const server = spawn(process.execPath, [join(APP, "app/test/serve.mjs"), SITE, String(PORT), join(APP, "pipeline/out/marin")], { stdio: "ignore" });
 process.on("exit", () => server.kill());
 await new Promise((r) => setTimeout(r, 500));
-const search = JSON.parse(readFileSync(join(APP, "pipeline/out/norcal/norcal-search.json"), "utf8"));
+const search = JSON.parse(readFileSync(join(APP, "pipeline/out/marin/marin-search.json"), "utf8"));
 const seedHikes = search.hikes.filter((h) => h.kind === "hike" && h.curated).slice(0, 3).map((h) => ({ id: h.id, name: h.name, addedAt: 1795896000000 }));
 
 // The plugin's stand-in: lane A's surface (user data in localStorage, the recorder) and lane Y's
@@ -145,6 +145,8 @@ page.on("pageerror", (e) => logs.push(`PAGEERROR ${e.message}`));
 const start = async () => {
   await page.goto(`http://127.0.0.1:${PORT}/`);
   await page.waitForFunction(() => window.__sb?.packs.state.phase === "ready", null, { timeout: 900_000 });
+  // The stand-in is recording, so the app opens on Record.
+  await page.click("#tab-explore");
   await page.waitForSelector(".list-results .card", { timeout: 60_000 });
 };
 // A fresh document: three saved hikes, no settings; no mirror.
@@ -295,6 +297,7 @@ for (const s of ["explore", "filters", "trail", "list", "record", "you", "you-hi
 logs.length = 0;
 await page.reload();
 await page.waitForFunction(() => window.__sb?.packs.state.phase === "ready", null, { timeout: 120_000 });
+await page.click("#tab-explore");
 await page.waitForSelector(".list-results .card");
 const firstCard = await page.evaluate(() => document.querySelector(".list-results .card")?.innerText.replace(/ /g, " "));
 const boot = logs.find((l) => l.startsWith("SB_SETTINGS_BOOT"));

@@ -1,5 +1,6 @@
 // A hike card: name, park, distance, climb, time, difficulty and how far away it is. Names and
 // parks sit on one line; a long one is set smaller rather than wrapped or cut (design gates).
+import { cardCoverHtml } from "../park/covers";
 import { isBigText } from "../shared/text-zoom";
 import { formatDistance, formatDuration, formatElevation } from "../shared";
 import type { HikeSummary } from "./search-data";
@@ -23,12 +24,13 @@ export function cardHtml(h: HikeSummary, index: number, awayM: number | null, op
   const park = (h.park ?? h.agency) === opts.hidePark ? null : h.park ?? h.agency;
   return `<div class="card" data-i="${index}">
     <button type="button" class="card-open">
+      ${cardCoverHtml(h)}
       <span class="card-name" data-min="10.5">${esc(h.name)}</span>
-      ${park ? `<span class="card-park">${esc(park)}</span>` : ""}
+      ${park ? `<span class="card-park" data-min="10.5">${esc(park)}</span>` : ""}
       <span class="card-stats"><span>${formatDistance(h.distanceM, undefined, { digits: opts.digits })}</span>${h.climbM === null ? "" : `<span>${formatElevation(h.climbM)}</span>`}${
         h.hours === null ? "" : `<span>${formatDuration(h.hours * 3600)}</span>`
       }</span>
-      <span class="card-foot"><span class="card-diff"><span class="diff-mark diff-${h.difficulty}"></span>${DIFFICULTY_LABEL[h.difficulty]}</span>${
+      <span class="card-foot"><span class="card-diff"><span class="diff-mark diff-${h.difficulty}"></span>${DIFFICULTY_LABEL[h.difficulty]}</span>${h.closedKm ? `<span class="card-closed">Part closed</span>` : ""}${
         awayM === null ? "" : `<span class="card-away">${formatDistance(awayM, undefined, { digits: opts.awayDigits })} away</span>`
       }</span>
       ${opts.meta ? `<span class="card-meta">${esc(opts.meta)}</span>` : ""}

@@ -5,7 +5,7 @@
 // Checks: typing "tenn" puts Tennessee Valley Trail first; every filter option's count in the
 // sheet equals the count computed here in Node straight from the JSON (written separately from
 // app/src/explore/filters.ts, from the same definitions); and every state (loading, empty, list,
-// no location, search, place, no results, filters, sort, map) at 360, 390 and 412 px, light and
+// no location, search, place, park page, no results, filters, sort, map) at 360, 390 and 412 px, light and
 // dark, audited for contrast, wraps and overflow. Exits 3 when the pack has no search file yet.
 // The phone half (parse time under 300 ms, section 7 item 3) is app/test/phone-gate-2.9.mjs.
 import { spawn } from "node:child_process";
@@ -95,6 +95,10 @@ const NODE = {
   "suits:wheelchair": (h) => h.wheelchair,
 };
 
+// Its own port when another run holds the usual one, so no other build is ever tested.
+const PORT = Number(process.env.GATE_PORT ?? 4611);
+const BASE = `http://127.0.0.1:${PORT}/`;
+
 // --- servers: the real pack, and one without a search file for the empty state ---------------
 const emptyPack = join(OUT, "packs-empty");
 rmSync(emptyPack, { recursive: true, force: true });
@@ -103,8 +107,8 @@ const mapFiles = manifest.files.filter((f) => ["base", "trails", "terrain"].incl
 for (const f of mapFiles) cpSync(join(packs, f.name), join(emptyPack, f.name)); // APFS clones these
 writeFileSync(join(emptyPack, "manifest.json"), JSON.stringify({ ...manifest, files: mapFiles }));
 const servers = [
-  [4611, packs],
-  [4612, emptyPack],
+  [PORT, packs],
+  [PORT + 1, emptyPack],
 ].map(([port, dir]) => spawn(process.execPath, [join(HERE, "serve.mjs"), resolve(webRoot), String(port), dir], { stdio: "ignore" }));
 process.on("exit", () => servers.forEach((s) => s.kill())); // never leave a server holding a port
 await new Promise((r) => setTimeout(r, 600));
@@ -125,6 +129,9 @@ async function capture(page, state, prepare) {
       await applyLook(page, scheme);
       if (prepare) await prepare();
       await page.waitForTimeout(300);
+      // The names are refitted on the next frame after a new width, and headless may not draw one
+      // until asked: draw two before anything is measured.
+      await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
       const a = await lookAudit(page, scheme);
       const file = `${state}-${scheme}-${w}.png`;
       await page.screenshot({ path: join(SHOTS, file) });
@@ -153,7 +160,7 @@ const page = ctx.pages()[0] ?? (await ctx.newPage());
 const logs = [];
 page.on("console", (m) => /SB_(SEARCH|PACKS|TAB_ERROR)/.test(m.text()) && logs.push(m.text()));
 page.on("pageerror", (e) => logs.push(`PAGEERROR ${e.message}`));
-await page.goto("http://127.0.0.1:4611/");
+await page.goto(BASE);
 await ready(page);
 await listed(page);
 await page.waitForFunction(() => /closest to you/.test(document.querySelector(".list-count")?.textContent ?? ""), null, { timeout: 30_000 });
@@ -173,7 +180,7 @@ if (longOne) {
     headings: [...document.querySelectorAll(".list-results .list-section")].map((e) => e.textContent),
     names: [...document.querySelectorAll(".list-results .card-name")].map((e) => e.textContent),
   }));
-  numbers.longTrailFound = numbers.longTrailSearch.names.includes(longOne.name) && numbers.longTrailSearch.headings.includes("Long trails");
+  numbers.longTrailFound = numbers.longTrailSearch.names.includes(longOne.name) && numbers.longTrailSearch.headings.includes("Multi-day hikes");
   await search(page, "");
   numbers.plainListCount = await page.evaluate(() => document.querySelector(".list-count")?.textContent);
   numbers.plainListHikesOnly = String(numbers.plainListCount).startsWith(hikesCountText());
@@ -189,7 +196,12 @@ if (placesEntry) {
   await capture(page, "explore-search-place");
   const places = JSON.parse(readFileSync(join(packs, placesEntry.name), "utf8")).places;
   const mill = places.find((x) => x.name === "Mill Valley");
-  await page.locator(".place-row", { hasText: "Mill Valley" }).first().click();
+  numbers.placeAboveHikes = await page.evaluate(() => {
+    const row = [...document.querySelectorAll(".place-row[data-place]")].find((e) => /Hikes near Mill Valley/.test(e.textContent));
+    const card = document.querySelector(".explore-list .card");
+    return Boolean(row && (!card || row.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING));
+  });
+  await page.locator(".place-row[data-place]", { hasText: "Mill Valley" }).first().click();
   await page.waitForFunction(() => /near Mill Valley/.test(document.querySelector(".list-count")?.textContent ?? ""));
   // Curated hikes list first, nearest first among them; without curated hikes, the nearest hike.
   const curatedHikes = all.filter((r) => r.kind === "hike" && r.curated);
@@ -201,21 +213,72 @@ if (placesEntry) {
   await capture(page, "explore-near-place");
   await page.click('[data-act="clear-place"]');
 }
-// Park search: a park's name offers its hikes; the count equals Node's from parkId.
+// Park search: the park is listed first, and its row opens the park page with all its hikes.
 const parks = raw.parks ?? [];
 const bigPark = [...parks].sort((a, b) => b.hikes - a.hikes)[0];
 if (bigPark) {
-  const word = bigPark.name.split(/\s+/).find((w) => w.length >= 5) ?? bigPark.name;
   await search(page, bigPark.name);
   numbers.parkRows = await page.evaluate(() => [...document.querySelectorAll(".place-row")].map((e) => e.textContent.trim()));
-  await page.locator(".place-row", { hasText: bigPark.name }).first().click();
-  await page.waitForFunction((n) => (document.querySelector(".list-count")?.textContent ?? "").includes(n), bigPark.name);
-  numbers.parkHeadline = await page.textContent(".list-count");
-  const inPark = all.filter((r) => r.kind === "hike" && r.parkId === bigPark.id).length;
-  numbers.parkCountMatches = numbers.parkHeadline.startsWith(`${inPark.toLocaleString("en-US")} ${inPark === 1 ? "hike" : "hikes"} in`);
-  numbers.parkWord = word;
-  await capture(page, "explore-in-park");
-  await page.click('[data-act="clear-place"]');
+  // Parks, then places whose name starts with what was typed, then hikes, then other places.
+  numbers.parkListedFirst = await page.evaluate((name) => {
+    const all = [...document.querySelectorAll(".explore-list .place-row:not([data-ask]), .explore-list .card")];
+    const starts = (e) => e.textContent.trim().replace(/^Hikes near /, "").toLowerCase().startsWith(name.toLowerCase());
+    const rank = (e) => (e.matches("[data-park]") ? 0 : e.matches(".card") ? 2 : starts(e) ? 1 : 3);
+    return all[0]?.matches("[data-park]") && all[0].textContent.includes(name) && all.every((e, i) => i === 0 || rank(all[i - 1]) <= rank(e));
+  }, bigPark.name);
+  await page.locator(".place-row[data-park]", { hasText: bigPark.name }).first().click();
+  await page.waitForSelector(".page-park .park-hikes .card");
+  const inPark = all.filter((r) => r.kind === "hike" && r.parkId === bigPark.id);
+  // Cards come a page at a time: scroll until they stop arriving.
+  for (let before = -1, now = 0; now !== before; ) {
+    before = now;
+    await page.locator(".page-park .trail-scroll").evaluate((e) => (e.scrollTop = e.scrollHeight));
+    await page.waitForTimeout(300);
+    now = await page.locator(".page-park .park-hikes .card").count();
+  }
+  const shown = await page.evaluate(() => [...document.querySelectorAll(".page-park .park-hikes .card-name")].map((e) => e.textContent));
+  numbers.parkHeadline = await page.textContent(".page-park .trail-section .trail-h2");
+  numbers.parkCountMatches =
+    numbers.parkHeadline === `${inPark.length.toLocaleString("en-US")} ${inPark.length === 1 ? "hike" : "hikes"}` &&
+    JSON.stringify([...shown].sort()) === JSON.stringify(inPark.map((r) => r.name).sort());
+  numbers.parkPage = await page.evaluate(() => ({
+    name: document.querySelector(".page-park .trail-name")?.textContent,
+    directions: document.querySelector('.page-park [data-park-act="directions"]')?.getAttribute("href") ?? "",
+    map: Boolean(document.querySelector(".page-park .trail-map canvas")),
+  }));
+  numbers.parkPageComplete =
+    numbers.parkPage.name === bigPark.name && numbers.parkPage.directions.startsWith("https://www.google.com/maps/dir/") && numbers.parkPage.map;
+  await page.locator(".page-park .trail-scroll").evaluate((e) => (e.scrollTop = 0));
+  await capture(page, "park-page");
+  // One tap is one action: one history entry and one hike page; the bookmark opens one sheet.
+  await page.evaluate(() => {
+    window.__entries = 0;
+    for (const name of ["pushState", "replaceState"]) {
+      const real = history[name].bind(history);
+      history[name] = (...a) => (window.__entries++, real(...a));
+    }
+  });
+  const counts = () =>
+    page.evaluate(() => ({ entries: window.__entries, pages: document.querySelectorAll(".trail-layer").length, sheets: document.querySelectorAll(".sheet-layer:not(.is-leaving)").length }));
+  await page.locator(".page-park .card-open").first().click();
+  await page.waitForSelector(".page-hike .trail-name");
+  await page.waitForTimeout(800);
+  numbers.parkCardTap = await counts();
+  await page.click('.page-hike [data-trail="back"]');
+  await page.waitForSelector(".page-hike", { state: "detached" });
+  await page.evaluate(() => (window.__entries = 0));
+  await page.locator(".page-park .card-save").first().click();
+  await page.waitForSelector(".sheet-layer .save-row");
+  await page.waitForTimeout(800);
+  numbers.parkSaveTap = await counts();
+  await page.click(".sheet-close");
+  await page.waitForSelector(".sheet-layer", { state: "detached" });
+  numbers.parkTapsOnce =
+    numbers.parkCardTap.entries === 1 && numbers.parkCardTap.pages === 2 && numbers.parkSaveTap.entries === 1 && numbers.parkSaveTap.pages === 1 && numbers.parkSaveTap.sheets === 1;
+  await page.click('[data-park-act="back"]');
+  await page.waitForSelector(".page-park", { state: "detached" });
+  numbers.parkBackToSearch = (await page.inputValue(".search-input")) === bigPark.name;
+  await search(page, "");
 }
 
 await search(page, "zzqxjv");
@@ -313,7 +376,7 @@ await ctx.close();
   const browser = await chromium.launch({ args: ARGS });
   const c = await browser.newContext({ deviceScaleFactor: 2 });
   const p = await c.newPage();
-  await p.goto("http://127.0.0.1:4611/");
+  await p.goto(BASE);
   await ready(p);
   await listed(p);
   await capture(p, "explore-no-location");
@@ -327,7 +390,7 @@ await ctx.close();
   const browser = await chromium.launch({ args: ARGS });
   const c = await browser.newContext({ deviceScaleFactor: 2 });
   const p = await c.newPage();
-  await p.goto("http://127.0.0.1:4612/");
+  await p.goto(`http://127.0.0.1:${PORT + 1}/`);
   await ready(p);
   await p.waitForSelector(".empty");
   await capture(p, "explore-empty");
@@ -353,12 +416,19 @@ const summary = {
   plainListCount: numbers.plainListCount,
   plainListHikesOnly: numbers.plainListHikesOnly,
   placeRows: numbers.placeRows,
+  placeAboveHikes: numbers.placeAboveHikes,
   placeHeadline: numbers.placeHeadline,
   placeFirstIsNearest: numbers.placeFirstIsNearest,
   placeCountMatches: numbers.placeCountMatches,
   parkRows: numbers.parkRows,
   parkHeadline: numbers.parkHeadline,
   parkCountMatches: numbers.parkCountMatches,
+  parkListedFirst: numbers.parkListedFirst,
+  parkPageComplete: numbers.parkPageComplete,
+  parkBackToSearch: numbers.parkBackToSearch,
+  parkTapsOnce: numbers.parkTapsOnce,
+  parkCardTap: numbers.parkCardTap,
+  parkSaveTap: numbers.parkSaveTap,
   leastClimbFirst: numbers.leastClimbFirst,
   logs: logs.slice(0, 12),
 };
@@ -367,6 +437,6 @@ console.log(JSON.stringify(summary, null, 2));
 for (const f of countFails) console.log("COUNT", JSON.stringify(f));
 for (const f of auditFails) console.log("FAIL", f.state, f.scheme, f.width, JSON.stringify({ fails: f.fails, wraps: f.wraps, clipped: f.clipped, overflowX: f.overflowX }));
 const longOk = !longOne || (numbers.longTrailFound && numbers.plainListHikesOnly);
-const placeOk = !placesEntry || (numbers.placeFirstIsNearest && numbers.placeCountMatches);
-const parkOk = !bigPark || numbers.parkCountMatches;
+const placeOk = !placesEntry || (numbers.placeAboveHikes && numbers.placeFirstIsNearest && numbers.placeCountMatches);
+const parkOk = !bigPark || (numbers.parkListedFirst && numbers.parkCountMatches && numbers.parkPageComplete && numbers.parkBackToSearch && numbers.parkTapsOnce);
 process.exit(numbers.tennFirstIsTennesseeValley && longOk && placeOk && parkOk && !countFails.length && !auditFails.length ? 0 : 1);

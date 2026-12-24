@@ -24,7 +24,7 @@ export interface Chip {
 const WEEKDAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const ATTRACTION: Record<string, string> = { waterfall: "Waterfall", viewpoint: "Viewpoint", peak: "Peak", lake: "Lake", river: "River", beach: "Beach", cave: "Cave", hot_spring: "Hot spring" };
-const SHAPE: Record<string, string> = { loop: "Loop", lollipop: "Lollipop", "out-and-back": "Out and back", "point-to-point": "Point to point" };
+const SHAPE: Record<string, string> = { loop: "Loop", lollipop: "Loop with a stem", "out-and-back": "Out and back", "point-to-point": "Point to point" };
 const SOFT: Record<string, string> = { shade: "Shade", views: "Views", water: "Near water", quiet: "Quiet", new: "New to you" };
 
 /** What the request was taken to mean, one chip each. Tapping one removes it. */

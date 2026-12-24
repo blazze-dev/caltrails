@@ -16,6 +16,8 @@ import {
   formatClock,
 } from "../shared";
 import type { ParkHit, ParkIndex } from "./stamps";
+import { hikesNear, matchTrack } from "./match";
+import { MATCH_PREFIX, forgetOwnPhotos } from "./own-photo";
 
 export type Archives = { base: PMTiles; trails: PMTiles; terrain: PMTiles };
 
@@ -95,6 +97,7 @@ function writeCache(s: TrackSummary, terrain: boolean, facts: HikeFacts): void {
 export function forgetCache(hikeId: string): void {
   try {
     localStorage.removeItem(cacheKey(hikeId));
+    localStorage.removeItem(matchKey(hikeId));
   } catch {
     /* not critical */
   }
@@ -271,17 +274,72 @@ export function defaultTitle(startedAt: number, activity?: TrackSummary["activit
   return `${WEEKDAY.format(d)} ${part} ${ACTIVITY_NOUN[activity ?? "hike"] ?? "hike"}`;
 }
 
-export function titleOf(h: TrackSummary): string {
-  return h.title?.trim() || defaultTitle(h.startedAt, h.activity);
+// A recording without a typed title is called after the hike it did (match.ts). The answer is
+// kept beside the facts, never written into the track, so a title you type always wins.
+type Named = { sig: string; match: { id: string; name: string; park: string | null } | null };
+const matchKey = (hikeId: string) => `${MATCH_PREFIX}${hikeId}`;
+
+function readNamed(hikeId: string): Named | null {
+  try {
+    return JSON.parse(localStorage.getItem(matchKey(hikeId)) ?? "null") as Named | null;
+  } catch {
+    return null;
+  }
 }
 
-const SHORT_DATE = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric" });
-const LONG_DATE = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+/** The hike a recording was found to be, or null (none, or not looked for yet). */
+export const matchedOf = (hikeId: string): Named["match"] => readNamed(hikeId)?.match ?? null;
+
+/**
+ * Looks for the hike a recording did, once per trim and pack, and keeps the answer. Without the
+ * pack's search and hike lines there is nothing to look in, so nothing is kept. Resolves true
+ * when the recording's name changed.
+ */
+export async function rememberMatch(
+  h: TrackSummary,
+  /** Every fix, or a way to read them; asked only when there is something to look for. */
+  points: ReadonlyArray<{ lat: number; lon: number }> | (() => Promise<ReadonlyArray<{ lat: number; lon: number }>>),
+  file: (kind: "search" | "geometry") => Promise<Blob | null | undefined>,
+): Promise<boolean> {
+  if (h.recording) return false;
+  const [search, geometry] = await Promise.all([file("search"), file("geometry")]);
+  if (!search || !geometry) return false;
+  const sig = `${search.size}:${h.trimStart ?? ""}:${h.trimEnd ?? ""}`;
+  const known = readNamed(h.hikeId);
+  if (known?.sig === sig) return false;
+  // Always the full series, never a thinned line, so every screen keeps the same answer.
+  if (typeof points === "function") points = await points();
+  if (points.length < 2) return false;
+  const bounds: [number, number, number, number] = [180, 90, -180, -90];
+  for (const p of points) {
+    bounds[0] = Math.min(bounds[0], p.lon);
+    bounds[1] = Math.min(bounds[1], p.lat);
+    bounds[2] = Math.max(bounds[2], p.lon);
+    bounds[3] = Math.max(bounds[3], p.lat);
+  }
+  const m = matchTrack(points, await hikesNear(search, geometry, bounds));
+  const match = m && { id: m.id, name: m.name, park: m.park };
+  try {
+    localStorage.setItem(matchKey(h.hikeId), JSON.stringify({ sig, match } satisfies Named));
+  } catch {
+    return false; // no storage: the name by day and time stays
+  }
+  forgetOwnPhotos();
+  return (known?.match?.name ?? null) !== (match?.name ?? null);
+}
+
+export function titleOf(h: TrackSummary): string {
+  return h.title?.trim() || matchedOf(h.hikeId)?.name || defaultTitle(h.startedAt, h.activity);
+}
+
+// No weekday: a recording's own name can carry one already ("Saturday afternoon hike").
+const SHORT_DATE = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
+const LONG_DATE = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric" });
 const MONTH = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" });
 
-/** "Sat, Nov 28 at 12:02 PM". */
+/** "Nov 28 at 12:02 PM". */
 export const shortWhen = (t: number) => `${SHORT_DATE.format(t)} at ${formatClock(t)}`;
-/** "Saturday, November 28, 2026 at 12:02 PM". */
+/** "November 28, 2026 at 12:02 PM". */
 export const longWhen = (t: number) => `${LONG_DATE.format(t)} at ${formatClock(t)}`;
 export const clockTime = (t: number) => formatClock(t);
 export const monthOf = (t: number) => MONTH.format(t);

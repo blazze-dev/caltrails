@@ -79,11 +79,11 @@ execFileSync(process.execPath, [join(APP, "node_modules/vite/bin/vite.js"), "bui
   stdio: ["ignore", "ignore", "inherit"],
 });
 const { Terrain } = await import(join(APP, "pipeline/lib/terrain.mjs"));
-const terrain = new Terrain(join(APP, "pipeline/out/norcal/norcal-terrain.pmtiles"), 12);
+const terrain = new Terrain(join(APP, "pipeline/out/marin/marin-terrain.pmtiles"), 12);
 const { tracks } = await makeFixtures(join(SITE, "fixture"), terrain);
 await terrain.close();
 console.log(`note  ${tracks.length} fixture tracks: ${tracks.map((t) => `${t.summary.hikeId} (${t.summary.fixes} fixes)`).join(", ")}`);
-const server = spawn(process.execPath, [join(APP, "app/test/serve.mjs"), SITE, String(PORT)], { stdio: "ignore" });
+const server = spawn(process.execPath, [join(APP, "app/test/serve.mjs"), SITE, String(PORT), join(APP, "pipeline/out/marin")], { stdio: "ignore" });
 await new Promise((r) => setTimeout(r, 500));
 
 const { audit } = await import(join(APP, "app/test/audit.mjs"));

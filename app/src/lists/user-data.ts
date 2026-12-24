@@ -8,6 +8,7 @@
 //   completed: [{ hikeId, name, date: "YYYY-MM-DD", trackId: string | null, addedAt }]
 //   recent:    [{ id, name, viewedAt }], newest first, at most MAX_RECENT
 // Saved, Favorites and Planned are built in: always present in that order, never renamed or deleted.
+import { currentId } from "../explore/search-data";
 import { Library, type TrackLibraryPlugin, type UserDataDoc } from "../shared";
 
 export type ListEntry = { id: string; name: string; addedAt: number };
@@ -86,11 +87,13 @@ export const loaded = () => current !== null;
 export const allLists = (): HikeList[] => data().lists;
 export const allCompleted = (): Completed[] => data().completed;
 export const allRecent = (): Viewed[] => data().recent;
+/** A hike merged into another since it was saved is still the same hike. */
+const same = (a: string, b: string) => currentId(a) === currentId(b);
 export const listById = (id: string) => data().lists.find((l) => l.id === id) ?? null;
 /** True when the hike is in any list. */
-export const isSaved = (id: string) => data().lists.some((l) => l.hikes.some((h) => h.id === id));
-export const inList = (listId: string, hikeId: string) => Boolean(listById(listId)?.hikes.some((h) => h.id === hikeId));
-export const completedFor = (id: string) => data().completed.filter((c) => c.hikeId === id);
+export const isSaved = (id: string) => data().lists.some((l) => l.hikes.some((h) => same(h.id, id)));
+export const inList = (listId: string, hikeId: string) => Boolean(listById(listId)?.hikes.some((h) => same(h.id, hikeId)));
+export const completedFor = (id: string) => data().completed.filter((c) => same(c.hikeId, id));
 
 export const MAX_LIST_NAME = 40;
 const cleanName = (name: string) => name.replace(/\s+/g, " ").trim().slice(0, MAX_LIST_NAME);
@@ -127,7 +130,7 @@ export function setInList(listId: string, hike: { id: string; name: string }, on
   return change((d) => {
     const list = d.lists.find((l) => l.id === listId);
     if (!list) throw new Error("no such list");
-    list.hikes = list.hikes.filter((h) => h.id !== hike.id);
+    list.hikes = list.hikes.filter((h) => !same(h.id, hike.id));
     if (on) list.hikes.unshift({ id: hike.id, name: hike.name, addedAt: Date.now() });
   });
 }
@@ -135,7 +138,7 @@ export function setInList(listId: string, hike: { id: string; name: string }, on
 export function setSaved(hike: { id: string; name: string }, saved: boolean) {
   return change((d) => {
     const list = d.lists.find((l) => l.id === "saved")!;
-    list.hikes = list.hikes.filter((h) => h.id !== hike.id);
+    list.hikes = list.hikes.filter((h) => !same(h.id, hike.id));
     if (saved) list.hikes.unshift({ id: hike.id, name: hike.name, addedAt: Date.now() });
   });
 }
@@ -168,7 +171,7 @@ export function restoreDone(entries: Completed[]) {
 /** Puts a hike at the top of Recently viewed. Called each time its trail page opens. */
 export function markViewed(hike: { id: string; name: string }) {
   return change((d) => {
-    d.recent = [{ id: hike.id, name: hike.name, viewedAt: Date.now() }, ...d.recent.filter((r) => r.id !== hike.id)].slice(0, MAX_RECENT);
+    d.recent = [{ id: hike.id, name: hike.name, viewedAt: Date.now() }, ...d.recent.filter((r) => !same(r.id, hike.id))].slice(0, MAX_RECENT);
   });
 }
 

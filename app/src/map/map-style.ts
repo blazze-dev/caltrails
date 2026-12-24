@@ -4,12 +4,14 @@
 // hands out styles for the look and units on screen (job 2.14's settings, job T's themes). bindMap
 // keeps a map in step with those settings: restyled when the look or units change, layers shown
 // or hidden by the map settings on every style load.
-import { addProtocol, getGlobalDispatcher, setWorkerUrl, type Map, type StyleSpecification } from "maplibre-gl";
+import { addProtocol, getGlobalDispatcher, setWorkerUrl, type GeoJSONSource, type Map, type StyleSpecification } from "maplibre-gl";
+import type { Feature, FeatureCollection, Point } from "geojson";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import contourWorkerUrl from "../../../node_modules/maplibre-contour/dist/add-protocol-worker.js?url";
 import mlcontour from "maplibre-contour";
 import { FileSource, PMTiles, Protocol } from "pmtiles";
-import { contourOptions, flavorScheme, trailStyle, type FlavorName, type HeightUnit, type Units } from "../../style/style";
+import { HIKE_NAMES, PARK_NAMES, contourOptions, flavorScheme, trailStyle, type FlavorName, type HeightUnit, type Units } from "../../style/style";
+import { exploreData, type ExploreData } from "../explore/explore-tab";
 import type { Packs } from "../packs/loader";
 import { M_PER_FT, applyMapLayers, effectiveFlavor, getUnits, onSettingsChange, onThemeChange, onUnitsChange, roundParts } from "../shared";
 
@@ -79,6 +81,22 @@ export function packStyle(packs: Packs): Promise<StyleFor | null> {
   return ready;
 }
 
+type Points = FeatureCollection<Point>;
+const point = (coordinates: [number, number], properties: Record<string, unknown>): Feature<Point> => ({ type: "Feature", properties, geometry: { type: "Point", coordinates } });
+
+let names: { from: ExploreData; hikes: Points; parks: Points } | null = null;
+/** The name points every map draws, built once from the search file: two per hike, one per park. */
+export function namePoints(from: ExploreData) {
+  if (names?.from === from) return names;
+  const hikes = from.hikes.flatMap((h) => {
+    if (h.longTrail) return [];
+    const props = { id: h.id, name: h.name, difficulty: h.difficulty, curated: h.curated, km: h.distanceM / 1000 };
+    return [point(h.centre, { ...props, where: "middle" }), point(h.start, { ...props, where: "start" })];
+  });
+  const parks = from.parks.filter((p) => p.hikes > 0).map((p) => point(p.label ?? p.centre, { id: p.id, name: p.name, hikes: p.hikes }));
+  return (names = { from, hikes: { type: "FeatureCollection", features: hikes }, parks: { type: "FeatureCollection", features: parks } });
+}
+
 /**
  * Keeps a map in step with the settings: a new style when the look (any theme change, including
  * between two themes of one scheme) or the units change, and the map layer settings applied on
@@ -87,10 +105,22 @@ export function packStyle(packs: Packs): Promise<StyleFor | null> {
  */
 export function bindMap(map: Map, style: StyleFor): () => void {
   const restyle = () => map.setStyle(style(effectiveFlavor(), getUnits()));
-  const layers = () => applyMapLayers(map);
+  let stopped = false;
+  const fillNames = () =>
+    void exploreData.then((d) => {
+      if (stopped || !d) return;
+      const n = namePoints(d);
+      (map.getSource(HIKE_NAMES) as GeoJSONSource | undefined)?.setData(n.hikes);
+      (map.getSource(PARK_NAMES) as GeoJSONSource | undefined)?.setData(n.parks);
+    });
+  const layers = () => {
+    applyMapLayers(map);
+    fillNames();
+  };
   map.on("style.load", layers);
   const stops = [onThemeChange(restyle), onUnitsChange(restyle), onSettingsChange(layers)];
   return () => {
+    stopped = true;
     map.off("style.load", layers);
     for (const stop of stops) stop();
   };

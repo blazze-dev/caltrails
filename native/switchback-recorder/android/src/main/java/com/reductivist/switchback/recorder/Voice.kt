@@ -19,6 +19,19 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
+ * Whether cues are spoken. Off until the hiker turns "Spoken updates" on. A `voice: true` stored
+ * before that rule (no `voiceRev` beside it) does not count, so a hike resumed after the update
+ * stays quiet. No Android classes, so the JVM tests run it.
+ */
+object VoiceRule {
+    /** Written beside `voice` in a hike's meta file. */
+    const val REV = 1
+
+    fun resolve(option: Boolean?, metaVoice: Boolean?, metaRev: Int, storedVoice: Boolean?): Boolean =
+        option ?: if (metaVoice != null) metaRev >= REV && metaVoice else storedVoice ?: false
+}
+
+/**
  * Speaks cues with Android's own text to speech, which works offline with the phone's installed
  * voice, and vibrates for the off-route alert. Lives in the recording service, so it works with
  * the screen off (PLAN.md decision 5). Speech asks for a short, ducking audio focus as a
@@ -162,6 +175,17 @@ class Voice(private val context: Context, private val onSpoken: (String) -> Unit
             }
         } catch (e: Exception) {
             Log.e(RecorderService.TAG, "vibration refused", e)
+        }
+    }
+
+    /** Spoken updates switched off: what is being said and what is queued both stop now. */
+    fun hush() {
+        synchronized(waiting) { waiting.clear() }
+        main.removeCallbacks(watchdog)
+        tts?.stop()
+        synchronized(focusLock) {
+            texts.clear()
+            releaseLocked()
         }
     }
 

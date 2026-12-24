@@ -1,11 +1,12 @@
 // Explore tab (job 2.9). The app opens here. Hikes from the region's search file, closest first
 // (to you, or to the map's centre when location is off), curated hikes in their own section
 // ahead of the rest. Long trails (FORMAT.md kind "long-trail") are not listed with hikes: a
-// search by name finds them, last, under "Long trails", and any filter leaves them out. Search by hike, park or place; sort and filter in bottom sheets; a map view
+// search by name finds them, last, under "Multi-day hikes", and any filter leaves them out. Search by hike, park or place; sort and filter in bottom sheets; a map view
 // of the same results with "Search this area". Until the pack is copied it shows the copy.
 import { nearestAt } from "../map/tap";
 import { Map as MapLibre, type GeoJSONSource, type LngLatBounds } from "maplibre-gl";
 import { locationAgain, locationOnce } from "../shared/location-ask";
+import { positionState, watchPosition } from "../shared/position";
 import type { TabContext } from "../frame";
 import { bindMap, packStyle, savedCamera } from "../map/map-style";
 import { renderPackState } from "../packs/pack-view";
@@ -28,8 +29,11 @@ import {
   type Filters,
   type SortId,
 } from "./filters";
-import { FormatError, readPlaces, readSearch, type HikeSummary, type LonLat, type Park, type Place } from "./search-data";
-import { SearchIndex } from "./search-index";
+import { loadCoverIndex } from "../park/covers";
+import { ICONS } from "../icons";
+import { openParkPage } from "../shared/open";
+import { FormatError, hikeIndex, readPlaces, readSearch, type HikeSummary, type LonLat, type Park, type Place } from "./search-data";
+import { SearchIndex, norm } from "./search-index";
 import { moveCamera } from "../shared/motion";
 import { foldCredit } from "../shared/credit";
 
@@ -43,14 +47,13 @@ export const ICON = {
   clear: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg>`,
   down: `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`,
   lists: `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4-6 4V4a1 1 0 0 1 1-1z"/></svg>`,
-  park: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 5 13h4l-3 5h12l-3-5h4z"/><path d="M12 18v3"/></svg>`,
   // Ask CalTrails: a four point spark.
   ask: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3c.8 4.6 2.4 6.2 7 7-4.6.8-6.2 2.4-7 7-.8-4.6-2.4-6.2-7-7 4.6-.8 6.2-2.4 7-7z"/></svg>`,
   pin: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>`,
 };
 
-type Origin = { kind: "you" | "centre" | "place" | "park" | "area"; point: LonLat; label?: string };
-type Scope = { kind: "place"; place: Place } | { kind: "park"; park: Park } | null;
+type Origin = { kind: "you" | "centre" | "place" | "area"; point: LonLat; label?: string };
+type Scope = { kind: "place"; place: Place } | null;
 
 export interface ExploreData {
   hikes: HikeSummary[];
@@ -132,7 +135,7 @@ export function mount(ctx: TabContext) {
         <label class="search">${ICON.search}<input type="search" class="search-input" placeholder="Search hikes, parks or places" enterkeyhint="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Search hikes, parks or places"><button type="button" class="search-clear" aria-label="Clear search" hidden>${ICON.clear}</button></label>
         <div class="chips">
           <button type="button" class="chip" data-act="sort"><span class="chip-label"></span>${ICON.down}</button>
-          <button type="button" class="chip" data-act="filters"><span class="chip-label">Filters</span><span class="chip-count" hidden></span></button>
+          <button type="button" class="filter-button" data-act="filters" aria-label="Filters">${ICONS.filter}<span class="chip-count" hidden></span></button>
           <button type="button" class="chip" data-act="lists">${ICON.lists}<span class="chip-label">Lists</span></button>
         </div>
       </div>
@@ -237,7 +240,6 @@ export function mount(ctx: TabContext) {
   const origin = (): Origin => {
     if (area) return { kind: "area", point: area.getCenter().toArray() as LonLat };
     if (scope?.kind === "place") return { kind: "place", point: scope.place.point, label: scope.place.name };
-    if (scope?.kind === "park") return { kind: "park", point: you ?? scope.park.centre, label: scope.park.name };
     if (you) return { kind: "you", point: you };
     return { kind: "centre", point: savedCamera().center };
   };
@@ -252,11 +254,9 @@ export function mount(ctx: TabContext) {
     const found = query ? data!.index.search(query, { near: origin().point }) : null;
     const pool = found ? found.hikes : data!.hikes.map((_, i) => i);
     const filtering = activeCount(f) > 0;
-    const parkId = scope?.kind === "park" ? scope.park.id : null;
     const ids = pool.filter((i) => {
       const h = data!.hikes[i];
       if (h.longTrail && (!found || filtering)) return false;
-      if (parkId && h.parkId !== parkId) return false;
       if (area && !overlaps(h.bbox, area)) return false;
       return keep(h, i);
     });
@@ -291,7 +291,6 @@ export function mount(ctx: TabContext) {
     const o = origin();
     if (o.kind === "area") return `${count} in this area`;
     if (o.kind === "place") return `${count} near ${o.label}`;
-    if (o.kind === "park") return `${count} in ${o.label}`;
     if (query && sort === "match") return `${count} for this search`;
     const by = sort === "shortest" ? "shortest first" : sort === "climb" ? "least climb first" : o.kind === "you" ? "closest to you" : "closest to the map centre";
     return `${count}, ${by}`;
@@ -299,7 +298,7 @@ export function mount(ctx: TabContext) {
 
   const renderList = () => {
     if (!data) return;
-    const key = JSON.stringify([query, sort, filters, scope?.kind === "place" ? scope.place.name : scope?.kind === "park" ? scope.park.id : null, area?.toArray() ?? null]);
+    const key = JSON.stringify([query, sort, filters, scope?.place.name ?? null, area?.toArray() ?? null]);
     const same = key === listKey;
     listKey = key;
     // A list hidden behind the map view or another tab reads 0, so its place was noted before.
@@ -307,19 +306,34 @@ export function mount(ctx: TabContext) {
     const keep = same ? shown : 0;
     if (!same) listTop = 0;
     const recent = !query && !activeCount(filters) && !area && !scope ? readRecent() : [];
-    const byId = recent.length ? new Map(data.hikes.map((h, i) => [h.id, i])) : null;
+    const byId = recent.length ? hikeIndex(data.hikes) : null;
     const recentIdx = recent.map((id) => byId!.get(id)).filter((i): i is number => i !== undefined).slice(0, 3);
     const found = query ? data.index.search(query) : null;
     const o = origin();
     const parts: string[] = [];
-    if (found && (found.parks.length || found.places.length))
+    // Parks first, then the hikes, then places: a park's name typed is most often what is wanted.
+    if (found?.parks.length)
       parts.push(
-        `<div class="places">${found.places
-          .map((p, k) => `<button type="button" class="place-row" data-place="${k}">${ICON.pin}<span class="fit-line" data-min="13">Hikes near ${esc(p.name)}</span></button>`)
-          .join("")}${found.parks
-          .map((p, k) => `<button type="button" class="place-row" data-park="${k}">${ICON.park}<span class="fit-line" data-min="13">Hikes in ${esc(p.name)}</span></button>`)
+        `<div class="places">${found.parks
+          .map(
+            (p, k) =>
+              `<button type="button" class="place-row" data-park="${k}">${ICONS.park}<span class="park-row-text"><span class="fit-line" data-min="10.5">${esc(p.name)}</span><span class="park-row-type fit-line" data-min="12">${esc(
+                `${p.type ?? "Park"} · ${formatNumber(p.hikes)} ${p.hikes === 1 ? "hike" : "hikes"}`,
+              )}</span></span></button>`,
+          )
           .join("")}</div>`,
       );
+    // A place whose name begins with what was typed is likely the one meant: it sits above the
+    // hikes. Other place matches come after them.
+    const typed = norm(query).trim();
+    const placeRows = (starting: boolean) => {
+      const rows = (found?.places ?? [])
+        .map((p, k) => ({ p, k }))
+        .filter(({ p }) => norm(p.name).startsWith(typed) === starting)
+        .map(({ p, k }) => `<button type="button" class="place-row" data-place="${k}">${ICON.pin}<span class="fit-line" data-min="13">Hikes near ${esc(p.name)}</span></button>`);
+      if (rows.length) parts.push(`<div class="places">${rows.join("")}</div>`);
+    };
+    placeRows(true);
     if (askLine)
       parts.push(`<div class="places"><button type="button" class="place-row ask-row" data-ask>${ICON.ask}<span class="fit-line" data-min="13">${esc(askLine.label)}</span></button></div>`);
     // An Ask answer with no name matches stands alone: no "0 hikes" and no empty block under it.
@@ -327,7 +341,7 @@ export function mount(ctx: TabContext) {
     if (!askOnly) parts.push(`<div class="list-head"><p class="list-count fit-line" data-min="12" aria-live="polite">${esc(headline())}</p>${
       o.kind === "area"
         ? `<button type="button" class="text-button" data-act="clear-area">Clear area</button>`
-        : o.kind === "place" || o.kind === "park"
+        : o.kind === "place"
           ? `<button type="button" class="text-button" data-act="clear-place">Show all</button>`
           : ""
     }</div>`);
@@ -350,6 +364,7 @@ export function mount(ctx: TabContext) {
       if (recentIdx.length) parts.push(`<h2 class="list-section">Last viewed</h2>${recentIdx.map((i) => cardHtml(data!.hikes[i], i, awayFor(i), { saved: userLists.isSaved(data!.hikes[i].id), ...digitsFor(recentIdx) })).join("")}`);
       parts.push(`<div class="list-results"></div>`);
     }
+    placeRows(false);
     listEl.innerHTML = parts.join("");
     shown = 0;
     more();
@@ -380,7 +395,7 @@ export function mount(ctx: TabContext) {
       const section = (j: number) => (data!.hikes[j].longTrail ? "long" : data!.hikes[j].curated ? "curated" : "other");
       // Long trails are found by name but are not hikes: they come last, under their own heading.
       if ((sectioned || section(i) === "long") && (k === 0 || section(prev!) !== section(i))) {
-        const title = { curated: "Curated hikes", other: k === 0 ? "Hikes" : "More hikes", long: "Long trails" }[section(i)];
+        const title = { curated: "Curated hikes", other: k === 0 ? "Hikes" : "More hikes", long: "Multi-day hikes" }[section(i)];
         html.push(`<h2 class="list-section">${title}</h2>`);
       }
       html.push(cardHtml(data.hikes[i], i, awayFor(i), { saved: userLists.isSaved(data.hikes[i].id), ...dg }));
@@ -522,7 +537,7 @@ export function mount(ctx: TabContext) {
     const badge = filterChip.querySelector<HTMLElement>(".chip-count")!;
     badge.hidden = !n;
     badge.textContent = String(n);
-    filterChip.classList.toggle("is-on", n > 0);
+    filterChip.setAttribute("aria-label", n ? `Filters, ${n} on` : "Filters");
     clearButton.hidden = !query;
   };
 
@@ -616,6 +631,8 @@ export function mount(ctx: TabContext) {
   });
   root.addEventListener("click", (e) => {
     const t = e.target as HTMLElement;
+    // The park page answers its own taps; a hike page's nearby cards are answered here.
+    if (t.closest(".trail-layer.page-park")) return;
     const save = t.closest<HTMLElement>(".card-save");
     if (save && data) {
       const i = Number(save.closest<HTMLElement>(".card")?.dataset.i);
@@ -628,8 +645,8 @@ export function mount(ctx: TabContext) {
     const row = t.closest<HTMLElement>("[data-place], [data-park]");
     if (row && data) {
       const found = data.index.search(query);
-      if (row.dataset.place !== undefined) scope = { kind: "place", place: found.places[Number(row.dataset.place)] };
-      else scope = { kind: "park", park: found.parks[Number(row.dataset.park)] };
+      if (row.dataset.park !== undefined) return openParkPage(found.parks[Number(row.dataset.park)]);
+      scope = { kind: "place", place: found.places[Number(row.dataset.place)] };
       input.value = "";
       query = "";
       sort = "closest";
@@ -655,6 +672,29 @@ export function mount(ctx: TabContext) {
   onUnitsChange(() => {
     sharedFilters.set({ ...filters, within: null, length: [], climb: [] });
   });
+
+  // Each time Explore comes into view, the first live fix brings "distance from you" up to date,
+  // unless you have hardly moved: a list that reorders under a finger is worse than a near one.
+  let stopWatch: (() => void) | null = null;
+  const unwatch = () => {
+    stopWatch?.();
+    stopWatch = null;
+  };
+  ctx.onShow(() => {
+    let done = false;
+    const stop = watchPosition((p, state) => {
+      if (done || state !== "live" || !p) return;
+      done = true;
+      queueMicrotask(unwatch);
+      if (you && metresBetween(you, [p.lon, p.lat]) < 200) return;
+      you = [p.lon, p.lat];
+      locationProblem = null;
+      if (data) update();
+    });
+    stopWatch = stop;
+    if (done) unwatch();
+  });
+  ctx.onHide(unwatch);
 
   // Filters can change on the Map tab while this list is hidden and cannot scroll.
   ctx.onShow(() => {
@@ -709,8 +749,7 @@ export function mount(ctx: TabContext) {
     showLoading();
     void locationOnce().then(async (pos) => {
       if (!pos) {
-        const state = await navigator.permissions?.query({ name: "geolocation" as PermissionName }).then((p) => p.state).catch(() => null);
-        if (state === "denied") {
+        if (positionState() === "denied") {
           locationProblem = "denied";
           update();
         }
@@ -720,7 +759,9 @@ export function mount(ctx: TabContext) {
       locationProblem = null;
       update();
     });
-    void loadData(ctx)
+    // Which hikes have a photo is known before the first card, so no card moves later.
+    void loadCoverIndex()
+      .then(() => loadData(ctx))
       .then((d) => {
         loading = false;
         data = d;

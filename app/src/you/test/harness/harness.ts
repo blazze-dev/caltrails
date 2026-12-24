@@ -99,9 +99,9 @@ void (async () => {
   const base = location.origin + "/packs/";
   const archives = maps
     ? {
-        base: new PMTiles(base + "norcal-base.pmtiles"),
-        trails: new PMTiles(base + "norcal-trails.pmtiles"),
-        terrain: new PMTiles(base + "norcal-terrain.pmtiles"),
+        base: new PMTiles(base + "marin-base.pmtiles"),
+        trails: new PMTiles(base + "marin-trails.pmtiles"),
+        terrain: new PMTiles(base + "marin-terrain.pmtiles"),
       }
     : null;
   const blobs = new Map<string, Promise<Blob | null>>();
@@ -133,7 +133,7 @@ void (async () => {
     },
     // Lane D's job 2.7 files and the park outlines (Phase 4) from the region pack, read with
     // File.slice as on the phone.
-    file: async (kind) => (pack ? packFile({ search: "norcal-search.json", geometry: "norcal-geometry.jsonl", parks: "norcal-parks.json", photos: "norcal-photos.json" }[kind]) : null),
+    file: async (kind) => (pack ? packFile({ search: "marin-search.json", geometry: "marin-geometry.jsonl", parks: "marin-parks.json", photos: "marin-photos.json" }[kind]) : null),
     showTab: (tab) => frame.show(tab),
   };
   await frame.mount("you", {

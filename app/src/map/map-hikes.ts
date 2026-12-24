@@ -1,8 +1,8 @@
-// Filters on the Map tab: the same Filters chip and sheet as Explore, on the same shared filters.
-// With any filter on, the hikes that match are pinned on the map in their difficulty colour;
-// tapping a pin fits the map to that hike. With none on, the map stays as it was: trails only.
+// Filters on the Map tab: a filter button with its count, on the same sheet and shared filters as
+// Explore. With any filter on, the hikes that match are pinned on the map in their difficulty
+// colour; tapping a pin shows that hike's card (map-card.ts). With none on, the map stays as it was: trails only.
 // "Distance from you" counts from the map's centre, as Explore does before it knows where you are.
-import { nearestAt } from "./tap";
+import { PINS as SOURCE } from "./map-card";
 import type { GeoJSONSource, Map } from "maplibre-gl";
 import { palette } from "../../style/style";
 import { exploreData } from "../explore/explore-tab";
@@ -10,17 +10,21 @@ import { openFilterSheet } from "../explore/filter-sheet";
 import { activeCount, matcher, metresBetween, sharedFilters, type Filters, type LonLat } from "../explore/filters";
 import type { HikeSummary } from "../explore/search-data";
 import { effectiveFlavor, formatNumber, getUnits } from "../shared";
+import { ICONS } from "../icons";
 
-const SOURCE = "filtered-hikes";
-
-export function mountMapHikes(box: HTMLElement, map: () => Map | null) {
-  const row = document.createElement("div");
-  row.className = "map-chips";
-  row.innerHTML = `<button type="button" class="chip map-filter-chip"><span class="chip-label">Filters</span><span class="chip-count" hidden></span></button><span class="map-filter-note" aria-live="polite" hidden></span>`;
-  box.append(row);
-  const chip = row.querySelector<HTMLButtonElement>(".map-filter-chip")!;
-  const badge = chip.querySelector<HTMLElement>(".chip-count")!;
-  const note = row.querySelector<HTMLElement>(".map-filter-note")!;
+export function mountMapHikes(wrap: HTMLElement, search: HTMLElement, map: () => Map | null) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "map-button filter-button map-filter";
+  button.setAttribute("aria-label", "Filters");
+  button.innerHTML = `${ICONS.filter}<span class="chip-count" hidden></span>`;
+  wrap.append(button);
+  const note = document.createElement("p");
+  note.className = "map-filter-note";
+  note.setAttribute("aria-live", "polite");
+  note.hidden = true;
+  search.append(note);
+  const badge = button.querySelector<HTMLElement>(".chip-count")!;
 
   /** Indexes of the hikes filters `f` keep, counted from the map's centre. Long trails only come
    *  up by name, so never here. Empty until the hike list and the map are both there. */
@@ -39,7 +43,7 @@ export function mountMapHikes(box: HTMLElement, map: () => Map | null) {
     const n = activeCount(f);
     badge.hidden = n === 0;
     badge.textContent = String(n);
-    chip.classList.toggle("is-on", n > 0);
+    button.setAttribute("aria-label", n ? `Filters, ${n} on` : "Filters");
     const m = map();
     if (!m) return;
     await exploreData;
@@ -83,18 +87,13 @@ export function mountMapHikes(box: HTMLElement, map: () => Map | null) {
   const attach = (m: Map) => {
     m.on("style.load", addLayers);
     if (m.isStyleLoaded()) addLayers();
-    m.on("click", (e) => {
-      const i = Number(nearestAt(m, e.point, SOURCE)?.properties?.i);
-      const h = hikes[i];
-      if (h) m.fitBounds([h.bbox[0], h.bbox[1], h.bbox[2], h.bbox[3]], { padding: 64, maxZoom: 15 });
-    });
     m.on("mouseenter", SOURCE, () => (m.getCanvas().style.cursor = "pointer"));
     m.on("mouseleave", SOURCE, () => (m.getCanvas().style.cursor = ""));
     // "Distance from you" counts from the centre, so a move can change what matches.
     m.on("moveend", () => sharedFilters.get().within && void paint());
   };
 
-  chip.addEventListener("click", () => openFilterSheet(sharedFilters.get(), (f) => matching(f).length, (f) => sharedFilters.set(f)));
+  button.addEventListener("click", () => openFilterSheet(sharedFilters.get(), (f) => matching(f).length, (f) => sharedFilters.set(f)));
   sharedFilters.subscribe(() => void paint());
   return { attach };
 }

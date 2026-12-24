@@ -38,7 +38,7 @@
   --map-route-casing: #ffffff;
   --map-track: #00383e; /* lowest 7.54:1, land + shadow */
   --map-track-casing: #ffffff;
-  --me-ring: rgba(0, 58, 153, 0.12);
+  --me-ring: rgba(110, 0, 68, 0.12);
   /* The walked part of an elevation profile, over --track for the part ahead. A fill, not a line. */
   --walked: #b8d2c0;
   --scrim: rgb(10 16 12 / 0.45);
@@ -50,9 +50,8 @@
      (themes.gen.css); the status band and every small surface keep --paper. */
   --paper-bg: var(--paper);
   --tabbar: var(--paper);
-  /* Your location ring's line on the map: --me in Trailhead, held at 7:1 on the map ground in a
-     named theme (job T). */
-  --map-me: var(--me);
+  /* Your dot and its ring on the map, a colour no trail uses; a named theme sets its own. */
+  --map-me: #6e0044;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -71,17 +70,18 @@
     --tonal: #2a312c; /* ink 11.2:1, problem 7.9:1 */
     --me: #9ec5ff;
     --me-halo: #1c211e;
+    --map-me: #ffa8ff;
     --field: #2a312c; /* ink 11.8:1, ink-2 7.4:1 */
     --card: #262c28; /* ink-2 7.9:1 */
     --diff-easy: #82d99f;
     --diff-moderate: #b0c8f8;
-    --diff-hard: #ffffff;
+    --diff-hard: #ffbdc4;
     --diff-unknown: #dfc3a5;
     --map-route: #e7c6ef; /* lowest 7.95:1, park + highlight */
     --map-route-casing: #1c211e;
     --map-track: #8be9ef; /* lowest 8.69:1, park + highlight */
     --map-track-casing: #1c211e;
-    --me-ring: rgba(158, 197, 255, 0.14);
+    --me-ring: rgba(255, 168, 255, 0.14);
     --walked: #2d4637; /* same as the recap; its ridge line holds 7.3:1 on it */
     --scrim: rgb(0 0 0 / 0.6);
     --shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 4px 14px rgb(0 0 0 / 0.4);
@@ -437,9 +437,49 @@ svg[stroke="currentColor"] :is(path, circle, rect, line, polyline, polygon, elli
   cursor: pointer;
 }
 
+/* My location sits bottom right, where the thumb is; the filter button has the top corner. */
 .map-locate {
+  bottom: 12px;
+  right: 12px;
+}
+
+.map-filter {
   top: calc(var(--safe-top) + 12px);
   right: 12px;
+}
+
+/* A round filter button with the count of filters that are on, on the Map tab and in Explore. */
+.filter-button {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.filter-button:not(.map-button) {
+  background: var(--field);
+  color: var(--ink);
+}
+
+.map-button.filter-button {
+  position: absolute;
+}
+
+.filter-button .chip-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+
+.filter-button .chip-count[hidden] {
+  display: none;
 }
 
 /* Search over the map: the Explore pill, left of the locate button, with results under it. */
@@ -458,23 +498,10 @@ svg[stroke="currentColor"] :is(path, circle, rect, line, polyline, polygon, elli
   box-shadow: var(--shadow);
 }
 
-/* The Map tab's Filters chip and its count, under the search pill (map-hikes.ts). */
-.map-chips {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.map-chips .chip {
-  box-shadow: var(--shadow);
-}
-
-.map-chips .chip:not(.is-on) {
-  background: var(--paper);
-}
-
+/* How many hikes the filters keep, under the search pill (map-hikes.ts). */
 .map-filter-note {
+  width: fit-content;
+  margin: 8px 0 0;
   padding: 6px 12px;
   border-radius: 14px;
   background: var(--paper);
@@ -485,8 +512,115 @@ svg[stroke="currentColor"] :is(path, circle, rect, line, polyline, polygon, elli
   white-space: nowrap;
 }
 
-.map-filter-note[hidden] {
+.map-filter-note[hidden],
+.map-search-list:not([hidden]) ~ .map-filter-note {
   display: none;
+}
+
+/* The tapped trail's cards and the chosen park's bar (map-card.ts), above the credit and the
+   location button. */
+.map-tap,
+.map-park-bar {
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  right: 12px;
+  bottom: 68px;
+  max-width: 480px;
+}
+
+.map-tap {
+  display: grid;
+  gap: 8px;
+  max-height: calc(100% - var(--safe-top) - 148px);
+  overflow-y: auto;
+}
+
+.map-tap[hidden],
+.map-park-bar[hidden] {
+  display: none;
+}
+
+.map-tap-item {
+  position: relative;
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.map-tap-item .card {
+  margin: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.map-tap-item .card-open {
+  padding-block: 10px;
+}
+
+.map-tap-item .card-stats {
+  margin-top: 6px;
+}
+
+/* Directions takes the card's bottom right corner, which holds nothing on the Map tab. */
+.map-tap-go {
+  position: absolute;
+  right: 6px;
+  bottom: 0;
+  padding: 0 10px;
+}
+
+.map-park-bar {
+  padding: 8px 8px 12px 16px;
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.map-park-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.map-park-text {
+  flex: 1;
+  min-width: 0;
+  padding-top: 6px;
+}
+
+.map-park-name {
+  margin: 0;
+  overflow: hidden;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.map-park-line {
+  margin: 2px 0 10px;
+  color: var(--ink-2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.map-park-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.map-park-open {
+  width: calc(100% - 8px);
 }
 
 .map-search-list {
@@ -551,7 +685,7 @@ svg[stroke="currentColor"] :is(path, circle, rect, line, polyline, polygon, elli
 .map-banner {
   position: absolute;
   z-index: 2;
-  bottom: 40px;
+  bottom: 68px;
   left: 12px;
   right: 12px;
   padding: 12px 16px;
@@ -563,7 +697,8 @@ svg[stroke="currentColor"] :is(path, circle, rect, line, polyline, polygon, elli
   text-wrap: balance;
 }
 
-.map-banner[hidden] {
+.map-banner[hidden],
+.map-wrap:has(.map-tap:not([hidden]), .map-park-bar:not([hidden])) .map-banner {
   display: none;
 }
 
@@ -586,6 +721,55 @@ svg[stroke="currentColor"] :is(path, circle, rect, line, polyline, polygon, elli
   min-height: 48px;
   padding: 0 2px;
   color: var(--ink-2);
+}
+
+/* The credit sits bottom left on every map, clear of the controls on the right. The class stays
+   bottom-right, so each screen's own credit rules still apply. */
+.maplibregl-ctrl-bottom-right {
+  z-index: 3; /* an opened credit is taller, and sits over a map card until closed */
+  left: 0;
+  right: 72px;
+}
+
+/* Open, it takes the whole width, so the credit stays on one line. */
+.maplibregl-ctrl-bottom-right:has(.maplibregl-compact-show) {
+  right: 0;
+}
+
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl {
+  float: left;
+}
+
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib {
+  margin-left: 6px;
+}
+
+:root .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show {
+  padding-left: 48px;
+  padding-right: 8px;
+}
+
+/* A 360 px phone has room for that line only with the side spacing gone. */
+@media (max-width: 380px) {
+  .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib.maplibregl-compact-show {
+    margin-inline: 0;
+  }
+
+  :root .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib.maplibregl-compact.maplibregl-compact-show {
+    padding-left: 44px;
+    padding-right: 0;
+  }
+
+  .maplibregl-ctrl-attrib.maplibregl-compact-show a {
+    padding: 0;
+  }
+}
+
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button {
+  top: auto;
+  bottom: 0;
+  left: 0;
+  right: auto;
 }
 
 /* A credit that starts folded (shared/credit.ts): an "i" in a 48 px target, open on tap. */
@@ -835,7 +1019,7 @@ svg[stroke="currentColor"] :is(path, circle, rect, line, polyline, polygon, elli
   align-items: center;
   gap: 10px;
   height: 50px;
-  padding: 0 4px 0 14px;
+  padding: 0 1px 0 14px;
   border-radius: 999px;
   background: var(--field);
   color: var(--ink-2);
@@ -874,8 +1058,9 @@ svg[stroke="currentColor"] :is(path, circle, rect, line, polyline, polygon, elli
 .search-clear {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  flex: none;
+  width: 48px;
+  height: 48px;
   border: 0;
   border-radius: 50%;
   background: none;

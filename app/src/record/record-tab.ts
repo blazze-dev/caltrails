@@ -42,10 +42,11 @@ import {
   setClock24,
 } from "../shared";
 import { lengthOf } from "../live/route";
+import { dist, type LL } from "../live/geo";
 import { fitLine } from "../live/fit";
 import { LiveScreen, ACTIVITY_ICON, ACTIVITY_LABEL, toastMs, type LiveRoute } from "../live/live-screen";
 import { LIVE_ICONS } from "../live/icons";
-import { getPlanned, graphMissing, nearbyHikes, onPlanFinished, onPlanned, planImported, profileFor, releaseGraph, routeToNearby, setPlanned, terrainSampler, wayBackRoute, type Planned, type RouteProfile } from "../live/nav";
+import { getPlanned, graphMissing, nearbyHikes, onPlanFinished, onPlanned, planImported, profileFor, releaseGraph, routeToNearby, setPlanned, terrainSampler, trailNameAt, wayBackRoute, type Planned, type RouteProfile } from "../live/nav";
 import { chooseActivity, chooseNearby, chooseRoute, closeSheet, confirmStop, sheetOpen } from "../live/sheets";
 import { ACTIVITIES } from "../recorder";
 import { mountRecent } from "./recent";
@@ -55,6 +56,8 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const ACTIVITY_KEY = "sb.record.activity";
 /** A last fix older than this is called old on the live screen. */
 const STALE_FIX_S = 60;
+/** The trail's name is asked for again once you have moved this far. */
+const TRAIL_STEP_M = 12;
 
 /** The route drawn to fit a box, north up, as an inline SVG. */
 function routeSvg(line: ReadonlyArray<readonly [number, number]>, w = 320, h = 120): string {
@@ -325,6 +328,34 @@ export function mount(ctx: TabContext) {
   // dot once per fix, not once per second.
   let fixFor: Fix | null = null;
   let fixView: { lat: number; lon: number; acc: number | null; brg: number | null; spd: number | null } | null = null;
+  // The trail under the last fix, asked of the graph worker one question at a time.
+  let trail: string | null = null;
+  let trailFrom: LL | null = null;
+  let trailAsking = false;
+  const findTrail = (fix: Fix) => {
+    const here: LL = [fix.lon, fix.lat];
+    if (trailAsking || (trailFrom && dist(trailFrom, here) < TRAIL_STEP_M)) return;
+    trailAsking = true;
+    const hid = hikeId;
+    void trailNameAt(here, fix.acc, trail)
+      .then((name) => {
+        if (hikeId !== hid) return;
+        // A poor fix is asked about again at the next one, wherever it lands.
+        trailFrom = typeof fix.acc === "number" && fix.acc <= MAX_ACCURACY_M ? here : null;
+        if (name === trail) return;
+        trail = name;
+        scheduleRender();
+      })
+      .catch((err) => log("TRAIL_NAME_ERROR", { error: String(err) }))
+      .finally(() => (trailAsking = false));
+  };
+  /** The graph's name, else the followed hike's while you are on its line (an unnamed link in it). */
+  const trailNow = (fixAgeS: number): string | null => {
+    if (!lastFix || fixAgeS > STALE_FIX_S) return null;
+    if (trail) return trail;
+    return route?.kind === "hike" && nav && !nav.offRoute && nav.offM !== null && nav.offM <= 20 && (lastFix.acc ?? Infinity) <= 30 ? route.name : null;
+  };
+
   const render = () => {
     if (recording && !live) showLive();
     if (!recording && live) hideLive();
@@ -337,7 +368,9 @@ export function mount(ctx: TabContext) {
       fixFor = lastFix;
       fixView = lastFix && { lat: lastFix.lat, lon: lastFix.lon, acc: lastFix.acc, brg: lastFix.brg, spd: lastFix.spd };
     }
+    if (recording && visible && lastFix && !catchingUp) findTrail(lastFix);
     live.render({
+      trail: trailNow(fixAgeS),
       nowMs: Date.now(),
       elapsedS: elapsed(),
       stats: st,
@@ -405,6 +438,8 @@ export function mount(ctx: TabContext) {
     queue = Promise.resolve();
     offset = 0;
     lastFix = null;
+    trail = null;
+    trailFrom = null;
     readDone = null;
     writeErrors = null;
     unsaved = false;
@@ -781,7 +816,7 @@ export function mount(ctx: TabContext) {
   const noteGraph = () => {
     if (saidNoGraph || !graphMissing()) return;
     saidNoGraph = true;
-    say("Junctions are not shown: the trail graph is missing from the maps.");
+    say("Junctions are not shown: the maps are missing their path network.");
   };
 
   /** Way back shows on at the tap; if the service refuses, it goes back off and says why. */

@@ -329,3 +329,55 @@ export function decodePolyline(str) {
   }
   return pts;
 }
+
+// A park's kind, from its own name first, then PAD-US's designation code. Null when neither says.
+const NAMED_TYPES = [
+  "National Recreation Area", "National Wildlife Refuge", "National Historical Park", "National Historic Site", "National Seashore", "National Monument", "National Forest", "National Park",
+  "State Historic Park", "State Recreation Area", "State Natural Reserve", "State Beach", "State Forest", "State Park", "State Reserve",
+  "Open Space Preserve", "Regional Preserve", "Regional Park", "Regional Shoreline", "County Park", "Wildlife Area", "Ecological Reserve", "Recreation Area", "Wilderness", "Preserve",
+];
+const CODED_TYPES = { NP: "National park", NM: "National monument", NF: "National forest", NRA: "National recreation area", NWR: "National wildlife refuge", WA: "Wilderness", SP: "State park", SW: "State wilderness", SREC: "State recreation area", LP: "Local park" };
+
+export function parkType(name, features = []) {
+  const low = name.toLowerCase();
+  const named = NAMED_TYPES.find((t) => low.includes(t.toLowerCase()));
+  if (named) return named[0] + named.slice(1).toLowerCase();
+  // The designation most of its units carry, the biggest unit breaking a tie.
+  const acres = new Map();
+  for (const f of features) if (CODED_TYPES[f.a.Des_Tp]) acres.set(f.a.Des_Tp, (acres.get(f.a.Des_Tp) ?? 0) + (f.a.GIS_Acres ?? 1));
+  const top = [...acres].sort((a, b) => b[1] - a[1])[0];
+  return top ? CODED_TYPES[top[0]] : null;
+}
+
+// A point inside a polygon: the middle of the widest stretch across it, on nine latitudes.
+export function labelPoint(rings) {
+  const [, s, , n] = ringBox(rings[0]);
+  let best = null;
+  for (let k = 1; k <= 9; k++) {
+    const y = s + ((n - s) * k) / 10;
+    const xs = [];
+    for (const ring of rings) for (let i = 1; i < ring.length; i++) {
+      const [ax, ay] = ring[i - 1], [bx, by] = ring[i];
+      if (ay > y !== by > y) xs.push(ax + ((y - ay) * (bx - ax)) / (by - ay));
+    }
+    xs.sort((a, b) => a - b);
+    // Middle latitudes win over wider stretches near the top or bottom.
+    const weight = 1 - Math.abs(k - 5) / 8;
+    for (let i = 1; i < xs.length; i += 2) {
+      const score = (xs[i] - xs[i - 1]) * weight;
+      if (!best || score > best.score) best = { score, point: [(xs[i] + xs[i - 1]) / 2, y] };
+    }
+  }
+  return (best?.point ?? rings[0][0]).map((v) => +v.toFixed(5));
+}
+
+// bbox, label and type on each park of the search file, from its outline and PAD-US units.
+export function addParkFields(search, parksFile, features, rows = []) {
+  const outlines = new Map(parksFile.parks.map((p) => [p.id, p]));
+  for (const { park, features: units } of parkUnits(search.parks, features, rows)) {
+    const o = outlines.get(park.id);
+    park.bbox = o?.bbox ?? null;
+    park.label = o ? labelPoint(o.polys[0]) : null;
+    park.type = parkType(park.name, units);
+  }
+}

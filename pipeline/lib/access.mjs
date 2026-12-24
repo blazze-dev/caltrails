@@ -9,7 +9,9 @@ import { run } from "./util.mjs";
 
 const CELL = 0.01;
 // Parking that is not for the public is no sign of a hike's start.
-const PRIVATE = new Set(["private", "no", "customers", "residents", "permit"]);
+const PRIVATE = new Set(["private", "no", "customers", "residents", "permit", "restricted", "official", "police", "employees", "staff", "military", "delivery", "agricultural"]);
+/** A lot anyone may leave a car in. One for the place's own visitors counts when it is a trailhead's. */
+export const publicParking = (tags) => !PRIVATE.has(tags.access) && (tags.access !== "destination" || /trail ?head/i.test(tags.name ?? ""));
 
 const unescape = (s) => (s.includes("%") ? s.replace(/%([0-9a-fA-F]+)%/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16))) : s);
 
@@ -62,7 +64,7 @@ export async function readAccessPoints(osmPbf, outPbf) {
     if (!point) continue;
     const entry = { name: tags.name ?? null, point: [+point[0].toFixed(6), +point[1].toFixed(6)] };
     if (tags.highway === "trailhead") trailheads.push(entry);
-    else if (tags.amenity === "parking" && !PRIVATE.has(tags.access)) parking.push(entry);
+    else if (tags.amenity === "parking" && publicParking(tags)) parking.push(entry);
   }
   await done;
   return { trailheads, parking };

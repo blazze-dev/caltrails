@@ -21,7 +21,8 @@ export function openFilterSheet(current: Filters, countFor: (f: Filters) => numb
     group("Climb", "climb", r.climb),
     group("Time", "time", r.time),
     group("Difficulty", "difficulty", DIFFICULTY_OPTIONS),
-    group("Route type", "shape", SHAPE_OPTIONS),
+    // "Lollipop" is trail jargon: say what the shape is.
+    group("Route type", "shape", SHAPE_OPTIONS.map((o) => (o.id === "lollipop" ? { ...o, label: "Loop with a stem" } : o))),
     group("Sights along the way", "attractions", ATTRACTION_OPTIONS),
     group("Shade", "suits", [{ id: "shaded", label: "Mostly shaded" }]),
     group("Suits", "suits", [

@@ -4,10 +4,13 @@
 //
 //   settings: { units: "imperial" | "metric", theme: "system" | "light" | "dark" | <theme id>,
 //               map: { base: "trail", contours: boolean, hillshade: boolean },
-//               voice: boolean,
+//               voice: boolean, voiceRev: 1,
 //               ai: { ask: boolean, voice: boolean, nano: boolean } }
 //
-// `voice` (Phase 3) turns the recorder's spoken cues on or off; the off-route vibration stays.
+// `voice` (Phase 3) turns the recorder's spoken cues on or off ("Spoken updates" on screen). Off
+// by default; off silences all speech, and the off-route vibration stays. `voiceRev` marks a
+// choice made since that rule: a `voice` stored without it reads as off, once, and the next save
+// writes the marker, so whatever is chosen afterwards is kept.
 //
 // `ai` is Ask CalTrails (ask/): the master switch, spoken requests, and the phone's built-in
 // model. All default on; off for `ask` means the ask code is never loaded.
@@ -20,9 +23,9 @@ import type { TrackLibraryPlugin } from "./library";
 
 export type MapSettings = { base: "trail"; contours: boolean; hillshade: boolean };
 export type AiSettings = { ask: boolean; voice: boolean; nano: boolean };
-export type Settings = { units: Units; theme: Theme; map: MapSettings; voice: boolean; ai: AiSettings };
+export type Settings = { units: Units; theme: Theme; map: MapSettings; voice: boolean; voiceRev: 1; ai: AiSettings };
 
-export const DEFAULT_SETTINGS: Settings = { units: "imperial", theme: "system", map: { base: "trail", contours: true, hillshade: true }, voice: true, ai: { ask: true, voice: true, nano: true } };
+export const DEFAULT_SETTINGS: Settings = { units: "imperial", theme: "system", map: { base: "trail", contours: true, hillshade: true }, voice: false, voiceRev: 1, ai: { ask: true, voice: true, nano: true } };
 export const MIRROR_KEY = "sb.settings.v1";
 
 type Store = Pick<TrackLibraryPlugin, "getUserData" | "setUserData">;
@@ -44,7 +47,8 @@ export function normalizeSettings(raw: unknown): Settings {
       contours: typeof m.contours === "boolean" ? m.contours : true,
       hillshade: typeof m.hillshade === "boolean" ? m.hillshade : true,
     },
-    voice: typeof r.voice === "boolean" ? r.voice : true,
+    voice: r.voiceRev === 1 && r.voice === true,
+    voiceRev: 1,
     ai: {
       ask: typeof a.ask === "boolean" ? a.ask : true,
       voice: typeof a.voice === "boolean" ? a.voice : true,

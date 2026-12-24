@@ -1,0 +1,4 @@
+/* The share card's button sits at the far end of the top bar, across from Back. */
+.you-bar .you-card-share {
+  margin-left: auto;
+}

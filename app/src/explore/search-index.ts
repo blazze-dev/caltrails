@@ -278,7 +278,7 @@ export class SearchIndex {
     const parks = [...parkHits]
       .map((i) => this.parkList[i])
       .sort((a, b) => b.hikes - a.hikes)
-      .slice(0, 2);
+      .slice(0, 3);
     return { hikes: scored.map((s) => s.i), tiers: scored.map((s) => s.t), places, parks, typo };
   }
 }

@@ -3,11 +3,12 @@
 import type { TabContext } from "../frame";
 import { exploreData } from "../explore/explore-tab";
 import { planHike, planImported } from "../live/nav";
-import { titleOf } from "../you/data";
-import { Library, distanceDigits, formatDistance, formatDuration, type TrackSummary } from "../shared";
+import { rememberMatch, titleOf } from "../you/data";
+import { Library, distanceDigits, formatDistance, formatDuration, readTrackText, type TrackSummary } from "../shared";
+import { computeStats, parseTrack } from "../shared/stats";
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-const DAY = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric" });
+const DAY = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric" });
 const CHEVRON = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>`;
 
 type Route = NonNullable<TrackSummary["route"]>;
@@ -57,6 +58,17 @@ export function mountRecent(box: HTMLElement, ctx: TabContext, say: (text: strin
       routes = [];
     }
     render();
+    // The last hike takes the name of the hike it did, once the maps can say.
+    const named = last;
+    if (!named || named.title?.trim()) return;
+    try {
+      const { fixes } = parseTrack(await readTrackText(named.hikeId));
+      // The same series the You tab matches on: inside the trim, good fixes only.
+      const series = () => computeStats(fixes, { startedAt: named.startedAt, stoppedAt: named.stoppedAt ?? null, trimStart: named.trimStart, trimEnd: named.trimEnd, acceptMissingAccuracy: named.source === "import" }).series;
+      if ((await rememberMatch(named, async () => series(), async (kind) => ctx.packs.file(kind))) && last === named) render();
+    } catch {
+      /* the name by day and time stays */
+    }
   };
 
   box.addEventListener("click", async (e) => {

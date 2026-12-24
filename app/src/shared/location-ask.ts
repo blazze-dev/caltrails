@@ -1,15 +1,24 @@
 // Location permission, asked once: on the app's first open, before anything needs it
 // (Jon, 2026-12-09: no "Use my location" button). Later opens never ask again; they use the
 // location only if it was granted. Explore waits on this to sort hikes from where you are.
+// The position itself comes from shared/position.ts, so this never starts a second GPS session.
+import { askPosition, freshPosition } from "./position";
+
 const ASKED = "sb.locationAsked";
 
 let pending: Promise<GeolocationPosition | null> | null = null;
+
+async function recent(): Promise<GeolocationPosition | null> {
+  const p = await freshPosition(120_000, 20_000);
+  if (!p) return null;
+  const coords = { latitude: p.lat, longitude: p.lon, accuracy: p.accuracyM ?? 0, altitude: p.altM, altitudeAccuracy: null, heading: p.headingDeg, speed: p.speedMs };
+  return { coords, timestamp: p.at } as GeolocationPosition;
+}
 
 /** Resolves a position when location is allowed, null when it is not (or not available). */
 export function locationOnce(): Promise<GeolocationPosition | null> {
   if (pending) return pending;
   pending = (async () => {
-    if (!navigator.geolocation) return null;
     let firstOpen = false;
     try {
       firstOpen = localStorage.getItem(ASKED) === null;
@@ -17,33 +26,13 @@ export function locationOnce(): Promise<GeolocationPosition | null> {
     } catch {
       /* storage blocked: treat as a later open, so it never nags */
     }
-    if (!firstOpen) {
-      const state = await navigator.permissions
-        ?.query({ name: "geolocation" as PermissionName })
-        .then((p) => p.state)
-        .catch(() => "prompt");
-      if (state !== "granted") return null;
-    }
-    return new Promise<GeolocationPosition | null>((resolve) =>
-      navigator.geolocation.getCurrentPosition(resolve, () => resolve(null), {
-        enableHighAccuracy: false,
-        maximumAge: 120_000,
-        timeout: 20_000,
-      }),
-    );
+    if (firstOpen && !(await askPosition())) return null;
+    return recent();
   })();
   return pending;
 }
 
 /** A later look, for a return to the app: a position only if permission is now granted. Never asks. */
-export async function locationAgain(): Promise<GeolocationPosition | null> {
-  if (!navigator.geolocation) return null;
-  const state = await navigator.permissions
-    ?.query({ name: "geolocation" as PermissionName })
-    .then((p) => p.state)
-    .catch(() => "prompt");
-  if (state !== "granted") return null;
-  return new Promise<GeolocationPosition | null>((resolve) =>
-    navigator.geolocation.getCurrentPosition(resolve, () => resolve(null), { enableHighAccuracy: false, maximumAge: 120_000, timeout: 20_000 }),
-  );
+export function locationAgain(): Promise<GeolocationPosition | null> {
+  return recent();
 }

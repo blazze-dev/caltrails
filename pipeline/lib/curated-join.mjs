@@ -3,7 +3,7 @@
 // time, difficulty, park, attractions), keeping the agency's facts, description and dogs.
 import { existsSync } from "node:fs";
 import { routeWaypoints } from "./curate.mjs";
-import { climb, encodePolyline, pointAlong, resample, simplify } from "./hikes.mjs";
+import { climb, encodePolyline, pointAlong, resample, simplify, closedMetres } from "./hikes.mjs";
 import { difficultyFrom, profileAlong, timeOf } from "./hike-build.mjs";
 import { lineLength } from "./osm.mjs";
 import { readYaml } from "./yaml.mjs";
@@ -22,7 +22,7 @@ function deniedKinds(texts) {
 }
 const WHEEL = { no: "no", limited: "limited", yes: "yes", designated: "yes" };
 
-// ctx: { g, terrain, ways (trail ways by id), near: { parking }, parkAt, attractionsNear,
+// ctx: { g, terrain, ways (trail ways by id), parkingFor, parkAt, attractionsNear,
 // parksById (pipeline/curated/parks.yml rows) }.
 export async function curatedHikes(path, ctx) {
   if (!existsSync(path)) return { hikes: [], failed: [] };
@@ -74,7 +74,7 @@ export async function curatedHikes(path, ctx) {
     const row = ctx.parksById?.get(h.park);
     const unit = ctx.parkAt(start[0], start[1]) ?? (ctx.parkAlong ? ctx.parkAlong([walk]) : null);
     const park = unit && (!row || row.padus?.includes(unit.name)) ? unit : row && !row.parks ? { name: row.name, agency: row.agency } : unit && row && unit.agency === row.agency ? unit : row ? { name: null, agency: row.agency } : unit;
-    const parking = ctx.near.parking(start[0], start[1], 500);
+    const lot = ctx.parkingFor(start.map((v) => +v.toFixed(5)));
     let bw = Infinity, bs = Infinity, be = -Infinity, bn = -Infinity;
     for (let i = 0; i < walk.length; i += 2) {
       bw = Math.min(bw, walk[i]);
@@ -115,7 +115,9 @@ export async function curatedHikes(path, ctx) {
       // The trailhead the curation resolved (the agency's point, the curator's pin or OSM's), not
       // the snapped start of the line.
       trailhead: { name: h.trailhead?.name ?? h.trailhead?.osmName ?? null, point: (h.trailhead?.point ?? start).map((v) => +v.toFixed(6)) },
-      parking: parking ? { name: parking.name, point: parking.point } : null,
+      parking: lot.parking,
+      nearestLot: lot.nearestLot,
+      ...(closedMetres(wayList) >= 5 && { closedKm: +(closedMetres(wayList) / 1000).toFixed(2) }),
       ways: wayIds,
       geometry: [encodePolyline(simplify(walk, 5))],
       profile: known.length ? { stepM: 20, elevM: profileAlong([simplify(walk, 5)], (x, y) => ctx.terrain.sampleLoaded(x, y), 20) } : null,

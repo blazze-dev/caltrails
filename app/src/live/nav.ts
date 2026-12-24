@@ -92,7 +92,7 @@ let worker: Worker | null = null;
 /** The SHA-256 of the graph file the worker holds; a new pack's graph is sent again. */
 let sentHash: string | null = null;
 let nextId = 1;
-type Reply = { junctions?: Junction[]; leg?: { coords: number[]; distanceM: number } | null; error?: string; ms?: number };
+type Reply = { name?: string | null; junctions?: Junction[]; leg?: { coords: number[]; distanceM: number } | null; error?: string; ms?: number };
 const waiting = new Map<number, (r: Reply) => void>();
 /** True once a route was built without a graph to read (no file, an error, a timeout). */
 let missing = false;
@@ -120,7 +120,7 @@ export function releaseGraph() {
  * One question to the graph worker. Null when the pack has no graph, or the pack never became
  * ready. A worker that fails or answers too late gives an error reply, never a wait without end.
  */
-async function askGraph(ask: { line?: LL[]; leg?: { from: LL; to: LL; maxM: number } }): Promise<Reply | null> {
+async function askGraph(ask: { line?: LL[]; leg?: { from: LL; to: LL; maxM: number }; at?: { point: LL; accM: number | null; previous: string | null } }): Promise<Reply | null> {
   if (!packs || !(await packReady())) {
     missing = true;
     return null;
@@ -164,6 +164,12 @@ async function askGraph(ask: { line?: LL[]; leg?: { from: LL; to: LL; maxM: numb
     missing = true;
   }
   return reply;
+}
+
+/** The named way at a fix (on-trail.ts), or null when there is none or it is not sure. */
+export async function trailNameAt(point: LL, accM: number | null, previous: string | null): Promise<string | null> {
+  const reply = await askGraph({ at: { point, accM, previous } });
+  return reply && !reply.error ? (reply.name ?? null) : null;
 }
 
 /** Junctions along a line from the trail graph; an empty list when the pack has no graph. */

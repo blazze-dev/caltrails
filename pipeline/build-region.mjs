@@ -20,18 +20,19 @@ import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { coverageByLand, loadIndex, missing, pickExtracts } from "./lib/geofabrik.mjs";
-import { buildGraph, writeGraph } from "./lib/graph-build.mjs";
+import { buildGraph, walkable, writeGraph } from "./lib/graph-build.mjs";
 import { readGraph } from "./lib/graph.mjs";
 import { landTest } from "./lib/land.mjs";
 import { readAccessPoints, pointIndex } from "./lib/access.mjs";
 import { attractionIndex, readAttractions } from "./lib/attractions.mjs";
 import { fetchManagers, fetchProclamations, parkAlong, parkIndex } from "./lib/padus.mjs";
-import { buildParks, decodePolyline } from "./lib/parks.mjs";
+import { addParkFields, buildParks, decodePolyline } from "./lib/parks.mjs";
+import { parkingFinder } from "./lib/parking.mjs";
 import { buildPlaces } from "./lib/placesfile.mjs";
 import { readPlaces } from "./lib/places.mjs";
 import { readYaml } from "./lib/yaml.mjs";
 import { curatedHikes } from "./lib/curated-join.mjs";
-import { buildIndex, writeSearch } from "./lib/hike-build.mjs";
+import { buildIndex, hikeTitle, writeSearch } from "./lib/hike-build.mjs";
 import { collectHikes } from "./lib/hikes.mjs";
 import { filterTrails, isTrailWay, mergeLines, readTrails, routeWays, toPositions, ROUTE_TYPES } from "./lib/osm.mjs";
 import { Terrain } from "./lib/terrain.mjs";
@@ -284,20 +285,30 @@ async function loadTrails(ctx) {
 }
 
 // The difficulty a trail way is drawn with: the hike that uses it, a curated hike first, then a
-// hike named like the way, then the shortest; sac_scale where no hike uses it (job 2.7).
+// hike named like the way, then the shortest; sac_scale where no hike uses it (job 2.7). The
+// same hike gives the way its hike_id and hike_name.
 const SAC_BAND = { hiking: "easy", mountain_hiking: "moderate", demanding_mountain_hiking: "hard", alpine_hiking: "hard", demanding_alpine_hiking: "hard", difficult_alpine_hiking: "hard" };
-function wayDifficulty(hikes, ways) {
-  const best = new Map(); // way id -> { key, difficulty }
+function wayHikes(hikes, ways) {
+  const best = new Map(); // way id -> { key, id, name, difficulty }
   for (const h of hikes) {
-    if (h.kind !== "hike" || !h.difficulty) continue;
+    if (h.kind !== "hike") continue;
     for (const id of h.ways ?? []) {
       const w = ways.get(id);
-      const key = [h.source === "curated" ? 0 : w && w.tags.name === h.name ? 1 : 2, h.lengthKm ?? h.distanceKm ?? 0];
+      const key = [h.difficulty ? 0 : 1, h.source === "curated" ? 0 : w && (w.tags.name === h.name || w.tags.names?.includes(h.name)) ? 1 : 2, h.lengthKm ?? h.distanceKm ?? 0];
       const prev = best.get(id);
-      if (!prev || key[0] < prev.key[0] || (key[0] === prev.key[0] && key[1] < prev.key[1])) best.set(id, { key, difficulty: h.difficulty });
+      const d = prev ? key[0] - prev.key[0] || key[1] - prev.key[1] || key[2] - prev.key[2] : -1;
+      if (d < 0) best.set(id, { key, id: h.id, name: h.source === "curated" ? hikeTitle(h.name) : h.name, difficulty: h.difficulty });
     }
   }
   return best;
+}
+
+// The park outlines as polygons for the trail tiles' `park` layer.
+async function writeParkAreas(ctx) {
+  const parks = existsSync(ctx.files.parks) ? JSON.parse(await readFile(ctx.files.parks, "utf8")).parks : [];
+  if (!parks.length) log("warning: no parks file, so the trail tiles have no park layer");
+  const lines = parks.map((p) => JSON.stringify({ type: "Feature", properties: { park_id: p.id, name: p.name }, geometry: { type: "MultiPolygon", coordinates: p.polys } }));
+  await writeFile(ctx.files.parkareas, `${lines.join("\n")}\n`);
 }
 
 // Step: trails. Route relations and trail ways become lines, then Planetiler builds the trail
@@ -310,7 +321,7 @@ async function stepTrails(ctx) {
     ...(existsSync(ctx.files.hikes) ? JSON.parse(await readFile(ctx.files.hikes, "utf8")).hikes : []),
   ];
   if (!hikes.length) log("warning: no hike index yet, so trails take their colour from sac_scale alone");
-  const diff = wayDifficulty(hikes, ways);
+  const diff = wayHikes(hikes, ways);
   const KEEP = ["name", "sac_scale", "trail_visibility", "surface", "foot", "access", "dog", "bicycle", "horse", "operator"];
   const tw = [];
   let fromHike = 0, fromSac = 0, unrated = 0;
@@ -318,8 +329,12 @@ async function stepTrails(ctx) {
     if (!isTrailWay(w.tags) || w.ids.length < 2) continue;
     const props = { highway: w.tags.highway, osm_id: w.id };
     for (const k of KEEP) if (w.tags[k] !== undefined) props[k] = w.tags[k];
-    const d = diff.get(w.id)?.difficulty ?? SAC_BAND[w.tags.sac_scale] ?? null;
-    if (diff.has(w.id)) fromHike++;
+    const hike = diff.get(w.id);
+    if (hike) [props.hike_id, props.hike_name] = [hike.id, hike.name];
+    if (!walkable(w.tags)) props.foot = "no"; // the style draws foot=no as closed
+    // An unnamed way outside every hike gets no rating, so the map never draws it.
+    const d = hike?.difficulty ?? (hike || w.tags.name ? SAC_BAND[w.tags.sac_scale] : null) ?? null;
+    if (hike?.difficulty) fromHike++;
     else if (d) fromSac++;
     else unrated++;
     if (d) props.difficulty = d;
@@ -327,6 +342,7 @@ async function stepTrails(ctx) {
   }
   await writeFile(ctx.files.trailways, `${tw.join("\n")}\n`);
   log(`trail ways: ${tw.length}; colour from a hike ${fromHike}, from sac_scale ${fromSac}, unrated ${unrated}`);
+  await writeParkAreas(ctx);
   const lines = [];
   let routes = 0;
   for (const rel of relations.values()) {
@@ -354,6 +370,7 @@ async function stepTrails(ctx) {
     `--osm_path=${ctx.files.osm}`,
     `--routes_path=${ctx.files.routes}`,
     `--trailways_path=${ctx.files.trailways}`,
+    `--parks_path=${ctx.files.parkareas}`,
     `--output=${ctx.files.trails}`,
     `--bounds=${ctx.box.join(",")}`,
     `--tmpdir=${tmp}`,
@@ -370,7 +387,8 @@ async function stepTrails(ctx) {
 async function stepHikes(ctx) {
   if (!existsSync(ctx.files.terrain)) throw new Error("hikes needs the terrain step first");
   const trails = await loadTrails(ctx);
-  const { hikes: candidates, duplicates } = collectHikes(trails);
+  const { hikes: candidates, duplicates, closed } = collectHikes(trails);
+  if (closed.length) log(`hikes: ${closed.length} routes not offered, half or more closed to walkers: ${closed.map((c) => `${c.id} ${c.name}`).join("; ")}`);
   const t = performance.now();
   const points = await readAccessPoints(ctx.files.osm, join(ctx.work, `${ctx.id}-access.osm.pbf`));
   log(`hikes: ${points.trailheads.length} trailheads and ${points.parking.length} public parking places for the start of each hike`);
@@ -387,14 +405,18 @@ async function stepHikes(ctx) {
   const attractionList = await readAttractions(join(ctx.work, `${ctx.id}-places.geojsonl`));
   log(`hikes: ${managers.length} PAD-US units, ${attractionList.length} OSM attractions`);
   const parkAt = parkIndex(managers);
-  const extra = { parkAt, parkAlong: (pieces) => parkAlong(parkAt, pieces), attractionsNear: attractionIndex(attractionList) };
-  const { hikes, stats, longNames } = await buildIndex(candidates, trails, terrain, near, graph, extra);
+  const parkingFor = parkingFinder(graph, points.parking, near.parking);
+  const extra = { parkAt, parkAlong: (pieces) => parkAlong(parkAt, pieces), attractionsNear: attractionIndex(attractionList), parkingFor };
+  const { hikes, stats, longNames, merged } = await buildIndex(candidates, trails, terrain, near, graph, extra);
   // Curated hikes (job 2.4) join the app files; the index file keeps the index alone.
   const parksYmlPath = join(HERE, "curated", "parks.yml");
   const parksById = existsSync(parksYmlPath) ? new Map(readYaml(parksYmlPath).map((p) => [p.id, p])) : new Map();
-  const curated = graph ? await curatedHikes(join(HERE, "curated", `${ctx.id}.yml`), { g: graph, terrain, ways: trails.ways, near, parksById, ...extra }) : { hikes: [], failed: [] };
-  if (curated.hikes.length || curated.failed.length) log(`curated: ${curated.hikes.length} hikes routed again from their waypoints, ${curated.failed.length} failed ${JSON.stringify(curated.failed.slice(0, 5))}`);
+  const curated = graph ? await curatedHikes(join(HERE, "curated", `${ctx.id}.yml`), { g: graph, terrain, ways: trails.ways, parksById, ...extra }) : { hikes: [], failed: [] };
+  if (curated.hikes.length || curated.failed.length) log(`curated: ${curated.hikes.length} hikes routed again from their waypoints, ${curated.failed.length} failed ${JSON.stringify(curated.failed)}`);
+  for (const h of curated.hikes) if (h.closedKm) log(`curated: ${h.id} "${h.name}" has ${h.closedKm} km closed to walkers`);
   await terrain.close();
+  await writeFile(join(ctx.work, `${ctx.id}-merged.json`), JSON.stringify(merged, null, 1));
+  log(`hikes: ${merged.length} groups of records merged into one hike each (list in work/${ctx.id}-merged.json)`);
   ctx.hikeRecords = [...curated.hikes, ...hikes];
   // Curated records beside the index, so `--only trails` colours their ways first as a full build does.
   await writeFile(join(ctx.work, `${ctx.id}-curated-hikes.json`), JSON.stringify(curated.hikes.map(({ profile, ...h }) => h)));
@@ -410,7 +432,7 @@ async function stepHikes(ctx) {
   if (existsSync(parksYml)) for (const p of readYaml(parksYml)) for (const n of p.padus ?? []) if (!parkUrls.has(n)) parkUrls.set(n, p.url);
   const s = await writeSearch(ctx.id, [...curated.hikes, ...hikes], ctx.files, parkUrls);
   const count = (f) => hikes.filter(f).length;
-  log(`attributes: park ${count((h) => h.park)}, agency ${count((h) => h.agency)}, trailhead ${count((h) => h.trailhead)}, parking ${count((h) => h.parking)}, attractions ${count((h) => h.attractions.length)}, dogs ${count((h) => h.dogs)}, wheelchair ${count((h) => h.wheelchair)} of ${hikes.length}`);
+  log(`attributes: park ${count((h) => h.park)}, agency ${count((h) => h.agency)}, trailhead ${count((h) => h.trailhead)}, parking ${count((h) => h.parking)}, attractions ${count((h) => h.attractions.length)}, parking near ${count((h) => h.parking?.via === "near")} and by trail ${count((h) => h.parking?.via === "trail")}, nearest lot only ${count((h) => h.nearestLot)}, dogs ${count((h) => h.dogs)}, wheelchair ${count((h) => h.wheelchair)} of ${hikes.length}`);
   log(`search: ${s.count} records (${s.hikes} hikes, ${s.parks} parks); ${basename(ctx.files.search)} ${statSync(ctx.files.search).size} bytes, ${basename(ctx.files.geometry)} ${statSync(ctx.files.geometry).size} bytes`);
 }
 
@@ -479,6 +501,9 @@ async function stepParks(ctx) {
   if (fd !== null) closeSync(fd);
   else log("warning: no geometry file, so small parcels a walk crosses outside its start are not kept");
   await writeAtomic(ctx.files.parks, JSON.stringify(file));
+  // The search file's parks gain bbox, label and type from the outlines (FORMAT.md).
+  addParkFields(search, file, features, rows);
+  await writeAtomic(ctx.files.search, JSON.stringify(search));
   const points = file.parks.reduce((a, p) => a + p.polys.reduce((b, poly) => b + poly.reduce((c, r) => c + r.length, 0), 0), 0);
   log(`parks: ${file.parks.length} outlines of ${search.parks.length} parks, ${points} points from ${totals.rings} PAD-US rings (${totals.droppedSmall} under 0.01 km2, ${totals.droppedInside} inside another polygon of the park, ${totals.droppedOutside} outside the box, ${totals.droppedCollapsed} collapsed, ${totals.keptSmall} small ones kept for a hike's start or walk or a park with nothing bigger; ${totals.walksRead} walks read for starts outside their park), ${seconds(t)}; ${basename(ctx.files.parks)} ${statSync(ctx.files.parks).size} bytes`);
   if (without.length) log(`warning: ${without.length} parks without an outline: ${without.join(", ")}`);
@@ -524,14 +549,17 @@ async function stepStyle(ctx) {
 // app's pack loader copy to the phone), and of the pipeline's own index (`pipelineFiles`, never
 // sent to the phone).
 const APP_KINDS = ["base", "trails", "terrain", "search", "places", "geometry", "graph", "parks"];
+// Written by build-photos.mjs; kept in the manifest across rebuilds when they are there.
+const PHOTO_KINDS = ["photos", "covers"];
 async function stepManifest(ctx) {
   const files = [];
   const pipelineFiles = [];
   for (const [kind, path] of Object.entries(ctx.packFiles)) {
     if (!existsSync(path)) continue;
-    (APP_KINDS.includes(kind) ? files : pipelineFiles).push({ kind, name: basename(path), bytes: statSync(path).size, sha256: await hashFile(path) });
+    ([...APP_KINDS, ...PHOTO_KINDS].includes(kind) ? files : pipelineFiles).push({ kind, name: basename(path), bytes: statSync(path).size, sha256: await hashFile(path) });
   }
-  files.sort((a, b) => APP_KINDS.indexOf(a.kind) - APP_KINDS.indexOf(b.kind));
+  const rank = (k) => [...APP_KINDS, ...PHOTO_KINDS].indexOf(k);
+  files.sort((a, b) => rank(a.kind) - rank(b.kind));
   const missingKinds = APP_KINDS.filter((k) => !files.some((f) => f.kind === k));
   if (missingKinds.length) log(`warning: the manifest lacks app files: ${missingKinds.join(", ")}`);
   const previous = existsSync(ctx.files.manifest) ? JSON.parse(await readFile(ctx.files.manifest, "utf8")) : {};
@@ -614,9 +642,10 @@ async function main() {
     paths: join(work, `${opts.id}-paths.osm.pbf`),
     routes: join(work, `${opts.id}-routes.geojsonl`),
     trailways: join(work, `${opts.id}-trailways.geojsonl`),
+    parkareas: join(work, `${opts.id}-parkareas.geojsonl`),
     manifest: join(out, "manifest.json"),
   };
-  const ctx = { ...opts, known, out, work, files, packFiles: { base: files.base, trails: files.trails, terrain: files.terrain, hikes: files.hikes, graph: files.graph, search: files.search, geometry: files.geometry, places: files.places, parks: files.parks } };
+  const ctx = { ...opts, known, out, work, files, packFiles: { base: files.base, trails: files.trails, terrain: files.terrain, hikes: files.hikes, graph: files.graph, search: files.search, geometry: files.geometry, places: files.places, parks: files.parks, photos: join(out, `${opts.id}-photos.json`), covers: join(out, `${opts.id}-covers.bin`) } };
   log(`build-region ${opts.id} [${opts.box.join(", ")}]${known ? ` (${known.name}, pinned sources)` : ""}`);
 
   const t0 = performance.now();

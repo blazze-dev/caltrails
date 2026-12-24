@@ -81,6 +81,19 @@ function parseMembers(field) {
   });
 }
 
+// A semicolon in an OSM name means several names. The name shown is joined with " / "; a way
+// with more than one keeps them in `names`, so the hike index can put it in each of those trails.
+export const joinNames = (s) => [...new Set(s.split(";").map((n) => n.trim()).filter(Boolean))].join(" / ");
+export function splitNames(tags) {
+  if (tags.name?.includes(";")) {
+    const names = [...new Set(tags.name.split(";").map((n) => n.trim()).filter(Boolean))];
+    if (names.length > 1) tags.names = names;
+    tags.name = names.join(" / ");
+  }
+  if (tags.ref?.includes(";")) tags.ref = joinNames(tags.ref);
+  return tags;
+}
+
 // Stream ways and relations from a filtered PBF. Node locations are added to the ways.
 export async function readTrails(pbf) {
   if (!existsSync(pbf)) throw new Error(`missing ${pbf}`);
@@ -101,7 +114,7 @@ export async function readTrails(pbf) {
     let tags = {};
     let rest = null;
     for (const f of fields) {
-      if (f[0] === "T") tags = parseTags(f.slice(1));
+      if (f[0] === "T") tags = splitNames(parseTags(f.slice(1)));
       else if (f[0] === "N" || f[0] === "M") rest = f.slice(1);
     }
     if (kind === "w") ways.set(id, { id, tags, ...parseNodes(rest) });

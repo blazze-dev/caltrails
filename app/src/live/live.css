@@ -489,6 +489,97 @@
   display: none;
 }
 
+/* With the turnaround showing there are up to five lines under the figures; drawn closer, the
+   last of them still clears the dock on a 390 by 844 phone. */
+.live-ahead:has(:is([data-row="turn"], [data-row="start"]):not([hidden])) .live-figs {
+  margin-bottom: 2px;
+}
+
+.live-ahead:has(:is([data-row="turn"], [data-row="start"]):not([hidden])) .live-eta {
+  margin-top: 0;
+}
+
+.live-turn-passed {
+  margin: 4px 0 0;
+  color: var(--problem);
+  font-size: 15px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+/* Turning back cannot wait: the map gives up height so that line shows without scrolling. */
+.live[data-urgent] .live-map-wrap {
+  height: clamp(170px, 23vh, 380px);
+}
+/* With large text the time back would sit under the dock, so the map gives it room. */
+:root[data-big-text] .live:has([data-row="back"]:not([hidden])) .live-map-wrap {
+  height: clamp(150px, 20vh, 340px);
+}
+
+/* Four lines or more about the car: a little more room still. */
+.live[data-urgent]:has(:is([data-row="start"], [data-row="turn"]):not([hidden])) .live-map-wrap {
+  height: clamp(150px, 20vh, 340px);
+}
+
+/* At a large text size the warning wraps, and a time that will not fit drops under its words. */
+:root[data-big-text] .live-turn-passed {
+  white-space: normal;
+  text-wrap: balance;
+}
+
+:root[data-big-text] .live-ahead .live-eta {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+/* The trail under your feet, while recording; shown only when the pack is sure of it. It sits
+   on the map, between the credit and the follow button, so it takes no room from the numbers. */
+.live-on {
+  position: absolute;
+  z-index: 2;
+  right: 72px;
+  bottom: 12px;
+  left: 72px;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* At a large text size it takes the map's width, above the credit and the follow button. */
+:root[data-big-text] .live-on {
+  right: 12px;
+  bottom: 64px;
+  left: 12px;
+}
+
+/* The pill holds the border and the padding, so a cut name ends with its ellipsis inside them. */
+.live-on-pill {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--ink-2);
+  border-radius: 999px;
+  background: var(--paper);
+}
+
+.live-on-text {
+  display: block;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.375;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.live-on[hidden],
+.live-turn-passed[hidden] {
+  display: none;
+}
+
 .live-none {
   color: var(--ink-2);
   font-size: 16px;

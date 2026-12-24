@@ -26,9 +26,13 @@ function unionFind(n) {
   return { find, union: (a, b) => (parent[find(a)] = find(b)) };
 }
 
+/** Metres of these ways that walkers may not use. */
+export const closedMetres = (wayList) => wayList.reduce((m, w) => (walkable(w.tags) ? m : m + lineLength(w.coords)), 0);
+
 // Candidate hikes before any terrain work: name, member ways, merged lines.
 export function collectHikes({ ways, relations }) {
   const hikes = [];
+  const closed = []; // route relations not offered: half or more of their length is closed
   const routeWaySets = new Map(); // normalized name -> [Set of way ids]
   for (const rel of relations.values()) {
     if (!ROUTE_TYPES.has(rel.tags.route)) continue;
@@ -36,20 +40,37 @@ export function collectHikes({ ways, relations }) {
     if (!name) continue;
     const ids = routeWays(rel, relations).filter((id) => ways.has(id));
     if (!ids.length) continue;
+    const members = ids.map((id) => ways.get(id));
+    const shut = closedMetres(members);
+    if (shut && shut >= members.reduce((m, w) => m + lineLength(w.coords), 0) / 2) {
+      closed.push({ id: `r${rel.id}`, name });
+      continue;
+    }
     hikes.push({ id: `r${rel.id}`, name, source: "route", tags: rel.tags, ways: ids, lines: mergeLines(ids.map((id) => ways.get(id))) });
     const key = normalizeName(name);
     if (!routeWaySets.has(key)) routeWaySets.set(key, []);
     routeWaySets.get(key).push(new Set(ids));
   }
 
-  const byName = new Map();
-  for (const w of ways.values()) {
+  const named = [...ways.values()].filter(
     // A path closed to walkers (a private pier, foot=no) is never offered as a trail.
-    if (!w.tags.name || !isTrailWay(w.tags) || !walkable(w.tags) || w.ids.length < 2) continue;
-    if (!byName.has(w.tags.name)) byName.set(w.tags.name, []);
-    byName.get(w.tags.name).push(w);
+    (w) => w.tags.name && isTrailWay(w.tags) && walkable(w.tags) && w.ids.length >= 2,
+  );
+  // A way with several names is part of each of those trails that other ways carry alone;
+  // when none does, it is a trail under the names joined.
+  const alone = new Set(named.filter((w) => !w.tags.names).map((w) => w.tags.name));
+  const byName = new Map();
+  for (const w of named) {
+    const own = (w.tags.names ?? []).filter((n) => alone.has(n));
+    for (const name of own.length ? own : [w.tags.name]) {
+      if (!byName.has(name)) byName.set(name, []);
+      byName.get(name).push(w);
+    }
   }
   let duplicates = 0;
+  const taken = new Set();
+  // Trails with a way of their own choose an id first, so theirs do not change.
+  const groups = [];
   for (const [name, group] of byName) {
     const uf = unionFind(group.length);
     const firstWayAtNode = new Map();
@@ -66,17 +87,29 @@ export function collectHikes({ ways, relations }) {
       if (!components.has(root)) components.set(root, []);
       components.get(root).push(w);
     });
-    const routeSets = routeWaySets.get(normalizeName(name)) ?? [];
     for (const members of components.values()) {
-      const ids = members.map((w) => w.id).sort((a, b) => a - b);
-      if (routeSets.some((set) => ids.filter((id) => set.has(id)).length >= DUPLICATE_SHARE * ids.length)) {
-        duplicates++;
-        continue;
-      }
-      hikes.push({ id: `w${ids[0]}`, name, source: "trail", ways: ids, lines: mergeLines(members) });
+      members.sort((a, b) => a.id - b.id);
+      groups.push({ name, members, own: members.filter((w) => !w.tags.names) });
     }
   }
-  return { hikes, duplicates };
+  groups.sort((a, b) => !a.own.length - !b.own.length);
+  for (const { name, members, own } of groups) {
+    const ids = members.map((w) => w.id);
+    const routeSets = routeWaySets.get(normalizeName(name)) ?? [];
+    if (routeSets.some((set) => ids.filter((id) => set.has(id)).length >= DUPLICATE_SHARE * ids.length)) {
+      duplicates++;
+      continue;
+    }
+    // Two trails made of the same shared ways alone would take one id; the first keeps it.
+    const lead = [...own, ...members].find((w) => !taken.has(w.id));
+    if (!lead) {
+      duplicates++;
+      continue;
+    }
+    taken.add(lead.id);
+    hikes.push({ id: `w${lead.id}`, name, source: "trail", ways: ids, lines: mergeLines(members) });
+  }
+  return { hikes, duplicates, closed };
 }
 
 // Points every `step` metres along a flat [lon, lat, ...] line, ends included.

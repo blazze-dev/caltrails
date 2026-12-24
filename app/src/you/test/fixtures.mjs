@@ -1,8 +1,8 @@
 // Test data for the You tab's headless gate and matcher check. Nothing here is committed output:
 // it is made fresh on each run from files already on this Mac.
 //
-// - Hike lines: a few Marin hikes from the pipeline's own index (pipeline/out/norcal/
-//   norcal-hikes.json), written as a search file and a byte-indexed geometry file in the shape
+// - Hike lines: a few Marin hikes from the pipeline's own index (pipeline/out/marin/
+//   marin-hikes.json), written as a search file and a byte-indexed geometry file in the shape
 //   pipeline/FORMAT.md gives for job 2.7, so the app's real reader reads them.
 // - Tracks: walks along those lines with GPS noise, stops, barometer readings from the terrain
 //   pack, written in the recorder's own line format. Plus the owner's track 20261128-120158 when
@@ -57,14 +57,14 @@ const hav = (a, b) => {
 
 /** The search and geometry files, FORMAT.md shape, with byte offsets that count UTF-8 bytes. */
 export function hikeFiles() {
-  const index = JSON.parse(readFileSync(join(APP, "pipeline/out/norcal/norcal-hikes.json"), "utf8"));
+  const index = JSON.parse(readFileSync(join(APP, "pipeline/out/marin/marin-hikes.json"), "utf8"));
   const byId = new Map(index.hikes.map((h) => [h.id, h]));
   const lines = [];
   const hikes = [];
   let offset = 0;
   for (const { id, park } of PICK) {
     const h = byId.get(id);
-    if (!h) throw new Error(`hike ${id} is not in norcal-hikes.json`);
+    if (!h) throw new Error(`hike ${id} is not in marin-hikes.json`);
     const rec = JSON.stringify({ format: 1, id: h.id, lines: h.geometry, profile: null, highM: h.highM, lowM: h.lowM, description: null, descriptionSource: null, agencyUrl: null, agencyKm: null, distanceBasis: null, attractions: [], ways: h.ways });
     const bytes = Buffer.byteLength(rec);
     hikes.push({

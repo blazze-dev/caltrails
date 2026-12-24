@@ -10,8 +10,9 @@
 // within 150 m of the walk, and dogs and wheelchair from OSM tags on the hike's ways. A value
 // OSM does not give stays null (unknown).
 import { writeFile } from "node:fs/promises";
-import { climb, encodePolyline, MIN_LENGTH_M, normalizeName, pointAlong, resample, simplify } from "./hikes.mjs";
+import { climb, closedMetres, encodePolyline, MIN_LENGTH_M, normalizeName, pointAlong, resample, simplify } from "./hikes.mjs";
 import { nearest, route } from "./graph.mjs";
+import { baseName, mergeCandidates } from "./merge.mjs";
 import { haversine, lineLength, routeWays, ROUTE_TYPES } from "./osm.mjs";
 import { ACCESS_M, segmentsOf, shapeOf } from "./shape.mjs";
 
@@ -110,7 +111,8 @@ const pt = (p) => [+p[0].toFixed(5), +p[1].toFixed(5)];
 // candidates: from collectHikes(). trails: { ways, relations }. terrain: an open Terrain.
 // near: { trailhead(lon, lat, m), parking(lon, lat, m) } from lib/access.mjs pointIndex().
 // graph: the trail graph (lib/graph.mjs readGraph), to see loops closed by other trails.
-// extra: { parkAt(lon, lat), attractionsNear(pieces) } for job 2.5's attributes, when given.
+// extra: { parkAt(lon, lat), attractionsNear(pieces), parkingFor(start) } for job 2.5's attributes
+// and lib/parking.mjs, when given.
 // A curated hike's name in one style: title case for the trail names, the words that join them
 // ("to", "via", "and") in lowercase after the first word, and "loop" in lowercase as the last
 // word only, since "Batteries Loop Trail" is a trail's own name. "Ben Johnson, Return Via Dipsea
@@ -182,9 +184,9 @@ export async function buildIndex(candidates, trails, terrain, near, graph, extra
     return r && r.distanceM <= maxM ? r.coords : null;
   };
 
-  const work = [];
   let short = 0;
   let roads = 0;
+  const items = [];
   for (const hike of candidates) {
     const wayList = hike.ways.map((id) => ways.get(id)).filter(Boolean);
     // A named street joins the trail graph (job 2.6) but is not a hike by itself: Hecht Avenue
@@ -194,6 +196,23 @@ export async function buildIndex(candidates, trails, terrain, near, graph, extra
       roads++;
       continue;
     }
+    items.push({ hike, wayList, park: null });
+  }
+  const isLongName = (hike) => (hike.source === "route" && long.relations.has(Number(hike.id.slice(1)))) || long.names.has(normalizeName(hike.name));
+  // The park of each candidate that shares a base name with another, for the merge.
+  const shared = new Map();
+  for (const i of items) shared.set(baseName(i.hike.name), (shared.get(baseName(i.hike.name)) ?? 0) + 1);
+  if (extra.parkAt) {
+    for (const i of items) {
+      if (shared.get(baseName(i.hike.name)) < 2 || isLongName(i.hike) || !i.wayList.length) continue;
+      const lines = i.wayList.map((w) => w.coords);
+      const p = extra.parkAlong?.(lines) ?? extra.parkAt(lines[0][0], lines[0][1]);
+      if (p) i.park = `${p.name}|${p.agency ?? ""}`;
+    }
+  }
+  const merged = mergeCandidates(items);
+  const work = [];
+  for (const { hike, wayList } of merged.items) {
     const segs = segmentsOf(wayList);
     const totalM = segs.reduce((a, s) => a + s.m, 0);
     if (totalM < MIN_LENGTH_M) {
@@ -334,7 +353,7 @@ export async function buildIndex(candidates, trails, terrain, near, graph, extra
       if (park) stats.parkFromWalk = (stats.parkFromWalk ?? 0) + 1;
     }
     const attractions = extra.attractionsNear ? extra.attractionsNear(sh.walk) : [];
-    const parking = near.parking(start[0], start[1], ACCESS_M);
+    const lot = extra.parkingFor ? extra.parkingFor(pt(start)) : { parking: null, nearestLot: null };
     // Profile every 20 m: every other 10 m sample of each piece, pieces end to end.
     // Along the same 5 m lines the app draws, so the dot and the chart agree.
     const profile = known.length ? profileAlong(sh.walk.map((p) => simplify(p, 5)), elevation, PROFILE_STEP_M) : null;
@@ -365,7 +384,10 @@ export async function buildIndex(candidates, trails, terrain, near, graph, extra
       dogs: fromWays(wayList, "dog", DOGS, 0.5),
       wheelchair: fromWays(wayList, "wheelchair", WHEEL, 0.8),
       trailhead: trailhead ? { name: trailhead.name, point: trailhead.point } : null,
-      parking: parking ? { name: parking.name, point: parking.point } : null,
+      parking: lot.parking,
+      nearestLot: lot.nearestLot,
+      ...(hike.mergedIds && { mergedIds: hike.mergedIds }),
+      ...(closedMetres(wayList) >= 5 && { closedKm: r2(closedMetres(wayList) / 1000) }),
       ways: hike.ways,
       geometry: sh.walk.map((piece) => encodePolyline(simplify(piece, 5))),
       profile: profile && { stepM: PROFILE_STEP_M, elevM: profile },
@@ -373,7 +395,7 @@ export async function buildIndex(candidates, trails, terrain, near, graph, extra
     if (terrain.tiles.size > CACHE_TILES) terrain.drop([...terrain.tiles.keys()].slice(0, terrain.tiles.size - CACHE_TILES));
   }
   out.sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
-  return { hikes: out, stats, longNames: [...long.names] };
+  return { hikes: out, stats, longNames: [...long.names], merged: merged.groups.filter((g) => out.some((h) => h.id === g.id)) };
 }
 
 // norcal-search.json and norcal-geometry.jsonl, as FORMAT.md describes them. Index hikes only
@@ -441,6 +463,9 @@ export async function writeSearch(region, hikes, files, parkUrls = new Map()) {
       pavedShare: h.pavedShare,
       trailhead: h.trailhead,
       parking: h.parking,
+      nearestLot: h.nearestLot ?? null,
+      ...(h.mergedIds && { mergedIds: h.mergedIds }),
+      ...(h.closedKm && { closedKm: h.closedKm }),
       detail: [offset, bytes],
     });
     offset += bytes + 1;

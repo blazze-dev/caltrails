@@ -1,7 +1,7 @@
 // The hike summary (Phase 4): what the You tab shows right after Stop and save on the Record tab.
 // The hike's title and date, its track on the map, distance, moving time, climb and pace, then
-// what this hike earned (new park stamps, records it set, milestones it reached), or nothing at
-// all when it earned nothing. See details opens the hike page; Done goes back to the You list.
+// what this hike earned (new park stamps, records it set), then the lifetime milestones it
+// reached under "All your hikes"; neither block when there is nothing for it. See details opens the hike page; Done goes back to the You list.
 //
 // The record tab says a hike was saved with a window event, "sb-hike-saved" (record-tab.ts
 // stop()); the You tab's mount (index.ts) answers it. A debug replay never sends it, and an
@@ -11,6 +11,7 @@
 // away. The button calls fn with the hike's id.
 import { distanceParts, elevationParts, paceParts, type Units } from "../shared";
 import { longWhen, titleOf, type Archives, type Hike } from "./data";
+import { cardOf, CARD_BUTTON } from "./card-of";
 import { sketchSvg } from "./draw";
 import { crossingDetail, crossingTitle, dur, esc, fitText, num, RECORD_NAME, recordValue, recordValueText } from "./html";
 import { YOU_ICONS } from "./icons";
@@ -18,6 +19,7 @@ import { createYouMap, type YouMap } from "./map";
 import type { Milestones } from "./milestones";
 import { keepFitted } from "./sections";
 import { stampSvg, type ParkIndex } from "./stamps";
+import { shareCard } from "./share-image";
 
 export type ShareAction = (hikeId: string) => void | Promise<void>;
 
@@ -30,7 +32,7 @@ export function setShareAction(fn: ShareAction | null): void {
   for (const w of shareWatchers) w();
 }
 
-export type SummaryEvents = { details(hikeId: string): void; done(): void };
+export type SummaryEvents = { details(hikeId: string): void; done(): void; failed(text: string): void };
 
 export class SummaryView {
   readonly hikeId: string;
@@ -85,15 +87,16 @@ export class SummaryView {
         <span class="you-earned-mark">${YOU_ICONS.record}</span>
         <span class="you-earned-text"><span class="you-earned-title">${RECORD_NAME[r.kind]} yet</span><span class="you-earned-detail">Up from ${esc(recordValueText(r.kind, r.before.valueM, u))}</span></span>
         <span class="you-earned-value">${recordValue(r.kind, r.valueM, u)}</span></li>`);
+    const totals: string[] = [];
     for (const c of e?.milestones ?? []) {
       const detail = crossingDetail(c, u);
-      items.push(`<li class="you-earned-item" data-kind="milestone" data-series="${c.series}" data-n="${c.n}">
+      totals.push(`<li class="you-earned-item" data-kind="milestone" data-series="${c.series}" data-n="${c.n}">
         <span class="you-earned-mark">${YOU_ICONS.milestone}</span>
         <span class="you-earned-text"><span class="you-earned-title">${esc(crossingTitle(c, u))}</span>${detail ? `<span class="you-earned-detail">${esc(detail)}</span>` : ""}</span></li>`);
     }
     const unknown = `<span class="you-unknown">Unknown</span>`;
     this.el.innerHTML = `
-      ${this.top()}
+      ${this.top(f.line.length > 1)}
       ${fitText("h1", "you-title you-sum-title", titleOf(hike), 18)}
       <p class="you-when">${esc(longWhen(f.startedAt))}</p>
       <div class="you-sum-map"></div>
@@ -104,19 +107,20 @@ export class SummaryView {
         <div><dt>Pace</dt><dd>${pace ? num(pace) : unknown}</dd></div>
       </dl>
       ${items.length ? `<section class="you-section you-earned"><h2>Earned on this hike</h2><ul class="you-earned-list">${items.join("")}</ul></section>` : ""}
+      ${totals.length ? `<section class="you-section you-earned you-lifetime"><h2>All your hikes</h2><ul class="you-earned-list">${totals.join("")}</ul></section>` : ""}
       ${this.actions()}`;
     this.bind();
     this.unfit = keepFitted(this.el);
     void this.drawMap(hike);
   }
 
-  /** A way out above the fold; Done is below the map and the numbers. */
-  private top(): string {
-    return `<div class="you-bar"><button type="button" class="you-text-button you-sum-back">${YOU_ICONS.back}You</button></div>`;
+  /** A way out above the fold, and the share card; Done is below the map and the numbers. */
+  private top(card = false): string {
+    return `<div class="you-bar"><button type="button" class="you-text-button you-sum-back">${YOU_ICONS.back}You</button>${card ? CARD_BUTTON : ""}</div>`;
   }
 
   private actions(): string {
-    const share = shareAction ? `<button type="button" class="you-button you-tonal you-sum-share">${YOU_ICONS.shareLink}Share</button>` : "";
+    const share = shareAction ? `<button type="button" class="you-button you-tonal you-sum-share">${YOU_ICONS.shareLink}Share link</button>` : "";
     return `<div class="you-sum-actions${share ? " has-share" : ""}">${share}
       <button type="button" class="you-button you-tonal you-sum-details">See details</button>
       <button type="button" class="button button-primary you-sum-done">Done</button></div>`;
@@ -127,6 +131,14 @@ export class SummaryView {
     this.el.querySelector(".you-sum-details")?.addEventListener("click", () => this.on.details(this.hikeId));
     this.el.querySelector(".you-sum-done")?.addEventListener("click", () => this.on.done());
     this.el.querySelector(".you-sum-share")?.addEventListener("click", () => void shareAction?.(this.hikeId));
+    this.el.querySelector(".you-card-share")?.addEventListener("click", () => {
+      const f = this.last?.hike.facts;
+      if (!f) return;
+      shareCard(cardOf(this.last!.hike, [f.line], f)).catch((err) => {
+        console.log(`SB_YOU_CARD_ERROR ${JSON.stringify({ error: String(err) })}`);
+        this.on.failed("The picture was not shared. Try again.");
+      });
+    });
   }
 
   private async drawMap(hike: Hike) {

@@ -1,5 +1,5 @@
 // Settings (job 2.14), opened from the You tab: units, theme, the map's contour lines and hill
-// shading, and (Phase 3) the recorder's voice cues. Theme (job T) lists Same as the phone, Light,
+// shading, and (Phase 3) the recorder's spoken updates. Theme (job T) lists Same as the phone, Light,
 // Dark and the eleven named themes, each but the first ending in three dots: ground, button
 // colour and route colour. Each change applies at once on every screen and is saved to the user data under
 // `settings` (shared/settings.ts); a failed save puts the old value back and says so.
@@ -50,7 +50,7 @@ export function renderSettings(el: HTMLElement, store: Store, on: { back(): void
             `<label class="you-seg-option"><input type="radio" class="you-radio" name="you-units" value="${o.value}" aria-label="${o.label}"${s.units === o.value ? " checked" : ""}><span aria-hidden="true">${o.short}</span></label>`,
         )
         .join("")}</div></section>
-    <section class="you-section"><h2>Recording</h2><label class="you-option"><span>Voice cues</span><input type="checkbox" class="you-switch" role="switch" data-setting="voice"${s.voice ? " checked" : ""}></label></section>
+    <section class="you-section"><h2>Recording</h2><label class="you-option"><span>Spoken updates</span><input type="checkbox" class="you-switch" role="switch" data-setting="voice"${s.voice ? " checked" : ""}></label></section>
     <section class="you-section"><h2>Ask CalTrails</h2><label class="you-option"><span>Ask for hikes in words</span><input type="checkbox" class="you-switch" role="switch" data-ai="ask"${s.ai.ask ? " checked" : ""}></label>${
       askCapabilities.voice ? `<label class="you-option"><span>Spoken requests</span><input type="checkbox" class="you-switch" role="switch" data-ai="voice"${s.ai.voice ? " checked" : ""}></label>` : ""
     }${askCapabilities.nano ? `<label class="you-option"><span>Use the phone's built-in AI</span><input type="checkbox" class="you-switch" role="switch" data-ai="nano"${s.ai.nano ? " checked" : ""}></label>` : ""}<p class="you-credit-line">Shade data: Meta and WRI, CC BY 4.0</p></section>

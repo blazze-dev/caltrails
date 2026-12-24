@@ -1,6 +1,7 @@
 // Turns the relative words of an AskIntent into numbers: when the hike starts, how long a hike
 // can be before sunset, and how far a drive is. Pure and offline: no DOM, no runtime imports from
 // the app but the sun calculation, so Node runs it in app/src/ask/test.
+import { BACK_MARGIN_MIN } from "../live/eta";
 import { sunTimes } from "../trail/sun";
 import type { AskIntent, AskStart } from "./intent";
 
@@ -12,8 +13,8 @@ const START_AT: Record<Exclude<AskStart["kind"], "clock" | "now">, { hour: numbe
   afternoon: { hour: 13, minute: 0 },
   evening: { hour: 18, minute: 0 },
 };
-/** Minutes kept free between getting back and sunset. */
-export const SUNSET_MARGIN_MIN = 15;
+/** Minutes kept free between getting back and sunset: the live screen's own margin. */
+export const SUNSET_MARGIN_MIN = BACK_MARGIN_MIN;
 /** Drive time is a labelled estimate: straight line x 1.4 at 55 km/h. */
 export const DRIVE_DETOUR = 1.4;
 export const DRIVE_KMH = 55;

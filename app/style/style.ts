@@ -14,6 +14,9 @@
 // labels and the basemap's own labels hold 7:1 against land, forest and full hillshade, in
 // every flavor (Trailhead light and dark, and the eleven named themes). Change a colour, run the check.
 //
+// The map stays calm: only named hikes are drawn, none below zoom 11, and trails are dashed from
+// zoom 13 while roads stay solid, neutral and edged.
+//
 // One file with no relative imports, so Vite and Node (type stripping) can both load it.
 import { layers as protomapsLayers, namedFlavor } from "@protomaps/basemaps";
 import type { Flavor as ProtomapsFlavor } from "@protomaps/basemaps";
@@ -60,11 +63,21 @@ export function contourOptions(h: HeightUnit = FEET) {
 }
 export const CONTOUR_OPTIONS = contourOptions(FEET);
 
+/** GeoJSON sources the app fills after every style load (map-style.ts bindMap); empty here. */
+export const HIKE_NAMES = "hike-names";
+export const PARK_NAMES = "park-names";
+/** Trail lines start here; further out, parks and towns are the whole map. */
+export const TRAIL_MIN_ZOOM = 11;
+/** Trails turn from thin solid lines into full dashed ones here. */
+const DASH_ZOOM = 13;
+
 export interface Palette {
   /** Overrides applied to the Protomaps flavor: lighter forest in light, labels at 7:1. */
   flavor: Partial<ProtomapsFlavor>;
   trail: { easy: string; moderate: string; hard: string; unrated: string; closed: string };
   casing: string;
+  /** Road fill and edge line: neutral greys, so a road never reads as a trail. */
+  road: { fill: string; edge: string };
   label: string;
   halo: string;
   water: string;
@@ -124,6 +137,7 @@ export const PALETTE: Record<"light" | "dark", Palette> = {
       closed: "#333333",
     },
     casing: "rgba(255, 255, 255, 0.55)",
+    road: { fill: "#ffffff", edge: "#8a8a8a" },
     label: "#1a1a1a",
     halo: "rgba(255, 255, 255, 0.85)",
     water: "#08305a",
@@ -160,11 +174,12 @@ export const PALETTE: Record<"light" | "dark", Palette> = {
     trail: {
       easy: "#82d99f",
       moderate: "#b0c8f8",
-      hard: "#ffffff",
+      hard: "#ffbdc4",
       unrated: "#dfc3a5",
       closed: "#c8c8c8",
     },
     casing: "rgba(0, 0, 0, 0.5)",
+    road: { fill: "#55595e", edge: "#94989d" },
     label: "#f2f2f2",
     halo: "rgba(0, 0, 0, 0.8)",
     water: "#b9d3f2",
@@ -196,6 +211,8 @@ export type ThemeMap = {
   dash: boolean;
   cased: boolean;
   casing: string;
+  road: string;
+  roadEdge: string;
   route: string;
   routeCasing: string;
   track: string;
@@ -240,6 +257,8 @@ export const THEME_MAPS: Record<ThemeId, ThemeMap> = {
     "dash": true,
     "cased": false,
     "casing": "#ffffff",
+    "road": "#ffffff",
+    "roadEdge": "#7d7d7d",
     "route": "#000000",
     "routeCasing": "#ffffff",
     "track": "#333333",
@@ -355,11 +374,13 @@ export const THEME_MAPS: Record<ThemeId, ThemeMap> = {
     ],
     "easy": "#f0f0f0",
     "moderate": "#f0f0f0",
-    "hard": "#f0f0f0",
+    "hard": "#b0b0b0",
     "unrated": "#f0f0f0",
     "dash": true,
     "cased": false,
     "casing": "#000000",
+    "road": "#3a3a3a",
+    "roadEdge": "#7d7d7d",
     "route": "#ffffff",
     "routeCasing": "#000000",
     "track": "#bdbdbd",
@@ -480,11 +501,13 @@ export const THEME_MAPS: Record<ThemeId, ThemeMap> = {
     "dash": true,
     "cased": false,
     "casing": "#fbfaf4",
+    "road": "#ffffff",
+    "roadEdge": "#7d7d7d",
     "route": "#861810",
     "routeCasing": "#fbfaf4",
     "track": "#0f3d6e",
     "trackCasing": "#fbfaf4",
-    "me": "#12408f",
+    "me": "#85006a",
     "closed": "#474542",
     "poiWater": "#0a3a4e",
     "pois": {
@@ -595,16 +618,18 @@ export const THEME_MAPS: Record<ThemeId, ThemeMap> = {
     ],
     "easy": "#9fe3a8",
     "moderate": "#b3ccff",
-    "hard": "#ffffff",
+    "hard": "#ffbdc4",
     "unrated": "#e6c9a3",
     "dash": false,
     "cased": false,
     "casing": "#1b2127",
+    "road": "#565b61",
+    "roadEdge": "#959ba1",
     "route": "#d9ef72",
     "routeCasing": "#1b2127",
     "track": "#8fe4ec",
     "trackCasing": "#1b2127",
-    "me": "#a0d1ff",
+    "me": "#ffb2ff",
     "closed": "#c8cdd0",
     "poiWater": "#abd2e0",
     "pois": {
@@ -720,11 +745,13 @@ export const THEME_MAPS: Record<ThemeId, ThemeMap> = {
     "dash": false,
     "cased": false,
     "casing": "#fff4e6",
+    "road": "#ffffff",
+    "roadEdge": "#7d7d7d",
     "route": "#4a1466",
     "routeCasing": "#fff4e6",
     "track": "#083c43",
     "trackCasing": "#fff4e6",
-    "me": "#0e3c6e",
+    "me": "#74004a",
     "closed": "#4a382d",
     "poiWater": "#0a3a4e",
     "pois": {
@@ -835,16 +862,18 @@ export const THEME_MAPS: Record<ThemeId, ThemeMap> = {
     ],
     "easy": "#66e07a",
     "moderate": "#8fc2ff",
-    "hard": "#ffffff",
+    "hard": "#ffaaa5",
     "unrated": "#ffd29e",
     "dash": false,
     "cased": false,
     "casing": "#0d0d0d",
+    "road": "#4c4c4c",
+    "roadEdge": "#8c8c8c",
     "route": "#ff8a2e",
     "routeCasing": "#0d0d0d",
     "track": "#ffe14d",
     "trackCasing": "#0d0d0d",
-    "me": "#6fc3ff",
+    "me": "#ff8ae0",
     "closed": "#bcbcbc",
     "poiWater": "#a4cede",
     "pois": {
@@ -960,11 +989,13 @@ export const THEME_MAPS: Record<ThemeId, ThemeMap> = {
     "dash": false,
     "cased": false,
     "casing": "#fff4f2",
+    "road": "#ffffff",
+    "roadEdge": "#7d7d7d",
     "route": "#5e0f3c",
     "routeCasing": "#fff4f2",
     "track": "#003a3f",
     "trackCasing": "#fff4f2",
-    "me": "#25298f",
+    "me": "#560a96",
     "closed": "#4c3544",
     "poiWater": "#0a3a4e",
     "pois": {
@@ -1080,11 +1111,13 @@ export const THEME_MAPS: Record<ThemeId, ThemeMap> = {
     "dash": false,
     "cased": false,
     "casing": "#fbeac0",
+    "road": "#ffffff",
+    "roadEdge": "#7d7d7d",
     "route": "#5e1206",
     "routeCasing": "#fbeac0",
     "track": "#0b3531",
     "trackCasing": "#fbeac0",
-    "me": "#1d3a6e",
+    "me": "#73004f",
     "closed": "#4c3925",
     "poiWater": "#0a3a4e",
     "pois": {
@@ -1202,16 +1235,18 @@ export const THEME_MAPS: Record<ThemeId, ThemeMap> = {
     ],
     "easy": "#7dffa3",
     "moderate": "#a6c8ff",
-    "hard": "#ffffff",
+    "hard": "#ffaaa5",
     "unrated": "#f2d2a6",
     "dash": false,
     "cased": false,
     "casing": "#060b16",
+    "road": "#4a505b",
+    "roadEdge": "#8a919c",
     "route": "#d4b0ff",
     "routeCasing": "#060b16",
     "track": "#ffe08a",
     "trackCasing": "#060b16",
-    "me": "#9ec5ff",
+    "me": "#ff8be0",
     "closed": "#b0b8c6",
     "poiWater": "#a4cede",
     "pois": {
@@ -1329,16 +1364,18 @@ export const THEME_MAPS: Record<ThemeId, ThemeMap> = {
     ],
     "easy": "#9dff8a",
     "moderate": "#8ad8ff",
-    "hard": "#ffffff",
+    "hard": "#ffaaa5",
     "unrated": "#ffc98a",
     "dash": false,
     "cased": false,
     "casing": "#1f0830",
+    "road": "#57535c",
+    "roadEdge": "#97929d",
     "route": "#ffe066",
     "routeCasing": "#1f0830",
     "track": "#ffa3e3",
     "trackCasing": "#1f0830",
-    "me": "#7ff3ff",
+    "me": "#c6a4ff",
     "closed": "#c7ba96",
     "poiWater": "#a4cede",
     "pois": {
@@ -1461,11 +1498,13 @@ export const THEME_MAPS: Record<ThemeId, ThemeMap> = {
     "dash": false,
     "cased": true,
     "casing": "#ffffff",
+    "road": "#ffffff",
+    "roadEdge": "#7d7d7d",
     "route": "#9c004f",
     "routeCasing": "#ffffff",
     "track": "#000000",
     "trackCasing": "#ffffff",
-    "me": "#0012ba",
+    "me": "#640073",
     "closed": "#313e28",
     "poiWater": "#0a3a4e",
     "pois": {
@@ -1573,7 +1612,8 @@ const sourceSpec = (ref: SourceRef, extra: Record<string, unknown> = {}) => ({ .
 function trailWidth(scale = 1, add = 0, factor?: ExpressionSpecification): ExpressionSpecification {
   const kind: ExpressionSpecification = ["match", ["get", "kind"], "track", 1.35, "bridleway", 1.15, 1];
   const stop = (w: number): ExpressionSpecification => ["+", factor ? ["*", kind, factor, w * scale] : ["*", kind, w * scale], add];
-  return ["interpolate", ["exponential", 1.6], ["zoom"], 9, stop(0.7), 12, stop(1.3), 14, stop(2.1), 17, stop(3.6)];
+  // Thin at zoom 11 and 12, full from 13.
+  return ["interpolate", ["exponential", 1.6], ["zoom"], 11, stop(0.8), 12.5, stop(1.1), 13, stop(2), 14, stop(2.4), 17, stop(3.8)];
 }
 
 // Closed to hikers: foot=no or private, or access=no or private without a foot=yes override.
@@ -1585,6 +1625,9 @@ const CLOSED: ExpressionSpecification = [
     ["!", ["in", ["get", "foot"], ["literal", ["yes", "designated", "permissive"]]]]],
 ];
 const POOR: ExpressionSpecification = ["in", ["get", "trail_visibility"], ["literal", ["bad", "horrible", "no"]]];
+// Only hikes are drawn: a way some hike uses (hike_id). A pack from before hike_id falls back to
+// the way's name, then its difficulty. A followed route has its own layer and is not filtered.
+const NAMED: ExpressionSpecification = ["any", ["has", "hike_id"], ["has", "name"], ["has", "difficulty"]];
 
 /** A named theme's map treatments (docs/themes/HANDOFF.md section 4). Trailhead has none. */
 type Look = {
@@ -1602,12 +1645,12 @@ function lookOf(name: FlavorName): Look {
   if (name === "light" || name === "dark") return TRAILHEAD;
   const m = THEME_MAPS[name];
   const byDifficulty = (...pairs: unknown[]) => ["match", ["get", "difficulty"], ...pairs] as unknown as ExpressionSpecification;
-  // Pencil and Moonless have no trail colours, so the dash carries difficulty: easy solid ([1, 0]
-  // draws solid in MapLibre's dash atlas), moderate long dashes, hard short dashes, not rated dots.
+  // Pencil and Moonless have no trail colours, so the dash carries difficulty: easy very long
+  // dashes, moderate long dashes, hard short dashes, not rated dots.
   // Quadrangle dashes every trail like a survey map, and not rated finer. line-dasharray is
   // data-driven in MapLibre 6.20, so one layer carries every pattern.
   const dash = m.shapes
-    ? byDifficulty("easy", ["literal", [1, 0]], "moderate", ["literal", [3.3, 2]], "hard", ["literal", [1, 1.9]], ["literal", [0.4, 2.5]])
+    ? byDifficulty("easy", ["literal", [6, 1.2]], "moderate", ["literal", [3.3, 2]], "hard", ["literal", [1, 1.9]], ["literal", [0.4, 2.5]])
     : m.dash
       ? byDifficulty(["easy", "moderate", "hard"], ["literal", [3, 1.7]], ["literal", [0.8, 1.7]])
       : null;
@@ -1623,46 +1666,43 @@ function trailLayers(p: Palette, look: Look): LayerSpecification[] {
     p.trail.unrated,
   ];
   const width = trailWidth(1, 0, look.widen);
-  const base = { source: "trails", "source-layer": "trail", minzoom: 9 } as const;
+  const base = { source: "trails", "source-layer": "trail", minzoom: TRAIL_MIN_ZOOM } as const;
+  // Every trail is dashed from zoom 13, where a solid line is a road. A theme that carries
+  // difficulty in the dash keeps its own patterns at every zoom.
+  const dash: ExpressionSpecification = look.dash ?? ["step", ["zoom"], ["literal", [1, 0]], DASH_ZOOM, ["literal", [3, 1.4]]];
   // A cased theme (Trip Report) puts every trail line on its casing, closed ones included, at every zoom.
   const casing: LayerSpecification = look.cased
     ? {
       id: "trail-casing", type: "line", ...base,
+      filter: NAMED,
       layout: { "line-join": "round", "line-cap": "round" },
       paint: { "line-color": p.casing, "line-width": trailWidth(1, 3, look.widen) },
     }
     : {
       id: "trail-casing", type: "line", ...base, minzoom: 12,
-      filter: ["!", CLOSED],
+      filter: ["all", NAMED, ["!", CLOSED]],
       layout: { "line-join": "round", "line-cap": "round" },
       paint: { "line-color": p.casing, "line-width": trailWidth(1, 2) },
     };
-  // In a dashed theme the dash is taken, so a faint trail keeps its difficulty dash and draws thinner.
-  const faint: LayerSpecification = look.dash
-    ? {
-      id: "trail-faint", type: "line", ...base,
-      filter: ["all", ["!", CLOSED], POOR],
-      layout: { "line-join": "round", "line-cap": "round" },
-      paint: { "line-color": color, "line-width": trailWidth(0.6, 0, look.widen), "line-dasharray": look.dash },
-    }
-    : {
-      id: "trail-faint", type: "line", ...base,
-      filter: ["all", ["!", CLOSED], POOR],
-      layout: { "line-join": "round" },
-      paint: { "line-color": color, "line-width": width, "line-dasharray": [2.2, 1.6] },
-    };
+  // Butt caps: round ones would fill the gaps of a dashed line.
   return [
     casing,
     {
       id: "trail", type: "line", ...base,
-      filter: ["all", ["!", CLOSED], ["!", POOR]],
-      layout: { "line-join": "round", "line-cap": "round" },
-      paint: look.dash ? { "line-color": color, "line-width": width, "line-dasharray": look.dash } : { "line-color": color, "line-width": width },
+      filter: ["all", NAMED, ["!", CLOSED], ["!", POOR]],
+      layout: { "line-join": "round", "line-cap": "butt" },
+      paint: { "line-color": color, "line-width": width, "line-dasharray": dash },
     },
-    faint,
+    // A faint trail draws thinner with a finer dash; a dashed theme keeps its difficulty dash.
+    {
+      id: "trail-faint", type: "line", ...base,
+      filter: ["all", NAMED, ["!", CLOSED], POOR],
+      layout: { "line-join": "round", "line-cap": "butt" },
+      paint: { "line-color": color, "line-width": trailWidth(0.6, 0, look.widen), "line-dasharray": look.dash ?? ["literal", [1.4, 1.8]] },
+    },
     {
       id: "trail-closed", type: "line", ...base,
-      filter: CLOSED,
+      filter: ["all", NAMED, CLOSED],
       layout: { "line-join": "round", "line-cap": "round" },
       paint: { "line-color": p.trail.closed, "line-width": trailWidth(0.7), "line-dasharray": [0.1, 2.2] },
     },
@@ -1686,18 +1726,20 @@ function bandsLayer(bands: string[]): LayerSpecification {
   };
 }
 
-// Aurora and Liberty Cap: each contour level takes the next rainbow colour, level index modulo 6.
-// The interval follows the zoom and units as contourOptions sets it (the tile's ele is already
-// in display units), so zoom is the top-level step and each branch divides by its own interval.
-function rainbowContours(colors: string[], h: HeightUnit): ExpressionSpecification {
+// Aurora and Liberty Cap: each index contour takes the next rainbow colour, level index modulo 6,
+// and the lines between stay the theme's plain contour colour. The interval follows the zoom and
+// units as contourOptions sets it (the tile's ele is already in display units), so zoom is the
+// top-level step and each branch divides by its own index interval.
+function rainbowContours(colors: string[], minor: string, h: HeightUnit): ExpressionSpecification {
   const thresholds = contourOptions(h).thresholds as Record<number, number[]>;
   const zooms = Object.keys(thresholds).map(Number).sort((a, b) => a - b);
   const byLevel = (interval: number): unknown[] => {
     const index = ["%", ["+", ["%", ["round", ["/", ["get", "ele"], interval]], 6], 6], 6];
-    return ["match", index, 0, colors[0], 1, colors[1], 2, colors[2], 3, colors[3], 4, colors[4], colors[5]];
+    const hue = ["match", index, 0, colors[0], 1, colors[1], 2, colors[2], 3, colors[3], 4, colors[4], colors[5]];
+    return ["case", ["==", ["get", "level"], 1], hue, minor];
   };
-  const out: unknown[] = ["step", ["zoom"], byLevel(thresholds[zooms[0]][0])];
-  for (const z of zooms.slice(1)) out.push(z, byLevel(thresholds[z][0]));
+  const out: unknown[] = ["step", ["zoom"], byLevel(thresholds[zooms[0]][1])];
+  for (const z of zooms.slice(1)) out.push(z, byLevel(thresholds[z][1]));
   return out as ExpressionSpecification;
 }
 
@@ -1723,11 +1765,11 @@ function terrainLayers(p: Palette, withContours: boolean, look: Look, h: HeightU
       id: "contour", type: "line", source: "contours", "source-layer": "contours", minzoom: 11,
       paint: look.rainbow
         ? {
-            // Faint and thin, so the trails (drawn in the same hues, wider and opaque) stay the
-            // brightest lines on the map (Jon, 2026-12-09: the contours were drowning the trails).
-            "line-color": rainbowContours(look.rainbow, h),
-            "line-width": ["match", ["get", "level"], 1, 1, 0.6],
-            "line-opacity": ["match", ["get", "level"], 1, 0.5, 0.28],
+            // Faint, so the trails (drawn in the same hues, wider and opaque) stay the brightest
+            // lines on the map.
+            "line-color": rainbowContours(look.rainbow, p.contour.minor, h),
+            "line-width": ["match", ["get", "level"], 1, 0.9, 0.5],
+            "line-opacity": ["match", ["get", "level"], 1, 0.34, 0.6],
           }
         : look.bands
           ? { ...plain, "line-opacity": 0.55 }
@@ -1737,13 +1779,15 @@ function terrainLayers(p: Palette, withContours: boolean, look: Look, h: HeightU
   return out;
 }
 
+// Peak heights come in metres; contour lines already carry the units on screen (contourOptions).
+const peakHeightText = (h: HeightUnit): ExpressionSpecification => [
+  "concat", ["number-format", ["round", ["*", ["to-number", ["get", "ele"]], h.perMetre]], { locale: "en-US" }], h.label,
+];
+
 function labelLayers(p: Palette, withContours: boolean, h: HeightUnit): LayerSpecification[] {
   const text = { "text-color": p.label, "text-halo-color": p.halo, "text-halo-width": 1.4 };
-  // Peak heights come in metres; contour lines already carry the units on screen (contourOptions).
   const unit = h.label;
-  const height: ExpressionSpecification = [
-    "concat", ["number-format", ["round", ["*", ["to-number", ["get", "ele"]], h.perMetre]], { locale: "en-US" }], unit,
-  ];
+  const height = peakHeightText(h);
   const out: LayerSpecification[] = [];
   if (withContours) {
     out.push({
@@ -1761,15 +1805,16 @@ function labelLayers(p: Palette, withContours: boolean, h: HeightUnit): LayerSpe
   }
   out.push(
     {
-      id: "trail-label", type: "symbol", source: "trails", "source-layer": "trail", minzoom: 13,
-      filter: ["has", "name"],
+      id: "trail-label", type: "symbol", source: "trails", "source-layer": "trail", minzoom: DASH_ZOOM,
+      filter: ["any", ["has", "hike_name"], ["has", "name"]],
       layout: {
         "symbol-placement": "line",
-        "text-field": ["get", "name"],
+        "text-field": ["coalesce", ["get", "hike_name"], ["get", "name"]],
         "text-font": [FONTS.regular],
         "text-size": ["interpolate", ["linear"], ["zoom"], 13, 11, 16, 13],
-        "symbol-spacing": 280,
-        "text-max-angle": 30,
+        // Winding trails: a high bend limit and close repeats, so the name still finds room.
+        "symbol-spacing": 160,
+        "text-max-angle": 55,
       },
       paint: text,
     },
@@ -1798,27 +1843,8 @@ function labelLayers(p: Palette, withContours: boolean, h: HeightUnit): LayerSpe
       },
       paint: { ...text, "text-color": ["case", ["in", ["get", "kind"], ["literal", WATER_KINDS]], p.water, p.label] },
     },
-    {
-      id: "peak-label", type: "symbol", source: "trails", "source-layer": "poi",
-      filter: ["==", ["get", "kind"], "peak"],
-      minzoom: 10,
-      layout: {
-        "text-field": [
-          "case",
-          ["all", ["has", "name"], ["has", "ele"]], ["format", ["get", "name"], {}, "\n", {}, height, { "font-scale": 0.85 }],
-          ["has", "name"], ["get", "name"],
-          ["has", "ele"], height,
-          "",
-        ],
-        "text-font": [FONTS.bold],
-        "text-size": ["interpolate", ["linear"], ["zoom"], 10, 10, 14, 12],
-        "text-anchor": "top",
-        "text-offset": [0, 0.45],
-        "text-max-width": 8,
-        "symbol-sort-key": ["-", 0, ["to-number", ["get", "ele"], 0]],
-      },
-      paint: text,
-    },
+    peakLayer(text, height, false),
+    hikeNameLayer(p, false),
   );
   return out;
 }
@@ -1836,6 +1862,189 @@ function ownPois(layer: LayerSpecification, p: Palette): LayerSpecification {
     filter: ["all", (layer.filter ?? true) as ExpressionSpecification, ["!", ["in", ["get", "kind"], ["literal", OWN_POI_KINDS]]]],
     paint,
   };
+}
+
+/** `a` moved a share `t` of the way to `b`, both #rrggbb. */
+function blend(a: string, b: string, t: number): string {
+  const at = (h: string, i: number) => parseInt(h.slice(1 + i, 3 + i), 16);
+  return `#${[0, 2, 4].map((i) => Math.round(at(a, i) + (at(b, i) - at(a, i)) * t).toString(16).padStart(2, "0")).join("")}`;
+}
+
+/** Relative luminance of linear channels, as WCAG counts it. */
+const lum = ([r, g, b]: number[]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+const linear = (hex: string) =>
+  [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+
+/**
+ * The green parks are filled with: green, at the brightness of the flavor's own woods, so every
+ * line and label that holds 7:1 on the woods holds it on a park too. A theme with no colour
+ * (shapes) keeps its grey woods.
+ */
+export function parkColor(name: FlavorName): string {
+  const m = name === "light" || name === "dark" ? null : THEME_MAPS[name];
+  const scheme = flavorScheme(name);
+  const woods = m ? m.forest : ((PALETTE[scheme].flavor.wood_a ?? namedFlavor(scheme).wood_a) as string);
+  if (m?.shapes) return woods;
+  const green = linear("#4cae58");
+  // Dark woods are nearly black, too dim to show a hue, so a dark park sits a touch above them.
+  const want = scheme === "dark" ? lum(linear(woods)) * 1.04 : lum(linear(woods)) * 1.01;
+  const at = lum(green);
+  // Toward white or black in linear light until the brightness matches.
+  const mixed = want > at ? green.map((c) => c + (1 - c) * ((want - at) / (1 - at))) : green.map((c) => (c * want) / at);
+  const srgb = (c: number) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055);
+  return `#${mixed.map((c) => Math.round(srgb(c) * 255).toString(16).padStart(2, "0")).join("")}`;
+}
+
+function parkLayers(p: Palette, name: FlavorName): LayerSpecification[] {
+  const base = { source: "trails", "source-layer": "park", minzoom: 6 } as const;
+  const green = parkColor(name);
+  return [
+    {
+      id: "park-fill", type: "fill", ...base,
+      paint: { "fill-color": green, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 10, 1, 13, 0.5] },
+    },
+    {
+      id: "park-line", type: "line", ...base,
+      paint: { "line-color": blend(green, p.label, 0.35), "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.6, 14, 1], "line-opacity": ["interpolate", ["linear"], ["zoom"], 11, 1, 14, 0.4] },
+    },
+  ];
+}
+
+/** Parks go under the hill shading. Trip Report's elevation bands are opaque, so there they go
+ *  over the bands and fade out, giving the bands back close in. */
+function withParks(terrain: LayerSpecification[], parks: LayerSpecification[], look: Look): LayerSpecification[] {
+  if (!look.bands) return [...parks, ...terrain];
+  const faded = parks.map((l) => (l.type === "fill" ? { ...l, paint: { ...l.paint, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 10, 1, 13, 0] } } : l)) as LayerSpecification[];
+  return [terrain[0], ...faded, ...terrain.slice(1)];
+}
+
+// Where a hike's name may sit around its point, in ems, tried in this order.
+const NAME_ANCHORS = [0.6, 2.2].flatMap((r) => [
+  "top", [0, r], "bottom", [0, -r], "left", [r, 0], "right", [-r, 0],
+  "top-left", [r, r], "top-right", [-r, r], "bottom-left", [r, -r], "bottom-right", [-r, -r],
+]) as unknown as ExpressionSpecification;
+
+/** Peak names, in two layers: below zoom 13 they sit under hike names and give way to them. */
+function peakLayer(text: Record<string, unknown>, height: ExpressionSpecification, far: boolean): LayerSpecification {
+  return {
+    id: far ? "peak-label-far" : "peak-label", type: "symbol", source: "trails", "source-layer": "poi",
+    // Further out than zoom 13, only peaks with a name: bare heights crowd out hike names.
+    filter: far ? ["all", ["==", ["get", "kind"], "peak"], ["has", "name"]] : ["==", ["get", "kind"], "peak"],
+    ...(far ? { minzoom: 12, maxzoom: DASH_ZOOM } : { minzoom: DASH_ZOOM }),
+    layout: {
+      "text-field": [
+        "case",
+        ["all", ["has", "name"], ["has", "ele"]], ["format", ["get", "name"], {}, "\n", {}, height, { "font-scale": 0.85 }],
+        ["has", "name"], ["get", "name"],
+        ["has", "ele"], height,
+        "",
+      ],
+      "text-font": [FONTS.bold],
+      "text-size": ["interpolate", ["linear"], ["zoom"], 10, 10, 14, 12],
+      "text-anchor": "top",
+      "text-offset": [0, 0.45],
+      "text-max-width": 8,
+      "symbol-sort-key": ["-", 0, ["to-number", ["get", "ele"], 0]],
+    },
+    paint: text,
+  };
+}
+
+/**
+ * Names from the search file, so a hike reads before its line has room for one. Zoom 11 and 12
+ * name each hike once, at its middle, and give way to park names; from 13 the trailhead is named
+ * too. Curated hikes win a collision; from 13, longer ones next.
+ */
+function hikeNameLayer(p: Palette, far: boolean): LayerSpecification {
+  return {
+    id: far ? "hike-name-far" : "hike-name", type: "symbol", source: HIKE_NAMES,
+    ...(far ? { minzoom: TRAIL_MIN_ZOOM, maxzoom: DASH_ZOOM, filter: ["==", ["get", "where"], "middle"] as ExpressionSpecification } : { minzoom: DASH_ZOOM }),
+    layout: {
+      "text-field": ["get", "name"],
+      "text-font": [FONTS.bold],
+      "text-size": ["interpolate", ["linear"], ["zoom"], 11, 11, 15, 13],
+      // Close to the point first, then further out, so a crowded spot still finds room.
+      "text-variable-anchor-offset": NAME_ANCHORS,
+      "text-max-width": 9,
+      // Zoom 11 is the most crowded view, so its names sit closer together.
+      "text-padding": far ? ["step", ["zoom"], 0, 12, 2] : 4,
+      // Far out, only curated hikes go first: ranking by length would always drop the short ones.
+      "symbol-sort-key": far
+        ? ["case", ["==", ["get", "curated"], true], 0, 1]
+        : ["-", ["case", ["==", ["get", "curated"], true], 0, 10000], ["to-number", ["get", "km"], 0]],
+    },
+    paint: { "text-color": p.label, "text-halo-color": p.halo, "text-halo-width": 1.4 },
+  };
+}
+
+/** Out to zoom 13 only cities and towns are named: a village's or hamlet's label would take a hike's. */
+function ownPlaces(layer: LayerSpecification): LayerSpecification {
+  if (layer.id !== "places_locality" || layer.type !== "symbol") return layer;
+  const town: ExpressionSpecification = ["in", ["get", "kind_detail"], ["literal", ["city", "town"]]];
+  return { ...layer, filter: ["all", ["==", ["get", "kind"], "locality"], ["step", ["zoom"], town, DASH_ZOOM, true]] };
+}
+
+function parkNameLayer(p: Palette): LayerSpecification {
+  return {
+    id: "park-name", type: "symbol", source: PARK_NAMES, minzoom: 8,
+    layout: {
+      "text-field": ["get", "name"],
+      "text-font": [FONTS.italic],
+      "text-size": ["interpolate", ["linear"], ["zoom"], 8, 10, 13, 13],
+      "text-max-width": 9,
+      "text-padding": 1,
+      // Below the park's label point, leaving the point itself to a hike that starts or turns there.
+      "text-offset": [0, 2.5],
+      "symbol-sort-key": ["-", 0, ["to-number", ["get", "hikes"], 0]],
+    },
+    paint: { "text-color": p.label, "text-halo-color": p.halo, "text-halo-width": 1.4 },
+  };
+}
+
+// Road widths by zoom, wider than any trail, so the two never read alike.
+const ROAD_WIDTHS: Record<string, number[]> = {
+  minor_service: [13, 1.5, 15, 4.5, 18, 12],
+  minor: [11, 0.6, 13, 3.5, 15, 7.5, 18, 20],
+  link: [13, 3, 15, 6.5, 18, 16],
+  major: [7, 0.6, 11, 2, 13, 5, 15, 10, 18, 24],
+  highway: [6, 0.9, 11, 3, 13, 6, 15, 11, 18, 26],
+};
+const ROAD_ID = /^roads_(?:bridges_)?(minor_service|minor|link|major|highway)(_casing(?:_early|_late)?)?$/;
+// The basemap's own paths, which would put unnamed lines back on the map. Trails come from the
+// trail tiles only.
+const PATH_LAYERS = /^roads_(?:(?:tunnels|bridges)_)?other(?:_casing)?$|^roads_labels_minor$/;
+
+/** A basemap road layer redrawn solid and neutral with an edge line, and paths taken out. */
+function ownRoads(layer: LayerSpecification, p: Palette): LayerSpecification {
+  if (PATH_LAYERS.test(layer.id) && "filter" in layer) {
+    return { ...layer, filter: ["all", layer.filter, ["!=", "kind", "path"]] } as LayerSpecification;
+  }
+  const m = ROAD_ID.exec(layer.id);
+  if (!m || layer.type !== "line") return layer;
+  const [, kind, casing] = m;
+  const stops = ROAD_WIDTHS[kind];
+  const width = ["interpolate", ["exponential", 1.6], ["zoom"], ...stops] as unknown as ExpressionSpecification;
+  const paint: Record<string, unknown> = { ...layer.paint };
+  if (casing) {
+    paint["line-color"] = p.road.edge;
+    paint["line-gap-width"] = width;
+    // No edge further out than zoom 11: hundreds of edged streets would bury the parks and towns.
+    const from = Math.max(stops[0], 11);
+    paint["line-width"] = ["interpolate", ["linear"], ["zoom"], from, 0, from + 1.5, 1, 17, 1.5];
+  } else {
+    paint["line-color"] = p.road.fill;
+    paint["line-width"] = width;
+  }
+  return { ...layer, paint } as LayerSpecification;
+}
+
+/** Parks read as green from far out, also on a pack with no park layer of its own. */
+function ownParks(layer: LayerSpecification): LayerSpecification {
+  if (layer.id !== "landuse_park" || layer.type !== "fill") return layer;
+  return { ...layer, paint: { ...layer.paint, "fill-opacity": 1 } };
 }
 
 const rgba = ([hex, alpha]: [string, number]) => {
@@ -1856,8 +2065,8 @@ export function palette(name: FlavorName): Palette {
     flavor: {
       ...m.flavor,
       earth: m.land,
-      park_a: m.forest,
-      park_b: m.forest,
+      park_a: parkColor(name),
+      park_b: parkColor(name),
       wood_a: m.forest,
       wood_b: m.forest,
       scrub_a: m.forest,
@@ -1868,6 +2077,7 @@ export function palette(name: FlavorName): Palette {
     },
     trail: { easy: m.easy, moderate: m.moderate, hard: m.hard, unrated: m.unrated, closed: m.closed },
     casing: m.cased ? m.casing : "rgba(0, 0, 0, 0)",
+    road: { fill: m.road, edge: m.roadEdge },
     label: m.label,
     halo: m.halo,
     water: m.poiWater,
@@ -1883,6 +2093,7 @@ export function protomapsFlavor(name: FlavorName): ProtomapsFlavor {
     ...base,
     ...FONTS,
     ...p.flavor,
+    ...(name === "light" || name === "dark" ? { park_a: parkColor(name), park_b: parkColor(name) } : {}),
     pois: { ...base.pois!, ...p.flavor.pois },
     landcover: { ...base.landcover!, ...p.flavor.landcover },
   };
@@ -1894,8 +2105,13 @@ export function trailStyle(name: FlavorName, src: PackSources, heights: HeightUn
   const flavor = protomapsFlavor(name);
   const all = protomapsLayers("base", flavor, { lang: "en" });
   const labelIds = new Set(protomapsLayers("base", flavor, { lang: "en", labelsOnly: true }).map((l) => l.id));
-  const basemap = all.filter((l) => !labelIds.has(l.id));
-  const basemapLabels = all.filter((l) => labelIds.has(l.id)).map((l) => (l.id === "pois" ? ownPois(l, p) : l));
+  const basemap = all.filter((l) => !labelIds.has(l.id)).map((l) => ownParks(ownRoads(l, p)));
+  const basemapLabels = all.filter((l) => labelIds.has(l.id)).map((l) => (l.id === "pois" ? ownPois(l, p) : ownPlaces(ownRoads(l, p))));
+  // Park names go under town names, so a city wins the space when the two meet.
+  const placesAt = basemapLabels.findIndex((l) => l.id.startsWith("places_"));
+  // Later layers are placed first: far out, park names beat hike names.
+  const [peaks, peakHeight] = [{ "text-color": p.label, "text-halo-color": p.halo, "text-halo-width": 1.4 }, peakHeightText(heights)];
+  basemapLabels.splice(placesAt, 0, peakLayer(peaks, peakHeight, true), hikeNameLayer(p, true), parkNameLayer(p));
   // Hillshade and contours go under water and roads, over land cover.
   const waterAt = basemap.findIndex((l) => l.id === "water");
   const withContours = Boolean(src.contours);
@@ -1904,7 +2120,7 @@ export function trailStyle(name: FlavorName, src: PackSources, heights: HeightUn
       type: "vector",
       attribution: '<a href="https://protomaps.com">Protomaps</a> &copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap contributors</a>',
     }) as StyleSpecification["sources"][string],
-    trails: sourceSpec(src.trails, { type: "vector", minzoom: 9, maxzoom: 14 }) as StyleSpecification["sources"][string],
+    trails: sourceSpec(src.trails, { type: "vector", minzoom: 6, maxzoom: 14 }) as StyleSpecification["sources"][string],
     terrain: sourceSpec(src.terrain, {
       type: "raster-dem",
       encoding: "terrarium",
@@ -1912,6 +2128,8 @@ export function trailStyle(name: FlavorName, src: PackSources, heights: HeightUn
       maxzoom: 12,
       attribution: '<a href="https://mapterhorn.com/attribution">&copy; Mapterhorn</a>',
     }) as StyleSpecification["sources"][string],
+    [HIKE_NAMES]: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
+    [PARK_NAMES]: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
   };
   if (src.contours) sources.contours = sourceSpec(src.contours, { type: "vector", maxzoom: 15 }) as StyleSpecification["sources"][string];
   return {
@@ -1921,7 +2139,7 @@ export function trailStyle(name: FlavorName, src: PackSources, heights: HeightUn
     sources,
     layers: [
       ...basemap.slice(0, waterAt),
-      ...terrainLayers(p, withContours, look, heights),
+      ...withParks(terrainLayers(p, withContours, look, heights), parkLayers(p, name), look),
       ...basemap.slice(waterAt),
       ...trailLayers(p, look),
       ...basemapLabels,

@@ -1,6 +1,7 @@
 // The bridge to the native recorder plugin (native/switchback-recorder). The track is written by
 // the native service; pages only read it. The Record tab (record/record-tab.ts) drives it.
 import { Capacitor, registerPlugin, type PluginListenerHandle } from "@capacitor/core";
+import type { Position } from "./shared/position";
 
 export type Fix = {
   hikeId: string;
@@ -188,6 +189,15 @@ export type ReplayOptions = {
 };
 
 interface RecorderPlugin {
+  /**
+   * The position stream behind shared/position.ts (PositionStream.kt): on the screen only, and
+   * quiet while a hike records, when the fix events are the source. None of these prompts
+   * except positionAsk.
+   */
+  positionStart(): Promise<{ state: "ok" | "denied" | "off"; last: Position | null }>;
+  positionStop(): Promise<void>;
+  positionAsk(): Promise<{ granted: boolean }>;
+  addListener(eventName: "position", listener: (p: Position) => void): Promise<PluginListenerHandle>;
   /** Phase 3 options are optional; the route, activity, voice and units start with the recording. */
   start(options: {
     hikeId: string;

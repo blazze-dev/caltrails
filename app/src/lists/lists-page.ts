@@ -7,6 +7,7 @@ import { needName } from "./field-note";
 import { cardHtml, fitNames, refitNames } from "../explore/card";
 import { distanceDigits } from "../shared/units";
 import { exploreData, type ExploreData } from "../explore/explore-tab";
+import { hikeIndex } from "../explore/search-data";
 import { formatNumber } from "../shared";
 import { Sheet } from "../sheet";
 import { paintBookmarks } from "./save-sheet";
@@ -378,6 +379,6 @@ export async function openLists(start: View = { kind: "index" }) {
     say("Your lists could not be read. Try again in a moment.");
   }
   data = await exploreData;
-  byId = new Map((data?.hikes ?? []).map((h, i) => [h.id, i]));
+  byId = hikeIndex(data?.hikes ?? []);
   render();
 }

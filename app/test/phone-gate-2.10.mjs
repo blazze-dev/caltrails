@@ -38,7 +38,7 @@ else {
   while (picks.length < 5) take(() => true);
 }
 const never = pool.find((h) => !picks.includes(h) && h.km >= 3);
-const SHAPE = { loop: "Loop", lollipop: "Lollipop", "out-and-back": "Out and back", "point-to-point": "Point to point" };
+const SHAPE = { loop: "Loop", lollipop: "Loop with a stem", "out-and-back": "Out and back", "point-to-point": "Point to point" };
 const DIFF = { easy: "Easy", moderate: "Moderate", hard: "Hard" };
 const expected = (h) => [
   formatDistance(h.km * 1000),

@@ -1,0 +1,50 @@
+/* Your dot: larger, with a white ring and a thin dark edge so the ring reads on light ground
+   too. --map-me comes from the theme (docs/themes). An old position is grey, with its age. */
+.me.me,
+.me.me .me-dot {
+  width: 28px;
+  height: 28px;
+}
+
+.me .me-dot {
+  background: var(--map-me, var(--me));
+  border: 4px solid #ffffff;
+  box-shadow: 0 0 0 1.5px #141414, 0 1px 5px rgb(0 0 0 / 0.45);
+}
+
+.me .me-cone {
+  top: -12px;
+  border-bottom-color: var(--map-me, var(--me));
+}
+
+.me.stale .me-dot {
+  background: #6b6b6b;
+}
+
+.me.stale .me-cone,
+.me-age[hidden] {
+  display: none;
+}
+
+.me-age {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 3px 8px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 13px/1.3 system-ui, Roboto, sans-serif;
+}
+
+.me-age.above {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+.me-age.out {
+  visibility: hidden;
+}

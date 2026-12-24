@@ -22,7 +22,11 @@ args:
   trailways_path:
     description: Trail way lines with their hike difficulty, newline-delimited GeoJSON
     default: data/trailways.geojsonl
-  minzoom: 9
+  parks_path:
+    description: Park outlines, newline-delimited GeoJSON
+    default: data/parkareas.geojsonl
+  # Only the park layer starts at 6; every other layer keeps min_zoom 9 or higher.
+  minzoom: 6
   maxzoom: 14
   # Full detail from z12: keep lines down to a quarter pixel (about 7 m at z12) and simplify
   # by a tenth of a pixel. Planetiler applies one value below z14, so z9 to z11 get the same
@@ -42,6 +46,9 @@ sources:
   trailways:
     type: geojson
     local_path: '${ args.trailways_path }'
+  parks:
+    type: geojson
+    local_path: '${ args.parks_path }'
 
 definitions:
   trail_highways: &trail_highways [path, footway, track, bridleway, steps]
@@ -59,6 +66,11 @@ layers:
             tag_value: highway
           - key: name
             tag_value: name
+          # The hike of kind "hike" the way belongs to (the one whose difficulty colours it).
+          - key: hike_id
+            tag_value: hike_id
+          - key: hike_name
+            tag_value: hike_name
           - key: sac_scale
             tag_value: sac_scale
           # The difficulty of the hike that uses the way (easy, moderate or hard); from sac_scale
@@ -81,6 +93,17 @@ layers:
             tag_value: horse
           - key: operator
             tag_value: operator
+
+  - id: park
+    features:
+      - source: parks
+        geometry: polygon
+        min_zoom: 6
+        attributes:
+          - key: park_id
+            tag_value: park_id
+          - key: name
+            tag_value: name
 
   - id: route
     features:

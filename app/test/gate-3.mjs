@@ -643,14 +643,18 @@ const sept = new Date(2026, 8, 30, 10, 0, 0).getTime();
 const septFixes = free.map((f, i) => ({ ...f, t: sept + i * 3000 }));
 await page.evaluate(([fx, t]) => window.__stand.addTrack({ hikeId: "gate3-longdate", startedAt: t, stoppedAt: t + fx.length * 3000, activity: "hike", route: null }, fx), [septFixes, sept]);
 const set = await live("openSettings");
-check(set.voice === true, "Settings shows Voice cues, on by default", set);
+check(set.voice === false, "Settings shows Spoken updates, off by default", set);
 await capture("settings-voice", async () => {
   await page.evaluate(() => document.querySelector('.you-switch[data-setting="voice"]')?.scrollIntoView({ block: "center" }));
   await page.waitForTimeout(150);
 });
+const savedVoice = async () => (await page.evaluate(() => window.__sbRecorderStandIn.getUserData())).data.settings?.voice;
 await page.click('.you-switch[data-setting="voice"]');
 await page.waitForTimeout(300);
-check((await page.evaluate(() => window.__sbRecorderStandIn.getUserData())).data.settings?.voice === false, "turning Voice cues off saves it");
+check((await savedVoice()) === true, "turning Spoken updates on saves it");
+await page.click('.you-switch[data-setting="voice"]');
+await page.waitForTimeout(300);
+check((await savedVoice()) === false, "turning Spoken updates off again saves it");
 await page.click(".you-back");
 await page.waitForFunction(() => document.querySelector("#panel-you")?.dataset.ready === "true", null, { timeout: 60_000 });
 await capture("you-list", async () => {

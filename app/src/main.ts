@@ -12,6 +12,10 @@ import { getPlanned, initNav, planHike, terrainSampler } from "./live/nav";
 import { Library, MAX_ACCURACY_M, computeStats, parseTrack, readTrackText, type TrackSummary } from "./shared";
 import { trackStats } from "./you/data";
 import { initTrailPage, openTrail, trailState } from "./trail/trail-page";
+import { initParkPage, openPark } from "./park/park-page";
+import { setOpeners } from "./shared/open";
+import { warmPosition } from "./shared/position";
+import { hikeIndex } from "./explore/search-data";
 import { initListsPage, openLists } from "./lists/lists-page";
 import { paintBookmarks, watchBookmarks } from "./lists/save-sheet";
 import * as userLists from "./lists/user-data";
@@ -43,6 +47,8 @@ onSchemeChange(paintSystemBars);
 
 // First open: ask for location now, once, so no screen needs a "Use my location" button.
 void locationOnce();
+// GPS starts now if location is already allowed, so the first map opens on you.
+warmPosition();
 
 const frame = new Frame(packs);
 initNav(packs);
@@ -51,6 +57,17 @@ frame.mount("map", mapTab);
 frame.mount("record", record);
 initTrailPage({ root: frame.context("explore").root, packs, show: (tab) => frame.show(tab) });
 setHikeOpener((h, back) => openTrail(h, back));
+initParkPage({ root: frame.context("explore").root, packs, show: (tab) => frame.show(tab) });
+// Both pages live on Explore. Opened from another tab, Back returns there.
+const onExplore = (back?: () => void) => {
+  const from = frame.current;
+  frame.show("explore");
+  return back ?? (from && from !== "explore" ? () => frame.show(from) : undefined);
+};
+setOpeners({
+  hike: (h, back) => void openTrail(h, onExplore(back)),
+  park: (p, back) => void openPark(p, onExplore(back)),
+});
 initListsPage(frame.context("explore").root);
 watchBookmarks();
 void userLists
@@ -61,7 +78,7 @@ void userLists
 /** Opens a hike's trail page by id, for the phone gate scripts. */
 async function openHike(id: string) {
   const data = await exploreData;
-  const h = data?.hikes.find((x) => x.id === id);
+  const h = data?.hikes[hikeIndex(data.hikes).get(id) ?? -1];
   if (!h) return false;
   frame.show("explore");
   void openTrail(h);
