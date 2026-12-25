@@ -23,15 +23,15 @@ const FILTERS = [
   "nwr/building=visitor_centre",
 ];
 
-// Lowercase words without accents or punctuation; common abbreviations spelled out.
+// Lowercase words in any script, without accents or punctuation; common abbreviations spelled out.
 const WORDS = { footbridge: "bridge", mt: "mount", mtn: "mountain", pt: "point", ft: "fort", st: "saint", rd: "road", hwy: "highway", ck: "creek", cr: "creek", jct: "junction", trl: "trail", tr: "trail", lk: "lake", sp: "state park", n: "north", s: "south", e: "east", w: "west" };
 export function normalize(s) {
   return String(s ?? "")
-    .toLowerCase()
     .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/\p{M}+/gu, "")
     .replace(/&/g, " and ")
-    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim()
     .split(" ")
     .filter(Boolean)

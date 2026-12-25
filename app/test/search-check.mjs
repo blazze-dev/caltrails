@@ -49,6 +49,8 @@ for (const [name, query] of [
   ["Straße am See", "strasse"],
   ["Ακρόπολη Trail", "ακροπολη"],
   ["Эльбрус Trail", "эльбрус"],
+  ["富士山 御殿場ルート", "富士山"],
+  ["جبل طويق Trail", "جبل طويق"],
 ]) {
   check(`script: "${query}" finds "${name}"`, finds([hike(name), hike("Other Path")], query, name));
 }

@@ -11,8 +11,9 @@ export const LOOP_M = 50;
 // of the same name, so search does not list the same hike twice.
 const DUPLICATE_SHARE = 0.8;
 
+/** Lowercase words in any script, without accents or punctuation. */
 export const normalizeName = (s) =>
-  s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  s.normalize("NFKD").toLowerCase().replace(/\p{M}+/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 function unionFind(n) {
   const parent = Int32Array.from({ length: n }, (_, i) => i);

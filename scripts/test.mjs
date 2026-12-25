@@ -10,6 +10,7 @@ const CHECKS = [
   "app/src/shared/test/check-userdata.mjs",
   "app/src/shared/test/check-gpx.mjs",
   "app/src/shared/test/check-position.mjs",
+  "pipeline/check-names.mjs",
   "pipeline/check-merge.mjs",
   "app/src/live/test/check-live.mjs",
   "app/src/packs/test/check-loader.mjs",
