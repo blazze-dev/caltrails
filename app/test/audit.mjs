@@ -115,13 +115,16 @@ export function audit() {
       wraps.push({ el: label(block), text: block.textContent.trim().slice(0, 60), lines: lines.map((l) => l.n) });
   }
 
+  // A photographer's long name is cut on purpose, so the licence after it always shows.
+  const cutOnPurpose = ".credit-author";
   const clipped = all
-    .filter((el) => getComputedStyle(el).whiteSpace === "nowrap" && el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0)
+    .filter((el) => !el.matches(cutOnPurpose) && getComputedStyle(el).whiteSpace === "nowrap" && el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0)
     .map((el) => ({ el: label(el), text: el.textContent.trim().slice(0, 40) }));
   // Content wider than its own scroll box: a page that scrolls sideways, or a list that does.
+  // The photo strip is the one list meant to.
   const overflowX =
     document.documentElement.scrollWidth > innerWidth ||
-    all.some((el) => getComputedStyle(el).overflowX !== "visible" && el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0 && !el.matches("input, .maplibregl-canvas-container, .maplibregl-map, canvas"));
+    all.some((el) => getComputedStyle(el).overflowX !== "visible" && el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0 && !el.matches(`${cutOnPurpose}, .photo-strip, input, .maplibregl-canvas-container, .maplibregl-map, canvas`));
   const min = contrast.reduce((m, c) => Math.min(m, c.ratio), Infinity);
   return { min: +min.toFixed(2), fails: contrast.filter((c) => c.ratio < 7), wraps, clipped, overflowX, checked: contrast.length };
 }

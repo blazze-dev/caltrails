@@ -85,6 +85,7 @@
 
 .rec-again {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* an auto column grows to the longest name */
   gap: 8px;
   margin: 0 0 16px;
   padding: 0;
@@ -120,6 +121,7 @@
 
 .rec-last-text {
   display: flex;
+  flex: 1;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
@@ -127,8 +129,9 @@
 
 .rec-last-title {
   overflow: hidden;
-  max-width: 100%;
+  width: 100%;
   font-size: 16px;
+  line-height: 22px;
   font-weight: 650;
   text-overflow: ellipsis;
   white-space: nowrap;

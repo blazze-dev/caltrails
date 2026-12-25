@@ -212,6 +212,8 @@ Openly licensed photos from Wikimedia Commons (CC0, public domain, CC BY, CC BY-
 | `distM` | integer | absent on park photos | metres from the walk |
 | `cover` | `[offset, length]` | absent but on the first photo of each list | its small image in `norcal-covers.bin`: WebP, 300 x 200, cropped from the middle; images sit end to end and one may serve many hikes |
 
+A second or third picture is always one somebody looked at and named in `pipeline/curated/photo-checked.txt`, and never the same view as another (one author, within 100 m). `build-photos norcal --review` writes no pack; it fetches the pictures still waiting, and `swift pipeline/check-covers.swift --review` prints the ones to block. Look at the rest, add the good names to `photo-checked.txt`, and build again.
+
 Which pictures qualify is `pipeline/lib/scenery.mjs` (scenery from the title, categories and description; species close-ups, scans, maps, signs, buildings and documents out), with grey pictures dropped. `pipeline/curated/photo-block.txt` lists files the filters let through that are not pictures of a hike. `swift pipeline/check-covers.swift norcal` (macOS; Apple's Vision labels the cached thumbnails on the machine) prints covers that are not an outdoor scene, to add to that list before running `build-photos` again from its cache.
 
 ## norcal-places.json

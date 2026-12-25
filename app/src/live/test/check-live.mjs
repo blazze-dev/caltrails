@@ -9,8 +9,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const { HeadingTracker, carLines, pathFacts, routeAhead, eta, isDark, paceFactor, positionAfter, ruleHours, secondsFor } = await import(join(HERE, "../eta.ts"));
-const { joinLines, hikeLine, wayBackLine, lengthOf, endsAtStart, climbToEach, indexAt } = await import(join(HERE, "../route.ts"));
+const { HeadingTracker, courseAlong, carLines, pathFacts, routeAhead, eta, isDark, paceFactor, positionAfter, ruleHours, secondsFor } = await import(join(HERE, "../eta.ts"));
+const { joinLines, hikeLine, isOutAndBack, wayBackLine, lengthOf, endsAtStart, climbToEach, indexAt } = await import(join(HERE, "../route.ts"));
 const { dist, nearestOn, cumulative, simplify } = await import(join(HERE, "../geo.ts"));
 
 let failed = 0;
@@ -97,6 +97,14 @@ check(track.every((p) => nearestOn(wb, cum, [p.lon, p.lat]).offM <= 5.01), "way 
 check(simplify([[0, 0], [0.00001, 0.000001], [0.00002, 0]], 5).length === 2, "simplify: a 10 cm bump goes");
 
 // climb left: a profile up 100 m, down 50 m, up 30 m with 2 m noise.
+{
+  // Made-up lines near 37, -122: 0.001 of latitude is 111 m.
+  const out = Array.from({ length: 21 }, (_, k) => [-122 + Math.sin(k / 3) / 2000, 37 + k / 1000]);
+  const ring = Array.from({ length: 41 }, (_, k) => [-122 + Math.sin((k * Math.PI) / 20) / 100, 37.02 + (1 - Math.cos((k * Math.PI) / 20)) / 100]);
+  const wobbly = (l) => l.map(([x, y], k) => [x + ((k * 7) % 5 - 2) / 20000, y + ((k * 3) % 5 - 2) / 20000]);
+  check(isOutAndBack(hikeLine([out], "out-and-back")) && isOutAndBack(wobbly(hikeLine([out], "out-and-back"))), "out and back: seen, also with GPS noise");
+  check(!isOutAndBack(ring) && !isOutAndBack(out) && !isOutAndBack([...out, ...ring, ...[...out].reverse()]), "a loop, a point to point and a lollipop are not an out and back");
+}
 const e = [0, 1, 0, 50, 100, 99, 100, 50, 52, 50, 80];
 const climbTo = climbToEach(e);
 check(near(climbTo[climbTo.length - 1], 130, 1e-9), `climb counted past 3 m: ${climbTo[climbTo.length - 1]} m (100 + 30; the 2 m rise is noise)`);
@@ -108,8 +116,8 @@ check(near(dist([-122.5, 37.8], [-122.5, 37.8001]), 11.12, 0.01), "dist: 0.0001 
 {
   const min = 60_000;
   // at: progress and length in metres; heading 1 on towards the end, -1 towards the start, 0 unknown.
-  const route = ({ p, length = 8000, heading = 1, closed = true, endWalk = 0, startWalk = 0, offM = 0, carKnown = true, climbToEndM = 0, climbToStartM = 0, wayBack = false, turned = false }) =>
-    ({ lengthM: length, progressM: p, heading, closed, walkFromEndM: endWalk, walkFromStartM: startWalk, offM, carKnown, fixed: true, climbToEndM, climbToStartM, wayBack, turned });
+  const route = ({ p, length = 8000, heading = 1, closed = true, endWalk = 0, startWalk = 0, offM = 0, carKnown = true, climbToEndM = 0, climbToStartM = 0, wayBack = false, turned = false, outAndBack = false }) =>
+    ({ lengthM: length, progressM: p, heading, closed, walkFromEndM: endWalk, walkFromStartM: startWalk, offM, carKnown, fixed: true, climbToEndM, climbToStartM, wayBack, turned, outAndBack });
   const read = ({ moving = null, walked, retrace = null, r = null, sunset = 40, dark = false, was = false, at = now, climb = 0, descent = 0 }) => {
     const sunsetMs = sunset === null || dark ? null : at + sunset * min;
     const e = eta({ nowMs: at, distanceM: walked, movingS: moving ?? walked * 0.72, climbM: climb, descentM: descent, retraceM: retrace, route: r, sunsetMs, dark, was });
@@ -123,19 +131,23 @@ check(near(dist([-122.5, 37.8], [-122.5, 37.8001]), 11.12, 0.01), "dist: 0.0001 
     check(got.join(" / ") === want.join(" / "), `${what}: ${got.join(" / ")}`);
   };
   const loop = (walked, sun, more = {}) => ({ walked, sunset: sun, r: route({ p: walked, ...more }) });
+  const outBack = (walked, sun) => loop(walked, sun, { outAndBack: true });
 
   expect("1 the first report: 5 km walked, 1 km left, sunset in 40", { walked: 5000, r: route({ p: 5000, length: 6000 }) }, ["!Back at the car +12", "!28 min to sunset"]);
+  // A loop is finished, not turned round on: its time against sunset and no turnaround.
+  expect("2 loop 5%, sunset 40", loop(400, 40), ["!Back at the car +91", "!-51 min to sunset"]);
+  expect("2 loop 45%, sunset 40", loop(3600, 40), ["!Back at the car +53", "!-13 min to sunset"]);
   // Going on would take 91 min and sunset is in 40, so this one is right to say turn back.
-  expect("2 loop 5%, sunset 40", loop(400, 40), ["If you turn back now +5", "!If you carry on +91", "!-51 min to sunset", "Recommended turnaround +3", "At the car by +10"]);
+  expect("2 out and back 5%, sunset 40", outBack(400, 40), ["If you turn back now +5", "!If you carry on +91", "!-51 min to sunset", "Recommended turnaround +3", "At the car by +10"]);
   expect("2 loop 5%, sunset 400", loop(400, 400), ["Back at the car +91", "309 min to sunset"]);
-  expect("2 loop 45%, sunset 40", loop(3600, 40), ["!Turnaround time has passed", "Turn back now: at the car +43", "!If you carry on +53", "!-13 min to sunset"]);
+  expect("2 out and back 45%, sunset 40", outBack(3600, 40), ["!Turnaround time has passed", "Turn back now: at the car +43", "!If you carry on +53", "!-13 min to sunset"]);
   expect("2 loop 45%, sunset 400", loop(3600, 400), ["Back at the car +53", "347 min to sunset"]);
   expect("2 loop 55%, sunset 40", loop(4400, 40), ["!Back at the car +43", "!-3 min to sunset"]);
   expect("2 loop 55%, sunset 400", loop(4400, 400), ["Back at the car +43", "357 min to sunset"]);
   expect("2 loop 95%, sunset 40", loop(7600, 40), ["Back at the car +5", "35 min to sunset"]);
   expect("2 loop 95%, sunset 400", loop(7600, 400), ["Back at the car +5", "395 min to sunset"]);
-  expect("3 out and back before the turn", loop(2500, 80), ["If you turn back now +30", "!If you carry on +66", "!14 min to sunset", "Recommended turnaround +10", "At the car by +50"]);
-  expect("3 out and back after the turn", loop(5500, 80), ["Back at the car +30", "50 min to sunset"]);
+  expect("3 out and back before the turn", outBack(2500, 80), ["If you turn back now +30", "!If you carry on +66", "!14 min to sunset", "Recommended turnaround +10", "At the car by +50"]);
+  expect("3 out and back after the turn", outBack(5500, 80), ["Back at the car +30", "50 min to sunset"]);
   // 4: a route ending 150 m, 250 m and 5 km from the car. No cliff: the walk is counted.
   expect("4 ends 150 m from the car", { walked: 7600, r: route({ p: 7600, closed: false, endWalk: 210 }) }, ["Back at the car +7", "33 min to sunset"]);
   expect("4 ends 250 m from the car", { walked: 7600, r: route({ p: 7600, closed: false, endWalk: 350 }) }, ["Back at the car +9", "31 min to sunset"]);
@@ -151,17 +163,17 @@ check(near(dist([-122.5, 37.8], [-122.5, 37.8001]), 11.12, 0.01), "dist: 0.0001 
   expect("8 no fix yet, sunset 40", { walked: 0, sunset: 40, r: { ...route({ p: 0, heading: 0 }), fixed: false } }, []);
   expect("8 no sunset", { walked: 5000, sunset: null, r: route({ p: 5000, length: 6000 }) }, ["Back at the car +12"]);
   expect("8 dark, finishing shorter", { walked: 5000, dark: true, r: route({ p: 5000, length: 6000 }) }, ["!Back at the car +12", "!After sunset"]);
-  expect("8 dark, retracing shorter", { walked: 1000, dark: true, r: route({ p: 1000, length: 6000 }) }, ["Turn back now: at the car +12", "!If you carry on +60", "!After sunset"]);
+  expect("8 dark, retracing shorter", { walked: 1000, dark: true, r: route({ p: 1000, length: 6000, outAndBack: true }) }, ["Turn back now: at the car +12", "!If you carry on +60", "!After sunset"]);
   // 9: 2 km off a route with progress frozen 800 m from its end.
   expect("9 2 km off the route", { walked: 9000, sunset: 45, r: route({ p: 7200, offM: 2000 }) }, ["!Back at the car +43", "!2 min to sunset"]);
   // Ten to midnight, Pacific: dark, and the times run into the next day.
   const night = Date.UTC(2026, 10, 30, 7, 50);
   check(isDark(night, Date.UTC(2026, 10, 29, 15, 10), Date.UTC(2026, 10, 30, 0, 52)) && isDark(night + 20 * min, Date.UTC(2026, 10, 30, 15, 11), Date.UTC(2026, 10, 31, 0, 51)), "dark at 23:50 and at 00:10 the next day");
-  expect("across midnight, retracing shorter", { walked: 1200, dark: true, at: night, r: route({ p: 1200, length: 6000 }) }, ["Turn back now: at the car +14", "!If you carry on +58", "!After sunset"]);
-  expect("point to point", { walked: 2000, sunset: 150, r: route({ p: 2000, length: 6000, closed: false, endWalk: 7000 }) }, ["If you turn back now +24", "!If you carry on +132", "!18 min to sunset", "Recommended turnaround +48", "At the car by +120"]);
+  expect("across midnight, retracing shorter", { walked: 1200, dark: true, at: night, r: route({ p: 1200, length: 6000, outAndBack: true }) }, ["Turn back now: at the car +14", "!If you carry on +58", "!After sunset"]);
+  expect("point to point", { walked: 2000, sunset: 150, r: route({ p: 2000, length: 6000, closed: false, endWalk: 7000 }) }, ["!Back at the car +132", "!18 min to sunset"]);
   expect("no route", { walked: 2000, sunset: 90 }, ["If you turn back now +24", "66 min to sunset", "Recommended turnaround +18", "At the car by +60"]);
   // Going back over your own path: no advice, and the time is the way back.
-  expect("turned round as advised", { walked: 5000, sunset: 60, was: true, retrace: 2000, r: route({ p: 2000, heading: -1 }) }, ["Back at the car +24", "36 min to sunset"]);
+  expect("turned round as advised", { walked: 5000, sunset: 60, was: true, retrace: 2000, r: route({ p: 2000, heading: -1, outAndBack: true }) }, ["Back at the car +24", "36 min to sunset"]);
   expect("turned round without a route", { walked: 5000, sunset: 90, retrace: 2000 }, ["Back at the car +24", "66 min to sunset"]);
   expect("way back, recording began away from the trailhead", { walked: 3000, sunset: 90, r: route({ p: 1000, length: 3000, closed: false, carKnown: false, wayBack: true }) }, ["Where you started recording +24", "66 min to sunset"]);
   {
@@ -210,8 +222,8 @@ check(near(dist([-122.5, 37.8], [-122.5, 37.8001]), 11.12, 0.01), "dist: 0.0001 
   }
 
   // Once shown, the advice stays until retracing is no longer quicker.
-  const near = { walked: 3900, r: route({ p: 3900 }) };
-  check(!read(near).e.advise && read({ ...near, was: true }).e.advise && !read({ walked: 4100, r: route({ p: 4100 }), was: true }).e.advise, "advice: 5 minutes to appear, held until retracing is no quicker");
+  const near = { walked: 3900, r: route({ p: 3900, outAndBack: true }) };
+  check(!read(near).e.advise && read({ ...near, was: true }).e.advise && !read({ walked: 4100, r: route({ p: 4100, outAndBack: true }), was: true }).e.advise, "advice: 5 minutes to appear, held until retracing is no quicker");
 
   const line = [[-122.5, 37.8], [-122.49, 37.81], [-122.5001, 37.8001]];
   const at = { lengthM: 3000, progressM: 0, climbToEndM: 0, climbToStartM: 0, offM: 0, heading: 0 };
@@ -243,7 +255,7 @@ check(near(dist([-122.5, 37.8], [-122.5, 37.8001]), 11.12, 0.01), "dist: 0.0001 
       const fall = (a, b) => (b > L / 2 ? high(Math.max(a, L / 2)) - high(b) : 0);
       const toEnd = rise(p, L);
       const toStart = fall(0, p);
-      const r = route({ p, heading, turned: tracker.turned, closed, endWalk: closed ? 0 : 7000, climbToEndM: toEnd, climbToStartM: toStart });
+      const r = route({ p, heading, turned: tracker.turned, closed, outAndBack: shape === "outback", endWalk: closed ? 0 : 7000, climbToEndM: toEnd, climbToStartM: toStart });
       // A point to point walked from its far end starts where the car is not.
       if (shape === "point" && rev) r.carKnown = false;
       const up = rev ? fall(truth, L) : rise(0, truth);
@@ -253,6 +265,7 @@ check(near(dist([-122.5, 37.8], [-122.5, 37.8001]), 11.12, 0.01), "dist: 0.0001 
       const got = read({ walked, moving, sunset: sun - (k / 190) * 30, r, was, climb: up, descent: down }).e;
       const goingOn = (((rev ? truth : L - truth) + (closed ? 0 : 7000)) / 5000 + (rev ? toStart : toEnd) / 600) * 3600;
       readings++;
+      if (got.advise && shape !== "outback") bad++;
       if (got.advise) { advised++; if (got.retraceS > goingOn + 300) bad++; }
       if (got.advise !== was) changes++;
       was = got.advise;
@@ -264,7 +277,7 @@ check(near(dist([-122.5, 37.8], [-122.5, 37.8001]), 11.12, 0.01), "dist: 0.0001 
 }
 
 // ---- turning round ----------------------------------------------------------------------------
-// A reading every 5 s, 6 m apart, with jitter: out round a loop, then back the way you came.
+// A reading every 5 s, 6 m apart, with jitter: part of the way along an out and back, then back the way you came.
 {
   let latestSeen = 0, latestDropped = 0, neverSeen = 0, falseTurns = 0, walks = 0;
   for (const turnAt of [1800, 2400, 3000]) for (const phase of [1, 3, 5]) {
@@ -278,7 +291,7 @@ check(near(dist([-122.5, 37.8], [-122.5, 37.8001]), 11.12, 0.01), "dist: 0.0001 
       const heading = tracker.push(walked, p);
       if (k <= n - 1 && tracker.turned) falseTurns++;
       if (k > n && tracker.turned) seen ??= (k - n) * 5;
-      const r = { lengthM: 8000, progressM: p, climbToEndM: 0, climbToStartM: 0, closed: true, walkFromStartM: 0, walkFromEndM: 0, offM: 0, heading, lastHeading: tracker.last, turned: tracker.turned, fixed: true, carKnown: true, wayBack: false };
+      const r = { lengthM: 8000, progressM: p, climbToEndM: 0, climbToStartM: 0, closed: true, walkFromStartM: 0, walkFromEndM: 0, offM: 0, heading, lastHeading: tracker.last, turned: tracker.turned, fixed: true, carKnown: true, wayBack: false, outAndBack: true };
       const got = eta({ nowMs: 0, distanceM: walked, movingS: walked * 0.72, climbM: 0, descentM: 0, route: r, sunsetMs: 40 * 60_000, was });
       if (k === n) check(got.advise, `turning round at ${turnAt} m: advice is showing when you turn`);
       if (k > n && !got.advise) dropped ??= (k - n) * 5;
@@ -291,8 +304,37 @@ check(near(dist([-122.5, 37.8], [-122.5, 37.8001]), 11.12, 0.01), "dist: 0.0001 
     latestDropped = Math.max(latestDropped, dropped ?? Infinity);
   }
   check(neverSeen === 0 && latestSeen <= 45 && falseTurns === 0, `${walks} turn-rounds: turned seen within ${latestSeen} s, ${neverSeen} missed, ${falseTurns} false`);
-  // Accepted limit: the old "If you carry on" time stays for up to 80 s after a turn-round.
-  check(latestDropped <= 80, `after turning round the old onward advice is gone within ${latestDropped} s`);
+  check(latestDropped <= 45, `after turning round the old onward advice is gone within ${latestDropped} s`);
+}
+
+// The same with GPS drift, slow to brisk, a fix every 1 to 5 s, and the course each fix carries
+// (about 20 degrees out). No onward time for the old direction may outlast 25 s.
+{
+  let latest = 0, falseTurns = 0, walks = 0;
+  for (const speed of [0.7, 1, 1.3]) for (const every of [1, 2, 5]) for (const noise of [3, 6, 10]) for (const from of [1, 2, 3]) {
+    let seed = from * 7919;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const gauss = () => Math.sqrt(-2 * Math.log(rnd())) * Math.cos(2 * Math.PI * rnd());
+    const tracker = new HeadingTracker();
+    const keep = Math.exp(-every / 60);
+    const n = Math.round(2400 / (speed * every));
+    let was = false, drift = 0, gone = null;
+    for (let k = 1; k <= n + Math.round(150 / every); k++) {
+      const walked = k * speed * every;
+      drift = drift * keep + gauss() * noise * Math.sqrt(1 - keep * keep);
+      const p = Math.max(0, (k <= n ? walked : 2 * n * speed * every - walked) + drift);
+      const along = courseAlong({ brg: (k <= n ? 90 : 270) + gauss() * 20, spd: speed }, 90, 0);
+      const heading = tracker.push(walked, p, along);
+      if (k <= n && tracker.turned) falseTurns++;
+      const got = eta({ nowMs: 0, distanceM: walked, movingS: walked * 0.72, climbM: 0, descentM: 0, sunsetMs: 40 * 60_000, was, route: { lengthM: 8000, progressM: p, climbToEndM: 0, climbToStartM: 0, closed: true, walkFromStartM: 0, walkFromEndM: 0, offM: 0, heading, lastHeading: tracker.last, turned: tracker.turned, fixed: true, carKnown: true, wayBack: false, outAndBack: true } });
+      was = got.advise;
+      if (k > n) gone = got.advise || heading === 1 ? null : gone ?? (k - n) * every;
+    }
+    walks++;
+    latest = Math.max(latest, gone ?? Infinity);
+  }
+  check(latest <= 25 && falseTurns === 0, `${walks} turn-rounds with a course: the old onward time is gone within ${latest} s, ${falseTurns} false`);
+  check(courseAlong({ brg: 90, spd: 0.2 }, 90, 0) === null && courseAlong({ brg: null, spd: 1 }, 90, 0) === null && courseAlong({ brg: 90, spd: 1 }, 90, 60) === null, "course: not read when standing, missing or off the line");
 }
 
 // ---- where the car is -------------------------------------------------------------------------

@@ -1,24 +1,27 @@
 /* Your dot: larger, with a white ring and a thin dark edge so the ring reads on light ground
-   too. --map-me comes from the theme (docs/themes). An old position is grey, with its age. */
+   too. --map-me comes from the theme (docs/themes). A dark look's dot is pale and would melt into
+   the white ring, so a band of the look's own halo parts them; in a light look the band is white
+   and widens the ring. The dot holds 7:1 on the halo in every look. An old position takes the
+   quieter text colour, with its age. */
 .me.me,
 .me.me .me-dot {
-  width: 28px;
-  height: 28px;
+  width: 23px;
+  height: 23px;
 }
 
 .me .me-dot {
   background: var(--map-me, var(--me));
-  border: 4px solid #ffffff;
-  box-shadow: 0 0 0 1.5px #141414, 0 1px 5px rgb(0 0 0 / 0.45);
+  border: 2px solid var(--me-halo);
+  box-shadow: 0 0 0 2.5px #ffffff, 0 0 0 4px #141414, 0 1px 6px 3px rgb(0 0 0 / 0.45);
 }
 
 .me .me-cone {
-  top: -12px;
+  top: -15px;
   border-bottom-color: var(--map-me, var(--me));
 }
 
 .me.stale .me-dot {
-  background: #6b6b6b;
+  background: var(--ink-2);
 }
 
 .me.stale .me-cone,
@@ -28,7 +31,7 @@
 
 .me-age {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 9px);
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
@@ -42,7 +45,7 @@
 
 .me-age.above {
   top: auto;
-  bottom: calc(100% + 6px);
+  bottom: calc(100% + 9px);
 }
 
 .me-age.out {

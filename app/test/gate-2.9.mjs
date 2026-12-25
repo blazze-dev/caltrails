@@ -237,7 +237,8 @@ if (bigPark) {
     now = await page.locator(".page-park .park-hikes .card").count();
   }
   const shown = await page.evaluate(() => [...document.querySelectorAll(".page-park .park-hikes .card-name")].map((e) => e.textContent));
-  numbers.parkHeadline = await page.textContent(".page-park .trail-section .trail-h2");
+  // The hike list's own heading: a park with photos has a Photos section above it.
+  numbers.parkHeadline = await page.textContent(".page-park .trail-section:has(.park-hikes) .trail-h2");
   numbers.parkCountMatches =
     numbers.parkHeadline === `${inPark.length.toLocaleString("en-US")} ${inPark.length === 1 ? "hike" : "hikes"}` &&
     JSON.stringify([...shown].sort()) === JSON.stringify(inPark.map((r) => r.name).sort());

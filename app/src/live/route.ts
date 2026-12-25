@@ -6,7 +6,7 @@
 // walk so far, the next line is the one with an end nearest to it, turned round when its far end
 // is the nearer one, and a gap between two lines is walked straight. An out-and-back is given
 // out and back, so the line ends at the car (recorder.ts NavRoute).
-import { cumulative, dedupe, dist, simplify, type LL } from "./geo";
+import { cumulative, dedupe, dist, nearestOn, pointAt, simplify, type LL } from "./geo";
 
 /** Several lines joined end to end into one walk. */
 export function joinLines(lines: ReadonlyArray<ReadonlyArray<LL>>): LL[] {
@@ -52,6 +52,27 @@ export function lengthOf(line: readonly LL[]): number {
 /** True when a line ends within 250 m of where it starts: the car is at the end. */
 export function endsAtStart(line: readonly LL[]): boolean {
   return line.length > 1 && dist(line[0], line[line.length - 1]) <= 250;
+}
+
+/** The way back counts as the same path within this, which leaves room for a recorded track. */
+const SAME_PATH_M = 25;
+
+/**
+ * True when a line comes back over its own path: an out and back, whether from the pack or an
+ * imported track. A loop, a lollipop with a real loop on it and a point to point are not. Read
+ * from the line, so it holds for a route restored by the service too.
+ */
+export function isOutAndBack(line: readonly LL[]): boolean {
+  if (line.length < 3 || !endsAtStart(line)) return false;
+  const cum = cumulative(line);
+  const half = cum[cum.length - 1] / 2;
+  const turn = pointAt(line, cum, half);
+  const back = [turn, ...line.filter((_, i) => cum[i] > half)];
+  const backCum = cumulative(back);
+  const SAMPLES = 40;
+  let same = 0;
+  for (let k = 0; k < SAMPLES; k++) if (nearestOn(back, backCum, pointAt(line, cum, (half * (k + 0.5)) / SAMPLES)).offM <= SAME_PATH_M) same++;
+  return same >= SAMPLES * 0.9;
 }
 
 /**

@@ -2,6 +2,7 @@
 //
 //   node pipeline/build-photos.mjs longridge
 //   node pipeline/build-photos.mjs norcal [--box west,south,east,north]
+//   node pipeline/build-photos.mjs norcal --review
 //
 // Reads the region's search, geometry and parks files. Lists the geotagged files of the map
 // tiles the hikes cross (a full tile is split in four), asks Commons about the ones near a walk
@@ -9,7 +10,10 @@
 // <region>-photos.json and <region>-covers.bin, both listed in the manifest (FORMAT.md).
 // Every answer and thumbnail is cached in pipeline/.cache/commons, so a stopped run resumes and
 // a second region reuses what the first one asked. One request a second, Bay Area first.
-// pipeline/curated/photo-block.txt lists files never to show, one name a line.
+// pipeline/curated/photo-block.txt lists files never to show, one name a line, and
+// photo-checked.txt the pictures somebody looked at and passed: a second or third picture is
+// always one of those. --review writes no pack: it fetches the thumbnails of the
+// pictures still waiting and lists them in .cache/commons/review.txt for check-covers.swift.
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -22,6 +26,7 @@ import { haversine } from "./lib/osm.mjs";
 
 const args = process.argv.slice(2);
 const boxArg = args.includes("--box") ? args.splice(args.indexOf("--box"), 2)[1].split(",").map(Number) : null;
+const review = args.includes("--review") && Boolean(args.splice(args.indexOf("--review"), 1));
 const region = args[0] || "longridge";
 const dir = path.join(import.meta.dirname, "out", region);
 const cache = path.join(import.meta.dirname, ".cache", "commons");
@@ -36,6 +41,7 @@ const PER_HIKE = 3;
 const PER_PARK = 3;
 const ASK_HIKE = 30;
 const ASK_PARK = 60;
+const SAME_SPOT_M = 100; // two pictures by one author this close are the same view
 const COVER = { w: 300, h: 200, q: 45 };
 const BAY = [-122.2, 37.6];
 
@@ -128,8 +134,12 @@ console.log(`${files.size} geotagged files listed`);
 // ---- which of them each hike and park might show ----------------------------------------------
 const CELL = 0.004;
 const grid = new Map();
-const blockFile = path.join(import.meta.dirname, "curated", "photo-block.txt");
-const blocked = new Set(fs.existsSync(blockFile) ? fs.readFileSync(blockFile, "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#")) : []);
+const names = (name) => {
+  const file = path.join(import.meta.dirname, "curated", name);
+  return new Set(fs.existsSync(file) ? fs.readFileSync(file, "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#")) : []);
+};
+const blocked = names("photo-block.txt");
+const checked = names("photo-checked.txt");
 for (const [title, point] of files) {
   if (!titleAllows(title) || blocked.has(title.replace(/^File:/, ""))) continue;
   const key = `${Math.floor(point[0] / CELL)}/${Math.floor(point[1] / CELL)}`;
@@ -223,17 +233,22 @@ function jpegSize(file) {
   }
   throw new Error("no JPEG frame");
 }
+const thumbName = (title) => createHash("sha1").update(title).digest("hex");
+async function thumb(title, photo) {
+  const jpg = path.join(cache, "thumbs", `${thumbName(title)}.jpg`);
+  if (!fs.existsSync(jpg)) {
+    const res = await fetchSlow(photo.thumb.replace(/\/\d+px-/, "/500px-"));
+    if (res.ok) fs.writeFileSync(jpg, Buffer.from(await res.arrayBuffer()));
+  }
+  return jpg;
+}
 async function coverImage(title, photo) {
   if (images.has(title)) return images.get(title);
-  const name = createHash("sha1").update(title).digest("hex");
-  const jpg = path.join(cache, "thumbs", `${name}.jpg`);
+  const name = thumbName(title);
   const webp = path.join(cache, "thumbs", `${name}-${COVER.w}x${COVER.h}q${COVER.q}.webp`);
   let out = null;
   if (!fs.existsSync(webp)) {
-    if (!fs.existsSync(jpg)) {
-      const res = await fetchSlow(photo.thumb.replace(/\/\d+px-/, "/500px-"));
-      if (res.ok) fs.writeFileSync(jpg, Buffer.from(await res.arrayBuffer()));
-    }
+    const jpg = await thumb(title, photo);
     if (fs.existsSync(jpg)) {
       const part = `${webp}.part`;
       try {
@@ -274,10 +289,15 @@ async function pick(candidates, n) {
     .sort((a, b) => b.photo.score - (b.m ?? 0) / 100 - (a.photo.score - (a.m ?? 0) / 100) || a.title.localeCompare(b.title));
   const out = [];
   const series = new Set();
+  const spots = [];
   for (const c of ranked) {
     if (out.length >= n) break;
     const s = `${c.photo.author}|${c.title.replace(/[0-9]+/g, "")}`;
     if (series.has(s)) continue;
+    const at = files.get(c.title);
+    if (spots.some((o) => o.author === c.photo.author && haversine(at[0], at[1], o.at[0], o.at[1]) < SAME_SPOT_M)) continue;
+    // Only a review looks past what has been passed already.
+    if (out.length && !review && !checked.has(c.photo.file)) continue;
     const { score, w, h, ...photo } = c.photo;
     if (c.m !== undefined) photo.distM = c.m;
     if (!out.length) {
@@ -291,6 +311,7 @@ async function pick(candidates, n) {
       photo.cover = placed.get(c.title);
     }
     series.add(s);
+    spots.push({ author: c.photo.author, at });
     out.push(photo);
   }
   return out;
@@ -308,9 +329,21 @@ for (const [i, w] of walks.entries()) {
   if ((i + 1) % 500 === 0) console.log(`covers ${i + 1}/${walks.length}, ${placed.size} images, ${requests} requests`);
 }
 
-// Only the pictures in the covers file are looked at (check-covers.swift, then by eye), so a second
-// or third picture stays only when it is some place's cover too.
-const seen = new Set([...placed.keys()].map((t) => t.replace(/^File:/, "")));
+// Every picture shown has been looked at (check-covers.swift, then by eye): the covers, and the
+// second and third pictures named in photo-checked.txt. The rest wait for a review.
+const seen = new Set([...checked, ...[...placed.keys()].map((t) => t.replace(/^File:/, ""))]);
+const waiting = new Map();
+for (const byId of [hikes, parkPhotos]) for (const list of Object.values(byId)) for (const p of list) if (!seen.has(p.file)) waiting.set(p.file, p);
+console.log(`${waiting.size} second and third pictures wait for a review`);
+if (review) {
+  let got = 0;
+  for (const [file, p] of waiting) {
+    await thumb(`File:${file}`, p);
+    if (++got % 100 === 0) console.log(`thumbnails ${got}/${waiting.size}`);
+  }
+  fs.writeFileSync(path.join(cache, "review.txt"), [...waiting.keys()].map((f) => `${f}\n`).join(""));
+  process.exit(0);
+}
 for (const byId of [hikes, parkPhotos]) for (const id of Object.keys(byId)) byId[id] = byId[id].filter((p) => p.cover || seen.has(p.file));
 
 // ---- write, and list both files in the manifest so the app copies them ---------------------------

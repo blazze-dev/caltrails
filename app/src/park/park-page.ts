@@ -12,6 +12,7 @@ import type { Packs } from "../packs/loader";
 import { effectiveFlavor, formatNumber, onUnitsChange } from "../shared";
 import { openHikePage, openParkOnMap } from "../shared/open";
 import { foldCredit } from "../shared/credit";
+import { dropBrokenPhotos, photosBelow, photosSection, type Photo } from "../shared/photos";
 import { distanceDigits } from "../shared/units";
 import { directionsUrl, UNNAMED_LOT } from "../trail/getting-there";
 import "../trail/getting-there.css";
@@ -77,6 +78,7 @@ export async function openPark(park: Park, back?: () => void) {
   let rings: LonLat[][] = [];
   let map: MapLibre | null = null;
   let unbind: (() => void) | null = null;
+  let photos: Photo[] = [];
 
   /** The park's own parking: that of its first hike with any, curated hikes first. */
   const lot = () => ids.map((i) => data!.hikes[i]).find((h) => h.parking) ?? null;
@@ -95,6 +97,7 @@ export async function openPark(park: Park, back?: () => void) {
         <button type="button" class="button button-quiet" data-park-act="map">${ICONS.map}<span>Show on the map</span></button>
       </div>
       ${park.url ? `<a class="text-button trail-link" href="${esc(park.url)}" target="_blank" rel="noopener">${esc(park.agency ? `${park.agency} page` : "Agency page")}</a>` : ""}
+      ${photosSection(photos, "Photos", "in this park")}
       <section class="trail-section"><h2 class="trail-h2">${formatNumber(count)} ${count === 1 ? "hike" : "hikes"}</h2><div class="park-hikes"></div></section>`;
   };
 
@@ -112,6 +115,7 @@ export async function openPark(park: Park, back?: () => void) {
     const top = scroll.scrollTop;
     const keep = shown;
     body.innerHTML = head();
+    dropBrokenPhotos(body, () => body.querySelector(".photo-strip")?.closest("section")?.remove());
     shown = 0;
     more();
     while (shown < keep && shown < ids.length) more();
@@ -166,8 +170,11 @@ export async function openPark(park: Park, back?: () => void) {
   render();
 
   const whole = { id: "", parkId: park.id, park: park.name };
-  void coverOf(whole).then((c) => {
-    if (!page.closed) showPageCover(layer.querySelector<HTMLElement>(".trail-cover")!, c, whole, false);
+  void coverOf(whole).then(async (c) => {
+    if (page.closed) return;
+    showPageCover(layer.querySelector<HTMLElement>(".trail-cover")!, c, whole, false);
+    photos = (await photosBelow(packs.file("photos"), null, park.id, c?.photo.file)).list;
+    if (!page.closed && photos.length) render();
   });
 
   const style = await packStyle(packs);

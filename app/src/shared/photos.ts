@@ -85,8 +85,25 @@ export async function coverFor(
   return { photo, elsewhere: mine ? null : hike.park, url: coverUrl(packs.file("covers"), photo.cover) };
 }
 
+/**
+ * The strip under a page's cover: the hike's own photos, or its park's when it has none, without
+ * the one already shown at the top. `park` says which they are, so the page can be honest.
+ */
+export async function photosBelow(file: Blob | null, id: string | null, parkId: string | null, top: string | undefined): Promise<{ list: Photo[]; park: boolean }> {
+  const own = id ? await photosForHike(file, id) : [];
+  const park = !own.length && parkId !== null;
+  const all = park ? await photosForPark(file, parkId) : own;
+  return { list: all.filter((p) => p.file !== top), park };
+}
+
+/** The section that holds the strip, or nothing without a photo. `where` ends its credit line. */
+export function photosSection(list: Photo[], heading: string, where: string): string {
+  if (!list.length) return "";
+  return `<section class="trail-section"><h2 class="trail-h2">${heading}</h2>${photoStripHtml(list)}<p class="trail-meta">From Wikimedia Commons, taken ${where}</p></section>`;
+}
+
 /** The sideways strip, each picture with its author and licence as a link to its Commons page. */
-export function photoStripHtml(list: Photo[]): string {
+function photoStripHtml(list: Photo[]): string {
   return `<ul class="photo-strip">${list
     .map(
       (p) => `<li><figure class="photo"><img src="${esc(p.thumb)}" alt="" loading="lazy" decoding="async">

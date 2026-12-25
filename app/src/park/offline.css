@@ -1,19 +1,22 @@
-/* The connection notice: its own row above the tab bar, with no height while it has nothing to say. */
-.app {
-  grid-template-rows: minmax(0, 1fr) auto auto;
-}
-
+/* The connection notice: laid over the tab names for a few seconds. The icons stay in view, taps
+   go through to the tabs, and nothing on the screen moves, so a button is never pulled from under
+   a thumb (Stop recording sits just above the bar). */
 .panels {
   grid-row: 1;
 }
 
-.tabbar {
-  grid-row: 3;
+.tabbar,
+.net-note {
+  grid-row: 2;
+  grid-column: 1;
 }
 
 .net-note {
-  grid-row: 2;
+  z-index: 3;
+  align-self: end;
+  box-sizing: border-box;
   margin: 0;
+  pointer-events: none;
   background: var(--ink);
   color: var(--paper);
   font-size: 14px;
@@ -22,5 +25,10 @@
 }
 
 .net-note.is-shown {
-  padding: 8px;
+  padding: 4px 8px calc(var(--safe-bottom) + 6px);
+}
+
+/* The bar goes while you type, and the notice with it, or it would take a row of its own. */
+.app.is-typing .net-note {
+  display: none;
 }

@@ -8,7 +8,8 @@
 // horse it may fall to 0.08, about 60 km/h on the flat, so wheel speeds are not cut to a jog.
 //
 // The way to the car is decided here and nowhere else. The screen says "turn back" only when it
-// is sure that is the quicker way: the route is followed, the car is known to be where the
+// is sure that is the quicker way: the route is an out and back (a loop is finished, not turned
+// round on, so it only gets its time against sunset), the route is followed, the car is known to be where the
 // recording began, the direction of walking is known, and retracing beats going on by
 // ADVICE_MARGIN_S. Once shown, the advice stays until retracing is no longer quicker at all.
 // Otherwise the screen states times and leaves the way to the walker. Ways to the car: on along
@@ -63,18 +64,38 @@ export type Heading = -1 | 0 | 1;
 const HEADING_SPAN_M = 200;
 const HEADING_MIN_M = 120;
 const TURNED_M = 20;
+/** Walking against the last clear direction for this far, by the phone's own course, is a turn. */
+const AGAINST_M = 8;
 
-/** Which way you are moving along the route, from your progress over the last 200 m walked. */
+/**
+ * Which way you are moving along the route, from your progress over the last 200 m walked. The
+ * course each fix carries flips as soon as you turn round, so with progress it shows a turn
+ * within a few steps, long before progress alone could.
+ */
 export class HeadingTracker {
   /** The last direction that was clear. */
   last: Heading = 0;
   /** Progress has just started running the other way. */
   turned = false;
   private seen: Array<{ walked: number; at: number }> = [];
+  /** Where walking against `last` began, and how many fixes have said so since. */
+  private against: { walked: number; at: number; fixes: number; seenAt: number } | null = null;
 
-  push(walkedM: number, progressM: number | null): Heading {
+  /** `along`: the cosine between your course and the route's direction here (courseAlong). */
+  push(walkedM: number, progressM: number | null, along: number | null = null): Heading {
     this.turned = false;
-    if (progressM === null) return 0;
+    if (progressM === null) {
+      this.against = null;
+      return 0;
+    }
+    if (this.turnedByCourse(walkedM, progressM, along)) {
+      // What came before the turn says nothing about the new direction, so it is dropped.
+      this.last = this.last === 1 ? -1 : 1;
+      this.seen = [{ walked: walkedM, at: progressM }];
+      this.against = null;
+      this.turned = true;
+      return 0;
+    }
     const last = this.seen[this.seen.length - 1];
     // A jump along the line (the other end of a loop, the other leg) is not movement.
     if (last && Math.abs(progressM - last.at) > (walkedM - last.walked) * 1.5 + 100) this.seen = [];
@@ -95,6 +116,34 @@ export class HeadingTracker {
     this.last = sign;
     return this.last;
   }
+
+  /** Three fixes or more facing the other way, over AGAINST_M walked, with progress falling too. */
+  private turnedByCourse(walkedM: number, progressM: number, along: number | null): boolean {
+    if (this.last === 0 || along === null) return false;
+    if (along * this.last > -0.5) {
+      this.against = null;
+      return false;
+    }
+    this.against ??= { walked: walkedM, at: progressM, fixes: 0, seenAt: NaN };
+    const a = this.against;
+    // The screen redraws between fixes; the same reading twice counts once.
+    if (a.seenAt !== walkedM) a.fixes++;
+    a.seenAt = walkedM;
+    return a.fixes >= 3 && walkedM - a.walked >= AGAINST_M && (a.at - progressM) * this.last >= AGAINST_M / 2;
+  }
+}
+
+/** Slower than this a phone's course is noise. */
+const COURSE_MS = 0.5;
+
+/**
+ * How far your course agrees with the route's direction where you are: 1 the same way, -1 the
+ * other way. Null when standing, without a course, or off the line. `ahead` is the bearing of the
+ * route here, in degrees.
+ */
+export function courseAlong(fix: { brg: number | null; spd: number | null } | null, ahead: number | null, offM: number): number | null {
+  if (!fix || fix.brg === null || fix.spd === null || fix.spd < COURSE_MS || ahead === null || offM > OFF_ROUTE_M) return null;
+  return Math.cos(((fix.brg - ahead) * Math.PI) / 180);
 }
 
 /** A followed route as seen from where you are. */
@@ -106,6 +155,8 @@ export type RouteAhead = {
   climbToStartM: number;
   /** Its two ends are within CAR_M of each other: a loop, a lollipop, an out and back. */
   closed: boolean;
+  /** It comes back over its own path (route.ts isOutAndBack): the only route with a turnaround. */
+  outAndBack: boolean;
   /** The walk from each end to the car. */
   walkFromStartM: number;
   walkFromEndM: number;
@@ -136,7 +187,7 @@ function metres(a: LngLat, b: LngLat): number {
 export function routeAhead(
   line: ReadonlyArray<LngLat>,
   car: LngLat | null,
-  at: { lengthM: number; progressM: number; climbToEndM: number; climbToStartM: number; offM: number; heading: Heading; lastHeading?: Heading; turned?: boolean; wayBack?: boolean; startedAway?: boolean },
+  at: { lengthM: number; progressM: number; climbToEndM: number; climbToStartM: number; offM: number; heading: Heading; lastHeading?: Heading; turned?: boolean; wayBack?: boolean; startedAway?: boolean; outAndBack?: boolean },
 ): RouteAhead {
   const start = line[0] ?? [0, 0];
   const end = line[line.length - 1] ?? start;
@@ -144,6 +195,7 @@ export function routeAhead(
   return {
     ...at,
     wayBack: !!at.wayBack,
+    outAndBack: !!at.outAndBack,
     closed: metres(start, end) <= CAR_M,
     walkFromStartM: metres(start, where) * WALK_FACTOR,
     walkFromEndM: metres(end, where) * WALK_FACTOR,
@@ -231,7 +283,7 @@ export function eta(i: EtaInput): Eta {
       const heldS = onS ?? (r.lastHeading === 1 ? carViaEndS : r.lastHeading === -1 ? carViaStartS : null);
       const quicker = i.was ? heldS !== null && heldS - retraceS > 0 : onS !== null && onS - retraceS >= ADVICE_MARGIN_S;
       // Say nothing while going on is still in good time.
-      advise = back === null && !r.turned && !r.wayBack && quicker && (!!i.was || lateIn(onS ?? retraceS));
+      advise = r.outAndBack && back === null && !r.turned && !r.wayBack && quicker && (!!i.was || lateIn(onS ?? retraceS));
       const aheadS = r.closed ? Math.min(carViaEndS, carViaStartS) : (onS ?? carViaEndS);
       // Off the line, the way ahead has to win clearly before its time is the one shown.
       const bestS = aheadS <= retraceS - (off ? ADVICE_MARGIN_S : 0) ? aheadS : retraceS;

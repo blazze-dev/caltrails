@@ -18,6 +18,9 @@ import { fileURLToPath } from "node:url";
 import { audit } from "./audit.mjs";
 import { LOOKS, applyLook, lookAudit } from "./looks.mjs";
 
+// GATE_PORT lets several looks (SB_LOOKS) run side by side, each run on its own port.
+const PORT = process.env.GATE_PORT ?? "4611";
+
 const [webRoot, playwrightPath, outDir, packsArg] = process.argv.slice(2);
 const HERE = fileURLToPath(new URL(".", import.meta.url));
 const packsDir = resolve(packsArg ?? join(HERE, "../../pipeline/out/norcal"));
@@ -37,7 +40,7 @@ const HIKE = "c-goga-gerbode-valley-loop-trail";
 const LONGEST = "r15322907"; // the longest hike name in the pack, 101 characters
 const NON_ASCII = "r20738728"; // "hu' - mǐs (Great Horned Owl Trail)", beside "ma - rŭs (Panther Trail)"
 
-const server = spawn(process.execPath, [join(HERE, "serve.mjs"), resolve(webRoot), "4611", packsDir], { stdio: "ignore" });
+const server = spawn(process.execPath, [join(HERE, "serve.mjs"), resolve(webRoot), PORT, packsDir], { stdio: "ignore" });
 process.on("exit", () => server.kill());
 await new Promise((r) => setTimeout(r, 600));
 
@@ -391,7 +394,7 @@ const heightOf = (sel) => page.evaluate((s) => [...document.querySelectorAll(s)]
 const tab = (id) => page.click(`#tab-${id}`);
 
 // ---- the run ----------------------------------------------------------------------------------
-await page.goto("http://127.0.0.1:4611/");
+await page.goto(`http://127.0.0.1:${PORT}/`);
 await page.waitForFunction(() => window.__sb?.packs.state.phase === "ready", null, { timeout: 900_000 });
 await page.waitForFunction(() => window.__sb.live && window.__sb.live.state, null, { timeout: 30_000 });
 await page.evaluate(() => localStorage.setItem("sb.record.activity", "hike"));
@@ -666,7 +669,7 @@ check(hp.open && hp.pins === 2, "the hike page draws its waypoint and photo as p
 await capture("you-hike-pins");
 const ld = await live("openHikePage", "gate3-longdate");
 const when = plain(await page.evaluate(() => document.querySelector(".you-when")?.textContent));
-check(ld.open && when === "Wednesday, September 30, 2026 at 10:00 AM", "the longest date on a hike page", { when });
+check(ld.open && when === "September 30, 2026 at 10:00 AM", "a hike page's date, without the weekday", { when });
 await capture("you-hike-longdate");
 
 // ---- the report -------------------------------------------------------------------------------

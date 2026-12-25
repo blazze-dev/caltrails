@@ -2,6 +2,7 @@
 // page on You, and up to three routes you followed lately, each one tap from following again.
 import type { TabContext } from "../frame";
 import { exploreData } from "../explore/explore-tab";
+import { fitLine } from "../live/fit";
 import { planHike, planImported } from "../live/nav";
 import { rememberMatch, titleOf } from "../you/data";
 import { Library, distanceDigits, formatDistance, formatDuration, readTrackText, type TrackSummary } from "../shared";
@@ -29,15 +30,30 @@ export function mountRecent(box: HTMLElement, ctx: TabContext, say: (text: strin
     box.hidden = false;
     const routeDigits = distanceDigits(routes.map((r) => r.lengthM));
     box.innerHTML = `<h2 class="rec-h2">Last hike</h2>
-      <button type="button" class="rec-last" data-hike="${esc(last.hikeId)}"><span class="rec-last-text"><span class="rec-last-title">${esc(title)}</span><span class="rec-last-meta">${esc(meta)}</span></span>${CHEVRON}</button>
+      <button type="button" class="rec-last" data-hike="${esc(last.hikeId)}"><span class="rec-last-text"><span class="rec-last-title" data-min="13"></span><span class="rec-last-meta">${esc(meta)}</span></span>${CHEVRON}</button>
       ${
         routes.length
           ? `<h2 class="rec-h2">Follow again</h2><ul class="rec-again">${routes
-              .map((r, i) => `<li><button type="button" class="rec-again-row" data-i="${i}"><span class="rec-last-title">${esc(r.name)}</span><span class="rec-last-meta">${esc(formatDistance(r.lengthM, undefined, { digits: routeDigits }))}</span></button></li>`)
+              .map((r, i) => `<li><button type="button" class="rec-again-row" data-i="${i}"><span class="rec-last-title" data-min="13"></span><span class="rec-last-meta">${esc(formatDistance(r.lengthM, undefined, { digits: routeDigits }))}</span></button></li>`)
               .join("")}</ul>`
           : ""
       }`;
+    fitNames();
   };
+
+  /** Long names, each on one line (fit.ts), in the order they are drawn. */
+  const fitNames = () => {
+    if (!last) return;
+    const names = [titleOf(last), ...routes.map((r) => r.name)];
+    box.querySelectorAll<HTMLElement>(".rec-last-title").forEach((el, i) => fitLine(el, names[i] ?? ""));
+  };
+  // The rows are often filled while Record is off screen, with no width to fit to.
+  let width = 0;
+  new ResizeObserver(() => {
+    if (box.clientWidth === width) return;
+    width = box.clientWidth;
+    fitNames();
+  }).observe(box);
 
   const refresh = async () => {
     try {

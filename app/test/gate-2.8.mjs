@@ -34,9 +34,10 @@ const MOUNT_TAM = { latitude: 37.9235, longitude: -122.5965, accuracy: 18 };
 const bad = join(outDir, "packs-bad");
 const readfail = join(outDir, "packs-readfail");
 for (const dir of [bad, readfail]) mkdirSync(dir, { recursive: true });
-writeFileSync(join(bad, "tiny.bin"), "caltrails test file\n");
+const TINY = "caltrails test file\n";
+writeFileSync(join(bad, "tiny.bin"), TINY);
 const manifest = (files) => JSON.stringify({ id: "test", name: "Test region", box: [0, 0, 1, 1], built: "2026-11-28T00:00:00Z", files });
-writeFileSync(join(bad, "manifest.json"), manifest([{ kind: "terrain", name: "tiny.bin", bytes: 21, sha256: "0".repeat(64) }]));
+writeFileSync(join(bad, "manifest.json"), manifest([{ kind: "terrain", name: "tiny.bin", bytes: TINY.length, sha256: "0".repeat(64) }]));
 writeFileSync(join(readfail, "manifest.json"), manifest([{ kind: "trails", name: "gone.pmtiles", bytes: 1000, sha256: "1".repeat(64) }]));
 
 const servers = [

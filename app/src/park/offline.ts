@@ -7,14 +7,14 @@ export function watchConnection(tabBar: HTMLElement) {
   note.className = "net-note";
   note.setAttribute("role", "status");
   note.setAttribute("aria-live", "polite");
-  // A row of its own above the tab bar: the screen makes room, so nothing is ever covered.
-  tabBar.before(note);
+  // Over the tab names, never in the flow: the screen does not move (offline.css).
+  tabBar.after(note);
   let online = navigator.onLine;
   let timer = 0;
   const change = (now: boolean) => {
     if (now === online) return;
     online = now;
-    note.textContent = now ? "You are back online" : "You are offline. Maps and hikes still work.";
+    note.textContent = now ? "You are back online" : "Offline. Maps and hikes still work.";
     note.classList.add("is-shown");
     clearTimeout(timer);
     timer = window.setTimeout(

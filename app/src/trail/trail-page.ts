@@ -22,7 +22,7 @@ import { coordinates, directionsUrl, gettingThere } from "./getting-there";
 import "./getting-there.css";
 import { onPageClose, openPage, type PageHost } from "./page";
 import { foldCredit } from "../shared/credit";
-import { dropBrokenPhotos, photosForHike, photoStripHtml, type Photo } from "../shared/photos";
+import { dropBrokenPhotos, photosBelow, photosSection } from "../shared/photos";
 import { planHike } from "../live/nav";
 import { distanceDigits, TerrainSampler, effectiveFlavor, formatClock, formatDistance, formatDuration, formatElevation, formatTemperature, fahrenheitToCelsius, onUnitsChange } from "../shared";
 import { Sheet } from "../sheet";
@@ -136,12 +136,6 @@ async function profileFor(h: HikeSummary, detail: HikeDetail, packs: Packs): Pro
   return { d, e };
 }
 
-// Trail photos: see shared/photos.ts.
-function photosHtml(list: Photo[]): string {
-  if (!list.length) return "";
-  return `<section class="trail-section"><h2 class="trail-h2">Photos</h2>${photoStripHtml(list)}<p class="trail-meta">From Wikimedia Commons, taken near this hike</p></section>`;
-}
-
 function forecastHtml(r: ForecastResult): string {
   if (r.state === "offline")
     return `<p class="trail-msg">The forecast loads when the phone is online, and stays here for later.</p>`;
@@ -185,7 +179,7 @@ export async function openTrail(h: HikeSummary, back?: () => void) {
   let profile: ProfileData | null = null;
   let measured: ReturnType<typeof measure> | null = null;
   let weather: ForecastResult | null = null;
-  let photos: Photo[] = [];
+  let photos: Awaited<ReturnType<typeof photosBelow>> = { list: [], park: false };
   let data: ExploreData | null = null;
   let resize: ResizeObserver | null = null;
   let unbind: (() => void) | null = null;
@@ -303,7 +297,7 @@ export async function openTrail(h: HikeSummary, back?: () => void) {
       <div class="trail-actions-wrap">${actions()}</div>
       ${reach()}
       ${safe(() => pastHikesHtml(pastHikesOn(h.id)), "")}
-      ${photosHtml(photos)}
+      ${photos.park ? photosSection(photos.list, "Photos of the park", "in this park") : photosSection(photos.list, "Photos", "near this hike")}
       <section class="trail-section"><h2 class="trail-h2">Elevation</h2><div class="profile" aria-busy="${!profile}">${
         profile || detail ? "" : `<div class="skeleton skeleton-short"><span></span></div>`
       }</div></section>
@@ -453,7 +447,8 @@ export async function openTrail(h: HikeSummary, back?: () => void) {
     .catch(() => {});
 
   // The photo, the map, the detail record, the profile and the forecast arrive on their own.
-  void coverOf(h, true).then((c) => {
+  const cover = coverOf(h, true).catch(() => null);
+  void cover.then((c) => {
     if (!page.closed) showPageCover(layer.querySelector<HTMLElement>(".trail-cover")!, c, h);
   });
   // The park's name is a way to its page once the hike list is in.
@@ -509,7 +504,8 @@ export async function openTrail(h: HikeSummary, back?: () => void) {
       log("TRAIL_DETAIL_ERROR", { id: h.id, error: String(err) });
     }
   }
-  photos = await photosForHike(packs.file("photos"), h.id);
+  // The one at the top of the page is not shown again in the strip.
+  photos = await photosBelow(packs.file("photos"), h.id, h.parkId, (await cover)?.photo.file);
   if (page.closed) return;
   render();
   weather = await forecastFor(h.start[1], h.start[0]);

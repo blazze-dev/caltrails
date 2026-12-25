@@ -4,10 +4,11 @@
 //
 //   swift pipeline/check-covers.swift norcal [--why]
 //   swift pipeline/check-covers.swift --all [--why]
+//   swift pipeline/check-covers.swift --review [--why]
 //
 // Prints one Commons file name a line, ready for pipeline/curated/photo-block.txt; files already
 // listed there are left out. A region checks the covers its photos file holds; --all checks every
-// cached thumbnail. After adding the names, run build-photos again (it works from the cache), then
+// cached thumbnail; --review the pictures build-photos --review found waiting. After adding the names, run build-photos again (it works from the cache), then
 // this again for the pictures that took their places. --why adds the reason after a tab.
 
 import Foundation
@@ -60,7 +61,7 @@ var args = Array(CommandLine.arguments.dropFirst())
 let why = args.contains("--why")
 args.removeAll { $0 == "--why" }
 guard let what = args.first else {
-    FileHandle.standardError.write("usage: swift pipeline/check-covers.swift <region>|--all [--why]\n".data(using: .utf8)!)
+    FileHandle.standardError.write("usage: swift pipeline/check-covers.swift <region>|--all|--review [--why]\n".data(using: .utf8)!)
     exit(2)
 }
 
@@ -72,6 +73,9 @@ if what == "--all" {
     for line in info.split(separator: "\n") {
         if let title = json(Data(line.utf8))?["title"] as? String { names.append(String(title.dropFirst("File:".count))) }
     }
+} else if what == "--review" {
+    let list = (try? String(contentsOf: here.appendingPathComponent(".cache/commons/review.txt"), encoding: .utf8)) ?? ""
+    names = list.split(separator: "\n").map(String.init)
 } else {
     let file = here.appendingPathComponent("out/\(what)/\(what)-photos.json")
     guard let data = try? Data(contentsOf: file), let photos = json(data) else {

@@ -227,6 +227,40 @@ await page.waitForSelector(".park-hikes");
 await page.waitForTimeout(800);
 await page.screenshot({ path: join(SHOTS, "park-page.png") });
 
+// The credit under a page's photo is a full target that covers none of its neighbours. A photo
+// needs the pack's covers file.
+const credit = await page.evaluate(() => {
+  const a = document.querySelector(".page-cover a.credit-line");
+  if (!a) return null;
+  const r = a.getBoundingClientRect();
+  const over = [...document.querySelectorAll(".park-layer button, .park-layer a, .page-cover ~ * button, button, a")]
+    .filter((b) => b !== a && b.getClientRects().length && a.closest(".page-cover").parentElement.parentElement.contains(b))
+    .filter((b) => {
+      const q = b.getBoundingClientRect();
+      return q.left < r.right && q.right > r.left && q.top < r.bottom - 0.5 && q.bottom > r.top + 0.5;
+    })
+    .map((b) => b.textContent.trim().slice(0, 30) || b.getAttribute("aria-label"));
+  return { height: r.height, over };
+});
+check("the photo credit is 48 px tall and clear of other controls", manifest.files.some((f) => f.kind === "covers") ? credit !== null && credit.height >= 48 && !credit.over.length : credit === null, JSON.stringify(credit));
+
+// The connection notice moves nothing and takes no taps.
+const boxes = () => page.evaluate(() => [".panels", ".tabbar", "#tab-record"].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.top, r.height]; }).flat().join());
+const still = await boxes();
+await ctx.setOffline(true);
+await page.waitForSelector(".net-note.is-shown");
+const note = await page.evaluate(() => {
+  const n = document.querySelector(".net-note");
+  const r = n.getBoundingClientRect();
+  const under = document.elementFromPoint(innerWidth * 0.62, r.top + r.height / 2);
+  const icons = Math.max(...[...document.querySelectorAll(".tab-icon")].map((i) => i.getBoundingClientRect().bottom));
+  return { text: n.textContent, fits: n.scrollWidth <= innerWidth && r.bottom <= innerHeight, tapsThrough: Boolean(under?.closest(".tab")), clearOfIcons: r.top >= icons };
+});
+await page.screenshot({ path: join(SHOTS, "offline-notice.png") });
+check("the offline notice moves nothing on the screen", (await boxes()) === still);
+check("the offline notice fits, shows the tab icons and lets taps through", note.fits && note.tapsThrough && note.clearOfIcons, JSON.stringify(note));
+await ctx.setOffline(false);
+
 check("no script errors", errors.length === 0, errors.slice(0, 3).join(" | "));
 await ctx.close();
 rmSync(join(OUT, "profile"), { recursive: true, force: true });

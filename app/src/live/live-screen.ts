@@ -18,13 +18,13 @@ import type { Activity, Junction, Mark, NavFix } from "../recorder";
 import { textZoom } from "../shared/text-zoom";
 import { distanceParts, elevationParts, formatClock, formatDistance, formatDuration, paceParts, speedParts, type Parts, type TrackStats } from "../shared";
 import { sunTimes } from "../trail/sun";
-import { HeadingTracker, carLines, eta, isDark, pathFacts, positionAfter, routeAhead, type Heading } from "./eta";
+import { HeadingTracker, carLines, courseAlong, eta, isDark, pathFacts, positionAfter, routeAhead, type Heading } from "./eta";
 import { fitLine } from "./fit";
-import { dist, type LL } from "./geo";
+import { bearing, cumulative, dist, pointAt, type LL } from "./geo";
 import { LIVE_ICONS, turnIcon } from "./icons";
 import { LiveMap } from "./live-map";
 import type { RouteProfile } from "./nav";
-import { climbToEach, indexAt } from "./route";
+import { climbToEach, indexAt, isOutAndBack } from "./route";
 import { sunsetText } from "./sunset-text";
 import { linesWithFix, startedAway } from "./car-place";
 import { drawStrip, type StripMarks } from "./strip";
@@ -148,6 +148,7 @@ export class LiveScreen {
   private last: LiveView | null = null;
   private zoom = 1;
   private along: { route: LiveRoute | null; tracker: HeadingTracker; advised: boolean } = { route: null, tracker: new HeadingTracker(), advised: false };
+  private cum: { line: LL[]; at: number[] } = { line: [], at: [] };
   private undo: (() => void) | null = null;
   private readonly mountedAt = performance.now();
 
@@ -335,6 +336,21 @@ export class LiveScreen {
     }
   }
 
+  private shape: { line: LL[] | null; outAndBack: boolean } = { line: null, outAndBack: false };
+  /** Whether the route is an out and back, worked out once for each line. */
+  private comesBack(route: LiveRoute): boolean {
+    if (this.shape.line !== route.line) this.shape = { line: route.line, outAndBack: isOutAndBack(route.line) };
+    return this.shape.outAndBack;
+  }
+
+  /** The route's own direction where you are, over the 10 m either side. */
+  private routeBearing(route: LiveRoute | null, at: number | null): number | null {
+    if (!route || at === null || route.line.length < 2) return null;
+    if (this.cum.line !== route.line) this.cum = { line: route.line, at: cumulative(route.line) };
+    const [a, b] = [pointAt(route.line, this.cum.at, at - 10), pointAt(route.line, this.cum.at, at + 10)];
+    return a[0] === b[0] && a[1] === b[1] ? null : bearing(a, b);
+  }
+
   render(view: LiveView) {
     this.last = view;
     const { stats, route, nav } = view;
@@ -346,7 +362,7 @@ export class LiveScreen {
     // Which way along the route, and what was last advised; both start over with a new route.
     if (route !== this.along.route) this.along = { route, tracker: new HeadingTracker(), advised: false };
     const path = pathFacts(stats.series, stats.distanceM);
-    const heading: Heading = this.along.tracker.push(path.distanceM, progress);
+    const heading: Heading = this.along.tracker.push(path.distanceM, progress, courseAlong(view.fix, this.routeBearing(route, progress), nav?.offM ?? Infinity));
 
     this.block("map", () => {
       // Map.
@@ -409,7 +425,6 @@ export class LiveScreen {
     });
     this.block("left", () => {
       // What is left.
-      // What is left.
       let climbLeft: number | null = null;
       let remaining: number | null = null;
       let climbToStart = 0;
@@ -457,7 +472,7 @@ export class LiveScreen {
         climbM: stats.climbM,
         descentM: stats.descentM,
         route: route
-          ? routeAhead(route.line, view.car, { lengthM: route.lengthM, progressM: progress ?? 0, climbToEndM: climbToEnd, climbToStartM: climbToStart, offM: nav?.offM ?? 0, heading, lastHeading: this.along.tracker.last, turned: this.along.tracker.turned, wayBack: route.kind === "wayback", startedAway: place.away })
+          ? routeAhead(route.line, view.car, { lengthM: route.lengthM, progressM: progress ?? 0, climbToEndM: climbToEnd, climbToStartM: climbToStart, offM: nav?.offM ?? 0, heading, lastHeading: this.along.tracker.last, turned: this.along.tracker.turned, wayBack: route.kind === "wayback", startedAway: place.away, outAndBack: this.comesBack(route) })
           : null,
         sunsetMs,
         dark,

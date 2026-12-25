@@ -167,13 +167,14 @@
   white-space: pre;
 }
 
-/* A 48 px touch area around a one line link, taking no more room than the line itself. */
+/* A 48 px touch area for a one line link. It reaches up, over the picture, which takes no taps:
+   never down, where the page's own links and buttons are. */
 .page-cover figcaption > a.credit-line {
   position: relative;
   z-index: 1;
-  align-items: center;
+  align-items: flex-end;
   min-height: 48px;
-  margin-block: -15px;
+  margin-top: -30px;
   text-decoration: underline;
 }
 
